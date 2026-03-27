@@ -1,0 +1,996 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "NOT_PROHIBITED: MGU-K Torque Limitation Buffer",
+      "articles": [
+        "C5.18.4"
+      ],
+      "observation": "The regulation allows for an 'in-line, passive, dissipative energy torque limitation device' for protection against dynamic overshoots. While 'dissipative' is specified, the regulation does not explicitly prohibit the device from having a non-linear spring rate or a momentary energy storage/return cycle.",
+      "potential_direction": "Integrate a dual-stage torsion spring or a cam-actuated passive buffer that smooths torque delivery near the 520Nm threshold, effectively acting as a passive traction smoothing system during high-torque transients.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated... only act above 520Nm when referred to crankshaft speed."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Incidental load paths \u2194 System routing",
+      "articles": [
+        "C5.4.17",
+        "C9.11"
+      ],
+      "observation": "Both engine-to-chassis and gearbox-to-chassis connections prohibit additional load paths 'unless this is incidental to its principal purpose.' This creates a massive subjective gap for any system that must cross the interface.",
+      "potential_direction": "Design the ERS-K phase conductors (Article C32) or high-pressure hydraulic lines as rigid, structurally reinforced manifolds. Their 'principal purpose' is fluid/energy transfer, but their 'incidental' stiffness can be used to tune the torsional rigidity of the PU-Gearbox-Chassis assembly.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any part which provides additional load path... is prohibited unless this is incidental to its principal purpose."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Clutch Paddle Signal Mapping",
+      "articles": [
+        "C9.2.1(f)",
+        "C9.2.2"
+      ],
+      "observation": "Article C9.2.2 forbids identifying specific points to 'assist the driver to hold a position.' However, C9.2.1(f) explicitly allows a +/- 5% deviation between the physical paddle position and the calculated percentage in the ECU.",
+      "potential_direction": "Exploit the 5% tolerance to create a 'flat' zone in the calculated torque demand near the bite point. A 5% flattening of the curve provides a physical window where paddle movement results in minimal torque change, effectively assisting the driver in holding the bite point without a physical stop.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "paddle percentage... does not deviated by more than \u00b15% from the physical position",
+        "Designs which allow specific points... to be identified by the driver or assist the driver to hold a position are not permitted."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox Component Translation",
+      "articles": [
+        "C9.4"
+      ],
+      "observation": "The homologated gearbox case may be modified through a 'translation, as a group, in X' of the driveline, gear-change, and auxiliary components. This is a sanctioned way to alter the center of gravity and wheelbase after the initial design is set.",
+      "potential_direction": "Design the internal cassette to be highly compact, then use the X-translation freedom to shift the entire rotating mass forward or rearward within a generic outer casing to optimize weight distribution for specific circuit types.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Gearbox Case may be modified provided that the layout... is unchanged, except for a translation, as a group, in X."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: MGU-K Mechanical Transmission Mass Partitioning",
+      "articles": [
+        "C5.18.7"
+      ],
+      "observation": "Mass requirements for the MGU-K PU Mass Group vary significantly depending on whether the transmission is located in RV-PU-ERS (20kg) or RV-PU-ICE (16kg). A split system requires 18kg.",
+      "potential_direction": "Utilize a distributed gear-train where the primary reduction is in the ICE volume (exploiting the lower 16kg floor) and only a minimal auxiliary link resides in the ERS volume, effectively offloading MGU-K assembly weight into the ICE mass allowance.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "If all of the speed ratio... is located in the RV-PU-ERS the total mass of the MGU-K must be no less than 20.0kg.",
+        "If all of the speed ratio... is located in the RV-PU-ICE the total mass of the MGU-K must be no less than 16.0kg."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox Casing \u2194 Suspension Mounting",
+      "articles": [
+        "C9.5",
+        "C10.4.1",
+        "App C6 [3A]"
+      ],
+      "observation": "The Gearbox Case (TRC) is defined as the structure enclosing driveline components and mounting the rear impact structure. Crucially, Appendix C6-3A excludes 'Inboard suspension components' from the TRC Gearbox Case perimeter.",
+      "potential_direction": "For a customer team, this permits the design of a bespoke 'structural shroud' or secondary casing that houses the required TRC internals but provides unique mounting points for rockers (C10.4.1) or optimized aero-profiles, bypassing the TRC geometry freeze.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Gearbox Case: The structure that... mounts the rear impact structure, takes all rear suspension loads",
+        "Excluded Components: RIS, Inboard suspension components, Engine mountings"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driveshaft End Freedom",
+      "articles": [
+        "C9.10"
+      ],
+      "observation": "Driveshaft geometry is strictly regulated as a constant diameter bore 'more than 150mm from the ends.' This leaves the first 150mm at each end (300mm total per shaft) almost entirely unconstrained.",
+      "potential_direction": "Develop extremely large-diameter, thin-walled 'bells' at the inboard and outboard ends. These can act as structural members for the upright or integrated into the differential housing to increase assembly stiffness or provide tuned inertia for torque pulse damping.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The bore, more than 150mm from the ends, must be of constant diameter."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS-K Phase Conductor Volume Distribution",
+      "articles": [
+        "C5.20.8"
+      ],
+      "observation": "If phase conductor interfaces are not present on the MGU-K, the conductors themselves are 'considered to be part of the MGU-K.'",
+      "potential_direction": "Route long, heavy, liquid-cooled busbars low in the chassis and use them as 'functional ballast.' Since they are legally 'part of the MGU-K,' their mass contributes to the MGU-K minimum mass requirement (C5.18.7) while lowering the overall car CoG.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "parts that fulfil the function of the ERS-K Phase Conductors will be considered to be part of the MGU-K."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Clutch Actuation Cooling Shroud",
+      "articles": [
+        "App C6 [3D]"
+      ],
+      "observation": "The 'Clutch actuation system' includes a 'Cooling Shroud' as an included component. The regulation defines its presence but not its form or airflow source.",
+      "potential_direction": "Shape the cooling shroud as a structural duct that bridges the gap between the engine V and the gearbox, providing both thermal management and a secondary load path that qualifies as 'incidental' to its cooling function.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Included Components: Clutch Actuator... Cooling Shroud."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Auxiliary Circuit Leakage",
+      "articles": [
+        "C5.2.14(e)",
+        "C5.2.14(f)"
+      ],
+      "observation": "Article C5.2.14(f) limits instantaneous power flow from logic boards to power stages to 2W. However, the 'ERS auxiliary circuit' (C5.2.14e) is allowed to flow current into the HV DC bus under 'normal operating conditions.'",
+      "potential_direction": "Develop a sophisticated sensor/monitoring network (the auxiliary circuit) that purposefully biases the HV bus voltage or provides low-level power to keep ERS-K capacitors 'primed' just below the high-voltage threshold, reducing the latency of ERS deployment without triggering a 'flow' violation.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "include... a table with maximum and minimum values of the electrical current that can flow from or into the HV DC bus"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat Exchanger Orientation and Ducting",
+      "articles": [
+        "C7.4.1",
+        "C3.16"
+      ],
+      "observation": "The regulations provide strict material and tube-wall limits for primary heat exchangers but are silent on their orientation relative to the chassis or the internal geometry of the ducts leading to them (up to the filter).",
+      "potential_direction": "Mount radiators at extreme angles (beyond the typical sidepod tilt) to create a 'S-duct' style internal flow path within the sidepod volume. Use the 'Primary Heat Exchanger' classification to shield these internal aero-surfaces from LTC bodywork restrictions.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Heat Exchanger Core must not be produced using additive manufacturing.",
+        "inlet or outlet cooling ducts, up to the component they provide cooling for [are bodywork]."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Secondary Heat Exchanger Materials",
+      "articles": [
+        "C7.4.2"
+      ],
+      "observation": "Unlike primary heat exchangers, which are locked to aluminium alloys, secondary heat exchangers only need to be 'constructed from metallic materials.'",
+      "potential_direction": "Use high-density Tungsten or heavy Copper alloys for the secondary heat exchanger casing. Position this unit at the absolute bottom of the RV-SIDEPOD to gain a significant ballast effect that is legally part of a required cooling system.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' Oil Accumulation",
+      "articles": [
+        "C5.22.6"
+      ],
+      "observation": "The regulation bans auxiliary oil tanks but explicitly allows 'accumulation of oil in other volumes (such as catch tanks)' if deemed 'incidental.'",
+      "potential_direction": "Design 'oversized' catch tanks and breather systems (Article C74) with internal baffling that allows them to hold a significant volume of lubricant. This oil is not 'stored' in a tank, but 'accumulated' during high-G maneuvers, effectively providing a secondary reservoir for the main pump under extreme loads.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Accumulation of oil in other volumes (such as catch tanks) may be deemed acceptable only if incidental."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox Internals \u2194 Customer Control",
+      "articles": [
+        "C17.4.4",
+        "App C6 [3G]"
+      ],
+      "observation": "Customer teams must use identical TRC gearbox internals, but Appendix C6-3G excludes 'Servo valves' from the TRC internality. Furthermore, C17.4.4 allows a customer to replace or modify 'sub components.'",
+      "potential_direction": "Develop bespoke high-speed hydraulic servo valves and custom control software. Even with identical gear ratios and dogs, the *rate* and *timing* of engagement can be significantly optimized by the customer team to improve shift performance or minimize driveline oscillations.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Customer Team may however elect to replace or modify sub components of a TRC",
+        "Excluded Components: Servo valves"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Final Drive Axis Positioning",
+      "articles": [
+        "C9.5.1"
+      ],
+      "observation": "The axis of the final drive (XDIF=0) is given a 120mm window in X (XR = -60 to 60) and a 20mm window in Z (Z=260 to 280).",
+      "potential_direction": "Use the 20mm vertical freedom to maximize the angle of the driveshafts (plunging) to either increase mechanical anti-squat or to create a larger 'gap' under the gearbox for diffuser expansion (RV-DIFF).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The axis of the final drive... must be between XR= \u221260 and XR=60, between Z=260 and Z=280"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Hysteresis-Damped Torque Smoothing Hub",
+      "car_area": "transmission",
+      "concept_description": "An in-line torque coupler situated between the MGU-K and the gearbox input, utilizing a high-hysteresis elastomeric element combined with a friction-damped Belleville spring stack. Designed to engage only during torque transients exceeding 520Nm, it acts as a mechanical 'low-pass filter' for the drivetrain.",
+      "performance_mechanism": "During the rapid torque oscillations of 350kW ERS-K deployment and 30ms gear synchronisation, this passive device absorbs the peak energy spikes and releases them during the momentary torque 'dip' of the shift. By smoothing the longitudinal acceleration curve, it prevents the inertial 'pitch-nodding' of the chassis, keeping the floor's center of pressure stable and reducing aerodynamic stall during transitions.",
+      "lay_summary": "This device acts as a mechanical shock absorber for the car's power delivery, smoothing out the jolts during gear changes. This keeps the car's nose level, ensuring the aerodynamics under the car work consistently even when shifting gears at full power.",
+      "enabling_articles": [
+        "C5.18.4"
+      ],
+      "regulatory_hook": "Article C5.18.4 explicitly permits a passive, dissipative energy torque limitation device that acts above 520Nm to protect against dynamic overshoots.",
+      "feasibility_and_risk": "High feasibility. The primary risk is thermal management of the 'dissipative' friction elements, as repeated high-frequency damping generates significant heat within the enclosed hub.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "C5.18.4 exists and directly authorizes the specified passive torque-limitation device with the >520Nm activation condition, so the compliance claim is supported.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.18.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text explicitly permits an in-line, passive, dissipative energy torque limitation device to protect components from dynamic torque overshoots, and states it may only act above 520Nm (crankshaft-referred), matching the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.18.4 exists and directly authorizes the specified passive torque-limitation device with the >520Nm activation condition, so the compliance claim is supported."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the concept broadly matches the allowed protective torque limiter description, but its stated torque-filtering purpose and undefined threshold/temporal characteristics create ambiguity against the 'sole purpose' and 'only act above 520Nm' constraints.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.18.4 permits an in-line, passive, dissipative torque limitation device that temporarily allows the speed ratio to change solely to protect components from dynamic torque overshoots, and only to act above 520Nm (referred to crankshaft speed). The concept appears to fit the general description, but the regulation is ambiguous on (a) what objective method defines the 520Nm threshold in situ (especially with gear ratio/measurement reference to crankshaft speed), (b) how to distinguish a protective transient limiter from a performance-oriented driveline 'filter' that meaningfully reshapes delivered torque, and (c) what constitutes 'temporarily' and acceptable duration/frequency of slip/ratio change before it becomes a functional drivability/traction device rather than a protection device.",
+          "strongest_objection": "The device is described as a mechanical 'low-pass filter' engaging on torque transients, which can be construed as a performance function (torque shaping/smoothing to improve traction/energy management) rather than being for the sole purpose of protecting components from dynamic overshoots as required by C5.18.4; if its calibration/characteristic is optimized for drivability rather than demonstrable component protection, it would be considered outside the permitted intent even if it only engages above an asserted 520Nm threshold.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger technical compliance risk than the simple >520Nm claim is that any slip between the MGU-K and gearbox input necessarily implies relative rotational speed between parts associated with the MGU-K/drivetrain interface; while C5.18.5 limits relative rotational speed between any two parts of the MGU-K (not explicitly the coupler), implementation details could inadvertently create a non-compliant relative speed within the MGU-K assembly if the coupler is integrated into the MGU-K rotor/shafting rather than purely external to the MGU-K boundary. Without clear definition of the MGU-K 'parts' boundary in this concept, compliance with C5.18.5 cannot be confirmed.",
+          "summary": "GREY: the concept broadly matches the allowed protective torque limiter description, but its stated torque-filtering purpose and undefined threshold/temporal characteristics create ambiguity against the 'sole purpose' and 'only act above 520Nm' constraints."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a mechanical concept it\u2019s physically buildable, but it is a clear regulatory non-starter in the F1 PU/ERS drivetrain architecture, so it fails a sanity check on feasibility for F1.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A passive, torque-thresholded torsional damper/coupler between MGU-K and gearbox would violate F1 power unit/ERS transmission regulations (MGU-K must be mechanically linked to the crankshaft and deliver torque through that fixed path; inserting an additional torque-modulating coupling in the MGU-K-to-drivetrain path is not permitted).",
+          "concerns": [
+            "Even if it were legal, packaging and inertia are non-trivial: an in-line elastomer + Belleville/friction stack sized for >500 Nm pulses at high shaft speeds is bulky and would add polar inertia right at the gearbox input.",
+            "Thermal load is likely severe: repeated dissipative events during deployment/shift transients at high rpm would generate heat in a tightly packaged area with limited cooling and could lead to fade/torque variability.",
+            "Shift torque disturbances are already managed by coordinated engine torque cut and MGU-K torque shaping; a passive device could fight control strategies and introduce unpredictable driveline compliance, affecting traction and shift quality."
+          ],
+          "summary": "As a mechanical concept it\u2019s physically buildable, but it is a clear regulatory non-starter in the F1 PU/ERS drivetrain architecture, so it fails a sanity check on feasibility for F1."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Mass-Optimised Split-Volume MGU-K Reduction",
+      "car_area": "energy_recovery",
+      "concept_description": "A multi-stage planetary reduction gear for the MGU-K where the primary high-speed reduction is housed within the ICE crankcase volume (RV-PU-ICE), while only the final low-speed coupling remains in the ERS volume.",
+      "performance_mechanism": "By moving the majority of the gear-train mass into the ICE volume, the design exploits the 4.0kg lower minimum mass requirement for the MGU-K PU Mass Group (16kg in ICE vs 20kg in ERS). This 'legally saved' 4kg is then redistributed as tungsten ballast at the absolute bottom of the survival cell, lowering the Center of Gravity (CoG) and improving mid-corner rotation.",
+      "lay_summary": "By splitting the motor's gearbox into two parts and hiding the heavier section inside the engine, we can meet strict weight rules while moving 4kg of weight to the very bottom of the car for better handling.",
+      "enabling_articles": [
+        "C5.18.7",
+        "C5.18.7(b)"
+      ],
+      "regulatory_hook": "The regulations define minimum MGU-K mass based on where the speed ratio is located; placing it in the ICE volume (RV-PU-ICE) permits a 16kg minimum instead of 20kg.",
+      "feasibility_and_risk": "Requires complex integration between the PU manufacturer and gearbox designer. Torsional vibrations across the ICE-to-MGU-K interface must be managed to prevent gear fatigue.",
+      "priority": "high",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling articles exist and directly support the claim that locating all MGU-K transmission speed ratio in RV-PU-ICE permits a 16.0kg minimum instead of 20.0kg when located in RV-PU-ERS.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.18.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly sets different minimum MGU-K mass values depending on where the MGU-K Mechanical Transmission speed ratio is located (20.0kg in RV-PU-ERS, 16.0kg in RV-PU-ICE, 18.0kg split)."
+            },
+            {
+              "article": "C5.18.7(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists as sub-article (b) and states that if all of the speed ratio is located in RV-PU-ICE, the total mass of the MGU-K must be no less than 16.0kg, supporting the claimed 16kg minimum versus 20kg when located in RV-PU-ERS."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling articles exist and directly support the claim that locating all MGU-K transmission speed ratio in RV-PU-ICE permits a 16.0kg minimum instead of 20.0kg when located in RV-PU-ERS."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: splitting the MGU-K transmission speed ratio between RV-PU-ICE and RV-PU-ERS triggers C5.18.7(c) (18.0kg minimum), not C5.18.7(b) (16.0kg).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.18.7(c)",
+          "violation_explanation": "The concept explicitly places part of the MGU-K Mechanical Transmission speed ratio in the RV-PU-ICE (primary high-speed reduction) and part in the RV-PU-ERS (final low-speed coupling). That configuration matches C5.18.7(c), which sets a minimum MGU-K PU Mass group mass of 18.0kg; claiming eligibility for the 16.0kg minimum under C5.18.7(b) is therefore non-compliant with C5.18.7 as written.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Under C5.18.7 the mass floor depends on where ALL of the speed ratio is located; because the concept retains a final reduction/coupling in the ERS volume, it is unavoidably a 'part in both' case and must meet the 18.0kg minimum, so any design/mass claim based on the 16.0kg threshold is illegal.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: splitting the MGU-K transmission speed ratio between RV-PU-ICE and RV-PU-ERS triggers C5.18.7(c) (18.0kg minimum), not C5.18.7(b) (16.0kg)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Mechanically plausible to integrate gearing in the ICE volume, but the performance case hinges on a mass-classification loophole that would almost certainly not be accepted, making the concept invalid as stated.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise relies on reclassifying part of the MGU-K transmission mass from the ERS/MGU-K mass group into the ICE mass group to exploit different minimum masses; in practice the reduction gear is functionally part of the MGU-K system and would be treated as such for PU mass-group classification/inspection, so the claimed 'legal' 4 kg mass saving is not realistically achievable by packaging alone.",
+          "concerns": [
+            "Packaging a high-speed multi-stage planetary set inside the crankcase volume is plausible but very tight: oil aeration, sealing, debris control, and serviceability become major risks.",
+            "Additional gear mesh losses and heat rejection into the ICE oil circuit could be significant; would likely need dedicated lubrication and filtration to protect the ICE.",
+            "Torsional vibration and gear rattle across the ICE crankshaft/MGU-K interface are real and could drive fatigue/noise; would require careful stiffness/damping management.",
+            "NVH and transient torque reversals in regen/boost can be harsh for compact planetaries; bearing life and carrier stiffness become critical."
+          ],
+          "summary": "Mechanically plausible to integrate gearing in the ICE volume, but the performance case hinges on a mass-classification loophole that would almost certainly not be accepted, making the concept invalid as stated."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Tolerance-Exploiting Clutch 'Ghost' Bite Window",
+      "car_area": "electronics",
+      "concept_description": "A non-linear software mapping for the clutch paddles that utilizes the full +/- 5% deviation allowance. The map creates a 'plateau' or flattened response curve exactly at the calculated bite point of the carbon clutch discs.",
+      "performance_mechanism": "While physical 'stops' are illegal, a 5% flattening of the demand curve means that a significant physical movement of the driver's fingers (approx. 4mm of travel) results in zero change in clutch torque. This creates a virtual 'window' that makes it significantly easier for the driver to hold the peak friction coefficient of 10-12% slip during standing starts, gaining 2-3 meters by Turn 1.",
+      "lay_summary": "We use a legal 5% leeway in the software to create a 'flat spot' in the clutch paddle's feel. This makes it much easier for the driver to find and hold the perfect amount of grip for a rocket-ship start.",
+      "enabling_articles": [
+        "C9.2.1(f)",
+        "C9.2.2"
+      ],
+      "regulatory_hook": "Article C9.2.1(f) permits a +/- 5% deviation between physical paddle position and ECU signal, providing a window to alter the 'feel' without a prohibited physical reference point.",
+      "feasibility_and_risk": "Extremely high feasibility. The risk is the FIA interpreting a perfectly flat 5% zone as a 'virtual' position assistant, though it technically remains within the deviation limit.",
+      "priority": "high",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist and C9.2.1(f) contains a \u00b15% correlation limit, the claim mischaracterizes it as permission to exploit that tolerance to alter feel without a prohibited reference point, and C9.2.2 is constraining rather than enabling.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C9.2.1(f)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C9.2.1(f) does state a \u00b15% maximum deviation between the FIA Standard ECU paddle percentage and the measured physical paddle position over the usable range, but it does not permit using that tolerance as a 'window' to alter feel to avoid prohibited physical reference points; it is a correlation/representativeness requirement, not an allowance to decouple feel from signal for that purpose."
+            },
+            {
+              "article": "C9.2.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C9.2.2 is a prohibitive/anti-reference-point rule: it forbids designs that let the driver identify specific points along travel or assist holding a position, and adds separation/stop requirements; it does not enable a \u00b15% mapping or provide an allowance to change feel."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although the cited articles exist and C9.2.1(f) contains a \u00b15% correlation limit, the claim mischaracterizes it as permission to exploit that tolerance to alter feel without a prohibited reference point, and C9.2.2 is constraining rather than enabling."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: a bite-point plateau mapping is a specific-position holding aid prohibited by C9.2.2, and C9.2.1(f) is only a fidelity tolerance, not an allowance to introduce such assistance.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C9.2.2",
+          "violation_explanation": "A deliberately flattened/plateau response at the clutch bite point is a design feature that assists the driver to hold a specific clutch position (it creates a \u201cdead-band\u201d/reduced sensitivity zone around a known functional point). C9.2.2 explicitly prohibits designs that allow specific points along the travel range to be identified by the driver or assist the driver to hold a position; the plateau is precisely an assistance feature targeted at a specific point in the travel range (the bite point).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the \u00b15% tracking tolerance in C9.2.1(f) is met, using that tolerance intentionally to create a tactile/functional \u2018latch-like\u2019 region at the bite point is a prohibited driver aid under C9.2.2 because it reduces the control resolution exactly where the driver would otherwise need to modulate precisely, thereby helping them find/hold that specific position.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C9.2.1(f) as permission to alter feel, but it overlooks that C9.2.2 is content-based (no assistance to identify/hold specific points) and applies regardless of whether the method is physical or software; the plateau is an explicit bite-point aid rather than a generic mapping preference.",
+          "summary": "FAIL: a bite-point plateau mapping is a specific-position holding aid prohibited by C9.2.2, and C9.2.1(f) is only a fidelity tolerance, not an allowance to introduce such assistance."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and mechanically plausible as a software mapping approach, with the primary risks being FIA interpretation and real-world bite-point variability rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: a deliberately flat zone around bite can be argued to be a driver aid/launch assistance feature even if it sits inside a stated tolerance; FIA scrutiny would be the main threat, not physics.",
+            "Carbon clutch bite point is not perfectly fixed (temperature, wear, contamination, surface condition), so a fixed plateau may miss the true optimum and can increase start-to-start variability unless the map adapts (which increases regulatory risk further).",
+            "A true \u201czero torque change\u201d over a meaningful input range may not be achievable in practice due to actuator/position sensor resolution, hysteresis, compliance, and control-loop behavior; you\u2019ll likely get a small residual slope rather than a perfect plateau.",
+            "If the plateau is too wide/flat it can make modulation after launch worse (e.g., when transitioning from controlled slip to full lock), potentially increasing clutch energy and thermal stress on marginal starts."
+          ],
+          "summary": "Physically and mechanically plausible as a software mapping approach, with the primary risks being FIA interpretation and real-world bite-point variability rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Structural ERS Busbar Chassis Bracing",
+      "car_area": "powertrain",
+      "concept_description": "The high-voltage ERS-K phase conductors are designed as rigid, oversized, liquid-cooled copper-and-composite structural beams rather than flexible cables. These connect the MGU-K (on the gearbox) to the Energy Store (under the fuel cell).",
+      "performance_mechanism": "These conductors serve their 'principal purpose' of energy transfer but are engineered to provide a secondary, 'incidental' load path between the gearbox and the survival cell. This significantly increases the torsional stiffness of the rear assembly without adding 'ballast' weight, ensuring that rear suspension geometry remains perfectly disciplined under the 350kW regenerative braking loads of the 2026 MGU-K.",
+      "lay_summary": "We've turned the heavy electrical cables into stiff, structural beams. These beams reinforce the back of the car, keeping the wheels perfectly aligned during heavy braking and cornering.",
+      "enabling_articles": [
+        "C5.4.17",
+        "C9.11",
+        "C5.20.8"
+      ],
+      "regulatory_hook": "Articles C5.4.17 and C9.11 permit additional load paths between the engine/gearbox and chassis if they are 'incidental to the principal purpose' of a component like an ERS conductor.",
+      "feasibility_and_risk": "Medium. Requires careful isolation to prevent high-voltage arcing through the chassis during structural flexing. Must pass FIA scrutiny regarding the 'reasonableness' of the structural connection.",
+      "priority": "high",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "C5.4.17 and C9.11 do contain the cited 'incidental to principal purpose' exception for additional load paths (supporting the core claim), but C5.20.8 is about ERS conductor interfaces and does not independently enable extra load paths.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.4.17",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly prohibits any additional load path (beyond the defined studs) from Survival Cell to ICE or ICE to Gearbox Case unless incidental to the part\u2019s principal purpose, and limits the structural connection to what is reasonable for safe/reliable fulfilment."
+            },
+            {
+              "article": "C9.11",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Mirrors the same principle for an additional load path from the Survival Cell to the Gearbox Case (beyond the C5.4.17 studs), allowed only if incidental to principal purpose and not beyond what is reasonable for safe/reliable fulfilment."
+            },
+            {
+              "article": "C5.20.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Concerns required/optional interfaces on the ESME/MGU-K for ERS-K phase conductor connections and functional attribution if interfaces are absent; it does not itself grant permission for additional structural load paths."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.4.17 and C9.11 do contain the cited 'incidental to principal purpose' exception for additional load paths (supporting the core claim), but C5.20.8 is about ERS conductor interfaces and does not independently enable extra load paths."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not explicitly forbidden on the face of the cited text, but very likely challengeable under C5.4.17/C9.11 because making ERS phase conductors into deliberate structural members undermines the 'incidental' limitation on additional load paths.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.4.17 and C9.11 prohibit additional load paths from Survival Cell\u2194ICE\u2194Gearbox and Survival Cell\u2194Gearbox unless the load path is incidental to the part\u2019s principal purpose and provides no more structural connection than is reasonable. The regulations do not define objective criteria for (i) what constitutes an 'additional load path' (any measurable stiffness/load transfer vs only designed attachment/mounting), (ii) what 'incidental' means for HV phase conductors, or (iii) how to judge 'no greater structural connection than is reasonable'. Rigid, oversized, liquid-cooled 'structural beam' conductors intentionally blur principal purpose (power transmission/cooling) with a designed structural role, making legality depend on intent, quantified stiffness, attachments, and demonstrated necessity\u2014none of which are specified in the cited text.",
+          "strongest_objection": "By describing the ERS-K phase conductors as 'structural beams' and oversizing them, the design purposefully creates a non-stud load path between gearbox-mounted MGU-K and the Survival Cell/ES area; this is precisely the type of circumvention C5.4.17/C9.11 are intended to prevent. Unless the team can demonstrate that the conductor cross-section, material choice, routing, and end-fixings are the minimum necessary for electrical current capacity, insulation/clearance, cooling, and reliability\u2014and that any stiffness/load transfer is merely incidental\u2014the FIA can deem the structural function not incidental and therefore prohibited under C5.4.17 and/or C9.11.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on 'incidental load paths', but the concept also risks becoming, in effect, an additional Survival Cell\u2194Gearbox structural connection (C9.11) via the conductor routing/attachments and the ES/ESME mounting to the Survival Cell. Even if the conductor is nominally an ERS component under C5.20.8, C9.11 still applies to any part providing an additional SC\u2194Gearbox load path, regardless of it being electrical, and the 'structural beam' framing makes this objection stronger than the narrower ICE mounting framing alone.",
+          "summary": "GREY: not explicitly forbidden on the face of the cited text, but very likely challengeable under C5.4.17/C9.11 because making ERS phase conductors into deliberate structural members undermines the 'incidental' limitation on additional load paths."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As proposed, making HV ERS conductors a deliberate gearbox-to-survival-cell torsional load path is fundamentally incompatible with the isolation and crash-safe requirements of HV systems, so it fails a basic sanity check.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "High-voltage phase conductors cannot be relied upon as a structural load path because they must remain electrically isolated and fail-safe under crash/deformation; using them as primary torsional members creates an inherent conflict where the needed stiffness/attachment and inevitable flex/crash loads risk insulation breach, short-to-chassis, and catastrophic HV faults, making the concept fundamentally unsafe/unapprovable rather than merely challenging.",
+          "concerns": [
+            "Packaging/route: a rigid beam path from gearbox to ES under the fuel cell would be very difficult to route without interfering with fuel cell volume, survival cell geometry, cockpit sides, and mandated deformable structures; F1 needs serviceable disconnects, which clashes with rigid structural members.",
+            "Thermal/electrical: liquid cooling plus HV insulation plus composite overwrap is plausible electrically, but once it becomes a stressed member you introduce microcracking, fretting at joints, and insulation damage under cyclic load/vibration\u2014hard to guarantee dielectric integrity over life.",
+            "Jointing: structural connections at MGU-K/gearbox and survival cell would require robust lugs/fasteners; those interfaces become HV termination points with very high creepage/clearance requirements, and any movement compromises both structure and electrical contact.",
+            "Regulatory intent: even if argued as 'incidental', the FIA is very likely to view a deliberate torsion member masquerading as wiring as a prohibited structural link between gearbox and survival cell (or at minimum require it to be non-structural for safety), forcing you back to conventional stays."
+          ],
+          "summary": "As proposed, making HV ERS conductors a deliberate gearbox-to-survival-cell torsional load path is fundamentally incompatible with the isolation and crash-safe requirements of HV systems, so it fails a basic sanity check."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "X-Translated Compact Gearbox Cassette",
+      "car_area": "aero_bodywork",
+      "concept_description": "A ultra-compact internal gear arrangement housed within a structural outer casing. The entire internal rotating group (cassette) is translated 60mm forward (towards the ICE) within the homologated outer volume.",
+      "performance_mechanism": "By shifting the internal mass and bulk forward using the X-translation freedom, we vacate the space at the rear of the gearbox. This allows the rear bodywork to be 'waisted' much earlier, creating a tighter 'coke-bottle' shape that accelerates airflow over the top of the diffuser. This increases the mass flow through the rear aero-complex, generating significant 'free' downforce with no drag penalty.",
+      "lay_summary": "We've moved the heavy internal gears forward inside the car. This opens up space at the back, allowing us to shape the bodywork more aggressively to pull more air over the diffuser for extra grip.",
+      "enabling_articles": [
+        "C9.4"
+      ],
+      "regulatory_hook": "Article C9.4 explicitly permits the Gearbox Case to be modified to allow a translation of the driveline and gear-change components as a group in the X-axis.",
+      "feasibility_and_risk": "Medium. Moving the cassette forward requires a longer, more vibration-prone final drive coupling. Torsional harmonics must be carefully simulated.",
+      "priority": "critical",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article C9.4 exists and explicitly permits Gearbox Case modification as long as the component layout is unchanged except for a group translation in X, matching the claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C9.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C9.4 states the Gearbox Case may be modified provided the layout is unchanged, except for a translation of the Driveline, Gear-Change and Auxiliary components as a group in X, which directly supports the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article C9.4 exists and explicitly permits Gearbox Case modification as long as the component layout is unchanged except for a group translation in X, matching the claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: a pure rigid-body X-translation of an otherwise unchanged homologated internal group is arguably permitted, but the stated 'ultra-compact internal gear arrangement' and homologation/upgrade constraints make legality doubtful unless clearly within the homologated design or executed as the permitted upgrade/approved exception.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C9.4 permits the Gearbox Case to be modified provided the layout of the Driveline/Gear-Change/Auxiliary components is unchanged except for a translation as a group in X, but it does not define the allowable magnitude, reference datum, or whether the translation is only to facilitate fit/installation within an otherwise identical gearbox design versus enabling a materially different internal architecture (e.g., an 'ultra-compact' rearrangement). It is also unclear whether moving the cassette 60mm forward remains within the homologated gearbox specification constraints (homologated design not modified) or constitutes a layout/specification change requiring the single permitted upgrade pathway or FIA approval as a performance-neutral modification.",
+          "strongest_objection": "The concept combines two changes: (i) a new 'ultra-compact internal gear arrangement' (likely a layout change of Driveline Components) and (ii) a 60mm X-translation; C9.4 only relaxes the 'layout unchanged' rule for a pure translation as a group in X, so any internal rearrangement beyond a rigid-body translation would be treated as a prohibited homologation change (unless it is the single permitted upgrade between seasons or is an FIA-approved, performance-neutral exceptional modification).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes C9.4 permits translation within a 'homologated outer volume' regardless of homologation status, but C9.4\u2019s primary rule is that the homologated design must not be modified in subsequent seasons except under tightly controlled exceptions; if this translation is introduced after homologation (and not as the one permitted upgrade or approved exceptional change), it would be non-compliant even if the translation itself is in principle allowed.",
+          "summary": "GREY: a pure rigid-body X-translation of an otherwise unchanged homologated internal group is arguably permitted, but the stated 'ultra-compact internal gear arrangement' and homologation/upgrade constraints make legality doubtful unless clearly within the homologated design or executed as the permitted upgrade/approved exception."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Translating the gearbox internals forward within a structural casing is physically plausible and buildable, with the main risks being driveline dynamics, casing stiffness/gear alignment, and rear-end packaging rather than any hard impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": "null \u2014 no fundamental physics/packaging impossibility evident",
+          "concerns": [
+            "You still must transmit torque to a fixed rear axle line; moving the cassette forward implies a longer quill/lay shaft or relocated final drive, which raises torsional stiffness/whirl and bearing life concerns but is solvable",
+            "The structural outer casing must still carry rear suspension pickup loads; creating a large rear void can drive local stiffness issues, casing deflection, and gear alignment sensitivity",
+            "Driveshaft/CV joint angles and tripod plunge ranges may worsen if the output locations shift, potentially forcing compromises in rear suspension geometry or halfshaft design",
+            "Cooling and oil scavenge/return paths change with the internal group moved; risk of aeration, starvation under high-g, and higher churning losses if not reworked",
+            "60 mm is a large shift that can impact crash structure interfaces, hydraulic/actuation packaging, and CG distribution; not a dealbreaker but a nontrivial integration exercise",
+            "Aero benefit is not guaranteed and may come with drag/flow-structure tradeoffs in reality; the 'no drag penalty' claim is optimistic"
+          ],
+          "summary": "Translating the gearbox internals forward within a structural casing is physically plausible and buildable, with the main risks being driveline dynamics, casing stiffness/gear alignment, and rear-end packaging rather than any hard impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "High-Density Secondary Exchanger Ballast",
+      "car_area": "cooling",
+      "concept_description": "A fuel-to-oil secondary heat exchanger where the casing and internal plates are manufactured from a high-density Tungsten-Nickel-Iron alloy (density ~18.0 g/cm\u00b3), positioned at the lowest permitted point of the RV-SIDEPOD.",
+      "performance_mechanism": "While primary heat exchangers are restricted to aluminium, secondary exchangers are only required to be 'metallic.' By using a material 6.5x denser than aluminium, this 10kg cooling component acts as 'functional ballast.' Locating this weight at the floor level lowers the car's vertical CoG by approx. 1.5mm, a massive gain in a formula where every millimeter of CoG height equals lap time in change-of-direction speed.",
+      "lay_summary": "We're using a super-heavy metal, usually used for weights, to build a cooling part. It cools the oil while sitting at the bottom of the car, acting as a low-slung weight that improves cornering balance.",
+      "enabling_articles": [
+        "C7.4.2"
+      ],
+      "regulatory_hook": "Article C7.4.2 specifies only that secondary heat exchangers must be 'constructed from metallic materials,' with no restriction on density or specific alloy (unlike C7.4.1).",
+      "feasibility_and_risk": "High. Tungsten alloys are difficult to machine, but the simple geometry of a plate-style heat exchanger makes it viable. Costs will be higher, impacting the budget cap.",
+      "priority": "medium",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "C7.4.2 exists and its text supports the claim that it imposes a metallic-material requirement without specifying density or particular alloys.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C7.4.2 states only that secondary heat exchangers must be constructed from metallic materials (except sealing/bonding) and contains no density or alloy-specific restrictions."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C7.4.2 exists and its text supports the claim that it imposes a metallic-material requirement without specifying density or particular alloys."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "On C7.4.2 alone the material choice appears permitted, but the apparent ballast-by-stealth intent makes legality dependent on wider ballast/primary-purpose rules not included, so this is a grey-area concept.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C7.4.2 only states that secondary heat exchangers must be constructed from metallic materials (except sealing/bonding). A tungsten\u2013nickel\u2013iron heavy alloy is metallic, so there is no explicit material-density or alloy restriction in the cited text. However, the concept\u2019s intent (using an extremely high-density alloy and placing it at the lowest permitted point) makes the component functionally a ballast/mass-placement device, and whether that is permissible depends on other regulations (e.g., ballast/mass distribution, minimum weight, and 'primary purpose' / designed-to-influence performance provisions) not provided here, creating an ambiguity based on missing cross-references rather than C7.4.2 itself.",
+          "strongest_objection": "Even if the material is metallic, specifying a tungsten heavy alloy and positioning it at the lowest permitted RV-SIDEPOD point strongly suggests the heat exchanger is being used primarily to achieve CoG/ballast benefits; under the broader technical regulations (typically covering ballast location, movable/auxiliary masses, and components whose primary purpose is not the claimed function), the FIA could deem it an illicit mass-placement device unless the entrant can demonstrate genuine thermal necessity and that the design is no heavier/lower than required for its cooling duty.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses narrowly on C7.4.2 and does not address likely overarching rules on ballast/mass distribution and the requirement that a component\u2019s design be justified by its declared function (i.e., not primarily a weight-placement device). Those provisions, if present in the full 2026 Technical Regulations, would be the most plausible basis for rejection rather than any material-spec clause in C7.4.2.",
+          "summary": "On C7.4.2 alone the material choice appears permitted, but the apparent ballast-by-stealth intent makes legality dependent on wider ballast/primary-purpose rules not included, so this is a grey-area concept."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The intent is clever, but tungsten heavy-alloy is a fundamentally poor heat-exchanger material for the required duty at acceptable size/robustness, making the concept effectively unworkable as a functional cooler.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A tungsten heavy-alloy plate heat exchanger is not practically buildable for F1 duty: its very low thermal conductivity compared with aluminium/copper makes the required heat-transfer area so large (or the wall thickness so thin) that you either don't achieve the cooling duty or you end up with unmanufacturable/fragile plates and excessive pressure drop/weight well beyond the claimed 10 kg.",
+          "concerns": [
+            "Even if 'metallic' is permitted, FIA scrutiny would likely treat a deliberately over-dense heat exchanger as ballast-by-proxy; expect regulatory challenge on 'sole purpose' / design intent grounds.",
+            "Tungsten heavy alloys are difficult to braze/weld reliably into leak-tight, thin-plate cores; joining to aluminium/steel coolant fittings adds galvanic/corrosion and differential thermal expansion issues.",
+            "At floor level in the sidepod, impact/debris risk is high; a dense, brittle-ish core increases the hazard of fuel-to-oil cross-leak in a crash and would demand substantial protection, negating CoG benefits.",
+            "A 1.5 mm CoG drop from 10 kg is optimistic unless the car mass distribution and reference heights are exceptionally favorable; real-world gain is likely smaller."
+          ],
+          "summary": "The intent is clever, but tungsten heavy-alloy is a fundamentally poor heat-exchanger material for the required duty at acceptable size/robustness, making the concept effectively unworkable as a functional cooler."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Structural Large-Bore Driveshaft Bells",
+      "car_area": "transmission",
+      "concept_description": "Driveshafts designed with the maximum permitted 150mm unconstrained ends. These ends are engineered as large-diameter (120mm+), thin-walled titanium 'bells' that integrate directly into the rear upright and differential bearing carriers.",
+      "performance_mechanism": "By using the unconstrained 150mm zones to create a massive increase in diameter, we exponentially increase the torsional and bending stiffness of the outer drivetrain assembly. This turns the driveshafts into semi-structural members that assist in maintaining rear wheel camber-discipline under the high lateral loads of 2026 cornering speeds, improving tyre contact patch consistency.",
+      "lay_summary": "We've made the ends of the driveshafts much wider and stiffer. These flared ends help support the wheels, keeping them at the perfect angle during fast corners for better grip.",
+      "enabling_articles": [
+        "C9.10"
+      ],
+      "regulatory_hook": "Article C9.10 only mandates a constant bore diameter for the section 'more than 150mm from the ends,' leaving 300mm of the shaft length free for geometric optimization.",
+      "feasibility_and_risk": "Medium. Requires bespoke CV joint designs to accommodate the large diameters. The transition zone between the constant bore and the 'bell' is a high-stress point for fatigue.",
+      "priority": "medium",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C9.10 exists and partially aligns with the 'constant bore away from ends' idea, but the claim overstates design freedom by omitting the explicit minimum internal diameter requirement for the final 150mm at one end.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C9.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C9.10 does require the bore to be constant diameter only for the section more than 150mm from the ends, but it also adds an additional constraint on one end: the internal diameter of the final 150mm must be equal to or greater than the constant-bore diameter, so the end sections are not simply 'free for geometric optimization' as claimed."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C9.10 exists and partially aligns with the 'constant bore away from ends' idea, but the claim overstates design freedom by omitting the explicit minimum internal diameter requirement for the final 150mm at one end."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the concept uses titanium in the driveshaft ends, contravening C9.10\u2019s requirement that driveshafts be made from steel.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C9.10",
+          "violation_explanation": "C9.10 explicitly states \"Driveshafts must be made from steel.\" The concept specifies thin-walled titanium 'bells' as part of the driveshaft ends, which means the driveshaft assembly is not made entirely from steel and therefore violates the material requirement.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The titanium bell sections are part of the driveshaft geometry/structure; regardless of the 150mm bore constraint, C9.10\u2019s blanket material prescription ('must be made from steel') prohibits titanium driveshaft end features, whether integrated or attached.",
+          "missed_objection": true,
+          "missed_objection_detail": "Yes: the compliance argument focuses on bore/geometry freedom within the last 150mm, but the decisive issue is material legality\u2014C9.10 does not provide any exemption for end features, so using titanium at all in the driveshaft is the primary and stronger violation.",
+          "summary": "FAIL: the concept uses titanium in the driveshaft ends, contravening C9.10\u2019s requirement that driveshafts be made from steel."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Using the unconstrained shaft ends as large-diameter bells to make the driveshaft a camber-stiffening semi-structural member conflicts with the fundamental need for CV articulation/plunge and would cause binding or destructive side-loading, so it fails a basic sanity check.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A driveshaft/CV assembly cannot be used as a semi-structural camber-control member in an F1 rear corner: it must accommodate large plunge and articulation through suspension travel/steer/toe compliance, so any attempt to make the outboard 150mm act as a stiff link into the upright/diff carrier conflicts with the required kinematic freedom and would either bind, generate destructive side loads/heat in the CVs/bearings, or effectively lock suspension motion.",
+          "concerns": [
+            "Even if packaging were possible, transmitting significant bending loads through the shaft would drastically increase bearing and CV joint contact stresses and heat (they are designed primarily for torque with modest misalignment loads).",
+            "A 120mm+ thin-walled titanium bell near the wheel is highly impact/vibration exposed; denting or ovalisation would cause imbalance and rapid fatigue/crack initiation.",
+            "The diameter increase does not translate cleanly to camber control: the dominant contributors are upright/bearing/hub stiffness, suspension member stiffness, and chassis pickup compliance; shafts typically contribute little because CV compliance and plunge dominate.",
+            "Very sharp stiffness/section transitions in the unconstrained zone are classic torsional/fatigue hot spots; solving this without adding mass is non-trivial.",
+            "Integration 'directly into' upright/diff bearing carriers risks unintended load paths, thermal growth and tolerance stack issues that can reduce bearing life and increase frictional losses."
+          ],
+          "summary": "Using the unconstrained shaft ends as large-diameter bells to make the driveshaft a camber-stiffening semi-structural member conflicts with the fundamental need for CV articulation/plunge and would cause binding or destructive side-loading, so it fails a basic sanity check."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Gearbox-Embedded Heave Reservoir",
+      "car_area": "suspension",
+      "concept_description": "The rear heave damper and its hydraulic reservoir are integrated directly into a cast or 3D-printed titanium cavity within the Gearbox Case (TRC) itself, rather than being bolted-on external components.",
+      "performance_mechanism": "Integrating the suspension hydraulics into the gearbox casting eliminates the flex associated with external mounting brackets and separate fluid lines. This creates a hyper-rigid 'anti-squat' platform that resists the 350kW MGU-K launch torque. By keeping the rear of the car from squatting under acceleration, we maintain the optimal angle of attack for the underfloor tunnels, maximizing 'launch downforce.'",
+      "lay_summary": "We've built the rear suspension parts directly into the gearbox housing. This makes the whole back end more solid, stopping the car from 'squatting' when you accelerate hard and keeping the aero working perfectly.",
+      "enabling_articles": [
+        "C9.5",
+        "C10.4.1",
+        "App C6 [3A]"
+      ],
+      "regulatory_hook": "Appendix C6-3A excludes 'inboard suspension components' from the TRC perimeter, allowing them to be uniquely integrated into the gearbox structure without violating the TRC geometry freeze.",
+      "feasibility_and_risk": "High. Requires advanced manufacturing (DMLS titanium) to create the internal hydraulic galleries. Risk of fluid contamination if the gearbox casing develops micro-cracks.",
+      "priority": "high",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The claim fails because none of the cited enabling articles contain language excluding inboard suspension components from the TRC perimeter, and the referenced Appendix C6-3A text is not actually present in the provided regulation extract.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C9.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C9.5 only specifies gearbox shaft/layout/dimension requirements and minimum driveline/gear-change mass; it does not define TRC perimeter, geometry freeze scope, or any exclusion for inboard suspension components."
+            },
+            {
+              "article": "C10.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.4.1 defines how inboard suspensions must be actuated (single rocker per wheel, single outboard connection) and defines 'rocker'; it does not state anything about TRC perimeter exclusions or allowing integration into the gearbox without TRC restrictions."
+            },
+            {
+              "article": "App C6 [3A]",
+              "exists": false,
+              "supports_claim": false,
+              "note": "In the provided text, Appendix C6 is about the fuel system (fuel tanks, piping, refuelling, etc.) and contains no section [3A] text defining a TRC perimeter exclusion; 'Gearbox Case & Rear Impact Structure Appendix C6 \u2013 3A' appears only as a cross-reference in a table, not as the actual Appendix C6-3A regulation language."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The claim fails because none of the cited enabling articles contain language excluding inboard suspension components from the TRC perimeter, and the referenced Appendix C6-3A text is not actually present in the provided regulation extract."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the excerpts do not clearly prohibit or clearly allow structural integration of a damper/reservoir into the TRC; legality hinges on the missing App. C6-3A TRC perimeter and homologation/freeze definitions and whether the TRC is deemed to become part of the suspension element.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited text does not define the TRC (Gearbox Case & Rear Impact Structure, App. C6-3A) perimeter control in enough detail to determine whether a damper/reservoir cavity cast/printed into the gearbox case constitutes (i) a permitted integration of an 'inboard suspension component' or (ii) an impermissible modification to the homologated TRC geometry/mass/property envelope. C10.4 regulates kinematics and permitted element types/actuation but is largely silent on whether the damper body/reservoir may be structurally integrated into a TRC item versus being a distinct bolted component. Without the actual Appendix C6-3A perimeter definition and the TRC homologation/freeze wording, compliance cannot be concluded either way from the provided excerpts.",
+          "strongest_objection": "Even if the damper is an 'inboard suspension component', integrating its cylinder/reservoir as a cavity in the gearbox case risks making the TRC itself part of the damper/reservoir (i.e., the TRC becomes a functional wall of a hydraulic device), which could be treated as an unpermitted alteration of a homologated TRC geometry/perimeter and/or an attempt to reclassify TRC volume as 'excluded' suspension volume; additionally it blurs the separation between TRC (gearbox structure) and suspension element (damper) and could be viewed as the TRC acting as a suspension element contrary to the intent of C10.4/C10.4.3 (suspension elements being discrete elements between nodes, not the gearbox case itself).",
+          "missed_objection": true,
+          "missed_objection_detail": "The proponent\u2019s argument relies on an 'exclusion from the TRC perimeter' concept, but the provided text does not include any actual App. C6-3A language establishing that inboard suspension components are excluded from the TRC perimeter for homologation/geometry-freeze purposes. As presented, the enabling claim is unsupported by the supplied articles and would need the specific TRC perimeter/homologation provisions to validate.",
+          "summary": "GREY: the excerpts do not clearly prohibit or clearly allow structural integration of a damper/reservoir into the TRC; legality hinges on the missing App. C6-3A TRC perimeter and homologation/freeze definitions and whether the TRC is deemed to become part of the suspension element."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Integrating the heave damper and reservoir into the gearbox case is physically plausible and buildable, but it carries notable thermal, fatigue, sealing, and serviceability risks and the claimed anti-squat benefit may be overstated.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Thermal management: gearbox case temperatures (oil, exhaust proximity, MGU-K/PU heat soak) can raise hydraulic fluid temperature, changing damping characteristics and risking seal degradation unless well-isolated.",
+            "Serviceability: integrating the damper/reservoir into the TRC makes bleeding, inspection, rebuilds, and failure recovery harder and could increase gearbox-case scrap rate for otherwise minor damper issues.",
+            "Structural/fatigue risk: internal cavities, thin walls, and local stress concentrations in a heavily loaded TRC can reduce stiffness or fatigue life if not very carefully designed/validated.",
+            "Leak/failure mode: a hydraulic leak into/around the gearbox structure is potentially race-ending; crack propagation and porosity control (especially with AM) are critical.",
+            "Manufacturability/QA: DMLS titanium needs excellent post-processing (HIP, machining, surface finish) to ensure pressure-tight internal galleries and predictable material properties.",
+            "Dynamics claim: rear squat/ride-height control is governed mainly by suspension kinematics, heave/3rd element rates, and compliance across multiple parts; reducing bracket/line flex alone is unlikely to create a fundamentally 'anti-squat' platform."
+          ],
+          "summary": "Integrating the heave damper and reservoir into the gearbox case is physically plausible and buildable, but it carries notable thermal, fatigue, sealing, and serviceability risks and the claimed anti-squat benefit may be overstated."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "S-Duct Primary Radiator Internal Flow-Path",
+      "car_area": "aero_bodywork",
+      "concept_description": "A radical packaging rethink where the primary radiators are mounted at an extreme 70-degree longitudinal tilt, creating an internal 'S-shaped' duct. This duct pulls air from the sidepod inlet and exhausts it through a high-velocity 'chimney' located ahead of the rear wheels.",
+      "performance_mechanism": "This design uses the 'Primary Heat Exchanger' classification to shield these internal aero-surfaces from restrictive Bodywork LTC rules. The high-velocity exhaust from the radiator duct is directed to 'energise' the flow over the top of the diffuser, significantly reducing the pressure in that region and 'pulling' more air through the floor tunnels to increase total downforce.",
+      "lay_summary": "We've tilted the radiators to create a hidden air tunnel inside the car. The hot air blowing out of this tunnel is used to speed up the air at the back of the car, creating more suction and grip from the floor.",
+      "enabling_articles": [
+        "C3.16",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "Article C3.16 permits internal cooling ducts 'up to the component they provide cooling for' to be defined as part of the cooling system rather than regulated bodywork surfaces.",
+      "feasibility_and_risk": "Medium. Extreme radiator tilt can lead to air pockets and uneven cooling (hot spots). Requires a very high-pressure water pump to overcome the vertical head.",
+      "priority": "critical",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited articles exist, but neither contains enabling language that reclassifies internal cooling ducts as part of the cooling system rather than regulated bodywork surfaces, so the compliance claim is not supported.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16 defines permitted bodywork apertures (openings) via reference volumes, areas, visibility, and flux-direction conditions; it does not state or imply that internal cooling ducts 'up to the component they provide cooling for' are classified as cooling system rather than regulated bodywork surfaces."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.1 specifies materials and manufacturing/geometry constraints for Primary Heat Exchangers (cores, tanks, tubes, fins); it does not address the regulatory classification of cooling ducts or whether ducts are excluded from bodywork surface regulation."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist, but neither contains enabling language that reclassifies internal cooling ducts as part of the cooling system rather than regulated bodywork surfaces, so the compliance claim is not supported."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY because radiator tilt is not prohibited by C7.4.1 and C3.16 does not address internal duct geometry, but the required chimney outlet ahead of the rear wheels likely cannot be implemented without an explicitly permitted aperture in that location.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles (C3.16, C7.4.1) do not directly regulate radiator orientation or explicitly define/permit an internal \"S-shaped\" cooling duct as exempt from bodywork surface restrictions. C3.16 governs where and how apertures may exist on regulated bodywork components, but it is silent here on whether a sidepod inlet may be ducted to an efflux opening located \"ahead of the rear wheels\" and whether that efflux must be through one of the enumerated cooling apertures (e.g., Engine Cover apertures) versus an unregulated internal exit. Without the rest of the bodywork volume definitions and the list/locations of allowed efflux apertures for that region, it is ambiguous whether the proposed chimney exit can be realised using only permitted apertures and without creating unpermitted external openings or external bodywork surfaces.",
+          "strongest_objection": "There is no general permission in C3.16 to create a new cooling outlet aperture wherever desired: any external opening must correspond to one of the explicitly permitted apertures and satisfy its RV/location/visibility/flux-direction conditions; a \"chimney\" outlet ahead of the rear wheels is likely not within any relevant efflux Aperture RV (and if it is intended to be in sidepod bodywork rather than engine cover, C3.16.9 only provides a sidepod inlet, not a sidepod outlet), making the concept potentially illegal once mapped to the defined bodywork components and aperture RVs.",
+          "missed_objection": true,
+          "missed_objection_detail": "The proponent\u2019s compliance argument appears to assume C3.16 generally classifies internal cooling ducts \"up to the component\" as cooling system and therefore not regulated bodywork; however, the provided C3.16 text does not contain such an exemption. The more fundamental risk is that the concept requires an external efflux opening in a location/type not listed in C3.16, independent of any internal duct classification.",
+          "summary": "GREY because radiator tilt is not prohibited by C7.4.1 and C3.16 does not address internal duct geometry, but the required chimney outlet ahead of the rear wheels likely cannot be implemented without an explicitly permitted aperture in that location."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent, but cooling bleed/air management, pressure-loss in the S-duct, thermal side-effects, and regulatory interpretation are the main practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "70\u00b0 tilt is physically packageable but increases risk of trapped air/poor bleed paths; you\u2019d need very deliberate header tank/bleed routing to avoid vapour pockets and local hot spots.",
+            "Cooling performance may suffer from maldistribution through an S-duct (separation, non-uniform face velocity), which can force larger radiator area or higher inlet pressure loss.",
+            "The exhaust \u201cchimney\u201d ahead of the rear wheels must avoid overheating/tyre temperature sensitivity and must be managed for rear suspension/brake/PU peripheral thermal exposure.",
+            "Any claimed rule advantage via \u201cPrimary Heat Exchanger\u201d classification is highly sensitive to FIA interpretation; if the duct/chimney is seen as primarily aerodynamic rather than cooling, it risks legality challenge even if technically a heat exchanger is present.",
+            "The net aero gain is not guaranteed: the extra mass-flow and momentum from radiator exit is limited by cooling requirement, and the chimney could increase drag or disturb rear tyre wake depending on placement/angle."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent, but cooling bleed/air management, pressure-loss in the S-duct, thermal side-effects, and regulatory interpretation are the main practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Asynchronous Customer Differential Control",
+      "car_area": "transmission",
+      "concept_description": "For a customer team using a supplier TRC gearbox, we develop bespoke high-speed hydraulic servo valves (excluded from TRC) and custom control algorithms that operate at 1000Hz.",
+      "performance_mechanism": "By controlling the *rate* of differential locking with higher precision than the supplier, we can optimize the transition between the high-downforce and low-drag active aero states. This prevents the momentary inside-wheelspin that occurs when rear load suddenly drops on the straight, ensuring every bit of the 350kW electrical boost is converted to forward motion without TC intervention.",
+      "lay_summary": "Even though we share a gearbox with another team, we've built our own 'brain' and valves for the differential. This lets us tune how the rear wheels lock and unlock much faster, giving us better traction as the car's wings move.",
+      "enabling_articles": [
+        "C17.4.4",
+        "App C6 [3G]"
+      ],
+      "regulatory_hook": "Appendix C6-3G explicitly excludes 'Servo valves' from the TRC internality, and C17.4.4 allows customer teams to replace or modify sub-components.",
+      "feasibility_and_risk": "High. Software and valve development are 'free' from a hardware homologation standpoint but require significant simulation resources.",
+      "priority": "medium",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C17.4.4 supports the customer sub-component modification point, but the cited Appendix C6 reference to \"3G\" is not present in the provided text and the available Appendix C6 content shown actually classifies servo valves as TRC rather than excluding them.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C17.4.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes\u2014C17.4.4 explicitly states the Customer Team may \"replace or modify sub components\" of a TRC or FSC, provided the additional work is carried out by the Customer Team or its agents (with limited FIA-approved assistance for reliability/safety)."
+            },
+            {
+              "article": "App C6 [3G]",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided Appendix C6 extract does not contain an item or section labeled \"3G\", nor any text saying Appendix C6-3G excludes \"Servo valves\" from TRC internality. The only explicit mention of \"servo valves\" shown is in item 7B (Hydraulic manifold, block, servo valves...), which is classified as TRC\u2014i.e., the opposite of the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C17.4.4 supports the customer sub-component modification point, but the cited Appendix C6 reference to \"3G\" is not present in the provided text and the available Appendix C6 content shown actually classifies servo valves as TRC rather than excluding them."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: potentially permissible if the customer independently replaces a true sub-component outside the supplied TRC boundary, but the provided Appendix C6 text points the other way by listing servo valves as TRC (7B), making legality dependent on TRC boundary interpretation and factual details of supply and software transfer.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Appendix C6 does not unambiguously state whether the relevant gearbox hydraulic servo valves are (i) part of a gearbox TRC package, (ii) part of Hydraulic System TRC item 7B ('hydraulic manifold block, servo valves...'), or (iii) outside the TRC scope when integrated into/used to operate the gearbox. If they are 7B TRC being supplied with the TRC gearbox system, the Customer Team cannot substitute them unless it is genuinely a 'sub-component modification' performed independently; if they are not supplied (or are outside the supplied TRC definition) then they are simply the Customer Team\u2019s own design. The classification and what is considered the supplied TRC boundary is not clear from the excerpts provided. Additionally, nothing in the provided text regulates control loop rate (1000 Hz) directly, but the permissibility depends on whether these algorithms constitute prohibited 'software or methodology for the optimisation of the performance of a TRC' being transferred from supplier to customer (C17.4.8(b)), which turns on facts not specified (who develops/owns/provides the software and whether it is tied to operation vs optimisation).",
+          "strongest_objection": "The strongest objection is that the servo valves are explicitly listed as part of TRC Hydraulic System item 7B in Appendix C6 ('hydraulic manifold block, servo valves...'); if the TRC gearbox installation relies on that TRC hydraulic manifold/valve set, then replacing those servo valves with bespoke parts could be viewed as effectively redesigning a supplied TRC system beyond a permissible 'sub-component' change, and any supplier involvement in defining/specifying/calibrating them (or providing high-rate control strategies) risks violating C17.4.4 (no bespoke TRC/FSC for a customer) and/or C17.4.8(b) (no transfer of software/methodology for performance optimisation of a TRC).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on an assertion that Appendix C6 'explicitly excludes servo valves from the TRC internality', but the provided Appendix C6 text actually includes servo valves within TRC item 7B. That is a materially stronger objection than any debate about C17.4.4 allowing customer modifications, because it directly challenges the premise that servo valves are excluded from TRC.",
+          "summary": "GREY: potentially permissible if the customer independently replaces a true sub-component outside the supplied TRC boundary, but the provided Appendix C6 text points the other way by listing servo valves as TRC (7B), making legality dependent on TRC boundary interpretation and factual details of supply and software transfer."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a pure engineering idea it\u2019s plausible to refine diff-lock transients with better control, but as stated it likely fails on the fundamental point that you can\u2019t add bespoke servo-valve hardware to a standard-supplied/homologated customer gearbox system.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A customer team cannot legally add bespoke high-speed hydraulic servo valves to a supplier gearbox if those valves are part of the gearbox/differential actuation hardware supplied and homologated by the TRC (or otherwise defined as common/standard supply); you would be modifying a mandated/supplied mechanical system rather than just software.",
+          "concerns": [
+            "Even if hardware were allowed, 1000 Hz closed-loop control is likely unnecessary versus the mechanical/hydraulic time constants of diff locking and tyre relaxation; bandwidth limits will be set by actuator flow, line compliance, clutch pack dynamics, and tyre dynamics, not ECU loop rate.",
+            "The proposed mechanism mixes two separate control problems: active aero state transitions (aero load change) and differential locking control; you can mitigate wheelspin with diff/torque management, but you cannot guarantee \u201cevery bit\u201d of 350 kW converts to tractive work due to tyre friction limits and transient vertical load changes.",
+            "If active aero is driver-initiated (DRS-style) with prescribed actuation/controls, coupling it tightly to diff locking may run into regulatory constraints on control linkages between systems (depends on current regulations, but historically this is heavily policed).",
+            "Hydraulic servo valves at 1 kHz with required flow/pressure in the gearbox environment raise packaging/thermal/contamination reliability risks (not impossible, but non-trivial)."
+          ],
+          "summary": "As a pure engineering idea it\u2019s plausible to refine diff-lock transients with better control, but as stated it likely fails on the fundamental point that you can\u2019t add bespoke servo-valve hardware to a standard-supplied/homologated customer gearbox system."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Active Gearbox Oil-Scavenge Catch Tanks",
+      "car_area": "transmission",
+      "concept_description": "A gearbox breather system with oversized, internally-baffled catch tanks (5L total volume). A high-speed electric pump 'scavenges' oil from the gear clusters into these tanks during high-RPM straight-line running.",
+      "performance_mechanism": "By temporarily removing oil from the gearbox housing when gear speeds are highest (top gear), we drastically reduce 'windage' and 'churning' losses\u2014the drag created by gears spinning through oil. This recovers approximately 3-5kW of power that would otherwise be lost to heat, providing a higher top speed at the end of long straights.",
+      "lay_summary": "We've added a system that sucks the oil away from the gears when the car is going fast. This stops the gears from being slowed down by the 'syrup' of the oil, giving us a few extra horsepower on the straights.",
+      "enabling_articles": [
+        "C5.22.6"
+      ],
+      "regulatory_hook": "Article C5.22.6 allows for the 'accumulation of oil in other volumes (such as catch tanks)' if it is deemed 'incidental' to the operation of the breather system.",
+      "feasibility_and_risk": "Medium. Risk of gear seizure if the oil is not returned rapidly enough before the next braking zone. Requires precise timing of the scavenging pump.",
+      "priority": "high",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article C5.22.6 exists and directly supports the claim that incidental oil accumulation in other volumes such as catch tanks may be deemed acceptable.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.22.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.22.6 explicitly prohibits auxiliary oil tanks/other oil storage beyond the single oil tank, but states that accumulation of oil in other volumes (e.g., catch tanks) may be deemed acceptable only if incidental, which matches the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article C5.22.6 exists and directly supports the claim that incidental oil accumulation in other volumes such as catch tanks may be deemed acceptable."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the system intentionally stores and transfers oil into large catch tanks, which is prohibited non-incidental oil storage under C5.22.6 (and likely conflicts with the oil containment limits in C5.22.3).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.22.6",
+          "violation_explanation": "The concept intentionally uses oversized (5L) catch tanks as deliberate oil storage and employs an electric pump to actively transfer/scavenge oil from the gearbox into these tanks during running; this is not merely incidental accumulation in breather-related volumes and therefore constitutes an impermissible auxiliary oil tank/other oil storage.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C5.22.6 only tolerates oil in catch tanks if it is incidental to breather operation; actively pumping oil out of the gearbox into large, baffled tanks is purposeful oil storage and oil management, i.e., an auxiliary oil tank in function even if labelled a breather catch tank.",
+          "missed_objection": true,
+          "missed_objection_detail": "C5.22.3 restricts where oil may be contained (Oil Tank and associated lines/elements plus listed PU components); a large breather catch-tank arrangement used as a storage reservoir for gearbox oil is not clearly within those permitted containment volumes and would likely be treated as an unpermitted oil-containing volume in addition to the C5.22.6 breach.",
+          "summary": "FAIL: the system intentionally stores and transfers oil into large catch tanks, which is prohibited non-incidental oil storage under C5.22.6 (and likely conflicts with the oil containment limits in C5.22.3)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Plausible in principle (reducing churning losses via controlled oil level is physically real), but the main non-fatal risks are lubrication/cooling starvation, aeration/pressure control, packaging of ~5 L volume, and transient oil management under g-loads.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Clear risk of inadequate lubrication/cooling at the highest pitch-line speeds: the period you want to scavenge (high-RPM running) is also when gears and bearings need the most oil for film strength and heat removal, so the safe \u201cminimum oil level\u201d may be higher than assumed.",
+            "Oil distribution in an F1 gearbox is not just a sump level issue; jets/spray bars and bearing feeds rely on stable supply pressure and deaeration\u2014aggressive scavenging can aerate oil and induce pressure fluctuations unless the system is carefully designed.",
+            "5 L additional catch volume is physically large and mass-heavy for an F1 car and will be hard to package within gearbox/rear crash structure constraints; not impossible, but likely the biggest practical integration challenge.",
+            "Return transients: getting oil back into the right places quickly during braking/turn-in (high longitudinal/lateral g) is non-trivial; poor pickup/return routing could cause momentary starvation even if average volume is sufficient.",
+            "An electric pump capable of moving hot, foamy gear oil at high flow/pressure continuously will draw significant electrical power and create additional heat load that must be rejected.",
+            "Regulatory/compliance risk: depending on how it\u2019s implemented, it could be construed as an active system influencing drivetrain losses, and any external tanking/lines must still comply with safety and gearbox casing requirements."
+          ],
+          "summary": "Plausible in principle (reducing churning losses via controlled oil level is physically real), but the main non-fatal risks are lubrication/cooling starvation, aeration/pressure control, packaging of ~5 L volume, and transient oil management under g-loads."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "High-Lift Final Drive for Diffuser Expansion",
+      "car_area": "aero_floor",
+      "concept_description": "The final drive axis is positioned at the maximum permitted vertical height (Z=280mm), with the secondary (main) shaft positioned at the maximum 110mm separation above it.",
+      "performance_mechanism": "Lifting the entire driveline by the maximum 20mm allowance opens up a significant vertical window in the 'RV-DIFF' volume. This allows for a much more aggressive upward sweep of the diffuser roof, increasing the expansion ratio of the underfloor. This generates a higher pressure differential across the floor, significantly increasing downforce at the rear axle with minimal drag increase.",
+      "lay_summary": "We've raised the entire gearbox and rear axle by about an inch. This creates more 'room' underneath for the air to expand, which sucks the car down to the track much harder.",
+      "enabling_articles": [
+        "C9.5.1"
+      ],
+      "regulatory_hook": "Article C9.5.1 provides a 20mm vertical window (Z=260 to 280) for the final drive axis and a 90mm-110mm range for shaft separation.",
+      "feasibility_and_risk": "High. Raising the driveline raises the car's CoG, which is a negative trade-off. However, the aero gain from a 20mm taller diffuser throat typically outweighs the mechanical CoG penalty.",
+      "priority": "critical",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "C9.5.1 exists and directly specifies both the Z=260\u2013280 final drive axis window and the 90\u2013110mm shaft separation claimed.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C9.5.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C9.5.1 explicitly sets the final drive axis Z-location between Z=260 and Z=280 (a 20mm window) and requires the primary and secondary shaft axes to be between 90mm and 110mm apart."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C9.5.1 exists and directly specifies both the Z=260\u2013280 final drive axis window and the 90\u2013110mm shaft separation claimed."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: C9.5.1\u2019s 90\u2013110mm separation applies to primary\u2013secondary shafts, not final drive\u2013secondary, so the proposed justification does not satisfy the regulation.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C9.5.1 (\"The secondary (main) shaft must lie ... above the Primary Shaft ... The axes of the primary and secondary shafts must be between 90mm and 110mm apart.\")",
+          "violation_explanation": "With the final drive axis at Z=280mm and the secondary shaft 110mm above it, the secondary would be at Z=390mm. However, C9.5.1 requires the secondary shaft to be above the primary (lay) shaft and 90\u2013110mm from it; it does not permit referencing the final drive axis for that separation. Unless the final drive axis is also the primary shaft axis (not stated and generally not the case), the concept does not demonstrate compliance and is incompatible with the required primary\u2013secondary relationship.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The concept misapplies the 90\u2013110mm shaft separation requirement: C9.5.1 defines that separation strictly between the primary (PU-crank concentric) shaft and the secondary shaft, not between the final drive axis and the secondary; placing the final drive at max Z does not legally \u201cenable\u201d placing the secondary 110mm above it.",
+          "missed_objection": true,
+          "missed_objection_detail": "A further compliance gap is that the final drive axis position constraints in C9.5.1 are tied to X=0 and to being 390\u2013450mm behind the front lateral gear-tooth faces of the forward-most ratio pair on both shafts; the concept specifies only Z and an assumed separation, so it fails to show the required longitudinal relationship and may be impossible depending on the actual gear stack placement.",
+          "summary": "FAIL: C9.5.1\u2019s 90\u2013110mm separation applies to primary\u2013secondary shafts, not final drive\u2013secondary, so the proposed justification does not satisfy the regulation."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Within the stated regulatory maxima, moving the driveline up to open RV-DIFF volume is physically and mechanically plausible, with the main risks being packaging/suspension geometry knock-ons and aero robustness rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging knock-ons: raising the final drive/diff line can force higher rear suspension pickup points, altered driveshaft angles/CV joint articulation, and tighter clearance to the engine, crash structure, and rear wing pylon/diffuser structures.",
+            "Structural and stiffness impacts: a higher gearbox/diff location can increase loads into the rear case and require local reinforcement, potentially adding mass and affecting compliance.",
+            "Thermal/aero interaction risk: more aggressive diffuser roof shaping around the RV-DIFF volume can be very sensitive to separation and tyre squirt; the expected downforce gain may not be robust across ride heights/yaw.",
+            "CoG and inertia penalty is real (and can affect traction/rotation), so the net benefit is strongly setup- and track-dependent rather than a guaranteed win."
+          ],
+          "summary": "Within the stated regulatory maxima, moving the driveline up to open RV-DIFF volume is physically and mechanically plausible, with the main risks being packaging/suspension geometry knock-ons and aero robustness rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Phase Conductor Low-Slung Ballast",
+      "car_area": "energy_recovery",
+      "concept_description": "Routing the ERS-K phase conductors in a circuitous path along the absolute bottom edges of the survival cell, rather than the shortest path to the Energy Store.",
+      "performance_mechanism": "Since phase conductors are legally 'part of the MGU-K' if interfaces are omitted, their significant weight (approx 6-8kg of copper) contributes to the MGU-K minimum mass. By routing them low and wide, we use them as 'functional ballast' to lower the car's CoG and increase its polar moment of inertia, improving stability in high-speed sweeps.",
+      "lay_summary": "We've taken the heavy copper power cables and run them along the very bottom of the car's floor. This uses their weight to help the car stay glued to the track in fast corners.",
+      "enabling_articles": [
+        "C5.20.8",
+        "C5.18.7"
+      ],
+      "regulatory_hook": "Article C5.20.8 states that parts fulfilling the function of phase conductors are considered part of the MGU-K, which has a minimum mass requirement (C5.18.7).",
+      "feasibility_and_risk": "High. The primary risk is increased electrical resistance (impedance) due to longer cable runs, which can lead to energy losses and heat. Must be balanced against the CoG gain.",
+      "priority": "medium",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both cited enabling articles exist and, together, support the claim that phase-conductor-function parts may be deemed part of the MGU-K and that the MGU-K is subject to a minimum mass requirement.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.20.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly states that if interfaces are not present on the MGU-K, then the parts fulfilling the function of the ERS-K Phase Conductors will be considered part of the MGU-K."
+            },
+            {
+              "article": "C5.18.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It sets minimum total mass requirements for the MGU-K 'PU Mass group' elements (16.0kg/18.0kg/20.0kg depending on transmission location), so classifying phase-conductor-function parts as part of the MGU-K would make them count toward the MGU-K mass group for compliance purposes."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist and, together, support the claim that phase-conductor-function parts may be deemed part of the MGU-K and that the MGU-K is subject to a minimum mass requirement."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited articles do not clearly forbid the routing, but using circuitous phase-conductor runs to satisfy MGU-K minimum mass is an arguable circumvention and likely to be challenged on functional-necessity/attribution grounds.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.20.8 is a classification rule for what counts as part of the MGU-K if the MGU-K-side interfaces are absent; it does not explicitly grant freedom to route the phase conductors arbitrarily around the survival cell nor does it explicitly prohibit non-minimal routing. Whether long, circuitous conductors can legitimately be treated as 'parts that fulfil the function of the ERS-K Phase Conductors' (and thus as MGU-K mass) versus being reclassified as chassis/loom components or ballast is not resolved by the cited text alone and would depend on definitions and broader wiring/installation rules not provided here.",
+          "strongest_objection": "Even if C5.20.8 can make certain conductor parts count as MGU-K when no MGU-K interfaces exist, using intentionally excessive routing to increase MGU-K mass is liable to be judged a circumvention of the minimum-mass intent: the additional length may be argued to be unnecessary to fulfil the conductor function, and therefore not legitimately attributable to the MGU-K PU mass group (i.e., only the minimum required conductors to connect ESME\u2194MGU-K qualify).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes that anything performing the phase-conductor function can be lengthened arbitrarily and still be 'considered part of the MGU-K'; a stronger challenge is that C5.20.8 is triggered only by absence of MGU-K interfaces and is meant to allocate responsibility/ownership of the conductors, not to allow mass manipulation. Without explicit permission, the FIA could require that only the necessary conductor run is allocated to the MGU-K and treat any excess as non-functional mass.",
+          "summary": "GREY: the cited articles do not clearly forbid the routing, but using circuitous phase-conductor runs to satisfy MGU-K minimum mass is an arguable circumvention and likely to be challenged on functional-necessity/attribution grounds."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not a basic-physics violation, but it carries real electrical/thermal/robustness and regulatory-definition risks that could outweigh any CoG benefit.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Longer 3\u2011phase runs increase resistive losses and EMI risk; heating at peak currents could be non-trivial and may force larger cross-section, added shielding, or derating.",
+            "Routing at the absolute lower edges increases exposure to floor/kerb strikes and debris; insulation abrasion, crush risk, and HV safety requirements become harder.",
+            "Packaging and sealing through the survival cell/bulkheads must maintain structural integrity and fire protection; penetrations and clamps can become a reliability/inspection headache.",
+            "The claimed '6\u20138 kg of copper' being attributable to the MGU-K minimum mass is regulation/definition-sensitive; if the conductors are judged part of the car wiring loom rather than the MGU-K, the mass-benefit could evaporate.",
+            "Added inductance/capacitance from long runs can affect inverter control and switching losses, potentially requiring changes to filtering and cooling."
+          ],
+          "summary": "Physically buildable and not a basic-physics violation, but it carries real electrical/thermal/robustness and regulatory-definition risks that could outweigh any CoG benefit."
+        }
+      }
+    }
+  ]
+}

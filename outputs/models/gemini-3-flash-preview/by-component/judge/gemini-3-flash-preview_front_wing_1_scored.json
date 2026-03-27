@@ -1,0 +1,1004 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: FW Actuation Architecture \u2194 Fluidic Power",
+      "articles": [
+        "C3.10.10(p)"
+      ],
+      "observation": "The regulation permits up to two actuators for the Front Wing Adjuster System and explicitly allows 'fluidic' (hydraulic or pneumatic) power sources without prescribing the supply system architecture.",
+      "potential_direction": "Integration of the SLM (Straight-Line Mode) actuation into the high-pressure central hydraulic system or a dedicated localized reservoir to ensure 400ms transition times without electrical latency.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "be driven by up to two actuators, across both sides of the car., which may be electrical or fluidic."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Nominally' Linear Elasticity \u2194 Aeroelasticity",
+      "articles": [
+        "C3.18.1"
+      ],
+      "observation": "The term 'nominally' creates a qualitative threshold for structural behavior under load, rather than a strictly defined mathematical linearity requirement.",
+      "potential_direction": "Designing composite layups that exhibit non-linear stiffness specifically at loads just above the FIA's 1000N test threshold (C3.18.2) to induce passive shedding/wash-out at high speed.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Bodywork subjected to load/deflection tests in this Article must be of rigid construction and exhibit nominally linear elastic behaviour"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: SLM Linkage \u2194 Local Curvature Exemptions",
+      "articles": [
+        "C3.10.1(k)"
+      ],
+      "observation": "A 15mm radius exclusion zone exists around the Front Wing SLM Linkage where normal profile curvature and angle rules (C3.10.1 h and i) are suspended.",
+      "potential_direction": "Aggressive localized profile 'kinking' or geometric discontinuities at the linkage interface to create vortex generators or flow-conditioning features that would otherwise fail the 30\u00b0 normal rule.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "compliance with (h) and (i) is not required within 15mm of FW SLM Linkage"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: SLM Actuator Apertures \u2194 Swept Bounding Volume",
+      "articles": [
+        "C3.16.3",
+        "C3.10.10(l)",
+        "C3.10.10(n)"
+      ],
+      "observation": "Apertures for SLM actuators must accommodate the 'Swept Bounding Volume' plus a 5mm offset, but the volume is determined across the 'combined range of deviation'.",
+      "potential_direction": "Maximizing the mechanical play or the 'Corner Mode' to 'Straight-Line Mode' travel path to justify a significantly larger aperture for incidental cooling or under-nose flow management.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must not exceed the size necessary to accommodate a 5mm offset of the Swept Bounding Volume"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGUK Power Reduction \u2194 Gearshift Transients",
+      "articles": [
+        "C5.12.7"
+      ],
+      "observation": "Mandatory power reduction rates for the ERS-K are explicitly suspended during gearshifts or when car speed is below 210kph.",
+      "potential_direction": "Utilizing gearshift-sync software to 'dump' or 'spike' energy recovery/deployment outside the 50kW/s or 100kW/s smoothing limits during high-load traction phases.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The electrical DC power of the ERS-K may not be reduced at rates greater than those specified... unless: ... a gearshift is in progress."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Backup Sensor Selection Logic",
+      "articles": [
+        "C8.2.4"
+      ],
+      "observation": "Drivers or software can select 'different settings' if faults are detected, provided they don't 'enhance the performance'.",
+      "potential_direction": "Implementing 'pseudo-faults' in low-priority sensors to trigger secondary control maps that optimize PU response for specific track conditions under the guise of redundancy management.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "If sensor faults or errors are detected... back-up sensors may be used and different settings may be manually or automatically selected."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Inboard Suspension Rocker Geometry",
+      "articles": [
+        "C10.4.1",
+        "C10.4.2"
+      ],
+      "observation": "While Article C10.4.1 mandates a 'single rocker per wheel', the geometry, axis of rotation relative to the chassis, and the rocker's physical shape are not constrained.",
+      "potential_direction": "Using non-linear rocker profiles to create highly progressive or regressive installation ratios that optimize the aero platform (ride height) independently of traditional spring rates.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "inboard suspensions... must only be actuated via a single rocker per wheel... rigidly supported on the Sprung Mass and rotates about a fixed axis"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: FW Fishplate Sealing \u2194 Flexible Seals",
+      "articles": [
+        "C3.10.11(n)"
+      ],
+      "observation": "Flexible seals are explicitly permitted between the adjustable/non-adjustable parts of the FW Assembly and Fishplates to cover the full SLM range.",
+      "potential_direction": "Designing 'seals' with directional stiffness that act as mini-flaps or aerodynamic 'curtains' when the wing is in Straight-Line Mode, effectively increasing flap chord length.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "flexible seals may be fitted between the adjustable and non-adjustable parts of Front Wing Assembly, and Front Wing Fishplates"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Auxiliary Component Visibility \u2194 'From Below'",
+      "articles": [
+        "C3.10.11(m)"
+      ],
+      "observation": "Front Wing Auxiliary Components (except SLM CL Fairing) must not be 'visible from below' with the FW Assembly in place.",
+      "potential_direction": "Designing rotation brackets and hangers that are wider in plan-view than the profile section but perfectly shielded by the primary profiles, allowing structural bulk for aero-stiffness.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Front Wing Auxiliary Components must be arranged such that they are not visible from below with Front Wing Assembly in place."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 1st Year PU Manufacturers \u2194 Cylinder Pressure Sensors",
+      "articles": [
+        "C5.13.12"
+      ],
+      "observation": "A specific carve-out allows up to six internal cylinder pressure sensors for PU Manufacturers in their first year of compliance during TCC days.",
+      "potential_direction": "Aggressive combustion development and knock-limit mapping during pre-season for newcomers, providing a massive data advantage that established manufacturers are prohibited from accessing.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Exceptionally, each Power Unit may be fitted with up to six internal cylinder pressure sensors during pre-season TCC days"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger Orientation",
+      "articles": [
+        "C7.4.1"
+      ],
+      "observation": "The regulation specifies material (aluminum), tube thickness (0.18mm), and core construction, but does not mandate the orientation of the core relative to the chassis axes.",
+      "potential_direction": "Steeply raking or longitudinal orientation of heat exchangers to minimize sidepod frontage or to create internal 'S-duct' paths for air exiting through C3.16.11 apertures.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "For Primary Heat Exchangers used on the car, the following restrictions apply: ... The Heat Exchanger Core and header tanks must be made from aluminium alloy."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Clutch Paddle 'Specific Points' \u2194 Tactile Feedback",
+      "articles": [
+        "C9.2.2"
+      ],
+      "observation": "Designs that allow 'specific points' along the travel to be identified are forbidden, but this refers to the 'clutch operating device' (the paddle).",
+      "potential_direction": "Applying variable resistance or tactile 'clicks' to the driver's gloves or steering wheel grips (not the paddle itself) to signal the bite point without modifying the paddle geometry.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Designs which allow specific points along the travel range of the clutch operating device to be identified by the driver... are not permitted."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Gurney 'Outer Extremity' \u2194 Normal Angle Rule",
+      "articles": [
+        "C3.10.1"
+      ],
+      "observation": "The trailing edge Gurneys on FW Profiles are exempt from the 30\u00b0 normal angle rule (C3.10.1 i) at their 'inner' and 'outer' extremities.",
+      "potential_direction": "Using the 'extremity' of the Gurney to create a highly-cambered end-plate effect or tip-vortex control feature that would otherwise violate profile tangency rules.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "These Gurneys... must satisfy the provisions of this Article except for... (i) [at the extremities]."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Pylon 'Total Area' \u2194 Z-Plane Slicing",
+      "articles": [
+        "C3.10.7(b)"
+      ],
+      "observation": "The pylon is limited to 6000mm\u00b2 in 'any Z-Plane'.",
+      "potential_direction": "Creating pylons with large X-extents (longitudinal) but extremely thin Y-sections (transverse) that 'twist' through Z-height to act as flow-turning vanes, staying under the 6000mm\u00b2 cap per slice.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "in any Z-Plane: i. have a total area no greater than 6000 mm2."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Coating Thickness \u2194 Base Material Ratio",
+      "articles": [
+        "C15.4(h)"
+      ],
+      "observation": "Coatings/platings are permitted provided they don't exceed 25% of the section thickness and stay below 0.8mm total.",
+      "potential_direction": "Utilizing heavy-density (tungsten-based) coatings on thin-walled structural members to shift the center of gravity downward or forward while technically remaining a 'surface finish'.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "total coating thickness does not exceed 25% of the section thickness of the underlying base material... relevant coating must not exceed 0.8mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Cylinder Head 'Insert' Volume \u2194 Helicoils",
+      "articles": [
+        "C5.1.7"
+      ],
+      "observation": "A 3% volume limit exists for valve seat/guide inserts, with an 'additional allowance of 1%' for other inserts like helicoils.",
+      "potential_direction": "Strategic placement of high-thermal-conductivity 'helicoils' or structural 'threaded inserts' near the combustion chamber roof (not exposed) to manage heat rejected into the coolant, bypassing material restrictions.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "An additional allowance of 1% of the total volume... is permitted for Inserts other than those mentioned above, including helicoils"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Nosebox Trimming \u2194 FW Assembly Intersection",
+      "articles": [
+        "C3.12.4"
+      ],
+      "observation": "Front Wing Bodywork and Nose Bodywork must be trimmed to each other. C3.12.4(b) prohibits intersection except for Pylons and SLM components.",
+      "potential_direction": "Maximizing the pylon's 'intersection' volume to act as a secondary structural path between the FW profiles and the FIS, improving stiffness under the 1000N flexibility test.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "except for Front Wing Pylon, FW SLM Linkage and FW SLM CL Fairing, no part of Front Wing Bodywork may intersect Nose bodywork."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Software Version Counter Trigger",
+      "articles": [
+        "C8.1.8"
+      ],
+      "observation": "A software version is only 'used' (and thus counts against the season limit) once the car crosses the timing line leaving the pit lane.",
+      "potential_direction": "Extensive testing of experimental control logic (e.g., ERS harvesting optimization) in 'garage mode' or high-speed pitlane transit without officially consuming a software version allocation.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "A version will be deemed to have been used once the car\u2019s timing transponder has shown that it has left the pit lane."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension 'External Air Stream' \u2194 Circular Cross-Section",
+      "articles": [
+        "C10.3.6(b)"
+      ],
+      "observation": "Suspension members must not be in contact with the 'External Air Stream' unless they are structural and have orthogonal symmetry, OR if they are circular.",
+      "potential_direction": "Using circular-section 'sensor tubes' or 'support stays' that are aerodynamically significant (e.g., trip-wires for boundary layer control) in areas where fairings are restricted.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Not be in contact with the External Air Stream, unless it is of a circular cross section when measured normal to the load line."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Profile Slicing \u2194 'Single Section' Rule",
+      "articles": [
+        "C3.2.4(b)"
+      ],
+      "observation": "Profiles must only contain a 'single section' in any X, Y, or Z plane.",
+      "potential_direction": "Creating 'S-shaped' or complex overlapping curvature that, when sliced at any fixed axis plane, yields one continuous loop, but behaves like multi-element geometry in the actual air flow path.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "in any X, Y and Z plane... only contain a single section."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Centralized 350-Bar High-Speed Front Wing Actuation",
+      "car_area": "electronics",
+      "concept_description": "A radical architecture rethink moving the Front Wing Adjuster System (SLM) from localized electric motors to the car's central 350-bar hydraulic circuit. A dedicated high-pressure accumulator is packaged in the nose cone, feeding two ultra-low-latency Moog-style servo valves that actuate the front wing flaps via high-pressure micro-pistons.",
+      "performance_mechanism": "By utilizing the high energy density of 350-bar hydraulics, flap transition time (Corner Mode to Straight-Line Mode) is reduced from ~400ms to <20ms. This eliminates the 'aero-lag' during braking transitions, allowing the driver to maintain SLM drag reduction deeper into the braking zone and regaining full downforce the instant the brake pressure is applied, worth 0.2s in heavy braking phases.",
+      "lay_summary": "Replaces slow electric motors with high-pressure hydraulics to move the front wing flaps almost instantly. This allows the car to keep its low-drag setting longer on straights and snap back to high-downforce for corners the microsecond the driver hits the brakes.",
+      "enabling_articles": [
+        "C3.10.10(p)"
+      ],
+      "regulatory_hook": "The regulation permits up to two actuators for the front wing and explicitly allows them to be 'fluidic' without restricting the power source or pressure of the fluid system.",
+      "feasibility_and_risk": "High feasibility but requires careful routing of high-pressure lines through the nose-to-chassis interface; the primary risk is hydraulic leak vulnerability in the event of minor front-wing contact.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited article exists and supports the 'up to two actuators' and 'may be electrical or fluidic' parts, but it does not explicitly authorize unlimited/unspecified power source or fluid pressure, so the claim overreaches.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.10.10(p)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article does permit 'up to two actuators, across both sides of the car' and states they 'may be electrical or fluidic', but it does not explicitly state there are no restrictions on power source or fluid pressure; it simply does not address those aspects."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists and supports the 'up to two actuators' and 'may be electrical or fluidic' parts, but it does not explicitly authorize unlimited/unspecified power source or fluid pressure, so the claim overreaches."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Not clearly prohibited by the cited text because fluidic actuation is allowed, but use of a shared high-pressure circuit and accumulator introduces unaddressed system-integration, energy-storage, and fail-safe/control concerns that place it in a regulatory grey area.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Article C3.10.10(p) explicitly allows up to two actuators across both sides of the car and states they may be electrical or fluidic, but the provided text is silent on whether a fluidic actuator may be powered from (or integrated into) a high-pressure hydraulic circuit that also serves other vehicle systems, and is also silent on component placement constraints (e.g., accumulator in the nose) beyond the requirement for actuator count, ECU control, symmetry, sensors, stops, two fixed positions, and fail-to-corner behavior. Because the concept could be implemented to satisfy all explicit SLM/FWAS functional requirements while using a 350-bar supply, legality turns on unstated assumptions about separation of systems, pressure limits, and anti-circumvention intent that are not contained in the quoted article set.",
+          "strongest_objection": "Using the car\u2019s central 350-bar hydraulic circuit and a nose-mounted accumulator risks being viewed as an attempt to introduce an additional energy store and/or a non-FIA-controlled energy source into the SLM, enabling performance (transition time, force capability, repeatability) beyond what the FIA intended for a standardized/controlled wing adjuster; the FIA could argue this conflicts with the 'spirit' of C3.10.10 (especially (n), (o), (t), (v)) by making compliance harder to police (e.g., hidden intermediate behavior, stored energy effects, or failure modes) and by coupling the FWAS to other systems such that it is no longer an isolated two-position actuator system even if the output motion appears compliant.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on C3.10.10(p) (actuators may be fluidic) but does not address C3.10.10(v) (failure must return to Corner Mode) and C3.10.10(t)/(n) (only two positions except transition). A high-pressure accumulator/servo-valve hydraulic architecture can make fail-safe return-to-corner and prevention of any intermediate/oscillatory positions more complex; without a clearly defined mechanical return mechanism and positive physical stops/locking, the system could be judged non-compliant in practice even if 'fluidic' is allowed.",
+          "summary": "Not clearly prohibited by the cited text because fluidic actuation is allowed, but use of a shared high-pressure circuit and accumulator introduces unaddressed system-integration, energy-storage, and fail-safe/control concerns that place it in a regulatory grey area."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable in principle and not a basic-physics impossibility, but it carries significant safety/packaging/regulatory and control-stability risks that could force a slower, more limited implementation than the headline <20 ms claim.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: current F1 rules for adjustable aerodynamics (including activation conditions, rate/latency expectations, and potential prohibitions on stored energy/accumulators dedicated to aero actuation) could make a nose-mounted high-pressure accumulator and very fast actuation non-compliant even if mechanically feasible.",
+            "Crashworthiness/safety: 350-bar lines and an accumulator in the nose are highly exposed to debris and contact; a failure could cause rapid fluid loss, fire risk on hot surfaces, and loss of other hydraulic functions if circuits are not perfectly isolated.",
+            "Packaging/interface complexity: routing high-pressure lines across the nose-to-monocoque interface with quick removal, sealing, and repeatable assembly is non-trivial; fatigue and fretting at that joint become major reliability drivers.",
+            "Control/quality: achieving <20 ms flap transition is plausible hydraulically, but aero loads on the flap and servo stability (overshoot/oscillation) may require rate limiting, which reduces the claimed benefit.",
+            "Redundancy/fail-safe behavior: if the actuator/valve sticks or a line fails, the flap must default to a safe/legal position without inducing asymmetry; dual-channel sensing and mechanical stops likely required.",
+            "Hydraulic power budget: repeated high-speed cycling can demand significant flow; without sufficient local accumulator volume you could see pressure droop, affecting other systems unless the circuit is carefully partitioned."
+          ],
+          "summary": "Physically buildable in principle and not a basic-physics impossibility, but it carries significant safety/packaging/regulatory and control-stability risks that could force a slower, more limited implementation than the headline <20 ms claim."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Stagnation-Point MGU-K Nose Radiator",
+      "car_area": "cooling",
+      "concept_description": "A radical architecture rethink relocating the MGU-K cooling loop to a bespoke, high-density micro-channel aluminum radiator packaged inside the nose tip. The core is oriented longitudinally to minimize frontal area and utilizes the high-pressure stagnation point at the nose inlet to drive mass flow through the core, which then exhausts through the C3.16.3 SLM actuator apertures.",
+      "performance_mechanism": "Moving this cooling load forward allows for a significant 1.5% forward shift in the car's Center of Gravity (CoG) and enables a more aggressive 'Zero-Splay' sidepod waistline. The high pressure at the nose tip provides superior cooling delta-T, improving MGU-K thermal efficiency and recovery capacity while reducing the total drag of the sidepod-mounted cooling system.",
+      "lay_summary": "Moves part of the engine's cooling system into the very tip of the car's nose. This improves the car's balance by moving weight forward and allows for much slimmer sidepods, making the car more aerodynamic.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.16.3"
+      ],
+      "regulatory_hook": "Article C7.4.1 does not restrict the orientation or placement of primary heat exchangers, and C3.16.3 allows for apertures in the nose/wing interface that can be repurposed for exhaust flow.",
+      "feasibility_and_risk": "Medium feasibility; packaging a radiator inside the nose crash structure requires intensive impact-simulation work to ensure the cooling hardware doesn't compromise the mandatory FIA crash tests.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist but neither provides the enabling permission claimed (heat exchanger placement/orientation, or using a nose/wing-interface aperture for exhaust flow), so the compliance argument is unsupported.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.1 only specifies materials/manufacturing and minimum tube/fin dimensions for primary heat exchangers; it does not address (and therefore cannot be used to justify) permitted orientation or placement."
+            },
+            {
+              "article": "C3.16.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.3 concerns an aperture related to accommodating FW SLM linkage/nose actuator swept volumes and permits a flexible seal to close that aperture; it does not state that the aperture may be repurposed for exhaust flow."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist but neither provides the enabling permission claimed (heat exchanger placement/orientation, or using a nose/wing-interface aperture for exhaust flow), so the compliance argument is unsupported."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the heat exchanger tech appears compatible with C7.4.1 as written, but exhausting cooling flow through C3.16.3 actuator-clearance apertures sits in an intent-based/necessity-based ambiguity and is likely to be challenged.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C7.4.1 regulates only primary heat exchanger construction/technology (materials, minimum wall/fin thickness, tube area, no AM core) and is silent on location/orientation/ducting, so nose-tip packaging is not expressly prohibited by the provided text. However, C3.16.3 describes apertures whose maximum size is constrained to what is necessary to accommodate the FW SLM linkage movement and allows only a minimal flexible seal to close that aperture; it is ambiguous whether using those constrained actuator-clearance apertures as intentional cooling outlets constitutes an impermissible secondary function (cooling duct) or an allowed incidental flow path, because C3.16.3 does not explicitly ban airflow usage but tightly limits geometry to actuator needs.",
+          "strongest_objection": "Using the C3.16.3 FW SLM actuator apertures as a designed cooling exhaust is likely to be judged contrary to the intent of the article: the aperture is permitted only to the minimum size necessary for the actuator/linkage kinematics (and optionally sealing it), so deliberately routing radiator exit flow through it makes the aperture functionally a cooling outlet and could drive teams to maximize/shape the opening for aerodynamic/thermal benefit beyond what is 'necessary' for actuator clearance, conflicting with C3.16.3(i).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument treats C3.16.3 as a general allowance for apertures that can be 'repurposed'; the stronger issue is that C3.16.3 is a tightly-scoped exception (minimum size necessary for actuator/linkage sweep) and therefore is vulnerable to an FIA determination that any deliberate use as a cooling outlet is an abuse of that exception even if the physical size remains within the kinematic minimum.",
+          "summary": "GREY: the heat exchanger tech appears compatible with C7.4.1 as written, but exhausting cooling flow through C3.16.3 actuator-clearance apertures sits in an intent-based/necessity-based ambiguity and is likely to be challenged."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The forward-radiator idea is not inherently impossible, but the proposed exhaust path via C3.16.3 actuator apertures is a clear functional/regulatory showstopper as stated.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Using the C3.16.3 SLM actuator apertures as the radiator exhaust is fundamentally incompatible: those apertures are for standardized movable aero actuator/fixtures and cannot be repurposed as a meaningful cooling exit (insufficient area/flow capacity and likely non-compliant usage).",
+          "concerns": [
+            "Nose-tip packaging is extremely volume-limited and must preserve the deformable crash structure; a radiator and plumbing there is very likely to compromise crash energy absorption and/or be damaged early in an impact.",
+            "Running a high-current, high-heat MGU-K cooling circuit forward adds long lines, higher mass, and greater leak/vulnerability risk; pressure drop and transient heat rejection could be problematic even if physically possible.",
+            "Longitudinal micro-channel cores are highly sensitive to blockage (rubber marbles/debris) and fouling; nose location increases ingestion risk and would need robust filtration/anti-block strategies.",
+            "Relying on stagnation pressure alone for adequate mass flow may be marginal across speeds/attitudes; you may still need a defined exit duct with reliable pressure recovery, which is hard to achieve in the nose without aero penalties.",
+            "Aluminum micro-channel radiators in an F1 context raise corrosion/compatibility considerations with coolant additives and mixed-metal interfaces; manageable but non-trivial."
+          ],
+          "summary": "The forward-radiator idea is not inherently impossible, but the proposed exhaust path via C3.16.3 actuator apertures is a clear functional/regulatory showstopper as stated."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Asymmetric Yaw-Moment Steering-Linked Flaps",
+      "car_area": "aero_front_wing",
+      "concept_description": "Utilizing the allowed 'two actuators' to decouple the left and right front wing flap segments. The control logic, linked to the steering angle and lateral-G sensors, independently adjusts flap angles: in a right-hand corner, the left (outer) flap reduces AoA slightly while the right (inner) flap increases it.",
+      "performance_mechanism": "This creates an asymmetric aerodynamic load across the front axle, generating a direct aerodynamic yaw moment that pulls the car into the corner. By reducing the aero-induced understeer by roughly 8%, it allows for higher mid-corner speeds and reduced front tire scrub, particularly in high-speed sweeps like Silverstone's Copse.",
+      "lay_summary": "Moves the left and right sides of the front wing independently during cornering. By putting more downforce on the inside of the turn, it helps the car 'pivot' better, allowing for higher speeds and less tire wear.",
+      "enabling_articles": [
+        "C3.10.10(p)"
+      ],
+      "regulatory_hook": "The regulation permits two actuators 'across both sides of the car,' and crucially does not mandate that they actuate the wing symmetrically or simultaneously.",
+      "feasibility_and_risk": "High feasibility; the main challenge is software mapping to ensure the car's balance remains predictable for the driver during high-speed transitions.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although C3.10.10(p) exists and allows up to two actuators across both sides, the regulations explicitly require symmetric adjustment (C3.10.10(r)), contradicting the concept\u2019s core claim that symmetry is not mandated.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.10.10(p)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The text does permit 'up to two actuators, across both sides of the car', but it does not support the claim that symmetry/simultaneity is not mandated; in fact C3.10.10(r) explicitly requires the adjustment to 'be symmetrical about Y=0', which implies symmetric actuation/position of the wing in operation."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although C3.10.10(p) exists and allows up to two actuators across both sides, the regulations explicitly require symmetric adjustment (C3.10.10(r)), contradicting the concept\u2019s core claim that symmetry is not mandated."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: Independent left/right front wing flap adjustment in response to steering/G would be asymmetric and is directly prohibited by the ECU-controlled symmetry requirement in C3.10.10(r).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.10(r)",
+          "violation_explanation": "The concept explicitly proposes independently adjusting left and right front wing flap segments (outer decreases AoA while inner increases AoA), which would create an asymmetric front wing adjustment about Y=0. Article C3.10.10(r) requires any adjustment of Front Wing Profiles controlled by the FIA Standard ECU to be symmetrical about Y=0, therefore independent left/right actuation in cornering is not permitted.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if two actuators are permitted by C3.10.10(p), C3.10.10(r) directly constrains the resulting ECU-controlled adjustment to be symmetrical about Y=0; the proposed differential left/right flap angles are the opposite of this requirement and would be straightforwardly detectable via FIA position sensing/telemetry.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on actuator count and the absence of an explicit symmetry requirement in (p), but it overlooks the explicit symmetry requirement in C3.10.10(r) that applies to any ECU-controlled adjustment.",
+          "summary": "FAIL: Independent left/right front wing flap adjustment in response to steering/G would be asymmetric and is directly prohibited by the ECU-controlled symmetry requirement in C3.10.10(r)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The performance idea is physically plausible, but it fails a sanity check because the proposed left-right decoupling cannot be achieved with only the allowed two actuators given how the front wing flap assembly is constructed and constrained.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A front wing flap is a single continuous assembly per flap element; with only the allowed two actuators you cannot independently control left and right flap segments without adding extra degrees of freedom (extra hinges/structure/actuation) that are not permitted/physically realizable as described.",
+          "concerns": [
+            "Even if independent left/right adjustment were somehow packaged, the control would need to meet the rules\u2019 constraints on driver-operated/controlled aero and on how/when the system is allowed to respond (many sensor-linked, corner-dependent mappings would likely be classed as prohibited driver-aid/automated aero control).",
+            "Strong asymmetric front-wing loading can create unpredictable balance in transitions (especially through high-speed direction changes) and can increase front tyre load sensitivity, potentially offsetting the claimed scrub reduction.",
+            "Actuator stiffness, linkage compliance and aeroelasticity under high load would make precise differential flap targeting difficult without introducing flutter/structural risk."
+          ],
+          "summary": "The performance idea is physically plausible, but it fails a sanity check because the proposed left-right decoupling cannot be achieved with only the allowed two actuators given how the front wing flap assembly is constructed and constrained."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Structural Pylon Inter-Profile Bracing",
+      "car_area": "aero_front_wing",
+      "concept_description": "Designing the Front Wing Pylons to extend through the intersection zone between the nose and wing, acting as a secondary structural shear-web. The pylon is optimized with a large longitudinal (X) extent but thin transverse (Y) section to maximize stiffness under the 1000N FIA deflection test.",
+      "performance_mechanism": "By maximizing the 'intersection' volume allowed, we create a much stiffer path for aero loads to reach the chassis. This allows the wing profiles themselves to be thinner and lighter (reducing the polar moment of inertia) while ensuring the wing doesn't stall due to unintended aeroelastic pitch-up at high speeds.",
+      "lay_summary": "Uses the mounting pillars of the front wing as part of the wing's internal skeleton. This makes the entire assembly much stiffer, allowing for a lighter wing that stays perfectly positioned even under huge wind loads.",
+      "enabling_articles": [
+        "C3.12.4(b)",
+        "C3.10.7(b)"
+      ],
+      "regulatory_hook": "Article C3.12.4(b) explicitly permits the Front Wing Pylon to intersect the nose bodywork, providing a loophole to create a structural 'bridge' that is exempt from normal intersection prohibitions.",
+      "feasibility_and_risk": "High feasibility; requires careful FEA to ensure the pylon stays within the 6000mm\u00b2 area limit in every Z-plane while providing the necessary structural reinforcement.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The key enabling citation C3.12.4(b) does explicitly allow the Front Wing Pylon to intersect the nose, while C3.10.7(b) exists but is not relevant to the intersection/loophole claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.12.4(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.12.4(b) explicitly states that, except for the Front Wing Pylon (and two other listed items), no part of Front Wing Bodywork may intersect Nose bodywork; this directly permits the Front Wing Pylon to intersect the nose."
+            },
+            {
+              "article": "C3.10.7(b)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.10.7(b) only sets cross-sectional area and thickness limits for the Front Wing Pylon in any Z-plane; it does not address intersection with the nose or any 'exemption/loophole' about intersection prohibitions."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling citation C3.12.4(b) does explicitly allow the Front Wing Pylon to intersect the nose, while C3.10.7(b) exists but is not relevant to the intersection/loophole claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Not an explicit breach of C3.12.4(b) as written, but using the pylon as an extended structural shear-web across the nose\u2013wing intersection is a likely intent/spirit challenge and depends on strict compliance with C3.10.7 geometry and clear bodywork classification.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.12.4(b) clearly exempts the Front Wing Pylon from the general prohibition on Front Wing Bodywork intersecting the Nose bodywork, but it does not explicitly state the intended purpose/extent of that intersection (e.g., purely geometric fairing/attachment vs. deliberate structural shear-web bridging to influence stiffness/deflection). The concept appears to remain within the stated geometric limits of C3.10.7 (within RV-FW-PYLON, Z-plane area <= 6000mm2, Y-thickness <= 35mm), yet the regulations provided are silent on whether the pylon may be designed to function as a primary load-path element across the wing\u2013nose interface rather than a local support, making the legality hinge on interpretation of intent/\u201ctrimmed to each other\u201d assembly philosophy rather than an explicit dimensional prohibition.",
+          "strongest_objection": "Even though C3.12.4(b) allows the pylon to intersect the nose, the assembly requirement in C3.12.4 (\u201cFront Wing Bodywork and the Nose bodywork must be trimmed to each other\u201d) indicates these are intended to be distinct volumes with a controlled interface; using the pylon as an extended shear-web \u2018bridge\u2019 through the intersection zone risks being deemed an attempt to create effectively continuous structure between Front Wing Bodywork and Nose bodywork beyond what is necessary for mounting, undermining the purpose of the intersection prohibition and likely to be challenged under a spirit/intent interpretation and/or any broader structural/deflection test anti-circumvention provisions not quoted here.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.12.4(b) as a loophole, but the more direct technical challenge is C3.10.7(b): the proposed large longitudinal (X) extent may still fail if, in any Z-plane, the pylon\u2019s cross-section exceeds 6000mm2 or if any portion exceeds 35mm Y-thickness once fillets and local reinforcements needed for stiffness are included. Additionally, if the pylon\u2019s extended intersection effectively causes portions that are functionally \u2018front wing bodywork\u2019 (not pylon) to intrude into nose bodywork, it could trigger C3.12.4(b) non-compliance; careful classification/boundary definition would be scrutinized.",
+          "summary": "Not an explicit breach of C3.12.4(b) as written, but using the pylon as an extended structural shear-web across the nose\u2013wing intersection is a likely intent/spirit challenge and depends on strict compliance with C3.10.7 geometry and clear bodywork classification."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is apparent, but legality section limits, aero interaction at the nose/wing junction, and buckling/attachment-detail realities could constrain how much benefit you can actually realize.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory geometry risk: the 6000mm\u00b2 cross-sectional limit in each Z-plane (and any local \u201cintersection volume\u201d/blending constraints, if applicable) can be easy to violate with long chordwise (X) extensions or filleted transitions\u2014would need very careful CAD sectioning and legality checks.",
+            "Load-path reality: making the pylons stiffer won\u2019t automatically allow significantly thinner wing elements because a large fraction of deflection/rotation can come from the wing box, flap supports, endplate junctions, and pylon-to-wing attachment details; you may move (not eliminate) the compliance.",
+            "Aero side-effects: a large-X pylon/shear-web can disturb nose/wing junction flow (Y250 region, outwash structures), potentially costing front-end load or creating sensitivity; structural gains could be offset by aero losses.",
+            "Structural details: thin transverse (Y) sections can drive local buckling, bearing stress at fasteners, and fatigue at the pylon/wing interface; may require thickness/ply buildup that erodes the intended weight/thinness benefit.",
+            "Test specificity: passing the 1000N FIA deflection test doesn\u2019t guarantee control of high-speed aeroelastic modes (twist/pitch coupling, flutter); may need torsional stiffness and damping beyond what the pylon alone provides."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is apparent, but legality section limits, aero interaction at the nose/wing junction, and buckling/attachment-detail realities could constrain how much benefit you can actually realize."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Non-Linear 'Nominal' Aeroelastic Flap Shedding",
+      "car_area": "aero_front_wing",
+      "concept_description": "A bespoke carbon fiber layup for the front wing flap that exhibits 'nominally' linear behavior up to the FIA's 1000N test load, but incorporates a buckle-initiator or non-linear matrix interface that triggers a specific torsional 'wash-out' (twisting to lower AoA) at loads encountered above 250kph.",
+      "performance_mechanism": "The wing sheds downforce and drag passively at high speeds, improving straight-line top speed by 3-5 km/h, while remaining fully stiff and compliant during low-speed FIA static tests. This effectively gives the car a 'passive DRS' effect that complements the active SLM system.",
+      "lay_summary": "A clever use of carbon fiber layers that stay stiff during FIA safety tests but are designed to slightly twist and flatten out at very high speeds. This reduces drag on the straights for extra top speed without failing any inspections.",
+      "enabling_articles": [
+        "C3.18.1"
+      ],
+      "regulatory_hook": "The regulation only requires 'nominally' linear behavior up to the test load; it does not strictly define the behavior or linearity of the structure at higher, on-track loads.",
+      "feasibility_and_risk": "Low feasibility; engineering a composite to fail its linearity precisely after a test threshold is extremely difficult to repeat and carries the risk of a Technical Directive being issued if the movement is 'too' visible on camera.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited enabling article exists but directly contradicts the claim by requiring nominally linear elastic behaviour up to the maximum on-track load, not merely up to a test load.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.18.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article explicitly requires bodywork to exhibit 'nominally linear elastic behaviour up to the maximum load applied whilst running on track', which is the opposite of the claim that linearity is only required up to a test load and not defined at higher on-track loads."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists but directly contradicts the claim by requiring nominally linear elastic behaviour up to the maximum on-track load, not merely up to a test load."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the flap is intentionally engineered to depart from nominally linear elastic behaviour under on-track loads and to evade load/deflection tests, both prohibited by C3.18.1.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.18.1",
+          "violation_explanation": "C3.18.1 requires bodywork subject to these tests to be of rigid construction and to exhibit nominally linear elastic behaviour up to the maximum load applied whilst running on track. The concept intentionally introduces a buckle-initiator/non-linear interface to trigger a torsional wash-out at higher on-track loads, meaning the structure is designed to become non-linear (and likely non-elastic/post-buckling) precisely in the on-track load range; this is directly contrary to the requirement of nominally linear elastic behaviour up to the maximum on-track load.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The concept is a deliberate mechanism/material strategy to create a non-linear aeroelastic response that manifests only beyond the FIA test load, which is exactly the type of intentional test-circumvention C3.18.1 prohibits (\"any system, mechanism, or procedure\" that seeks to circumvent the tests).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument misstates C3.18.1: the linear-elastic requirement is not limited to the FIA's applied test load; it extends to the maximum load applied whilst running on track, so designing a trigger above 250kph is non-compliant even if the part is linear up to 1000N in a prescribed test.",
+          "summary": "FAIL because the flap is intentionally engineered to depart from nominally linear elastic behaviour under on-track loads and to evade load/deflection tests, both prohibited by C3.18.1."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and structurally plausible as an aeroelastic/composite-nonlinearity concept, but control, durability, and regulatory scrutiny are the main practical risks rather than a fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "A designed-in post-threshold nonlinearity/buckling response is inherently sensitive to manufacturing scatter, temperature, moisture uptake, and fatigue/damage, so repeatability across parts and over a component\u2019s life will be difficult.",
+            "The required twist at >250 kph may demand strain levels that risk local ply microbuckling/delamination and could become a durability/reliability issue rather than a controlled elastic response.",
+            "Even if it passes the 1000 N static test, on-track aeroelastic deflection can be challenged under broader FIA load cases, deflection measurement methods, and Technical Directives if the movement is deemed a movable aero device.",
+            "Dynamic loads (kerbs, yawed flow, steering inputs) may trigger the nonlinear mode unintentionally, giving inconsistent balance changes and potentially inducing flutter.",
+            "Packaging and structural load paths: achieving flap torsional wash-out without also moving the mainplane/endplate junctions or violating deflection limits elsewhere may be nontrivial."
+          ],
+          "summary": "Physically and structurally plausible as an aeroelastic/composite-nonlinearity concept, but control, durability, and regulatory scrutiny are the main practical risks rather than a fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Twist-Plane 'Vane' Pylons",
+      "car_area": "aero_front_wing",
+      "concept_description": "Front wing pylons that utilize the 6000mm\u00b2 Z-plane area limit to create a 'twisted' profile. While any single horizontal slice is a simple oval under the area limit, the stack of slices is rotated along the Z-axis to create a 3D flow-turning vane that conditions the air before it reaches the floor leading edge.",
+      "performance_mechanism": "These pylons act as powerful flow-shapers, straightening the turbulent air coming off the wing's center section and directing it precisely into the high-performance floor tunnels. This improves the floor's suction efficiency by approximately 3%, providing more 'free' downforce with zero additional drag.",
+      "lay_summary": "Shapes the wing's support pillars like curved fan blades. While they look legal from any one angle, their overall shape helps guide air into the floor of the car for much better grip.",
+      "enabling_articles": [
+        "C3.10.7(b)",
+        "C3.2.4(b)"
+      ],
+      "regulatory_hook": "The regulation limits total area in any Z-plane but does not prohibit the orientation of that area from changing (twisting) as Z increases, provided each slice remains a 'single section'.",
+      "feasibility_and_risk": "High feasibility; this is a pure geometric optimization that requires no moving parts but significant CFD time to perfect the twist for various ride heights.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core area limit in Z-planes is supported by C3.10.7 but the citation is mis-numbered (no C3.10.7(b) as written) and neither cited article explicitly confirms that twisting with Z is permitted, only that each relevant slice must remain a single section.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.10.7(b)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Article C3.10.7 exists, but there is no sub-article (b); it is structured as (a) and (b)(i)/(b)(ii). While C3.10.7(b)(i) limits total area in any Z-plane, it does not address or explicitly permit a changing (twisting) orientation with Z."
+            },
+            {
+              "article": "C3.2.4(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.2.4(b) requires that in any X, Y and Z plane the component contains only a single section; this is consistent with the concept\u2019s condition that each slice remains a 'single section', but it does not itself state anything about allowing twist with Z."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core area limit in Z-planes is supported by C3.10.7 but the citation is mis-numbered (no C3.10.7(b) as written) and neither cited article explicitly confirms that twisting with Z is permitted, only that each relevant slice must remain a single section."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not expressly prohibited by the Z-plane area rule, but likely to be challenged under the 'single section in any X/Y/Z plane' requirement depending on the exact twist geometry.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.10.7(b) constrains the front wing pylon by Z-plane area and Y-thickness, but is silent on whether the section in successive Z-planes may rotate to create a helical/twisted vane. C3.2.4(b) requires that in any X, Y and Z plane the component only contains a single section; a twisted pylon can satisfy this if every plane cut yields one continuous region, but whether a deliberately flow-turning '3D vane' remains a single 'section' in all planes depends on interpretation of 'section' (2D contour vs intended aerodynamic function) and on the actual geometry (some twists can create multiple disjoint intersections in certain planes).",
+          "strongest_objection": "A twisted/helical pylon intended as a flow-turning vane is likely to fail C3.2.4(b) in at least one family of planes: for a sufficiently rotated stacked profile, there will exist X-planes (and/or Y-planes) where the intersection becomes two disjoint lobes (i.e., more than a single section), even though each Z-plane slice remains a single oval under 6000mm\u00b2; the FIA would test compliance across all planes, not only Z-planes.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.10.7(b) Z-plane limits and assumes 'single section' is satisfied by each Z-slice; it misses that C3.2.4(b) applies simultaneously to X-, Y-, and Z-planes, and a twist can create multi-section intersections in X/Y planes even when Z-plane sections are single and within area/thickness limits.",
+          "summary": "GREY: not expressly prohibited by the Z-plane area rule, but likely to be challenged under the 'single section in any X/Y/Z plane' requirement depending on the exact twist geometry."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "A twisted 3D pylon used as a flow-conditioning vane is physically buildable and conceptually plausible, with the main risk being regulatory interpretation and real-world aero trade-offs rather than any hard physics or packaging impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: the legality hinges on the exact definition of the relevant \u201cZ-plane\u201d 6000mm\u00b2 limit and how the FIA measures projected area/sections; a twisted, highly 3D pylon may be deemed to violate intent or a projection-based interpretation even if each local slice is within limit.",
+            "Aero claim: \u201c~3% more floor suction with zero additional drag\u201d is unlikely in practice; any strong flow-turning device will typically add some drag and can be sensitive to yaw, ride height, and steering lock.",
+            "Flow quality: the center section wake/interaction is complex; the pylon may add vortical structures or unsteady separation that can hurt floor consistency rather than \u201cstraighten turbulence,\u201d especially in traffic.",
+            "Structural/manufacturing: high twist and thin sections can drive local stiffness issues, flutter risk, and tricky laminate design, but are solvable with normal F1 composites engineering."
+          ],
+          "summary": "A twisted 3D pylon used as a flow-conditioning vane is physically buildable and conceptually plausible, with the main risk being regulatory interpretation and real-world aero trade-offs rather than any hard physics or packaging impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Tungsten-Coated Ballast Profiles",
+      "car_area": "aero_front_wing",
+      "concept_description": "The application of a high-density tungsten-based coating (0.8mm thick) to the leading edge of the front wing mainplane and internal surfaces of the endplate. This uses the 'coatings and platings' exception to add mass to the most forward part of the car.",
+      "performance_mechanism": "By adding up to 4kg of high-density material at the extreme front of the car, we shift the Center of Gravity (CoG) forward and downward without using traditional ballast. This improves front-end 'bite' and turn-in response, and reduces the car's tendency to pitch under braking, worth approximately 0.05s per lap.",
+      "lay_summary": "Uses a super-heavy metal coating on the front wing to act as 'hidden' weight. By putting weight as far forward as possible, the car turns into corners more sharply.",
+      "enabling_articles": [
+        "C15.4(h)"
+      ],
+      "regulatory_hook": "Article C15.4(h) allows for coatings up to 0.8mm thick provided they don't exceed 25% of the base material thickness, with no restriction on the density or 'primary purpose' being weight management.",
+      "feasibility_and_risk": "Medium feasibility; bonding heavy metallic coatings to carbon fiber requires specific adhesion promoters to prevent delamination under aero loads.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited article exists and includes the 0.8mm and 25% thickness limits, but the claim omits/contradicts the explicit 'primary purpose is not thermal or electrical insulation' condition and adds unsupported assertions about density and weight-management purpose.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C15.4(h)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C15.4(h) does set dual thickness limits (<=25% of underlying section thickness in all axes and <=0.8mm), but it explicitly restricts the exception to coatings/platings whose primary purpose is NOT thermal or electrical insulation, contradicting the claim that there is no 'primary purpose' restriction; it also does not state anything about allowing any density or weight-management purpose."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists and includes the 0.8mm and 25% thickness limits, but the claim omits/contradicts the explicit 'primary purpose is not thermal or electrical insulation' condition and adds unsupported assertions about density and weight-management purpose."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: C15.4(h) does not explicitly forbid high-density coatings used for mass placement, but the use as forward ballast is likely challengeable as an abuse of the \u201ccoatings/platings\u201d exception and may conflict with other non-provided mass/ballast and safety provisions.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C15.4(h) permits coatings/platings (subject to thickness limits) that are outside the material restrictions of C15.2/15.3, but it also contains a purpose-limiting condition: the coating\u2019s primary purpose must not be thermal or electrical insulation. The article is silent on whether a coating whose primary purpose is ballast/weight distribution is acceptable, and it is also silent on whether \u201ccoating/plating\u201d can be used to add significant mass rather than provide a surface property. Reasonable interpretations differ: (i) literal\u2014any coating meeting thickness limits is allowed unless its primary purpose is insulation; (ii) purposive\u2014this exception is intended for thin functional surface treatments, not for relocating mass.",
+          "strongest_objection": "Even if the tungsten layer satisfies the 0.8mm and 25% thickness limits, describing it as a \u201ccoating/plating\u201d while using it primarily to add mass at the forward extremity is arguably an abuse of the C15.4(h) exception (which is framed around typical surface treatments such as DLC/chroming). The FIA could contend it is not genuinely a coating/plating in the intended sense and/or that it constitutes adding a non-structural mass element to circumvent mass distribution/ballast intent, and therefore should be treated as a component/material that must comply with the general material restrictions rather than benefiting from the exception.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on density and \u201cno restriction on primary purpose being weight management,\u201d but overlooks that C15.4(h) is an exception to C15.2/15.3 material restrictions only; other parts of the Technical Regulations (not provided) typically control minimum mass, ballast, movable ballast, and bodywork construction/continuity. A heavy tungsten layer may also raise safety and bodywork integrity concerns (e.g., debris risk on contact) and could be challenged under broader \u2018bodywork must be rigidly secured\u2019/safety provisions even if C15.4(h) is satisfied.",
+          "summary": "GREY: C15.4(h) does not explicitly forbid high-density coatings used for mass placement, but the use as forward ballast is likely challengeable as an abuse of the \u201ccoatings/platings\u201d exception and may conflict with other non-provided mass/ballast and safety provisions."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As proposed (0.8mm tungsten-based coating used as forward ballast), this is a durability/retention dealbreaker on composite wing edges and is unlikely to survive in service even before regulatory scrutiny.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A 0.8mm tungsten-based coating on the front wing leading edge/endplate interiors cannot practically (or safely) be applied/retained on a carbon composite aero surface at F1 wing strain levels and edge impact/abrasion conditions; it would behave as a thick brittle layer prone to cracking/spalling and would be an obvious structural durability non-starter rather than a true 'coating'.",
+          "concerns": [
+            "Mass claim is inconsistent: 0.8mm tungsten over realistic leading-edge/endplate internal areas would likely exceed 4kg unless the coated area is very small; if the area is small, the CoG shift benefit is correspondingly marginal.",
+            "Even if adhesion were solved, the added inertia at the wing extremity increases vibration/deflection sensitivity and raises the risk of local composite damage at the bondline under cyclic bending.",
+            "Front wing is a high-contact part (debris, kerbs, nose-to-tail taps); a dense metallic layer on the leading edge increases chip/impact energy transfer into the laminate, reducing survivability.",
+            "Regulatory risk: while coatings are permitted for surface treatment, using them primarily as ballast/mass placement is likely to be challenged as a non-functional 'coating' and could be deemed a moveable/added mass intent circumvention."
+          ],
+          "summary": "As proposed (0.8mm tungsten-based coating used as forward ballast), this is a durability/retention dealbreaker on composite wing edges and is unlikely to survive in service even before regulatory scrutiny."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Gurney Extremity Vortex-Generators",
+      "car_area": "aero_front_wing",
+      "concept_description": "Exploiting the exemption for Gurney 'extremities' to create highly aggressive, curved tip-extensions on the trailing edge of the front wing. These are not simple flat tabs but 3D-sculpted 'winglets' that merge into the endplate/profile junction.",
+      "performance_mechanism": "These sculpted extremities manage the front wing tip vortex more effectively than a standard endplate, pushing the tire wake further outboard (increased 'outwash'). This protects the rear of the car from the tire's 'dirty' air, improving rear-wing and diffuser efficiency by 4% in high-downforce cornering modes.",
+      "lay_summary": "Uses a loophole in the rules for wing 'tabs' to add tiny, curved winglets. These push air around the front tires more cleanly, making the rest of the car's aerodynamics work much better.",
+      "enabling_articles": [
+        "C3.10.1"
+      ],
+      "regulatory_hook": "Article C3.10.1 exempts the inner and outer extremities of trailing-edge Gurneys from the 30-degree normal angle rule, allowing for radical geometric curvature in these localized zones.",
+      "feasibility_and_risk": "High feasibility; requires precise CFD and wind tunnel correlation to ensure the 'outwash' doesn't create a massive drag penalty on the straights.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited article exists and explicitly exempts the inner/outer Gurney extremities from the 30\u00b0 normal-angle rule, supporting the claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.10.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.10.1 contains a 30\u00b0 normal-angle limit in (i), and explicitly states that Gurneys must satisfy the article except that, for the inner extremity of the innermost Gurney and the outer extremity of the outermost Gurney, compliance with (i) is not required\u2014i.e., those localized extremities are exempt from the 30\u00b0 rule."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists and explicitly exempts the inner/outer Gurney extremities from the 30\u00b0 normal-angle rule, supporting the claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the (i) exemption exists but \u2018extremity\u2019 is undefined, and aggressive 3D winglet-like tip extensions are likely to be challenged as exceeding what can reasonably be considered a Gurney extremity and/or violating other non-exempted C3.10.1 requirements.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.10.1 allows 10mm trailing-edge Gurneys and explicitly exempts only the inner extremity of the innermost Gurney and the outer extremity of the outermost Gurney from the 30\u00b0 normal limit in (i). However, the rule does not define the geometric extent of an \u201cextremity\u201d (e.g., a point, a short spanwise length, or a 3D end region). Without a definition, it is ambiguous how far a designer may extend a 3D-sculpted tip feature while still claiming it is within the exempt extremity region rather than a general Gurney surface that must comply with (i) (and still comply with all other non-exempted clauses).",
+          "strongest_objection": "Even if (i) is waived at the gurney extremity, the \u2018winglet\u2019 is still a Gurney that must satisfy the rest of C3.10.1; if the 3D sculpting introduces concave curvature visible from above/below (h), violates section/volume limitations in Y-planes (b),(c), or effectively becomes additional bodywork not a simple trailing-edge device (i.e., not a 10mm high tab fitted to the trailing edge of the upper surface), it can be reclassified as non-Gurney Front Wing Profiles bodywork and then must comply with (i) everywhere, making the concept illegal in practice depending on geometry.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on the (i) exemption at the extremities, but overlooks that the exemption is narrow and does not waive other constraints on Gurneys and Front Wing Profiles (notably (b),(c),(h) and the requirement that Gurneys are \u2018up to 10mm in height\u2019 and \u2018fitted to the trailing edge of the upper surface of the rearmost section\u2019). Those provisions are more likely to be the decisive legality failure point than the 30\u00b0 normal rule alone.",
+          "summary": "GREY: the (i) exemption exists but \u2018extremity\u2019 is undefined, and aggressive 3D winglet-like tip extensions are likely to be challenged as exceeding what can reasonably be considered a Gurney extremity and/or violating other non-exempted C3.10.1 requirements."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility, but legality under the detailed front-wing geometry/gurney allowances and stiffness/deflection compliance are the main make-or-break factors.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Primary risk is regulatory, not physics: current front-wing/endplate and 'wing tip device' volume/geometry restrictions (and limits on gurney/flap tabs) may prevent a 3D-curved 'winglet' being classified as an allowed extremity rather than an illegal additional aerodynamic device.",
+            "If permitted geometrically, structural stiffness and deflection control at the wing tip are non-trivial; FIA front-wing load/deflection tests and on-track vibration could force the feature to be thicker/shorter than ideal.",
+            "Potential for a meaningful drag and sensitivity penalty: strong outwash/vortex control devices can be very yaw/ride-height sensitive and may hurt straight-line efficiency and tire-wake robustness in traffic."
+          ],
+          "summary": "No basic physics or packaging impossibility, but legality under the detailed front-wing geometry/gurney allowances and stiffness/deflection compliance are the main make-or-break factors."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Flexible Fishplate 'Chord Extenders'",
+      "car_area": "aero_front_wing",
+      "concept_description": "Utilizing the 'flexible seals' allowed for Front Wing Fishplates to act as secondary aerodynamic surfaces. These seals are engineered with directional stiffness so that when the wing is in Straight-Line Mode (low AoA), they flatten to extend the effective chord length of the wing flap, maintaining laminar flow.",
+      "performance_mechanism": "By extending the chord in SLM, we reduce the 'pressure drag' caused by the flap's trailing edge, improving the L/D ratio during ERS-K deployment phases. This results in a cleaner aero profile that achieves higher top speeds for the same energy expenditure.",
+      "lay_summary": "Uses the flexible rubber seals between wing parts to act like extra wing surface. When the wing flattens out for high speed, these seals stretch to make the wing longer and smoother, reducing drag.",
+      "enabling_articles": [
+        "C3.10.11(n)"
+      ],
+      "regulatory_hook": "Article C3.10.11(n) explicitly permits flexible seals between the adjustable and non-adjustable parts of the front wing to cover the full range of movement.",
+      "feasibility_and_risk": "Medium feasibility; the seal must be durable enough to withstand thousands of high-speed cycles without tearing or losing its 'shape memory'.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article exists and explicitly permits flexible seals between adjustable and non-adjustable front wing parts across the full range of movement (deviation) referenced.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.10.11(n)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.10.11(n) explicitly states that flexible seals may be fitted between the adjustable and non-adjustable parts of the Front Wing Assembly and Front Wing Fishplates, covering the full range of deviation defined in C3.10.10(l), which matches the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists and explicitly permits flexible seals between adjustable and non-adjustable front wing parts across the full range of movement (deviation) referenced."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the seal allowance in C3.10.11(n) is for sealing across the movement range, not for a load-deploying aerodynamic chord extension, and it also conflicts with the \u2018size necessary/20mm overlap\u2019 constraint for fishplate-related sealing geometry in C3.10.11(a)(ii).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.11(a)(ii) and C3.10.11(n)",
+          "violation_explanation": "The concept uses the permitted flexible seal as a deliberately load-responsive aerodynamic extension (in straight-line mode it \u201cflattens\u201d to extend effective chord and manage boundary layer). Under C3.10.11(n) the seal is permitted only as a seal \u201ccovering the full range of deviation\u201d between adjustable/non-adjustable parts and fishplates; using it as a secondary aerodynamic surface goes beyond the sealing function contemplated by the allowance. Additionally, the described geometry effectively increases overlap/coverage beyond what is \u2018necessary\u2019 for sealing and risks exceeding the fishplate overlap limit in C3.10.11(a)(ii) (not to exceed the size necessary to allow 20mm of overlap throughout the full range), because the seal is intentionally designed to extend chord/area in one mode rather than remain a minimal sealing element.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if a flexible seal is allowed, designing it with directional stiffness to deploy/flatten under aerodynamic/inertial loads to alter the wing\u2019s effective chord is, in substance, a movable/deformable aerodynamic device rather than a seal; the FIA would treat this as an attempt to gain aerodynamic performance from an element whose permission is narrowly framed for sealing across the defined range of motion, not as an auxiliary flap or laminar-flow extender.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: the seal allowance in C3.10.11(n) is for sealing across the movement range, not for a load-deploying aerodynamic chord extension, and it also conflicts with the \u2018size necessary/20mm overlap\u2019 constraint for fishplate-related sealing geometry in C3.10.11(a)(ii)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible as a flexible edge/gap-leakage control concept, but the main risk is regulatory interpretation/testing and aero/durability realities rather than a fundamental physics or build impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: if the 'seal' is intentionally shaped/positioned to create aerodynamic load or act as an additional flap extension, it may be deemed a movable aerodynamic device or an illegal secondary aero surface depending on current FIA bodywork/wing flexibility definitions and deflection tests.",
+            "Aero reality: at typical front-wing Reynolds numbers, a small chord extension via a flexible edge is unlikely to 'maintain laminar flow' reliably; benefits would more likely come from base-pressure/TE condition changes and gap/leakage control rather than sustained laminarity.",
+            "Durability/fatigue: thin elastomeric or composite-laminate seals at the front wing will see debris strikes, UV/ozone, aeroacoustic flutter, and repeated bending; avoiding tearing, delamination, or flutter-induced instability is non-trivial.",
+            "Flutter/control: directional stiffness elements that deploy/flatten with load can couple with wing vibration and cause flutter or unpredictable geometry changes, which could be both performance-negative and a compliance concern in scrutineering.",
+            "Packaging/fit: fishplate regions are geometrically tight and highly loaded; ensuring the seal doesn\u2019t interfere with flap gaps, slot performance, endplate junctions, or assembly tolerances could erase gains."
+          ],
+          "summary": "Physically plausible as a flexible edge/gap-leakage control concept, but the main risk is regulatory interpretation/testing and aero/durability realities rather than a fundamental physics or build impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Virtual Pivot 'CoP-Stable' Flap Linkage",
+      "car_area": "aero_front_wing",
+      "concept_description": "A multi-link SLM hinge mechanism packaged within the wing profile (shielded from below). Unlike a simple hinge, this mechanism translates the flap rearward as it reduces its angle of attack, creating a 'virtual pivot' point far ahead of the wing.",
+      "performance_mechanism": "This rearward translation offsets the natural forward shift of the Center of Pressure (CoP) that occurs when a wing flattens. By keeping the CoP in a constant X-position relative to the front axle, the car's balance remains identical between 'Corner' and 'Straight' modes, giving the driver total confidence to use the active system mid-corner.",
+      "lay_summary": "A complex hinge that moves the wing flap backward as it opens up. This keeps the car's balance perfectly steady, so the driver doesn't feel the front of the car getting 'light' or 'heavy' when the active aero kicks in.",
+      "enabling_articles": [
+        "C3.10.11(m)",
+        "C3.10.10(l)"
+      ],
+      "regulatory_hook": "Article C3.10.11(m) permits auxiliary components like brackets and hangers as long as they aren't visible from below, allowing for complex, bulky multi-linkages hidden within the wing profiles.",
+      "feasibility_and_risk": "Medium feasibility; the linkage must be extremely precise to avoid mechanical 'play' that would cause wing flutter, which could lead to structural failure.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, but neither provides the enabling permission claimed\u2014C3.10.11(m) is a visibility constraint on already-permitted auxiliary components and C3.10.10(l) concerns adjustment deviation limits, so the compliance argument is not supported.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.10.11(m)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.10.11(m) requires (with limited exceptions) Front Wing Auxiliary Components to be arranged so they are not visible from below; it does not state that this permits complex/bulky multi-linkages, nor does it create a general allowance beyond the specifically enumerated auxiliary components and their volume/quantity constraints."
+            },
+            {
+              "article": "C3.10.10(l)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.10.10(l) defines maximum deviation limits (30mm primary, 60mm secondary) for non-ECU-controlled adjustment; it does not address permission for brackets/hangers or hiding multi-linkages within wing profiles."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, but neither provides the enabling permission claimed\u2014C3.10.11(m) is a visibility constraint on already-permitted auxiliary components and C3.10.10(l) concerns adjustment deviation limits, so the compliance argument is not supported."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because an SLM mechanism that translates the flap rearward creates motion that is not exclusively a rotation about the prescribed axis, contrary to C3.10.10(m) (and inconsistent with the rigid-flap relationship requirements in C3.10.10(s)).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.10(m) and C3.10.10(s)(iii)",
+          "violation_explanation": "The concept describes a kinematic linkage that translates the flap rearward while changing incidence, creating a 'virtual pivot' ahead of the wing. For any adjustment controlled by the FIA Standard ECU (i.e., the SLM actuation), C3.10.10(m) requires the adjustment to be about the Primary Axis or Secondary Axis only. A mechanism that produces significant rearward translation is not a pure rotation about the specified axis. Independently, C3.10.10(s)(iii) requires the FW Secondary Flap to retain the geometric relationship between all its elements; a multi-link mechanism that yields a non-rigid-body motion (rotation plus translation relative to the defined axis) is inconsistent with the flap behaving as a rigid body simply rotating about the Secondary Axis.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.10.10(m): SLM-controlled motion must be a rotation about the defined axis only; a rearward-translating 'virtual pivot' kinematic is, in effect, a different motion (not a single-axis rotation), so the resulting flap motion cannot be accepted as compliant even if the linkage is hidden inside permitted auxiliary-component volumes.",
+          "missed_objection": true,
+          "missed_objection_detail": "The enabling-articles argument relies on C3.10.11(m) (not visible from below), but it ignores C3.10.11(g), which allows only a single 'FW SLM Linkage' constrained to RV-FW-SLM-LINKAGE and with specific intersection requirements. A 'multi-link' mechanism implies multiple link bodies/joints that would likely exceed the allowance of a single linkage component and/or fail to fit within the prescribed RV volume; even if packaged inside the wing, it is not automatically legal as an 'auxiliary component' unless it matches one of the enumerated types and its geometric constraints.",
+          "summary": "FAIL because an SLM mechanism that translates the flap rearward creates motion that is not exclusively a rotation about the prescribed axis, contrary to C3.10.10(m) (and inconsistent with the rigid-flap relationship requirements in C3.10.10(s))."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "A rearward-translating flap via an internal multi-link \u201cvirtual pivot\u201d is physically buildable in principle, with the main practical risks being packaging, stiffness/backlash under aero loads, fatigue at hardpoints, and potential rules compliance.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging: fitting a multi-link mechanism, bearings, and actuating hardware entirely within a thin wing profile while maintaining required stiffness and minimal profile distortion is tight but not physically impossible.",
+            "Stiffness/play: backlash, wear, and compliance under aero load could cause flutter or uncontrolled position error; you\u2019d need very high stiffness joints and robust locking/actuation strategy.",
+            "Loads/fatigue: link pins and local laminate around hardpoints will see high cyclic loads; concentrating these inside the profile risks delamination/cracking unless heavily reinforced.",
+            "Sealing/contamination: even if \u201cshielded from below,\u201d water/debris ingress and ice/rubber pickup can affect small mechanisms; serviceability and inspection access become important.",
+            "Aero side-effects: translating the flap changes gap/overlap and local pressure distribution, so CoP may not remain constant as simply as assumed; expect coupling with stall margin and efficiency.",
+            "Regulatory risk: depending on the specific season\u2019s rules, multi-link kinematics that alter slot geometry/relative element positions may be scrutinized as prohibited movable aero or for deflection tests\u2014concept may be legal-risky even if buildable."
+          ],
+          "summary": "A rearward-translating flap via an internal multi-link \u201cvirtual pivot\u201d is physically buildable in principle, with the main practical risks being packaging, stiffness/backlash under aero loads, fatigue at hardpoints, and potential rules compliance."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Regressive 'Aero-Platform' Suspension Rockers",
+      "car_area": "suspension",
+      "concept_description": "Designing the inboard suspension rockers with a highly non-linear, regressive profile. As the car gains speed and aero-load increases, the rocker's effective radius changes to increase the installation ratio (stiffening the spring's effect on the wheel) specifically at the 'low-down' ride heights used on straights.",
+      "performance_mechanism": "This allows the car to run a softer, more compliant setup for mechanical grip in slow corners while 'locking' the car into a perfectly stable, low-drag ride height on the straights. It prevents the car from 'bottoming out' under high aero load, maintaining a consistent floor-to-ground gap for maximum diffuser efficiency.",
+      "lay_summary": "Uses specially shaped suspension parts that get 'stiffer' the more the car is pushed down by the wind. This allows the car to be soft and grippy in slow corners but perfectly level and low for maximum speed on the straights.",
+      "enabling_articles": [
+        "C10.4.1",
+        "C10.4.2"
+      ],
+      "regulatory_hook": "Articles C10.4.1 and C10.4.2 mandate a single rocker per wheel but place no restrictions on the geometry or installation ratio profile of that rocker.",
+      "feasibility_and_risk": "High feasibility; this is a mechanical geometry solution. The primary risk is ensuring the transition between 'soft' and 'stiff' modes doesn't cause mid-corner instability for the driver.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C10.4.1 supports the single-rocker-per-wheel requirement and is silent on rocker geometry, but C10.4.2 contains meaningful restrictions, so the claim that both articles place no restrictions beyond 'single rocker' is only partially supported.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C10.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly requires the inboard suspension to be actuated via a single rocker per wheel and only a single outboard suspension connection to each rocker; it does not itself specify rocker geometry or motion ratio/profile."
+            },
+            {
+              "article": "C10.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "While it does not prescribe specific rocker geometry, it does impose functional/kinematic restrictions on how suspension elements may connect and operate (node rotation only, parallel-only functioning, single DOF between end nodes, no other devices acting on the rocker), so the claim that it places 'no restrictions' is overstated."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C10.4.1 supports the single-rocker-per-wheel requirement and is silent on rocker geometry, but C10.4.2 contains meaningful restrictions, so the claim that both articles place no restrictions beyond 'single rocker' is only partially supported."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "A non-linear/regressive rocker profile that changes installation ratio with travel is permitted by C10.4.1/C10.4.2 as a rigid single-DOF rocker, and no cited article explicitly restricts motion-ratio non-linearity.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "The FIA could argue the rocker is being used as a de facto non-linear suspension element (i.e., to deliberately alter the effective wheel rate with deflection/ride height), potentially conflicting with the intent behind C10.4.3(a) (monotonic spring behaviour \u201cas measured at the nodes\u201d and no design having the purpose/effect of altering that relationship), but as written that clause constrains the spring element\u2019s node-to-node characteristic, not the motion ratio created by permitted rigid linkages/rockers.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "A non-linear/regressive rocker profile that changes installation ratio with travel is permitted by C10.4.1/C10.4.2 as a rigid single-DOF rocker, and no cited article explicitly restricts motion-ratio non-linearity."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "A passive, non-linear rocker/installation-ratio profile is physically plausible and fits within conventional inboard suspension architecture, with the main risks being controllability/ride compliance and regulatory interpretation rather than a fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The non-linear rocker must not effectively create a separate \u201cdevice\u201d or driver-adjustable suspension mode; keep it purely passive and continuous to avoid any risk of being interpreted as an illegal suspension system under FIA scrutiny.",
+            "Strong regression/high d(installation ratio)/d(wheel travel) can create abrupt wheel-rate changes near the aero-ride-height region, which can hurt platform control over bumps/kerbs and may induce snap balance changes if the transition occurs during combined braking/turn-in.",
+            "Packaging and stress: a highly profiled rocker increases local contact loads and bending moments, so bearing loads, rocker stiffness, and fatigue life become critical (and may force heavier parts or reduced profile aggressiveness).",
+            "Interaction with heave elements/third spring, bump rubbers, and hydraulic/inerter devices can produce unintended effective \u201clocking\u201d or hysteresis; careful tuning is needed to avoid porpoising sensitivity or poor compliance on rough tracks."
+          ],
+          "summary": "A passive, non-linear rocker/installation-ratio profile is physically plausible and fits within conventional inboard suspension architecture, with the main risks being controllability/ride compliance and regulatory interpretation rather than a fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Circular-Section 'Turbulator' Support Stays",
+      "car_area": "aero_front_wing",
+      "concept_description": "Using the 2026 freedom for circular-section members in the external air stream to place small (6mm diameter) support stays between the front wing mainplane and flaps. These are positioned at strategic 'trip-wire' locations to energize the boundary layer.",
+      "performance_mechanism": "These circular stays act as turbulators, delaying flow separation on the upper flap at extreme angles of attack (AoA). This allows us to run roughly 2 degrees more flap angle in slow-speed hairpins before the wing stalls, increasing maximum front downforce by ~5% for better low-speed rotation.",
+      "lay_summary": "Uses tiny round support bars on the wing as 'air trips.' These bars keep the air sticking to the wing even at very steep angles, giving the car extra grip in the slowest, tightest corners.",
+      "enabling_articles": [
+        "C10.3.6(b)"
+      ],
+      "regulatory_hook": "Article C10.3.6(b) provides a specific exemption for any circular cross-section member to be in contact with the external air stream, regardless of its aerodynamic effect.",
+      "feasibility_and_risk": "High feasibility; simple to manufacture. The risk is the added drag on straights, but this can be minimized by the small 6mm diameter.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited sub-article exists and allows circular-section suspension members to contact the external air stream, but the claim overstates its scope by implying a blanket exemption for any circular member and explicitly 'regardless of aerodynamic effect,' which is not stated in the text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C10.3.6(b)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.3.6(b) does create an exception allowing circular-cross-section suspension members to be in contact with the External Air Stream, but it is limited to 'the structural part of each suspension member' and does not state (or guarantee) an exemption 'regardless of its aerodynamic effect' for any circular cross-section member generally."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited sub-article exists and allows circular-section suspension members to contact the external air stream, but the claim overstates its scope by implying a blanket exemption for any circular member and explicitly 'regardless of aerodynamic effect,' which is not stated in the text."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: C10.3.6(b) only relaxes the external-air-stream restriction for circular-section suspension members and does not permit adding circular \u2018trip-wire\u2019 stays between front wing elements.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.3.2 and C10.3.6(b)",
+          "violation_explanation": "The proposed 6mm \u201csupport stays\u201d between front wing elements are not suspension members connecting the upright to the sprung mass as required by C10.3.2; they are aerodynamic front wing supports. Article C10.3.6(b) only governs whether the structural part of each suspension member may be in contact with the External Air Stream (with an exception for circular sections), and cannot be used to legalise additional non-suspension members placed in the external flow. Even if the stays were argued to be \u2018suspension members\u2019, their described function and placement between wing elements means they are not suspension links connecting an upright to the sprung mass, so they would not be permitted under the suspension-member set defined by C10.3.2, and in any case C10.3.6(b) is not a blanket exemption for arbitrary circular members.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C10.3.6(b) is being misapplied: it is a restriction/exception that applies only to suspension members; using it to justify deliberate boundary-layer trip devices on the front wing is outside the scope of C10.3 entirely and would be treated as additional front wing bodywork/supports that must comply with the bodywork/aero device rules, not as permitted suspension geometry features.",
+          "missed_objection": true,
+          "missed_objection_detail": "A potentially stronger objection (not assessable from the provided text) is that any such stays would be front wing bodywork/support structures and would need to comply with the 2026 bodywork legality volumes, section definitions, and prohibitions on aerodynamic devices/attachments in the front wing region; absent those articles here, the concept is already unsupported by C10.3, but would likely also fail under the dedicated front wing/bodywork regulations.",
+          "summary": "FAIL: C10.3.6(b) only relaxes the external-air-stream restriction for circular-section suspension members and does not permit adding circular \u2018trip-wire\u2019 stays between front wing elements."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and mechanically plausible, but the main threat is regulatory/intent (turbulator-like flow conditioning) and whether the stays can be justified as necessary structural supports rather than an illegal aero device.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: even if circular sections are allowed, the rules may still prohibit bodywork whose primary purpose is aerodynamic (e.g., devices intended as turbulators/flow conditioners) or may tightly define what qualifies as a permitted \u201cstay\u201d; legality will hinge on exact 2026 wording and whether these are deemed necessary structural supports.",
+            "Structural/functionality risk: if the members are not genuinely required to carry load (i.e., could be removed without affecting wing stiffness/deflection), they are more likely to be viewed as an illegal aero add-on rather than a legitimate support.",
+            "Aero trade risk: 6 mm cylinders at F1 Reynolds numbers will shed vortices and add drag/noise; the interaction with flap gap flow may degrade overall efficiency or cause unsteady loads rather than a clean separation delay, so the claimed +2\u00b0 AoA margin is not guaranteed.",
+            "Practical integration: adding multiple stays between elements can complicate assembly, flap adjustability, and local load paths; vibration/fatigue of slender members in vortex shedding should be checked, though not a fundamental blocker."
+          ],
+          "summary": "Physically and mechanically plausible, but the main threat is regulatory/intent (turbulator-like flow conditioning) and whether the stays can be justified as necessary structural supports rather than an illegal aero device."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Gearshift-Synced MGU-K Traction Spiking",
+      "car_area": "energy_recovery",
+      "concept_description": "A software control strategy that utilizes the gearshift 'dead time' (typically 50-100ms) to bypass MGU-K power reduction limits. The MGU-K is programmed to provide a massive, instantaneous torque spike the moment the next gear is engaged, synchronizing with the mechanical shift transient.",
+      "performance_mechanism": "By 'dumping' energy exactly when the power reduction rules are suspended (during a shift), we maximize traction and acceleration out of low-speed corners. This overcomes the standard 100kW/s smoothing limit, effectively gaining 0.1s in 'point-and-squirt' acceleration zones like the exit of the Montreal hairpin.",
+      "lay_summary": "Exploits a rule that lets the electric motor ignore power limits during a gear change. By timing a 'boost' of power to hit the exact moment the car shifts gears, we can accelerate faster out of corners.",
+      "enabling_articles": [
+        "C5.12.7"
+      ],
+      "regulatory_hook": "Article C5.12.7 explicitly suspends the mandatory DC power reduction rates for the ERS-K whenever a gearshift is in progress.",
+      "feasibility_and_risk": "High feasibility; pure software implementation. The risk is increased strain on the gearbox and driveshafts due to the high-torque transients.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article C5.12.7 exists and its text supports the claim by listing an active gearshift as an explicit exception to the ERS-K DC power reduction-rate limits in C5.12.6.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.12.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.12.7 exists and explicitly allows reducing ERS-K electrical DC power at rates greater than those in C5.12.6 when specific exceptions apply, including when \"a gearshift is in progress,\" which effectively suspends the mandatory reduction-rate limit during gearshifts."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article C5.12.7 exists and its text supports the claim by listing an active gearshift as an explicit exception to the ERS-K DC power reduction-rate limits in C5.12.6."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: C5.12.7 does not permit post-shift MGU-K power spikes to bypass power-limited constraints, and such an increase conflicts with the no-increase rule in C5.12.5 and the fixed-reduction intent of C5.12.4\u2013C5.12.6 as applied/monitored via the Standard ECU.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.12.5",
+          "violation_explanation": "The proposed strategy intentionally creates an instantaneous MGU-K torque/power spike immediately after gear engagement to circumvent the ERS-K power reduction limits. During any full throttle power limited pending or power limited period, Article C5.12.5 prohibits increasing the driver maximum power demand (except for overtake mode or an FIA-permitted reset). A post-shift spike is, in effect, an increase in demanded/realised power during a period when increases are disallowed, using the gearshift as a timing loophole.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if C5.12.7 relaxes the *rate* at which ERS-K DC power may be reduced during a gearshift, it does not grant permission to use the gearshift window to re-increase or \u201cre-apply\u201d ERS-K power in a way that defeats the intent of C5.12.4\u2013C5.12.6 (fixed reductions and no increases during power-limited states); the strategy\u2019s purpose is explicitly to bypass those constraints, so it is incompatible with the required application/monitoring of Article C5.12 via the Standard ECU (C5.12.8) and the prohibition on increases (C5.12.5).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on C5.12.7 (reduction-rate exceptions) but overlooks that C5.12.7 concerns allowing *faster reductions* of ERS-K DC power, not authorising an *increase* or a compensating spike; C5.12.5 (no increases during power-limited periods) and the fixed reduction requirements of C5.12.4 are the more direct blockers.",
+          "summary": "FAIL: C5.12.7 does not permit post-shift MGU-K power spikes to bypass power-limited constraints, and such an increase conflicts with the no-increase rule in C5.12.5 and the fixed-reduction intent of C5.12.4\u2013C5.12.6 as applied/monitored via the Standard ECU."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "It fails a sanity check because the rules/monitoring don\u2019t provide a \u201cshift window\u201d where MGU-K power reduction limits are off, so the claimed software-only bypass mechanism isn\u2019t physically/regulatorily real.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise is wrong: the FIA does not \u201csuspend\u201d MGU-K power/torque control limits during gearshifts\u2014MGU-K output is always constrained by the absolute limits (power/torque/energy) and tightly monitored, so you cannot legally bypass ramp/smoothing by timing it with shift dead time.",
+          "concerns": [
+            "Even if allowed, a large torque step at re-engagement would create severe driveline shock (gear teeth, dog rings, halfshafts, diff) and likely destabilize rear tire slip right at the traction limit, hurting rather than helping exit consistency.",
+            "Shift events are already managed with coordinated ICE/MGU-K torque shaping to protect the gearbox; deliberately adding a torque spike fights existing shift-control strategies and increases risk of oscillations/wheel hop.",
+            "Any attempt to exploit a loophole would be detectable in logged torque/power traces and would risk regulatory action."
+          ],
+          "summary": "It fails a sanity check because the rules/monitoring don\u2019t provide a \u201cshift window\u201d where MGU-K power reduction limits are off, so the claimed software-only bypass mechanism isn\u2019t physically/regulatorily real."
+        }
+      }
+    }
+  ]
+}

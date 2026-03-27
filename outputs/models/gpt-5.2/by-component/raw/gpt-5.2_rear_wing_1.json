@@ -1,0 +1,655 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Actuator + hinge concept for rear wing with near-zero compliance and zero backlash",
+      "performance_goal": "Make the rear active aero repeatable to the same angle/shape every switch and every lap so the car balance and drag are predictable in qualifying and stable over a stint.",
+      "lap_time_mechanism": "Eliminate hysteresis in RW flap position (and associated aero coefficient scatter) by using preloaded bearings, high-stiffness hinge line, and a kinematically-defined actuator mount. Target: reduce Cd scatter in Straight-Line Mode and downforce scatter in Corner Mode enough to allow 1\u20132% tighter rear aero margin (smaller wing for same confidence), improving top speed while maintaining braking stability.",
+      "conventional_tradeoff": "Teams accept some compliance/backlash because it reduces peak loads and mass, but it forces conservative wing levels and larger balance windows. Break the trade by designing stiffness into the structure/kinematics without a big weight penalty.",
+      "car_area": "aero_rear_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Rear wing switch strategy that is balance-aware (pitch/yaw) not just speed/position",
+      "performance_goal": "Stop the rear from \u2018falling away\u2019 in the wrong moments (fast turn-in, braking on crests, crosswind) and unlock more aggressive Corner/Straight thresholds for lap time and energy strategy.",
+      "lap_time_mechanism": "Use sensed pitch rate, yaw rate, steering angle, and brake pressure to gate or rate-limit transitions so the aero moment change happens when the chassis is least sensitive. This reduces transient rear downforce loss, enabling later braking and earlier throttle with less traction control intervention. Secondary gain: smoother energy deployment because fewer driver corrections reduce tyre slip and electrical demand spikes.",
+      "conventional_tradeoff": "Binary switching is typically optimized for drag and peak downforce, but causes big transient balance steps. Break the trade by designing the control law (and actuator dynamics) for stability-first switching without sacrificing drag reduction on straights.",
+      "car_area": "electronics",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Rear wing + beam wing + diffuser as an integrated \u2018mode-coupled\u2019 system",
+      "performance_goal": "Get the full straight-line drag win without losing diffuser pumping and rear stability when the rear wing goes to Straight-Line Mode.",
+      "lap_time_mechanism": "Shape the rear wing elements and endplate/vortex system so Straight-Line Mode reduces wing drag but maintains (or re-centers) the flow structure feeding the diffuser/upper deck. Target: keep rear floor load within a small delta between modes while still achieving a meaningful Cd drop. This allows more rear load in Corner Mode (or smaller base wing) without the penalty of an unstable rear platform in Straight-Line Mode transitions.",
+      "conventional_tradeoff": "Traditional approach treats RW drag reduction as separate from diffuser health; reducing RW load often collapses rear flow structures and reduces diffuser extraction. Break the trade by coupling the wake/vortex management to sustain diffuser performance across modes.",
+      "car_area": "aero_rear_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Endplate concept that is robust to yaw and crosswind in both active aero modes",
+      "performance_goal": "Maintain rear stability and straight-line efficiency in traffic, gusts, and during overtake/defend situations where yaw angles increase.",
+      "lap_time_mechanism": "Develop an endplate and tip treatment that controls separation and maintains consistent induced drag characteristics at 3\u20138\u00b0 yaw, for both Corner and Straight-Line modes. Goal: reduce yaw-induced rear load drop and drag rise, improving race pace (less tyre overheating from corrections) and improving energy usage (less wasted electrical power fighting drag variability).",
+      "conventional_tradeoff": "Low-drag endplates can be yaw-sensitive; yaw-robust solutions often add drag or mass. Break the trade by designing a geometry that keeps vortical structures attached/positioned without relying on high-camber/high-drag baseline sections.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Rear wing structural pylon + crash structure shaping as an aero device, not a penalty",
+      "performance_goal": "Turn the mandatory rear structure into controlled flow conditioning that improves wing efficiency and diffuser feed while meeting stiffness and crash loads.",
+      "lap_time_mechanism": "Re-architect the pylon and rear crash structure interface to minimize separation and manage upwash/downwash into the rear wing and into the top of the diffuser. Target: reduce interference drag and increase rear wing L/D by cleaning the local flow and reducing vortex bursting at high AoA (Corner Mode).",
+      "conventional_tradeoff": "Structural members are usually shaped for packaging and load paths first, then \u2018faired\u2019 aerodynamically as best possible. Break the trade by co-designing laminate schedule, load paths, and aero shaping from the start so you don\u2019t accept a blunt, separated base flow.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Active aero transition time constant tuned for tyre grip and braking phases",
+      "performance_goal": "Make the rear aero changes \u2018invisible\u2019 to the tyres: no micro-locks, no traction spikes, better tyre temperature control in races.",
+      "lap_time_mechanism": "Specify actuator speed and commanded motion profile so the rear load change aligns with peak \u00b5 phases: under braking, transition rate limited to avoid rear slip; on straight, transition rapid once stable. Expected gain: better braking stability (shorter braking distances) and less rear overheating from correctional slip, improving stint pace consistency.",
+      "conventional_tradeoff": "Fast actuation helps straight-line drag time but can destabilize the car; slow actuation is stable but leaves drag on the table. Break the trade with phase-dependent motion profiles and aero/vehicle-dynamics co-optimization.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Rear wing flap sealing concept that preserves efficiency at high deflection (Corner Mode)",
+      "performance_goal": "Increase maximum usable rear downforce in Corner Mode without a big induced drag penalty, improving qualifying and high-speed corner confidence.",
+      "lap_time_mechanism": "Improve pressure retention and delay separation around the flap junctions/edges in Corner Mode so the wing can run higher effective camber before stall. Net: higher Cl at similar Cd, or same Cl with less AoA, helping both balance and tyre management (less rear slip to achieve rotation).",
+      "conventional_tradeoff": "High camber and large flap gaps/edges often produce separation and vortex losses; sealing solutions can be fragile, massy, or sensitive to deflection. Break the trade by designing sealing that tolerates structural deflection, heat, and vibration without aero performance scatter.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Rear aero platform control via suspension: hold rake/ride height through braking and kerbs",
+      "performance_goal": "Keep diffuser and rear wing working in their best window across fuel loads, kerbs, and braking, improving both peak and consistency.",
+      "lap_time_mechanism": "Engineer rear suspension kinematics and heave control to reduce pitch sensitivity and maintain rear ride height within a tighter band in high-decel and kerb strikes. This stabilizes diffuser expansion ratio and rear wing incidence to the local flow, reducing balance swings and enabling more aggressive Corner Mode setup without losing traction on exits.",
+      "conventional_tradeoff": "Soft rear for traction and kerb compliance typically harms aero platform; stiff rear for aero harms traction and tyre wear. Break the trade with targeted compliance (lateral/longitudinal) but high heave/pitch control, plus damping strategies for transients.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Rear brake-by-wire + MGU-K blending that stabilizes rear axle in aero mode switches",
+      "performance_goal": "Reduce rear instability when downforce changes, maximize regen without upsetting the car, and protect rear tyres over a stint.",
+      "lap_time_mechanism": "Blend hydraulic rear pressure with MGU-K regen using a predictor that includes active aero mode and expected downforce. When switching reduces rear load, automatically reduce regen torque ramp and compensate hydraulically to maintain slip target. Gains: fewer rear lock events, shorter braking distances, higher sustained regen, and better energy state for deployment later in the lap.",
+      "conventional_tradeoff": "Maximizing regen often compromises braking feel/stability; stabilizing the car often leaves regen on the table. Break the trade by explicitly coupling aero mode state into the brake/regen controller and pre-empting load changes.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Turbo/ICE transient compensation without MGU-H: pre-spool and torque shaping integrated with active aero",
+      "performance_goal": "Eliminate \u2018dead zones\u2019 on throttle after slow corners and during mode transitions, improving traction-limited exits and race craft.",
+      "lap_time_mechanism": "Use ignition, airpath control, and MGU-K torque fill to maintain turbo speed and deliver smooth axle torque when the car goes from Corner Mode to Straight-Line Mode (and vice versa). Done correctly, it reduces wheelspin events (tyre temp) and improves exit acceleration while keeping energy usage efficient.",
+      "conventional_tradeoff": "Without MGU-H, teams typically accept either lag (protect tyres/driveability) or aggressive torque fill (costs energy/overheats tyres). Break the trade via predictive control tied to corner classification and active aero state so torque fill is used only when it converts to lap time.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Cooling exit strategy that energizes rear wing/diffuser flow instead of adding base drag",
+      "performance_goal": "Reduce cooling drag and simultaneously improve rear aero efficiency/stability\u2014especially critical when the rear wing switches to low-drag mode.",
+      "lap_time_mechanism": "Route hot air exits to regions where it either (a) fills low-pressure zones to reduce base drag or (b) re-energizes boundary layers feeding the diffuser/beam-wing region. Target: maintain required heat rejection with smaller inlet area and lower Cd, while reducing sensitivity to traffic (race pace).",
+      "conventional_tradeoff": "Cooling is usually treated as a necessary drag penalty; exits are placed for packaging and heat rejection, often contaminating rear aero. Break the trade by designing cooling flow paths as an aerodynamic device with controlled momentum direction and mixing.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Charge-air cooling architecture optimized for hot/high-altitude circuits with minimal sidepod penalty",
+      "performance_goal": "Keep power and deployment consistent in worst-case ambient conditions without opening large bodywork, protecting straight-line speed and tyre temperatures.",
+      "lap_time_mechanism": "Achieve a large reduction in charge air temperature at high compressor outlet temps by using a low-loss intercooler core and a pressure-differential-aware placement (e.g., exploiting a high-pressure inlet and a strong suction exit). Target outcome: less knock-limited operation and better torque repeatability, which reduces rear tyre slip on exits and stabilizes energy strategy over a stint.",
+      "conventional_tradeoff": "More cooling capacity usually means larger inlets/exits (drag) or more internal restriction (compressor work, heat soak). Break the trade with a packaging/ducting concept that increases effective heat transfer per unit drag and reduces heat soak sensitivity in traffic/safety car.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Bodywork/sidepod philosophy: ultra-compact coke-bottle with rearward heat exchangers to free rear aero volume",
+      "performance_goal": "Maximize the quality and stability of flow delivered to the rear wing and diffuser while keeping cooling robust\u2014improving both qualifying peak and race consistency.",
+      "lap_time_mechanism": "Move/stack heat exchangers and ancillaries to reduce sidepod cross-section and improve undercut/coke-bottle acceleration into the rear. Cleaner, higher-energy flow improves rear wing effectiveness and diffuser extraction. Secondary: improved yaw robustness by reducing separated sidepod wake interacting with the rear wing in traffic.",
+      "conventional_tradeoff": "Compact sidepods often hurt cooling margin and serviceability, and can increase internal pressure losses. Break the trade with integrated ducting, smarter exchanger placement, and thermal shielding so the external aero benefit doesn\u2019t collapse in hot races or behind other cars.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Rear wing mode-aware energy deployment map (use aero state to spend energy where it multiplies)",
+      "performance_goal": "Convert limited electrical energy into maximum lap time: spend energy when drag is low and traction is available, save it when it\u2019s inefficient.",
+      "lap_time_mechanism": "Couple MGU-K deployment to active aero mode and expected drag: deploy harder in Straight-Line Mode (higher acceleration per kW), reduce deployment when Corner Mode increases drag or when tyre slip would spike. This improves average speed and reduces rear tyre thermal degradation. Also improves overtaking/defending because energy can be conserved more predictably.",
+      "conventional_tradeoff": "Many strategies optimize for fixed track segments and SOC targets, ignoring real-time aero state changes and transient balance. Break the trade by making aero mode a first-class input to deployment optimization.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Wet/low-\u00b5 rear aero stability package: minimize spray-induced separation and keep rear load predictable",
+      "performance_goal": "Improve confidence and tyre temperature control in wet and inter conditions, reducing lap time loss and incidents.",
+      "lap_time_mechanism": "Design rear wing profiles/endplates and rear bodywork interfaces to be less sensitive to water film, spray ingestion, and rapid yaw changes. Keep rear downforce and balance more linear to driver inputs. Result: fewer traction breaks (rear tyre temp control), better braking stability, and more consistent energy harvesting/deployment because wheel slip events are reduced.",
+      "conventional_tradeoff": "Aero is usually optimized for dry peak; wet robustness is accepted as \u2018driver problem\u2019 and costs efficiency. Break the trade by targeting flow attachment robustness and mode transition stability specifically for wet operating envelopes.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: RW Flap definition creates a 5mm spanwise ambiguity band (Y=530\u2013535) for what is \"in\" the flap",
+      "articles": [
+        "C3.11.6(a)(ii)-(iii)"
+      ],
+      "observation": "RW Flap is defined by excluding all volumes outboard of Y=535 but including all remaining volumes inboard of Y=530. That leaves a 5mm spanwise band (530<Y<535) where inclusion depends on whether geometry is considered 'remaining volumes' or 'outboard volumes' and where the cut is taken (pre/post trim). This can be exploited to localise stiffness, hinge geometry, or bearing/seal interfaces right at the flap boundary while still asserting compliance with the inclusion/exclusion clauses.",
+      "potential_direction": "Design a deliberate 'transition rib' or stiffened overlap feature in the 530\u2013535mm band that functions as an aero/structural interface between fixed profiles and RW Flap, arguing it is part of the fixed volume if its primary volume mass lies >Y=535 while still sealing/supporting flap motion.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\"exclude all the forwardmost volume.\"",
+        "\"exclude all remaining volumes outboard of Y = 535.\"",
+        "\"include all remaining volumes inboard of Y = 530.\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RW profiles angle-limit is relaxed in RV-RW-NOTCH enabling local aggressive geometry near TE",
+      "articles": [
+        "C3.11.1(f)",
+        "Appendix C2 \u00a733.20 (RV-RW-NOTCH)"
+      ],
+      "observation": "Rear Wing Profiles normally limited to normals subtending \u226420\u00b0 when measured against a Y-plane, but region within RV-RW-NOTCH allows up to 45\u00b0. RV-RW-NOTCH is a freely downloadable volume with fixed placement; it creates a privileged 'geometry pocket' that can host local camber/pressure recovery features otherwise illegal. This is especially valuable at the junction regions where teams typically want stronger turning/separation control.",
+      "potential_direction": "Place a local high-curvature/strongly-turned feature (e.g., notch pocket or aggressive local camber) entirely within RV-RW-NOTCH to manipulate separation onset or tip-vortex genesis without violating the 20\u00b0 general limit.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\"contain no normal... angle greater than 20\u00b0, or greater than 45\u00b0 for the region within RV-RW-NOTCH.\"",
+        "\"RV-RW-NOTCH [XR = 580, 0, 830] [XR = 630, 50, 880]\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: separator requirement \"between three and five pairs\" + spacing creates discrete, optimisable bearing/seal architecture",
+      "articles": [
+        "C3.11.7(b)(i)-(v)"
+      ],
+      "observation": "Separators are mandatory and must provide a bearing across at least 40mm\u00b2 at closest gap, but their detailed bearing geometry (shape, compliance, friction material) is largely unconstrained beyond lying in RV-RW-SEPARATOR and spacing \u2265200mm between separators. This creates a controlled mechanism to manage flap-mainplane relative motion (and load paths) while remaining 'legal' as bearing hardware.",
+      "potential_direction": "Engineer separators as tuned low-friction / anisotropic-stiffness bearing pads that (i) precisely constrain flap path under load to pass tests and (ii) allow favourable in-motion relative repositioning within permitted adjustment, while satisfying 40mm\u00b2 bearing requirement at minimum gap.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\"between three and five pairs of 'Rear Wing Separators', must be fitted\"",
+        "\"be aligned to provide a bearing across at least 40mm2 when the distance... is at its closest position.\"",
+        "\"be no closer than 200mm to any other Rear Wing Separator.\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: separators must allow inter-volume relationship change only 'whilst the car is in motion'\u2014potential for speed/load-triggered mechanical state change without ECU actuation",
+      "articles": [
+        "C3.11.7(b)(iv)",
+        "C3.11.6(c)-(h)"
+      ],
+      "observation": "Separators must be designed so the relationship between volumes of Rear Wing Profiles can only change whilst the car is in motion, 'in accordance to' the RW Flap adjustment rules. This invites a mechanical interpretation: load/speed dependent contact/bearing behaviour that only manifests when moving, without explicitly being an actuator or ECU-controlled. The RW adjuster is ECU-controlled, but the separator contact mechanics are not explicitly required to be fixed with speed/load.",
+      "potential_direction": "Use inertial/airload-induced separator contact state (e.g., compliant pad that only engages above certain aero load) so that effective gap/constraint differs between stationary scrutineering and on-track motion, while arguing any relationship change is only during motion and still within the two allowed flap positions.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\"relationship between volumes of Rear Wing Profiles can only change whilst the car is in motion\"",
+        "\"Any adjustment of RW Flap may only be controlled by the FIA Standard ECU\"",
+        "\"RW Flap can only have the two positions defined in (c).\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: RW SLM actuator type is only limited to 'single actuator' and can be electrical or fluidic\u2014hydraulic/pneumatic architecture freedom",
+      "articles": [
+        "C3.11.6(e)",
+        "C8.2.1"
+      ],
+      "observation": "Rear wing adjuster may be driven by a single actuator, electrical or fluidic. Regulations do not prescribe whether the fluidic system is hydraulic vs pneumatic, accumulator location, line routing (beyond general car rules), or whether actuator is self-contained. As long as control is via FIA Standard ECU, the hardware architecture is open.",
+      "potential_direction": "Deploy a compact fluidic actuator with local energy storage (e.g., small compliant volume/accumulator integrated into actuator body) to achieve faster and more repeatable transitions within 400ms without relying on long, compliant lines\u2014argue it's part of actuator assembly and permitted.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\"be driven by a single actuator., which may be electrical or fluidic.\"",
+        "\"must be controlled by the FIA Standard ECU.\"",
+        "\"all... adjustable bodywork... must be controlled by the FIA Standard ECU.\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RV-RW-PYLON area/thickness exceptions near Exhaust Tailpipe and inside RV-TAILPIPE enable local structural 'bulges' for stiffness or thermal shielding",
+      "articles": [
+        "C3.11.4(b)(i)-(ii)",
+        "C3.9.2(a)",
+        "Appendix C2 \u00a732 (RV-RW-PYLON)",
+        "Appendix C2 \u00a720 (RV-TAILPIPE)"
+      ],
+      "observation": "RW pylon Z-plane area limit (5000mm\u00b2) and thickness limit (<25mm in Y) have explicit exceptions: area exception within 30mm of Exhaust Tailpipe; thickness exception inside RV-TAILPIPE. This creates a permissive region where pylon cross-section can be substantially larger than elsewhere, allowing a stiffness/heat-protection 'node' at a critical load path.",
+      "potential_direction": "Route primary pylon load path through a local reinforced section positioned inside the tailpipe envelope / within 30mm of tailpipe (without obscuring RW profiles from above), achieving higher bending stiffness while keeping remaining pylon slender.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\"total area... no greater than 5000 mm2, except for regions within 30mm of Exhaust Tailpipe.\"",
+        "\"section thickness less than 25mm... except for regions inside of RV-TAILPIPE.\"",
+        "\"Exhaust Tailpipe... lie in its entirety within RV-TAILPIPE.\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'no part of Rear Wing Profiles may be obscured by Rear Wing Pylon when viewed from above'\u2014projection edge cases and 'parallel to view direction' CAD allowance",
+      "articles": [
+        "C3.11.4(c)",
+        "C3.3.1(c)",
+        "C2.1.2(h)"
+      ],
+      "observation": "Obscuration/visibility is assessed from a prescribed direction; CAD legality explicitly allows surfaces parallel to view direction if they could be infinitesimally angled and still comply. This creates a line-drawing opportunity: near-parallel surfaces or knife-edges that, in strict projection, avoid being counted as obscuring, while physically providing shielding/stiffness in practice (manufacturing tolerance + physical checking allowances).",
+      "potential_direction": "Create near-parallel-to-Z viewing geometry on pylon leading edge that 'mathematically' does not obscure RW Profiles in plan view per CAD convention, while in real airflow it can still interact (shield/support). Ensure within tolerances and inside RV-RW-PYLON.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\"no part of Rear Wing Profiles may be obscured by Rear Wing Pylon when viewed from above.\"",
+        "\"may include surfaces parallel to that direction... could instead be drawn at an infinitesimally small... angle\"",
+        "\"when a viewing direction is stated... 'above'... parallel to the Z axis.\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: RW rotation axis must be 'fully obscured by RW Flap when viewed from below'\u2014use axis packaging to embed flexible/thermal features and avoid aero scrutiny",
+      "articles": [
+        "C3.11.6(b)(iii)",
+        "C3.2.2",
+        "C3.3.1 / C3.3.2 (checking approaches)"
+      ],
+      "observation": "Axis must be obscured from below by the RW Flap between Y=50 and Y=530. 'Obscured from below' is a visibility criterion, not a geometric constraint on where the axis physically lies besides being within RV-RW-PROFILES and aligned with Y. This allows creative packaging of hinge hardware and potentially compliant/thermal isolation features located so they are hidden from below and therefore reduce exposure to aero-surface scrutiny (though still bodywork).",
+      "potential_direction": "Place hinge/axis hardware and local fairings such that they are entirely hidden in the below view by the flap, enabling more elaborate hinge bracketry and thermal shielding near exhaust without triggering visibility-driven geometric constraints.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\"axis of rotation must... between Y = 50 and Y = 530, when viewed from below, be fully obscured by RW Flap.\"",
+        "\"all Aerodynamic Components or Bodywork must... be rigidly constructed and immobile\"",
+        "\"Cars may be measured... to ensure they remain inside the Reference Volumes.\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: flexible seals between adjustable/non-adjustable RW parts and rotation brackets are permitted specifically 'whilst in Corner Mode'\u2014seal can be a functional aero device in one state",
+      "articles": [
+        "C3.11.7(h)",
+        "C3.2.2"
+      ],
+      "observation": "Flexible seals may be fitted between adjustable and non-adjustable parts and Rear Wing Rotation Brackets, explicitly for sealing gaps whilst in Corner Mode. This is an allowed non-rigid element in an otherwise rigid-bodywork regime, creating a sanctioned aero sealing device at the flap interface (potentially valuable for wake control) in the higher-downforce state.",
+      "potential_direction": "Optimise seal geometry/material to act as a controlled leak limiter in Corner Mode, but allow predictable venting in Straight-Line Mode when seal disengages, achieving state-dependent aero behaviour without additional actuation.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\"flexible seals may be fitted between the adjustable and non-adjustable parts... and Rear Wing Rotation Brackets\"",
+        "\"for sealing gaps between these components whilst in Corner Mode.\"",
+        "\"provide a uniform, solid, hard, continuous, and impervious surface at all times.\""
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: RW SLM position logic\u2014two fixed positions, identical magnitude\u2014no explicit constraint on when/how often commanded (beyond Activation Zone) or on blending with braking/ERS strategies",
+      "articles": [
+        "C3.11.6(c)-(j)",
+        "C3.11.6(j)",
+        "C5.12",
+        "C5.2.8"
+      ],
+      "observation": "Rear wing flap has two fixed positions, 400ms transition, and may only be deployed when stationary or fully inside Activation Zone. Regulations do not describe minimum time in a mode, maximum toggles, or coupling logic with braking/ERS other than ECU control. This is a broad systems space: integrate deployment timing with ERS power-limited periods, harvesting limits, and driver demand shaping, provided the SLM itself remains within allowed zones and positions.",
+      "potential_direction": "Develop control strategy (within FIA Standard ECU frameworks) that synchronises SLM transitions with ERS power caps/override windows and driver demand transients to reduce peak drag when ERS is power-limited, without violating the 'identical magnitude' requirement.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\"switch to one of two fixed positions\"",
+        "\"maximum transition time... does not exceed 400ms.\"",
+        "\"subject to Article B7.2.1, the electrical DC power... may not exceed...\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: RW flexibility test references RIS; Tail/RIS attachment and local compliance can game measured deflection without changing wing element stiffness",
+      "articles": [
+        "C3.18.10",
+        "C3.9.1",
+        "C13.7 (RIS definition/attachment)",
+        "C3.3.4 (scrutineering supports)"
+      ],
+      "observation": "Rear wing deflection measured relative to RIS (rear impact structure). If you can introduce small compliant motion between RIS and wing load path (within allowed structural interfaces, fasteners, tail trimming/fillets, or permitted minimal discrepancies), you can reduce measured relative deflection without making the wing itself stiffer. Conversely, you can allow wing to move with RIS under load and still appear compliant in relative measurement. The rules prohibit additional load paths and require structural reasonableness, but compliance is subjective and 'incidental to principal purpose' is a legal grey zone.",
+      "potential_direction": "Engineer tail-to-RIS-to-pylon interface so under test loads the RIS moves slightly in the same direction as the wing, reducing relative deflection readings; argue compliance as incidental to crash structure/tail mounting needs and within manufacturing tolerances.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\"Linear deflection will be measured... relative to the RIS.\"",
+        "\"angular deflection... relative to the RIS Rear Impact Structure.\"",
+        "\"A positional tolerance of \u00b12mm... Rear Wing Bodywork...\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: RW endplate flexibility test references 'Rear Wing Endplates described in Article C3.9.2' (likely misreference) enabling argument over what is tested",
+      "articles": [
+        "C3.18.13",
+        "C3.11.2",
+        "C3.9.2"
+      ],
+      "observation": "Rear Wing Endplate Flexibility test states: 'Rear Wing Endplates described in Article C3.9.2'\u2014but C3.9.2 is Exhaust Tailpipe, not endplates (endplates are C3.11.2). This internal inconsistency can create a procedural ambiguity: whether the test is applicable to endplates as defined, or only to some misdescribed element. FIA will likely treat as a typo, but it is exploitable as a legal argument in protest/clarification contexts and may influence how teams present boundary definitions in CAD (what is 'endplate').",
+      "potential_direction": "If exploiting aggressively: classify certain lateral surfaces as part of RW Profiles or brace/pylon fairings rather than 'endplate body' to narrow the scope of the endplate-specific flexibility test, while keeping within RV-RWEP-BODY geometry.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\"The Rear Wing Endplates described in Article C3.9.2 may deflect no more than 10mm\"",
+        "\"Rear Wing Endplate Body... lie in its entirety within RV-RWEP-BODY.\"",
+        "\"Exhaust Tailpipe... lie in its entirety within RV-TAILPIPE.\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RW endplate flexibility removes rigid-body rotation contribution\u2014opportunity to design controlled rigid-body rotation modes under test vs on-track",
+      "articles": [
+        "C3.18.13",
+        "C3.18.10"
+      ],
+      "observation": "Endplate deflection test removes contribution of rigid-body rotation of whole wing assembly. That means only differential endplate movement counts. This invites a concept: allow whole assembly to rotate (within 1.0\u00b0 limit in C3.18.10 and other constraints) but keep endplates moving together. Endplate test won't 'see' it; wing-bodywork test does include an angular limit but measured in a Y-plane with specific points. There is room to tailor rotation axes/modes that sit in a null space between the two tests.",
+      "potential_direction": "Tune pylon/brace compliance such that under endplate lateral load both endplates translate/rotate together (rigid-body mode), minimising differential deflection; ensure the separate wing-bodywork angular limit (1.0\u00b0) is respected by distributing compliance across structures not captured by that measurement.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\"the contribution of the rigid-body rotation of the whole wing assembly will be removed.\"",
+        "\"Bodywork may not deflect more than... 1.0\u00b0 in a Y-Plane\"",
+        "\"The loads will be applied... [XR = 390, \u00b1325, 835]\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Tailpipe support bracket volume has free orientation and must intersect Tail and Tailpipe\u2014can be used as a stealthy structural strut influencing pylon/tail stiffness",
+      "articles": [
+        "C3.9.2(g)(i)-(ii)",
+        "Appendix C2 \u00a733.8 (RV-TAILPIPE-BRACKET)",
+        "C3.11.4"
+      ],
+      "observation": "Tailpipe must, over last 150mm, comprise a single tailpipe and a support; support lies within RV-TAILPIPE-BRACKET which may have a free orientation in space but must intersect both Exhaust Tailpipe and Tail. This creates a permissive, orientable structural member in the rear bodywork region that could be leveraged to stiffen adjacent structures (tail, engine cover area) that provide boundary conditions for pylon mounting and RW flexibility measurements.",
+      "potential_direction": "Orient tailpipe support bracket to act as a load path/stiffener tying tail structure into a region that stabilises RW pylon base, while maintaining that its 'principal purpose' is tailpipe support and staying within RV-TAILPIPE-BRACKET.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\"RV-TAILPIPE-BRACKET may have a free orientation in space but must intersect both Exhaust Tailpipe and Tail.\"",
+        "\"over its last 150mm... comprise of a single tailpipe and a support.\"",
+        "\"Rear Wing Pylon... lie in its entirety within RV-RW-PYLON.\""
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Tail + Engine Cover trimming and 'EC Rocket' aperture enable powerful rearward efflux shaping near RW/pylon base without explicit diffuser/wing interaction limits",
+      "articles": [
+        "C3.12.3",
+        "C3.12.5",
+        "C3.16.13",
+        "C3.8.2(g)-(h)"
+      ],
+      "observation": "Engine cover has strict curvature/normal rules, but there is a large rear-facing 'EC Rocket' aperture (up to 100,000mm\u00b2 per side, rearward of XR=-55, 2 apertures allowed) and Engine Cover also forbids X-plane-parallel surfaces ahead of XR=-55. Tail and rear wing assemblies are trimmed/filleted together after the upper bodywork/floor assembly. This is broad aerodynamic packaging freedom: shape high-energy efflux jets into the base of RW/pylon/tail region to affect upwash and beam/diffuser exit behavior, within aperture flux direction (efflux rear).",
+      "potential_direction": "Design EC Rocket efflux as a coherent rear jet directed into pylon wake / under-wing region, using tail trimming/fillets to form Coanda surfaces that steer cooling flow without movable devices.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\"EC Rocket... 100,000... Rear... Must lie... rearward of XR = \u221255.\"",
+        "\"Rearward of XR = \u2212300 and below Z = 350... normal... must not be negative.\"",
+        "\"Rear Wing Bodywork and the Tail Bodywork must be trimmed to each other.\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Aperture 'flux direction' only assessed when a direction is stated; several RW-adjacent apertures have None\u2014enables multi-directional leakage if incidental",
+      "articles": [
+        "C3.16(h)",
+        "C3.16.11",
+        "C3.16.15"
+      ],
+      "observation": "Apertures must 'only result in flux through the Aperture in the stated direction'; but 'if no direction is stated, the flux direction will not be assessed.' Several relevant apertures are 'None' direction (e.g., EC louvre cooling C3.16.11 has 'None' in direction column; RSU IB C3.16.15 also 'None'). This is a measurement gap: can create lateral/upward leakage paths or entrainment effects near rear wing/pylon base without a formal flux direction check, as long as it is defensible as cooling/clearance and 'incidental flows' are acceptable.",
+      "potential_direction": "Use EC louvre/RSU IB apertures with internal duct shaping that promotes beneficial lateral bleed into the rear wing base region (e.g., pylon root), arguing direction is not assessed and flows are within functional cooling/clearance intent.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\"if no direction is stated, the flux direction will not be assessed.\"",
+        "\"EC Louvre Cooling... 150,000... None\"",
+        "\"RSU IB... 12 000... None\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Engine Cover has 'no surface parallel to an X-plane ahead of XR=-55' but Tail/Rear Wing trimming with fillet can reintroduce near-X-plane surfaces post-trim",
+      "articles": [
+        "C3.8.2(h)",
+        "C3.12.5",
+        "C3.2.5",
+        "C3.3.1(c)"
+      ],
+      "observation": "Engine Cover rule forbids surfaces parallel to an X-plane ahead of XR=-55 (likely to prevent shelves). However, after final assembly (tail trimmed to upper bodywork and rear wing to tail), fillet radii and trim boundaries can create surfaces that are technically not part of Engine Cover, or surfaces that are near-parallel but justified under CAD visibility/parallel-surface convention. This is an interface loophole: use trim boundaries to relocate restrictive geometry from 'Engine Cover' classification into Tail or Rear Wing Bodywork group where that specific constraint doesn't apply.",
+      "potential_direction": "Create a quasi-shelf or pressure recovery ramp by ensuring the near-X-plane surface is in Tail bodywork post-trim rather than Engine Cover, using the allowed trim/fillet operations to shift classification boundaries.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\"there must be no surface parallel to an X-Plane ahead of XR = \u221255.\"",
+        "\"Rear Wing Bodywork and the Tail Bodywork must be trimmed to each other.\"",
+        "\"components... assessed independently... before... Trim and Combination\""
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Rear Wing Brace geometry only constrained by symmetry/major-axis rules and RV/cuboid\u2014open structural optimization space for stiffness and aero shielding",
+      "articles": [
+        "C3.11.3(a)-(c)",
+        "Appendix C2 \u00a733.14 (RV-RW-BRACE)"
+      ],
+      "observation": "Rear Wing Brace is limited to a cuboid + RV-RW-BRACE, must have symmetry properties in any Y plane and concave curvature \u2265100mm, but otherwise wide freedom in section, placement within volume, and how it ties pylon/endplate/profiles. Since brace is Bodywork, it also must satisfy general immobility; but structural topology optimization inside the volume is open.",
+      "potential_direction": "Use brace as a tuned structural beam that also acts as a flow conditioner (within curvature limits), shaping the junction flow between endplate and pylon while materially increasing stiffness for flexibility test margins.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\"Rear Wing Brace... lie in its entirety within... [100, 375, 40]... and RV-RW-BRACE.\"",
+        "\"in any Y Plane... at least one axis of symmetry...\"",
+        "\"contain no concave radius of curvature less than 100mm.\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: 'not visible from below' requirement for RW auxiliary components + ability to apply fillets (10mm/4mm) enables hidden undercuts/pressure relief features",
+      "articles": [
+        "C3.11.7(g)",
+        "C3.11.7(f)",
+        "C3.2.6"
+      ],
+      "observation": "RW auxiliary components must not be visible from below with rear wing assembly in place. Yet they can be trimmed/combined and filleted (up to 10mm for SLM fairing intersection, 4mm elsewhere). By designing hidden surfaces that are not visible from below but are exposed to external stream from rear/side, you can create pressure relief channels or micro-ducting near flap gap without violating the visibility prohibition. The regulation is view-direction dependent, creating an enforcement gap.",
+      "potential_direction": "Embed hidden, rear-facing 'slot' features at the junction of SLM fairing/wing using fillets and trimming so they are occluded in below view but act as controlled bleed outlets affecting wake or flap separation.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\"they must be arranged such that they are not visible from below with Rear Wing Assembly in place.\"",
+        "\"a Fillet Radius no greater than 10mm... SLM Adjuster Fairing\"",
+        "\"Fillet Radii... may vary... but these changes must be continuous.\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Rear Wing Skins deflection test uses vacuum cup; potential local sandwich/skin architecture to pass cup test while allowing global camber change",
+      "articles": [
+        "C3.18.14",
+        "C3.18.10",
+        "C3.19 (construction notes are minimal for RW)"
+      ],
+      "observation": "RW skins deflection is limited to 2mm with a 60N vacuum cup (50mm diameter), measured at cup OD relative to lower surface 300mm away. This is a local stiffness test; it does not directly constrain global bending/torsion modes of the assembly, which are policed by separate 6mm + 1.0\u00b0 test at specific points. There is potential to design multi-layer skins with very stiff local face sheets (passing cup test) but compliant global core shear or joint compliance that enables favourable global deformation under different load cases than the test.",
+      "potential_direction": "Use skin layup with high local indentation stiffness (e.g., local doublers in likely cup regions) while allowing controlled spanwise twist via internal spars/joints such that global deflection remains within 6mm/1\u00b0 test but produces advantageous aero at speed.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\"skins... may deflect no more than 2mm when a 60N force is applied...\"",
+        "\"vacuum cup of 50mm diameter\"",
+        "\"Bodywork may not deflect more than 6mm... and 1.0\u00b0 in a Y-Plane\""
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Separator-as-bearing architecture: kinematically defined, preloaded flap guidance (zero backlash)",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Exploit the mandatory Rear Wing Separators as the primary precision guidance for RW Flap motion. Design each separator pair as a matched, preloaded bearing set (e.g., opposed pads or a pad + roller with a spring-preload internal to the separator volume) so the flap-mainplane relative motion is constrained by a deterministic 2-contact kinematic scheme rather than by hinge slop. Use low-friction, high-wear materials (e.g., ceramic-coated metallic pad faces on a metallic insert encapsulated within composite) and shape the bearing faces to maintain the required \u226540mm\u00b2 bearing area at the closest-gap condition while also controlling flap torsion under load.",
+      "performance_mechanism": "Rear active aero performance scatter often comes from micro-slip/backlash at the hinge line and local flex causing the flap to settle in slightly different positions each switch. By moving the load path and positional definition into multiple, widely spaced, preloaded separator bearings, we eliminate clearance take-up and reduce hysteresis in flap angle, particularly under changing aero load. That reduces Cd/Cl scatter between switches, allowing a tighter rear aero margin: smaller base wing for the same confidence in braking stability and corner balance, improving top speed and consistency over a stint.",
+      "lay_summary": "Use the required rear wing separators as precision bearings that guide the flap with preload, so it always returns to exactly the same position. That makes DRS-like switching more repeatable and lets us run a more aggressive rear wing level without nasty balance surprises.",
+      "enabling_articles": [
+        "C3.11.7(b)(i)-(v)",
+        "C3.11.6(c)-(g)",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "Separators are mandatory and largely unconstrained in detailed bearing geometry as long as they lie within RV-RW-SEPARATOR, meet spacing rules, intersect the required volumes, and provide \u226540mm\u00b2 bearing area at closest gap (C3.11.7(b)). Using them as the primary stiffness/precision interface is permitted while RW Flap still only has the two allowed positions and is ECU-controlled (C3.11.6).",
+      "feasibility_and_risk": "Buildable but requires careful tribology (wear, debris, thermal growth) and manufacturing control to hold preload without binding across temperature and wing deflection. Risk: separator friction could slow transition time or increase actuator load; must stay inside 400ms and avoid stiction. Also ensure the separator design cannot be interpreted as an additional adjustable mechanism beyond the single actuator + two positions."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Fluidic single-actuator with integrated local accumulator for repeatable 400ms transitions",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Implement the single SLM actuator as a compact hydraulic (or pneumatic-over-hydraulic) module mounted at the wing/pylon interface, with a micro-accumulator integrated into the actuator body (a compliant volume and check-valve manifold). Keep lines extremely short and stiff by packaging the module inside/behind the SLM Adjuster Fairing region and/or within the pylon root. Add a hard mechanical end-stop and a defined over-centre geometry so final flap position is set by kinematics rather than by pressure alone.",
+      "performance_mechanism": "Repeatable rear aero depends on both the commanded position and the dynamic path taken to reach it. Long, compliant lines and remote accumulators create pressure lag, bounce, and position overshoot/undershoot that varies with temperature and load. A local energy store and stiff short plumbing reduces compressibility and dynamic phase lag, making the 400ms transition consistent. Consistent actuation reduces transient balance steps and lets us run closer to stability limits (smaller wing or more aggressive Corner Mode downforce) with less driver correction.",
+      "lay_summary": "Put a compact hydraulic actuator right at the wing with its own tiny pressure reserve, so the flap moves quickly and lands exactly the same way every time. That improves both straight-line efficiency and the car\u2019s stability when the mode changes.",
+      "enabling_articles": [
+        "C3.11.6(d)-(f)",
+        "C3.11.6(e)",
+        "C8.2.1"
+      ],
+      "regulatory_hook": "The rules allow a single actuator that may be electrical or fluidic (C3.11.6(e)) and require it be controlled by the FIA Standard ECU (C8.2.1). They do not prescribe hydraulic vs pneumatic architecture or accumulator placement, enabling an integrated actuator/accumulator module as long as it remains one actuator and meets the 400ms limit (C3.11.6(d)).",
+      "feasibility_and_risk": "Feasible; main risks are safety (pressure containment), packaging in a hot, vibrating zone, and ensuring the system is unequivocally \u2018single actuator\u2019 (no secondary active valves construed as a second actuator). Sporting/TD risk: FIA may issue clarifications on fluidic energy storage or fail-safe behavior not covered in the provided excerpts."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "5mm flap-definition boundary rib: hinge-line stiffness and seal land in Y=530\u2013535 ambiguity band",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Create a deliberate spanwise \u2018transition rib\u2019 located in the 530<Y<535 band with a dual role: (1) a structural shear web tying the flap\u2019s rear section to a stiff torsion box near the hinge, and (2) a precise seal/bearing land for the flap edge. The rib is designed so its primary volume can be argued as part of the fixed (excluded) region while presenting a continuous sealing surface to the flap, effectively moving critical stiffness and sealing hardware into a definition grey zone without adding visible auxiliary hardware.",
+      "performance_mechanism": "Backlash and compliance often localize at the flap boundary/end region where loads are high and geometry is constrained. A stiff transition rib at the boundary reduces flap twist and hinge-line \u2018wind-up\u2019 under load, tightening the aero repeatability in both modes. The same feature provides a consistent sealing land so flap junction leakage is controlled at high deflection (Corner Mode), increasing usable Cl before separation and reducing scatter lap-to-lap.",
+      "lay_summary": "Add a very small structural rib right at the inboard/outboard flap boundary so the flap is stiffer and the sealing line is more consistent. That makes the rear wing more repeatable and more efficient at high downforce settings.",
+      "enabling_articles": [
+        "C3.11.6(a)(ii)-(iii)"
+      ],
+      "regulatory_hook": "RW Flap inclusion/exclusion uses two different Y cut lines (exclude outboard of Y=535; include inboard of Y=530), creating a narrow band where classification can be argued based on how volumes are interpreted. Placing a transition rib and seal land in this band targets stiffness and sealing where the definition is least explicit.",
+      "feasibility_and_risk": "Technically easy to manufacture, but legality risk is high because it relies on FIA interpretation of the flap definition. Must be robust under CAD checking and physical inspection; expect FIA to close the ambiguity if widely exploited. Also ensure it does not create an illegal additional profile volume or violate profile section rules (C3.11.1)."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Corner-Mode-only flexible seal as a tuned \u2018leak governor\u2019 for high-deflection efficiency",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Use the explicitly allowed flexible seals at the rotation bracket/flap interface to create a controlled leakage system: in Corner Mode the seal is compressed to close key junction leakage paths and form a clean pressure side continuity; in Straight-Line Mode the same seal geometry relaxes and opens a predictable micro-vent path (still within the two-position kinematics) to reduce sensitivity to small positional errors and to manage flap-side pressure spikes. Engineer the seal as a multi-lip geometry with a defined compression stop so it does not become an uncontrolled fluttering surface.",
+      "performance_mechanism": "At high flap deflection, junction leakage and local separation reduce effective camber and raise induced/viscous losses. A Corner-Mode-engaged seal improves pressure retention and delays separation at the flap junction, allowing more downforce for similar drag (or the same downforce with less AoA). The state-dependent venting in Straight-Line Mode reduces hysteresis sensitivity: small position errors create smaller aero deltas, improving repeatability and driver confidence in mode transitions.",
+      "lay_summary": "Use the permitted flexible seals as a purposeful aerodynamic seal in high-downforce mode, then let it \u2018relax\u2019 in low-drag mode in a controlled way. That improves peak rear grip while keeping the low-drag mode predictable.",
+      "enabling_articles": [
+        "C3.11.7(h)",
+        "C3.2.2",
+        "C3.11.6(c)"
+      ],
+      "regulatory_hook": "Flexible seals at the adjustable/non-adjustable interface are explicitly permitted for sealing gaps whilst in Corner Mode (C3.11.7(h)), creating a sanctioned non-rigid element in an otherwise rigid-bodywork regime (C3.2.2). Using seal compression as a passive state-dependent feature is allowed so long as flap positions remain the two defined states (C3.11.6(c)).",
+      "feasibility_and_risk": "Feasible; key risks are durability (heat, UV, debris), repeatability of compression set, and ensuring the seal doesn\u2019t act as an additional movable aero device beyond its sealing function. FIA may scrutinize any Straight-Line Mode venting benefit as \u2018aero intent\u2019; must show it is a consequence of sealing in Corner Mode, not a separate device."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "RV-RW-NOTCH \u2018tip pocket\u2019 geometry for yaw-robust end behavior across both modes",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Concentrate aggressive local curvature/camber (that would exceed the standard 20\u00b0 normal limit) inside RV-RW-NOTCH to build a tip-region \u2018pocket\u2019 that controls the local pressure recovery and the end condition of the flap/mainplane. The pocket is designed to be mode-agnostic: it preserves a stable tip flow structure when the flap incidence changes, reducing yaw sensitivity and stabilizing induced drag characteristics in traffic/crosswind.",
+      "performance_mechanism": "Yaw sensitivity at the rear wing often comes from tip-region flow breakdown when incidence changes or sidewash increases, causing a non-linear loss of load and a drag spike. The permitted higher normal angle (up to 45\u00b0) inside RV-RW-NOTCH allows a stronger, more compact pressure recovery feature that is harder to separate at yaw and during SLM transitions. Net effect: more stable rear balance at 3\u20138\u00b0 yaw and more consistent straight-line drag, improving race pace and energy usage.",
+      "lay_summary": "Use the special rear-wing \u2018notch\u2019 zone to add a locally more aggressive shape near the tip that stays stable in crosswinds and traffic. That keeps the rear end calmer and the drag more consistent when the wing switches modes.",
+      "enabling_articles": [
+        "C3.11.1(f)",
+        "Appendix C2 \u00a733.20 (RV-RW-NOTCH)"
+      ],
+      "regulatory_hook": "Rear wing profile surface normal limits are relaxed from 20\u00b0 to 45\u00b0 specifically within RV-RW-NOTCH (C3.11.1(f)), enabling a localized high-turning feature that would otherwise be illegal if placed elsewhere.",
+      "feasibility_and_risk": "Feasible and largely a geometry/CFD task, but must ensure the feature remains entirely within RV-RW-NOTCH under CAD checking and after any required edge radii. Risk: can create strong local loads requiring structural reinforcement; also risk of narrow operating window if over-aggressive."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Pylon \u2018stiffness node\u2019 inside tailpipe exception zone + thermal shielded hinge housing",
+      "car_area": "aero_bodywork",
+      "concept_description": "Route the main rear-wing load path through a compact, locally thickened pylon section positioned inside RV-TAILPIPE and/or within 30mm of the exhaust tailpipe, where the pylon\u2019s Z-plane area and Y-thickness limits are relaxed. Integrate a thermally shielded hinge/actuator housing in this node (still hidden by the flap from below where required) to reduce thermal distortion and maintain hinge alignment. Downstream, transition back to a slender pylon to minimize interference.",
+      "performance_mechanism": "Rear wing repeatability requires stiffness at the base and stable hinge geometry; thermal gradients from the tailpipe can distort the pylon/hinge, changing flap angle and increasing scatter. A stiffness node in the exempt region increases bending/torsional stiffness exactly where the moment is highest, reducing wing twist under load and stabilizing the actuator/hinge alignment over temperature. This supports running a smaller wing (less conservative margin) and improves SLM transition predictability under race heat-soak.",
+      "lay_summary": "Make the pylon much stiffer only where the rules allow it near the exhaust, and use that stiff zone to protect the wing hinge and actuator from heat distortion. The wing then holds its intended shape and angle more consistently over a stint.",
+      "enabling_articles": [
+        "C3.11.4(b)(i)-(ii)",
+        "C3.9.2(a)",
+        "Appendix C2 \u00a732 (RV-RW-PYLON)",
+        "Appendix C2 \u00a720 (RV-TAILPIPE)",
+        "C3.11.6(b)(iii)"
+      ],
+      "regulatory_hook": "The pylon\u2019s area limit has an explicit exception within 30mm of the Exhaust Tailpipe and its thickness limit is exempt inside RV-TAILPIPE (C3.11.4(b)). This permits a localized structural \u2018bulge\u2019 near the exhaust to carry loads and add thermal shielding without violating the general pylon constraints.",
+      "feasibility_and_risk": "Feasible but packaging-tight: must avoid obscuring rear wing profiles from above (C3.11.4(c)) and manage heat (composites, adhesives). Aero risk: larger section can add drag if not carefully shaped. Also ensure tailpipe remains unobstructed internally (C3.9.2(f))."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Rear wing brace as a topology-optimized structural beam + flow conditioner at endplate junction",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Use the Rear Wing Brace volume (RV-RW-BRACE + cuboid) as a topology-optimized carbon beam that ties endplate, pylon region, and rear wing profiles into a closed load path, while also presenting a controlled external fairing shape within the concave-radius constraints. Target a brace geometry that increases torsional stiffness of the assembly (reducing flap AoA scatter) and shields the local junction from adverse pressure gradients in Corner Mode.",
+      "performance_mechanism": "Wing performance and active aero repeatability are highly sensitive to torsional deflection: a small twist can change effective flap incidence and balance. A stiffer, better-directed brace reduces global torsion and improves correlation between commanded flap position and actual aero state. If the brace is also shaped to reduce local interference at the junction, it can improve rear wing L/D, especially at higher downforce settings.",
+      "lay_summary": "Turn the allowed rear-wing brace into a highly efficient structural member that also smooths the airflow where the wing, endplate, and supports meet. That keeps the wing\u2019s angle more stable and improves efficiency.",
+      "enabling_articles": [
+        "C3.11.3(a)-(c)",
+        "Appendix C2 \u00a733.14 (RV-RW-BRACE)",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "The brace has broad geometric freedom inside its reference volume subject to symmetry and minimum concave radius constraints (C3.11.3). That opens a large structural optimization space for stiffness and integrated fairing shaping without adding prohibited movable aero devices (C3.2.2).",
+      "feasibility_and_risk": "Feasible with modern composite manufacturing; risks include mass growth and aero sensitivity if the brace shape causes local losses. Must also ensure the brace does not violate any \u2018incidental aero effect\u2019 interpretations for non-bodywork components\u2014here it is bodywork by definition, which helps."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Tailpipe support bracket as a hidden rear-structure strut to stabilize pylon base and wing modes",
+      "car_area": "aero_bodywork",
+      "concept_description": "Exploit the free-orientation RV-TAILPIPE-BRACKET to create a stiff, diagonal support member that intersects the Tail and tailpipe as required, but is oriented to triangulate the tail structure near the rear wing pylon mounting region. The bracket becomes a genuine structural truss element that reduces tail/pylon base motion under wing loads and under tailpipe vibration, while remaining within the bracket RV and performing its tailpipe support function.",
+      "performance_mechanism": "Even if the wing itself is stiff, motion at the pylon base (tail structure compliance) changes effective incidence and increases aero scatter, particularly in SLM transitions when loads change rapidly. A triangulated bracket reduces base compliance and vibration, improving rear wing positional repeatability and reducing dynamic coupling between engine/exhaust vibration and wing angle. The result is a more predictable aero platform and cleaner balance during braking/crests/traffic.",
+      "lay_summary": "Use the exhaust support bracket\u2014whose orientation is largely free\u2014as a structural strut that also stiffens the tail region where the rear wing mounts. That reduces wing angle variation and makes the active aero transitions calmer.",
+      "enabling_articles": [
+        "C3.9.2(g)(i)-(ii)",
+        "Appendix C2 \u00a733.8 (RV-TAILPIPE-BRACKET)",
+        "C3.11.4"
+      ],
+      "regulatory_hook": "The tailpipe support must lie within RV-TAILPIPE-BRACKET, which may have a free orientation in space, and it must intersect both the Exhaust Tailpipe and the Tail (C3.9.2(g)). That allows a structurally meaningful strut-like geometry as long as its primary function remains tailpipe support.",
+      "feasibility_and_risk": "Feasible; key risks are thermal (very hot zone), fatigue from vibration, and FIA scrutiny under \u2018aero effect incidental to primary function\u2019 if the bracket is shaped aerodynamically. Keep it structurally motivated and thermally robust; use minimal external aero shaping."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Cooling efflux \u2018rear jet\u2019 architecture using EC Rocket + post-trim Coanda ramps to support diffuser/wing in SLM",
+      "car_area": "cooling",
+      "concept_description": "Radically re-architect rear cooling exits so a significant fraction of cooling mass flow exits through the Engine Cover Rocket apertures as a coherent, high-momentum rearward jet aimed into the pylon/beam-wing/diffuser-exit region. Use the allowed Tail-to-Upper-bodywork and Rear-Wing-to-Tail trimming + fillets to sculpt fixed Coanda ramps that turn and spread this jet into the exact region that tends to lose extraction when the rear wing switches to Straight-Line Mode.",
+      "performance_mechanism": "In Straight-Line Mode the rear wing load reduces, often weakening rear-end flow structures and reducing diffuser pumping, which can destabilize the car and reduce the usable drag reduction window. A directed cooling jet can add momentum to the wake region and help maintain diffuser exit pressure recovery / extraction consistency across modes. If the same heat rejection is achieved with smaller inlets (because the exit is better \u2018pulled\u2019), overall cooling drag drops while rear aero stability improves\u2014especially valuable in traffic where cooling and rear aero are both stressed.",
+      "lay_summary": "Move and shape the cooling exits so the hot air leaves as a controlled rearward jet that helps the diffuser and rear wing work better, especially when the wing switches to low-drag mode. You get the cooling you need with less drag and a more stable rear end.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.12.3",
+        "C3.12.5",
+        "C3.8.2(g)-(h)"
+      ],
+      "regulatory_hook": "The EC Rocket apertures allow large rear-facing exits rearward of XR = \u221255 with substantial area (C3.16.13). Tail and rear wing assemblies are trimmed/filleted together with permitted radii (C3.12.3, C3.12.5), enabling fixed shaping of efflux paths without movable devices, while engine cover surface constraints mainly apply to what is classified as Engine Cover (C3.8.2).",
+      "feasibility_and_risk": "High potential but packaging-intensive: requires re-layout of heat exchangers and internal ducting to generate a coherent jet without excessive pressure loss. Thermal management risk (hot plume impingement on wing/pylon/actuator) must be handled with shielding. Also depends on broader cooling architecture and may interact with PU reliability constraints not covered here."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Non-assessed flux-direction apertures as lateral bleed network to condition pylon base and reduce base drag",
+      "car_area": "cooling",
+      "concept_description": "Create an internal plenum and duct network that uses apertures with \u2018None\u2019 flux-direction assessment (e.g., Engine Cover Louvre Cooling and RSU IB aperture allowances) to deliberately bleed a controlled portion of internal flow laterally/upward around the pylon root. The outlets are shaped as fixed, thin slots fully coincident with the bodywork surface, sized within the allowed aperture areas, to fill low-pressure regions around the tail/pylon base and to reduce local separation sensitivity during yaw and SLM transitions.",
+      "performance_mechanism": "Base drag and rear stability are strongly influenced by the pressure field at the tail/pylon base; small, well-placed bleed can raise base pressure and reduce separation tendency, particularly in yaw/crosswind. Because the flux direction is not assessed for certain apertures, the bleed can be oriented to the most aerodynamically useful direction rather than purely rearward. This can reduce drag variability in traffic and improve rear wing/diffuser coupling consistency when the wing switches modes.",
+      "lay_summary": "Use allowed cooling openings to bleed a small, controlled stream of air into the low-pressure area around the wing supports. That can reduce drag and make the rear aero less sensitive to crosswinds and mode changes.",
+      "enabling_articles": [
+        "C3.16(h)",
+        "C3.16.11",
+        "C3.16.15",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "The apertures framework states that if no flux direction is stated, flux direction will not be assessed (C3.16(h)); C3.16.11 and C3.16.15 list \u2018None\u2019 in the direction column in the provided excerpts. This enables multi-directional bleed as long as apertures meet visibility/area/location rules and flows are defensible as non-incidental cooling/clearance-related flux.",
+      "feasibility_and_risk": "Moderate feasibility: needs careful internal pressure management so it doesn\u2019t harm cooling performance or cause hot-air ingestion. High scrutiny risk: FIA may require demonstration that flows are not purely aerodynamic intent (\u2018incidental flows\u2019 language). Must ensure apertures satisfy visibility and non-overlap requirements and that no additional movable devices are created."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Hidden micro-bleed slots within trimmed/filleted SLM fairing intersections (not visible from below)",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Design the SLM Adjuster Fairing intersection with the wing assembly so that, after Trim-and-Combine and allowed fillets, it contains rear-facing micro-slots/undercuts that are occluded in the prescribed \u2018view from below\u2019 but still exposed to external flow from rear/side. These micro-bleeds connect high-pressure regions near the flap junction to lower-pressure regions downstream, acting as a passive pressure relief system to stabilize flap loading and reduce sensitivity during mode transitions.",
+      "performance_mechanism": "Active aero transitions can create local pressure spikes and unsteady separation at the flap junction, amplifying balance steps and increasing actuator loads. A passive bleed path reduces peak pressure differential at the most sensitive moment, smoothing the aerodynamic moment change and reducing Cd/Cl scatter. It also can reduce aero-acoustic/vibration excitation of the flap assembly, improving repeatability and durability.",
+      "lay_summary": "Hide tiny, fixed bleed channels in the joints around the DRS/SLM fairing so pressure can equalize more smoothly during wing switches. That reduces the \u2018kick\u2019 in balance and makes the rear wing behave more consistently.",
+      "enabling_articles": [
+        "C3.11.7(c)",
+        "C3.11.7(f)-(g)",
+        "C3.2.6"
+      ],
+      "regulatory_hook": "Rear Wing Auxiliary Components must not be visible from below (C3.11.7(g)), and the regulations allow trimming/combination plus fillets (10mm at the SLM fairing intersection, 4mm elsewhere) that can create hidden surfaces and undercuts (C3.11.7(f), C3.2.6). These view-direction-dependent constraints permit concealed fixed features that are still exposed to the external flow field.",
+      "feasibility_and_risk": "Feasible but fine-feature manufacturing is challenging in composites; slots must be robust to blockage and not violate \u2018uniform, solid\u2026 surface\u2019 expectations in C3.2.2 (so geometry must be true apertures/slots that are legal as part of defined bodywork, not porous surfaces). Also may attract FIA attention if interpreted as an unpermitted duct unless clearly part of combined bodywork surfaces."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Axis/hinge hardware packaged to be fully obscured from below: larger, stiffer hinge cartridge without aero penalty",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Develop a \u2018hinge cartridge\u2019 assembly (large-diameter hollow torque tube + integrated bearing races + thermal isolator) positioned so the axis line and its housing are fully obscured by the RW Flap when viewed from below between Y=50 and Y=530. Use the extra packaging freedom to increase bearing span and stiffness (reducing micro-rotation under load) and to integrate thermal shielding near the exhaust-influenced region, while keeping external aero surfaces clean.",
+      "performance_mechanism": "A stiff, thermally stable hinge axis reduces torsional compliance and eliminates small variations in effective flap angle that create aero scatter. Increasing bearing span reduces contact stress and wear, preserving repeatability over mileage. The result is more consistent Corner/SLM aero and reduced need for conservative wing settings to mask hysteresis.",
+      "lay_summary": "Hide a larger, stiffer rear-wing hinge mechanism behind the flap so it doesn\u2019t disturb airflow but massively improves how precisely the flap rotates. That makes the active wing more repeatable and durable.",
+      "enabling_articles": [
+        "C3.11.6(b)(iii)",
+        "C2.1.2(h)",
+        "C3.3.1 / C3.3.2 (checking approaches)"
+      ],
+      "regulatory_hook": "The adjuster axis must be fully obscured by the RW Flap when viewed from below in a defined spanwise range (C3.11.6(b)(iii)); this is a visibility criterion rather than a tight packaging definition of the hinge cartridge geometry. This enables a larger, stiffer hidden hinge housing as long as it lies within required volumes and does not violate other bodywork rules.",
+      "feasibility_and_risk": "Feasible; the main constraints are packaging within RV-RW-PROFILES and maintaining the two fixed positions. Thermal shielding adds mass; must manage CG and ensure no interference with separator/hanger rules. FIA may scrutinize anything near the axis as \u2018auxiliary component\u2019 visibility; CAD and physical visibility checks must be carefully managed."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Balance-aware SLM transition system: actuator dynamics + ERS/brake blending synchronized to aero state",
+      "car_area": "energy_recovery",
+      "concept_description": "Implement an integrated hardware-and-controls package where the rear wing actuator motion profile (rate limiting, jerk limiting, and phase-dependent ramps) is tuned together with BBW/regen blending and deployment scheduling. The physical element here is a purpose-designed actuator with controllable damping (e.g., hydraulic or electromechanical with a mechanical dashpot) so the transition time constant is predictable and repeatable under varying loads, enabling the FIA ECU control law to safely gate transitions without oscillations.",
+      "performance_mechanism": "Even with legal two-position switching, the transient aerodynamic moment can destabilize the rear axle exactly when braking/regen demand is high or when the car is light over crests. A controllable, well-damped actuator reduces overshoot and structural ringing, so the downforce change is smoother. Coupled with BBW/regen blending keyed to aero mode, rear slip spikes are reduced\u2014shorter braking distances, fewer rear locks, higher sustained harvesting, and less tyre overheating from corrections.",
+      "lay_summary": "Design the rear wing actuator to move in a smoother, better-damped way and coordinate that with braking and energy recovery. The car stays more stable when the wing switches, so we can brake later and harvest more reliably.",
+      "enabling_articles": [
+        "C3.11.6(c)-(j)",
+        "C3.11.6(d)-(f)",
+        "C8.2.1",
+        "C5.12",
+        "C5.2.8"
+      ],
+      "regulatory_hook": "The regulations define only two fixed flap positions, ECU-only control, and a 400ms maximum transition time, but do not constrain how often or how transitions are gated beyond activation zone constraints (C3.11.6(c)-(j)). The actuator may be electrical or fluidic (C3.11.6(e)) and all actuators must be controlled by the FIA ECU (C8.2.1), enabling a hardware design optimized for stable transitions that work with ERS power/torque limits (C5.2.8) and driver demand constraints (C5.12).",
+      "feasibility_and_risk": "Mechanically feasible and high value, but some benefits depend on Sporting Regulations activation-zone definitions and any FIA software constraints in the Standard ECU environment not provided here. Must ensure the actuator still achieves transition within 400ms in worst-case conditions. Risk: FIA may restrict additional damping valves if interpreted as extra actuation; keep damping passive or integral to the single actuator."
+    }
+  ]
+}

@@ -1,0 +1,720 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: RW Pylon \u2194 Exhaust Tailpipe",
+      "articles": [
+        "C3.11.4"
+      ],
+      "observation": "The rear wing pylon is heavily thickness-constrained (max 25mm) except for the region where it intersects the exhaust tailpipe volume.",
+      "potential_direction": "Design the lower section of the RW Pylon to massively expand inside the exhaust tailpipe, creating internal flow conditioning/straightening vanes or a thermal mass that alters exhaust gas velocity without violating external aerodynamic rules.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "have a section thickness less than 25mm when measured in the Y direction, except for regions inside of RV-TAILPIPE."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RW Twist Measurement",
+      "articles": [
+        "C3.18.10"
+      ],
+      "observation": "Angular deflection under extreme load is only checked at a very specific lateral coordinate (Y=\u00b1450), leaving the rest of the span completely unmonitored for twist.",
+      "potential_direction": "Utilize anisotropic composite layups (Z-pinning permitted by C15.4.n) to induce severe aeroelastic twist inboard of Y=450 or outboard towards the endplate, shedding drag at high speeds while perfectly passing the localized legality test.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "The angular deflection will be measured on the rear wing profiles, at [XR, Y] [375, \u00b1450] and relative to the RIS"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: SLM Seal Opening",
+      "articles": [
+        "C3.11.7",
+        "C3.11.6"
+      ],
+      "observation": "Flexible seals between the adjustable flap and fixed brackets are only required to seal gaps while the wing is in 'Corner Mode'.",
+      "potential_direction": "Design the seals to intentionally peel away or open entirely when the flap transitions to 'Straight-Line Mode' (SLM), creating bleed ducts that intentionally stall the remaining mainplane to dump even more drag.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "flexible seals may be fitted between the adjustable and non-adjustable parts... for sealing gaps between these components whilst in Corner Mode."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Rear Wing Separator Compliance",
+      "articles": [
+        "C3.11.7"
+      ],
+      "observation": "Separators between the mainplane and flap must maintain their relationship, but can change 'whilst the car is in motion in accordance to Article C3.11.6'.",
+      "potential_direction": "Engineer the separators with a compliant kinematic hinge that alters the slot gap width or induces localized camber changes exclusively during the SLM actuation sweep.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "be designed and arranged such that the relationship between volumes of Rear Wing Profiles can only change whilst the car is in motion"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RW Mainplane Trailing Edge Flex",
+      "articles": [
+        "C3.18.12"
+      ],
+      "observation": "The trailing edge flex test applies load and measures deflection only at Y=0, Y=\u00b1150, and Y=\u00b1450.",
+      "potential_direction": "Create localized soft-zones in the mainplane trailing edge at Y=\u00b1300. The aerodynamic load will cause these specific unmeasured spans to deflect upwards at high speed, creating a wavy trailing edge that bleeds pressure.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "The load will be applied in line with the trailing edge of the element at Y = 0, Y = \u00b1150, or at Y = \u00b1450."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: RW Actuator Packaging",
+      "articles": [
+        "C3.11.6",
+        "C3.11.7"
+      ],
+      "observation": "The regulations mandate a 'single actuator' and specify its Fairing volume (RV-RW-SLM-FAIRING), but do not dictate the kinematic mechanism (e.g., pushrod vs. rotary).",
+      "potential_direction": "Use a complex non-linear linkage housed within the central fairing that drastically alters the structural support of the flap mid-sweep, exploiting the 400ms transition window to induce temporary aeroelastic flutter.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "be driven by a single actuator.",
+        "A single \u201cRear Wing SLM Adjuster Fairing\u201d, across both sides of the car, which must lie in its entirety within RV-RW-SLM-FAIRING."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RW Endplate Upper Flex",
+      "articles": [
+        "C3.18.13",
+        "Appendix C2"
+      ],
+      "observation": "Inward flexibility of the Rear Wing Endplate is only tested at Z=550. The endplate volume (RV-RWEP-BODY) extends all the way up to Z=880.",
+      "potential_direction": "Design the top 300mm of the endplate to be extremely compliant. Without a test point above Z=550, the upper tips can bend inwards under aero load to close the tip gap, reducing vortex drag on straights.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "measured along the loading axis, when a 50N point load is applied in an inward direction... at [XR, Z] = [675, 550]."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS Derating \u2194 Gearshifts",
+      "articles": [
+        "C5.12.7",
+        "C9.8.4"
+      ],
+      "observation": "ERS-K power reduction is normally strictly rate-limited to prevent abrupt derating, but this limit is explicitly lifted if a gearshift is in progress.",
+      "potential_direction": "Intentionally elongate upshift durations (up to the 200ms legal maximum) at the end of straights to legally dump ERS-K deployment at a massive rate, circumventing the 50kW/100kW per second limits and saving energy for the next traction zone.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The electrical DC power of the ERS-K may not be reduced at rates greater than those specified... unless: a gearshift is in progress.",
+        "The maximum permitted duration for down changes and up changes is 300ms and 200ms respectively."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Rear Wing Notch Aggression",
+      "articles": [
+        "C3.11.1",
+        "Appendix C2"
+      ],
+      "observation": "Normally, rear wing profiles cannot have a surface normal subtending an angle greater than 20\u00b0. However, a dedicated 'Notch' volume at the rear centerline permits up to 45\u00b0.",
+      "potential_direction": "Design a highly aggressive, 45-degree swept central V-notch to violently detach the central vortex, feeding a highly energized wake into the DRS actuator fairing to artificially expand the low-pressure zone.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "contain no normal to any point on the surface that subtends an angle greater than 20\u00b0, or greater than 45\u00b0 for the region within RV-RW-NOTCH."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Inboard Rotation Brackets",
+      "articles": [
+        "C3.11.7"
+      ],
+      "observation": "Rotation brackets outboard of Y=520 MUST intersect the fixed profiles and the moving flap. Inboard brackets (Y < 20) have no such intersection requirement.",
+      "potential_direction": "Place 'Rotation Brackets' at Y=15 that do not actually act as hinges, but merely sit on the fixed mainplane as massive aerodynamic flow conditioners directing air outward along the flap.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "if outboard of Y = 520, intersect both the fixed volumes of Rear Wing Profiles and RW Flap for the entire range of adjustment."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Passive Suspension Blow-off",
+      "articles": [
+        "C10.4.3"
+      ],
+      "observation": "While acceleration-sensitive valves and ride-height control are banned, strictly passive velocity-sensitive damper valves are explicitly permitted.",
+      "potential_direction": "Develop extremely aggressive, purely velocity-dependent blow-off valves that 'collapse' the rear suspension under high-speed aerodynamic load frequencies, stalling the diffuser and floor without violating the anti-dive/anti-squat kinematic bans.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Valves within a suspension damper element are acceptable as long as the only function is to provide a passive change in the damper force response"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Clutch Launch Window",
+      "articles": [
+        "C9.2.5"
+      ],
+      "observation": "Clutch paddle physical position must tightly match ECU torque demand, BUT there is an explicit 85ms blind spot at the exact moment of launch.",
+      "potential_direction": "Program the ECU/clutch hydraulic response to completely ignore the driver paddle position for the first 85ms of the race start, utilizing a theoretically perfect open-loop slip curve before handing control back to the driver.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Except for the first 85ms following the initial step in clutch torque demand during a launch, the control error... must be contained in a band"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger Placement",
+      "articles": [
+        "C7.4.1",
+        "C3.1.1"
+      ],
+      "observation": "The regulations heavily constrain the materials and tube dimensions of the primary heat exchangers, but impose absolutely no limits on their geometric placement or orientation within the bodywork.",
+      "potential_direction": "Mount the primary radiators completely horizontally or longitudinally stacked above the ICE, radically freeing up the sidepod undercut volume to maximize airflow to the upper floor and rear diffuser.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "For Primary Heat Exchangers used on the car, the following restrictions apply: The Heat Exchanger Core and header tanks must be made from aluminium alloy."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Exhaust Tailpipe Upstream Geometry",
+      "articles": [
+        "C3.9.2",
+        "C5.8.2"
+      ],
+      "observation": "Only the final 370mm of the exhaust tailpipe must be a right circular cylinder. Upstream of this, the exhaust can be any shape as long as it fits in the tailpipe volume.",
+      "potential_direction": "Flatten the exhaust into a wide oval or bifurcated structure upstream of the final 370mm to tightly package around the gearbox and rear suspension inboard pick-up points, improving mechanical compactness.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "over its last 370mm, have a circular internal cross-section of a constant diameter between 90mm and 130mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Gearbox Mass Exclusion",
+      "articles": [
+        "C9.4",
+        "C9.5.2"
+      ],
+      "observation": "The 22kg minimum mass for the gearbox only applies to 'Driveline' and 'Gear-Change' components. 'Auxiliary Components' (oil pumps, differential actuators) are explicitly excluded from this mass limit.",
+      "potential_direction": "Make the driveline components as light as safely possible (targeting exactly 22kg), while shifting massive, heavy, over-engineered auxiliary actuators to the extreme rear or base of the casing to artificially tune the car's polar moment of inertia.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The combined mass of driveline and gear\u2212change components must be at least 22kg.",
+        "Gearbox Auxiliary Components: Components that are not included in Driveline Components or Gear\u2212Change Components"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: EC Rocket Aperture \u2194 Rear Wing Feed",
+      "articles": [
+        "C3.16.13",
+        "C3.11.1"
+      ],
+      "observation": "A massive 100,000mm2 'EC Rocket' efflux aperture is permitted on the engine cover rearward of XR = -55, pointing directly into the underside of the rear wing.",
+      "potential_direction": "Route internal cooling air to exit entirely through the EC Rocket aperture at high velocity, blowing the underside of the rear wing mainplane to delay separation at high angles of attack and increase base downforce.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "EC Rocket: Must lie in its entirety rearward of XR = \u221255. May consist of up to two apertures per side... total area... 100,000"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Pylon Area \u2194 Exhaust Wake",
+      "articles": [
+        "C3.11.4"
+      ],
+      "observation": "The rear wing pylon is restricted to a 5000mm2 area in the Z-plane, except for regions within 30mm of the Exhaust Tailpipe.",
+      "potential_direction": "Design the exhaust tailpipe to sit at its highest permitted Z-coordinate, allowing the pylon to drastically balloon in area near the exhaust. This swollen pylon section can shield the mainplane from hot exhaust wash or interact favorably with the exhaust plume.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "have a total area no greater than 5000 mm2, except for regions within 30mm of Exhaust Tailpipe."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Exhaust-Coupled Thermal Expansion Pylon",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Designing the lower section of the rear wing pylon to swell drastically in thickness and profile exclusively where it passes through the RV-TAILPIPE volume. Within this exhaust pipe volume, the pylon structure forms an internal aerodynamic bullet or stator vane array before narrowing back down to its standard vertical pillar shape above the exhaust.",
+      "performance_mechanism": "By placing an internal volume within the exhaust tailpipe, we create a nozzle effect that accelerates the exhaust gas velocity. This higher-energy exhaust plume is then directed perfectly upward to blow the underside of the rear wing mainplane, increasing base downforce in Corner Mode by continuously energizing the boundary layer.",
+      "lay_summary": "The rear wing support pillar is shaped like an aerodynamic cone right where it passes through the exhaust pipe. This acts like a nozzle to speed up the hot exhaust gases and blow them under the rear wing, creating extra downforce in corners.",
+      "enabling_articles": [
+        "C3.11.4",
+        "C3.9.2"
+      ],
+      "regulatory_hook": "Article C3.11.4 strictly limits the rear wing pylon to a 25mm thickness, but explicitly exempts any regions of the pylon that sit inside the Exhaust Tailpipe volume.",
+      "feasibility_and_risk": "High thermal risk. The carbon pylon structure inside the 900\u00b0C exhaust stream requires heavy metallic shielding or ceramic matrix composites. Legality relies on ensuring the exhaust tailpipe's internal cross-section rules (C3.9.2) are measured empty, or integrating the pylon seamlessly into the allowed tailpipe geometry.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both cited enabling articles exist, and C3.11.4 explicitly exempts pylon thickness limits for regions inside RV-TAILPIPE, with C3.9.2 providing the definition/constraints for that tailpipe volume.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.11.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It sets a <25mm Y-direction thickness limit for the Rear Wing Pylon, explicitly excepting regions inside RV-TAILPIPE (i.e., within the Exhaust Tailpipe volume), matching the claim; it also includes a separate area exception near the tailpipe."
+            },
+            {
+              "article": "C3.9.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It defines/controls the Exhaust Tailpipe bodywork and requires it to lie within RV-TAILPIPE, supporting the use of RV-TAILPIPE as the relevant 'tailpipe volume' referenced by C3.11.4's exception."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, and C3.11.4 explicitly exempts pylon thickness limits for regions inside RV-TAILPIPE, with C3.9.2 providing the definition/constraints for that tailpipe volume."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: Any attempt to create internal aerodynamic features inside the exhaust tailpipe volume obstructs the tailpipe and breaches C3.9.2(f) (and typically C3.9.2(e)).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.9.2(f) (and, depending on implementation, C3.9.2(e))",
+          "violation_explanation": "The concept places a swollen rear-wing pylon structure inside the RV-TAILPIPE volume and uses it to form an internal aerodynamic bullet/stator vane array. Article C3.9.2(f) requires the exhaust tailpipe to \"remain unobstructed internally\" after final assembly; any pylon material intruding into the tailpipe\u2019s internal flow path (central bullet, vanes, or similar) is an internal obstruction and therefore non-compliant. Additionally, over the last 370mm the tailpipe must have a circular internal cross-section of constant diameter (C3.9.2(e)); internal vanes/bullets would generally prevent the internal cross-section from being a simple constant-diameter circular bore.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.9.2(f) 'unobstructed internally' is a direct prohibition on any internal stator/centerbody/vanes within the exhaust tailpipe after final assembly, regardless of the rear-wing pylon exemptions in C3.11.4.",
+          "missed_objection": true,
+          "missed_objection_detail": "The enabling argument focuses on the C3.11.4 thickness exemption inside RV-TAILPIPE, but it overlooks that C3.9.2 tightly defines what may exist in RV-TAILPIPE as 'Exhaust Tailpipe' bodywork with a thin wall and an unobstructed cylindrical internal surface; using that volume for non-tailpipe pylon structure (especially internal aero features) conflicts with C3.9.2(f) and likely C3.9.2(e).",
+          "summary": "FAIL: Any attempt to create internal aerodynamic features inside the exhaust tailpipe volume obstructs the tailpipe and breaches C3.9.2(f) (and typically C3.9.2(e))."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a physics concept it\u2019s not impossible, but in an F1 context it is a clear legality non-starter and would almost certainly breach exhaust outlet and tailpipe geometry requirements, making it a FAIL at sanity-check stage.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It fundamentally conflicts with current F1 exhaust/rear-wing interaction regulations: the exhaust outlet direction/position is tightly prescribed and any design that effectively creates exhaust-blown aero to the rear wing (especially in a mode-dependent way) is not legally achievable; additionally, placing a structural pylon intruding into the defined tailpipe/exhaust exit geometry would almost certainly violate the mandated tailpipe internal shape/cross-section and outlet requirements.",
+          "concerns": [
+            "Even if legality were ignored, a pylon \u2018stator/nozzle\u2019 inside the tailpipe would create a large backpressure increase, hurting PU efficiency and potentially exceeding turbine/exhaust thermal limits.",
+            "900\u00b0C exhaust impingement on a load-bearing rear-wing support is a severe durability risk; the required metallic/CMC structure and insulation would add mass high up and create thermal expansion/joint issues.",
+            "Flowfield claim is optimistic: the exhaust plume momentum is small relative to rear-wing loads and is highly transient with throttle; energizing the rear wing boundary layer \u2018continuously\u2019 in corner phases is not reliable without throttle, and modern engine maps minimize such effects.",
+            "Packaging/serviceability: integrating a wing support into the exhaust/tailpipe zone complicates assembly, crack inspection, and mandated tailpipe replacement/standardization constraints."
+          ],
+          "summary": "As a physics concept it\u2019s not impossible, but in an F1 context it is a clear legality non-starter and would almost certainly breach exhaust outlet and tailpipe geometry requirements, making it a FAIL at sanity-check stage."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Non-Linear Kinematic Cam Actuator",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Replacing the conventional linear pushrod DRS/SLM mechanism with a non-linear cam-and-follower linkage housed entirely within the central actuator fairing. When commanded, the single actuator spins the cam, rapidly snapping the flap through 90% of its travel in the first 30ms, before slowly easing it into its final locked Straight-Line Mode position over the remaining 370ms.",
+      "performance_mechanism": "The ultra-fast initial snap rapidly sheds aerodynamic load, allowing the car to begin accelerating at the lower drag state ~100ms earlier than rivals with linear actuators. This extends the effective duration of the Straight-Line low-drag mode, yielding a quantifiable top-speed advantage at the very beginning of the straight.",
+      "lay_summary": "Instead of a simple rod pushing the rear wing open at a steady speed, a custom cam mechanism snaps the wing open almost instantly before softly locking it in place. This drops the car's drag much earlier on the straight, adding top speed.",
+      "enabling_articles": [
+        "C3.11.6",
+        "C3.11.7"
+      ],
+      "regulatory_hook": "The regulations mandate a 'single actuator' and specify a maximum transition time of 400ms, but impose absolutely no constraints on the internal kinematic linkage transferring that motion to the flap.",
+      "feasibility_and_risk": "Highly feasible but requires a structurally reinforced flap pivot to survive the initial acceleration shock of the snap-open phase. The cam mechanism must be meticulously packaged within the strict RV-RW-SLM-FAIRING volume.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C3.11.6 does mandate a single actuator and 400ms transition, but both C3.11.6 and C3.11.7 contain additional functional/kinematic and component constraints, so the 'absolutely no constraints on internal linkage' claim is overstated.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.11.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article explicitly mandates a single actuator (C3.11.6(e)) and a maximum transition time of 400ms (C3.11.6(d)), but it does impose constraints beyond that (e.g., fixed axis of rotation aligned with Y-axis in (b), only two fixed positions in (c) and (h), maintaining geometric relationship of all parts of RW Flap in (g)(i), and position sensing mechanically linked in (f)(i)), so the claim of 'absolutely no constraints' is not supported."
+            },
+            {
+              "article": "C3.11.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article concerns permitted 'Rear Wing Auxiliary Components' and includes requirements that some components be arranged so the relationship between volumes can only change in accordance with C3.11.6 (C3.11.7(b)(iv)); it does not support the claim that there are no constraints on the internal linkage, and it adds additional arrangement/visibility/fitment constraints."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.11.6 does mandate a single actuator and 400ms transition, but both C3.11.6 and C3.11.7 contain additional functional/kinematic and component constraints, so the 'absolutely no constraints on internal linkage' claim is overstated."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "PASS: A non-linear cam-and-follower linkage driven by a single actuator within the SLM fairing is not prohibited by C3.11.6/C3.11.7, provided the flap still rotates about the fixed Y-axis, reaches the two fixed positions within 400ms, does not overshoot/bounce beyond the physical stops, and maintains the required fail-safe return to Corner Mode.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "Although C3.11.6 does not constrain the internal kinematics, the FIA could scrutinise whether the cam profile creates an effectively \u201cimpact/snap\u201d event that risks transient overshoot or bounce, potentially breaching C3.11.6(h) (only two positions except during transition) and/or C3.11.6(k) (stops preventing rotation beyond limits) if any rebound/overshoot occurs in practice; legality would then hinge on measured flap motion, not the linkage concept.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "PASS: A non-linear cam-and-follower linkage driven by a single actuator within the SLM fairing is not prohibited by C3.11.6/C3.11.7, provided the flap still rotates about the fixed Y-axis, reaches the two fixed positions within 400ms, does not overshoot/bounce beyond the physical stops, and maintains the required fail-safe return to Corner Mode."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and packageable in principle, but the snap-open transient drives high loads and reliability/control challenges that must be engineered carefully rather than being a fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Peak hinge torque and follower contact stress during the snap phase could be very high; risk of local yielding, brinelling, or fatigue at the flap pivot, cam, and follower unless heavily reinforced/overdesigned.",
+            "Aeroelastic/transient response: rapid unloading can excite flap/beam wing vibration or endplate modes; could cause oscillation, noise, or failure if not well damped.",
+            "Actuator power and current draw for the initial acceleration spike may exceed practical limits (or overheat) unless energy is stored mechanically (spring) or the cam profile is softened.",
+            "Packaging: a robust cam, bearings, follower, and positive locking feature may be difficult but not impossible within the central fairing volume while maintaining stiffness and low mass.",
+            "Control/locking reliability: must guarantee precise end-position and secure lock under high aero load with wear, contamination, and temperature variation; risk of partial lock or stick-slip.",
+            "Rules risk (non-physics): any \u201csnap\u201d behavior must still comply with FIA actuation/position/locking requirements for DRS/SLM and any constraints on intermediate states, timings, or stored-energy mechanisms."
+          ],
+          "summary": "Physically plausible and packageable in principle, but the snap-open transient drives high loads and reliability/control challenges that must be engineered carefully rather than being a fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "EC Rocket Co-Flow Mainplane Energizer",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Routing the car's internal center-line cooling exhaust entirely through the massive 100,000mm\u00b2 'EC Rocket' rear aperture, aiming the efflux directly upward into an aggressive 45-degree V-notch carved into the center of the rear wing mainplane.",
+      "performance_mechanism": "The high-velocity, high-temperature cooling air acts as a co-flow jet along the underside of the mainplane. This actively prevents flow separation in the highly loaded central section of the wing, allowing us to run a steeper, more aggressive camber profile for more Corner Mode downforce without stalling.",
+      "lay_summary": "We point the main cooling vent at the back of the engine cover directly into a deep notch cut into the bottom of the rear wing. This blasts the wing with fast-moving air, keeping the airflow attached even at very aggressive, high-downforce wing angles.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.11.1"
+      ],
+      "regulatory_hook": "C3.16.13 permits a massive rearward engine cover aperture (EC Rocket) pointing at the wing, and C3.11.1 allows the mainplane to have an aggressive 45\u00b0 surface normal exclusively in the central notch volume.",
+      "feasibility_and_risk": "Packaging the cooling ducts to funnel into the EC Rocket requires shifting heat exchangers higher up (raising CoG). There is a risk of inconsistent downforce if the mass flow rate of the cooling air fluctuates sharply with vehicle speed.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited articles exist, but neither supports the claimed broad permissions (massive wing-pointing engine cover aperture; mainplane 45\u00b0 normal as an enabling allowance), so the compliance argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.13 appears to govern an 'EC Cover Rocket' rear efflux/engine cover aperture concept (rearward of X=-55; up to two apertures per side; total area limited by another clause (d); must lie within a single RV instance), but it does not state or imply that a 'massive' rearward engine cover aperture is permitted, nor does it mention pointing at the rear wing."
+            },
+            {
+              "article": "C3.11.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.1(f) allows surface normals up to 45\u00b0 only for the region within RV-RW-NOTCH (otherwise 20\u00b0), but it does not permit an 'aggressive 45\u00b0 surface normal exclusively in the central notch volume' as claimed for the mainplane specifically; it sets a maximum normal angle constraint across Rear Wing Profiles and does not create a positive permission for any specific element geometry beyond that limit."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist, but neither supports the claimed broad permissions (massive wing-pointing engine cover aperture; mainplane 45\u00b0 normal as an enabling allowance), so the compliance argument fails."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited clauses don\u2019t clearly forbid the described efflux targeting, but the likely controlling rules on cooling-flow use as an aerodynamic device are not shown, so legality cannot be confirmed from these excerpts.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.13 (as provided) appears only to define geometric/positional limits for an engine cover \u2018rear efflux\u2019 aperture (\u201cEC Rocket\u201d) and does not explicitly constrain the direction of the cooling efflux, nor does C3.11.1 explicitly prohibit upstream cooling flow being aimed at/through the rear-wing notch volume. However, the provided excerpts are silent on the critical interface questions that normally govern legality: whether cooling outlets may be intentionally used as aerodynamic devices, whether flow may be routed/ducted to target another aerodynamic surface, and whether any additional bodywork (ducting, internal vanes) required to \u201caim\u201d the efflux is permitted within the relevant bodywork volumes. Because those broader restrictions are not included here, the concept cannot be declared clearly legal or clearly illegal solely from C3.16.13 and C3.11.1.",
+          "strongest_objection": "Even if the aperture itself fits C3.16.13 and the notch geometry satisfies C3.11.1(f), deliberately routing and vectoring cooling efflux to act on the rear wing is likely to be characterized as using cooling flow/engine cover outlet as an aerodynamic device (i.e., a blown-wing concept), and would be challenged under the general \u2018bodywork/aerodynamic influence\u2019 and \u2018cooling outlet intent\u2019 provisions that typically restrict shaping/ducting intended primarily to influence external aerodynamics rather than cooling\u2014none of which are addressed by the two cited articles.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on notch surface-normal allowance (C3.11.1(f)) and the existence/area/location of an engine cover aperture (C3.16.13), but does not address whether any required internal ducting/nozzling/turning vanes to produce a coherent upward jet are permitted, nor whether directing efflux into/through a rear-wing cut-out constitutes prohibited aerodynamic interaction. Those are likely to be the decisive objections, yet they are outside (and potentially overriding) the two cited clauses.",
+          "summary": "GREY: the cited clauses don\u2019t clearly forbid the described efflux targeting, but the likely controlling rules on cooling-flow use as an aerodynamic device are not shown, so legality cannot be confirmed from these excerpts."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and geometrically plausible as a blown-wing-style boundary-layer control concept, with the main non-physics risks being legality, thermal robustness of the rear wing, and highly variable aero effect with cooling mass-flow.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Strong regulatory risk: using cooling flow intentionally to modify rear-wing aerodynamics may be interpreted as an exhaust-blown/active aero device depending on current FIA wording and how directly it influences wing loading; legality could be the real blocker rather than physics.",
+            "Thermal/structural: directing hot cooling efflux straight into a rear wing notch raises local skin temperature and can soften/debond composite, damage paint/film, and degrade resin\u2014needs heat shielding, high-T resin systems, and careful jet impingement management.",
+            "Aerodynamic sensitivity: the jet momentum and direction will vary with vehicle speed, radiator pressure drop, fan/duct losses, and cooling control strategies, potentially making rear downforce highly state-dependent (drag level, ambient, traffic, yaw).",
+            "Flow interaction risk: the upward jet could disturb the rear wing pressure recovery, beam wing/diffuser interaction, and DRS performance; a 45\u00b0 notch may introduce strong vortices and unsteady separation rather than the intended co-flow attachment.",
+            "Packaging/CoG: raising and centralizing heat exchangers/ducting to feed a single large center outlet is plausible but could meaningfully hurt CoG and sidepod volume allocation; also increases duct length/pressure loss (reducing available jet momentum)."
+          ],
+          "summary": "Physically and geometrically plausible as a blown-wing-style boundary-layer control concept, with the main non-physics risks being legality, thermal robustness of the rear wing, and highly variable aero effect with cooling mass-flow."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Aero-Elastic Anisotropic RWEP Tip Closure",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Manufacturing the upper 300mm of the rear wing endplate (from Z=550 up to Z=850) using an extreme anisotropic carbon layup with Z-pinning. Under high dynamic pressure on straights, the top of the endplate passively bends inward to physically close the lateral gap to the opened flap.",
+      "performance_mechanism": "Closing the gap between the endplate and the flap heavily restricts the formation of drag-inducing tip vortices. This reduces the car's overall drag coefficient in Straight-Line Mode. Under braking, dynamic pressure drops, and the endplate snaps vertically to re-establish the legal Corner Mode gap.",
+      "lay_summary": "The very top portion of the rear wing endplates are designed to flex inward at high speeds, pressing up against the wing flap. This seals off the edges, stopping messy, drag-heavy air vortexes from forming on the straights.",
+      "enabling_articles": [
+        "C3.18.13",
+        "Appendix C2"
+      ],
+      "regulatory_hook": "The inward flexibility of the rear wing endplate is strictly tested by the FIA with a 50N load exactly at Z=550. The regulations contain no test points or stiffness constraints for the volume extending above this height up to Z=880.",
+      "feasibility_and_risk": "Moderate risk of fatigue failure or aero-elastic flutter. Requires highly advanced composite engineering to ensure the inward flex is perfectly symmetrical and repeatable across a race distance.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C3.18.13 supports the specific 50N at Z=550 inward endplate deflection test, but the citation to 'Appendix C2' is incorrect/unsupported and does not substantiate the claim about there being no other test points up to Z=880.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.18.13",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly defines a rear wing endplate inward-flex test: max 10mm deflection under a 50N point load applied inward normal to the centre plane at [X, Z] = [675, 550] (with rigid-body rotation removed), matching the claim about strict testing at Z=550 (though the claim omits the X=675 and 10mm limit details)."
+            },
+            {
+              "article": "Appendix C2",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text is Article C2 (coordinate systems and conventions), not 'Appendix C2'; as cited it does not exist in the supplied material, and in any case C2 does not state anything about rear wing endplate test points or stiffness constraints above Z=550."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.18.13 supports the specific 50N at Z=550 inward endplate deflection test, but the citation to 'Appendix C2' is incorrect/unsupported and does not substantiate the claim about there being no other test points up to Z=880."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: it likely passes the specific C3.18.13 test as written, but it is vulnerable to being reclassified as prohibited load-induced aerodynamic movement under broader (non-provided) moveable aero/rigidity principles.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.18.13 specifies a single-point stiffness/deflection test at [X,Z]=[675,550] with 50N and limits that measured deflection, but it does not explicitly state that this test is the only constraint on endplate flexibility, nor does it explicitly prohibit deflection elsewhere (e.g., Z>550) that materially changes aerodynamic interaction with the flap. The provided text is therefore silent on whether deliberate compliance at the test point while enabling larger deformations above it is acceptable, leaving room for interpretation based on broader (not provided here) bodywork rigidity and/or moveable aerodynamic device principles.",
+          "strongest_objection": "Even if the endplate passes the C3.18.13 point-load test at Z=550, designing the upper endplate to bend inward under aerodynamic load specifically to reduce/close the gap to the opened flap is functionally an aero-actuated device that changes the aerodynamic characteristics of the rear wing in motion; absent an explicit allowance, this would likely be challenged under general prohibitions on moveable aerodynamic devices and/or requirements that bodywork influencing aerodynamics be rigidly secured and not designed to move under aerodynamic load (articles not included in the excerpt).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses narrowly on the absence of additional test points above Z=550, but the more fundamental risk is that such intentional, load-dependent gap closing may be deemed a moveable aerodynamic device or a non-permitted aerodynamic flexibility concept under overarching rules beyond C3.18.13; those broader provisions are typically the primary basis for rejection rather than the existence/absence of extra deflection tests.",
+          "summary": "GREY: it likely passes the specific C3.18.13 test as written, but it is vulnerable to being reclassified as prohibited load-induced aerodynamic movement under broader (non-provided) moveable aero/rigidity principles."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically buildable, but as described it is fundamentally a passive moveable-aero/deflection-based drag reduction concept that would be ruled illegal and is therefore a clear dealbreaker.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It relies on aerodynamic load-driven deformation of a rear wing endplate to close an aerodynamic gap as a drag-reduction device, which would be considered a moveable aerodynamic device under FIA rules; such aeroelastic \u201cclosing\u201d would not pass deflection/rigidity and legality scrutiny even if passively achieved via composite tailoring.",
+          "concerns": [
+            "Even ignoring legality, achieving large, symmetric, repeatable inward tip motion without triggering aeroelastic flutter across yaw/ride-height variations is very high risk.",
+            "The required compliance localized in the upper endplate would likely introduce stress concentrations at the stiffness transition to the rigid lower structure, driving fatigue/delamination risk.",
+            "Maintaining consistent gap closure in transient conditions (crosswinds, DRS actuation, kerb strikes) is unlikely without unacceptable scatter, potentially causing handling instability."
+          ],
+          "summary": "Physically buildable, but as described it is fundamentally a passive moveable-aero/deflection-based drag reduction concept that would be ruled illegal and is therefore a clear dealbreaker."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Kinematic Peeling SLM Bleed Seals",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Attaching the flexible rubberized seals between the flap and fixed mainplane to a tether system. When the flap actuates into Straight-Line Mode, the tethers physically peel the seals completely open, exposing large vertical bleed slots directly through the mainplane structure.",
+      "performance_mechanism": "Opening these bleed slots allows high-pressure air from the top of the mainplane to rush through to the low-pressure underside. This instantly equalizes pressure, dumping residual mainplane drag during SLM. When the flap closes, the seals snap perfectly back into place, ensuring zero-hysteresis flow reattachment for corner braking.",
+      "lay_summary": "The rubber seals that close the gaps in the rear wing are designed to tear open when the DRS flap lifts up. This opens hidden ducts that bleed away air pressure, killing drag on the straights, before snapping perfectly shut again for the corners.",
+      "enabling_articles": [
+        "C3.11.7",
+        "C3.11.6"
+      ],
+      "regulatory_hook": "Article C3.11.7 explicitly states that flexible seals are fitted 'for sealing gaps between these components whilst in Corner Mode', implicitly permitting the seals to peel back, detach, or open entirely when the car is in Straight-Line Mode.",
+      "feasibility_and_risk": "Mechanically straightforward, but the seals must be incredibly durable to survive thousands of opening/closing cycles per race without fraying, which would destroy the Corner Mode aero sealing and cause unpredictable downforce loss.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, and C3.11.7 mentions seals in Corner Mode, but neither C3.11.7 nor C3.11.6 supports the claimed implicit permission for seals to peel back/detach/open in Straight-Line Mode.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.11.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.7(h) allows flexible seals to be fitted \"for sealing gaps... whilst in Corner Mode\" but does not state or imply that they may peel back, detach, or open entirely in Straight-Line Mode; it is a permission to fit seals, not permission for mode-dependent opening/detachment."
+            },
+            {
+              "article": "C3.11.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.6 governs the Rear Wing Adjuster System and RW Flap positions/transition, but contains no language permitting flexible seals to detach/open in Straight-Line Mode; it also constrains operation to two fixed positions except during transition or failure."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, and C3.11.7 mentions seals in Corner Mode, but neither C3.11.7 nor C3.11.6 supports the claimed implicit permission for seals to peel back/detach/open in Straight-Line Mode."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: using tethered seals to open large bleed slots in Straight-Line Mode constitutes an additional aerodynamic opening/geometry change beyond the permitted flap rotation and breaches C3.11.6(g)(ii) (and effectively C3.11.6(h)).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.11.6(g)(ii) (and by extension C3.11.6(h))",
+          "violation_explanation": "The concept intentionally uses a tethered seal to create a new, large bleed opening through the rear wing mainplane structure when Straight-Line Mode is selected. That means, in Straight-Line Mode (a steady permitted position, not merely a transition), the rear wing bodywork no longer complies with the bodywork regulations applicable to the Rear Wing Assembly (C3.11.6(g)(ii)), because the geometry/closure of the flap\u2013mainplane region is being altered by a device whose purpose is aerodynamic opening rather than sealing. This also undermines the requirement that, except for failure or during transition, RW Flap can only have the two fixed positions (C3.11.6(h)); the tether/seal system creates an additional deployable aerodynamic state/feature coupled to SLM operation, beyond just a flap incidence change.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.11.7(h) permits flexible seals specifically 'for sealing gaps ... whilst in Corner Mode'\u2014using them (and tethers) as an active mechanism to deliberately open large bleed slots in Straight-Line Mode is contrary to the stated purpose and functions as an additional aerodynamic device coupled to SLM, which is not permitted under C3.11.6(g)(ii) and conflicts with the two-position-only concept in C3.11.6(h).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on an implied permission from C3.11.7(h), but it misses the stronger constraint in C3.11.6(g)(ii): SLM adjustment must maintain compliance with all bodywork regulations (except C3.11.1). Creating a new through-slot/bleed path by peeling seals is an aerodynamic geometry change not necessary for sealing and would be treated as non-compliant bodywork in the SLM steady state.",
+          "summary": "FAIL: using tethered seals to open large bleed slots in Straight-Line Mode constitutes an additional aerodynamic opening/geometry change beyond the permitted flap rotation and breaches C3.11.6(g)(ii) (and effectively C3.11.6(h))."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a pure mechanics/physics concept it\u2019s buildable, but as described it relies on creating additional bleed openings through the mainplane, which is a clear regulatory dealbreaker in current F1.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Fundamentally incompatible with current F1 rear-wing DRS rules: DRS permits changing the flap gap but does not permit opening additional holes/slots or altering the mainplane structure/porosity via a tethered seal system; large vertical bleed slots through the mainplane would be treated as a movable aerodynamic device/illegal bodywork configuration change.",
+          "concerns": [
+            "Even ignoring legality, \u2018instant pressure equalization\u2019 is overstated: flow would still be governed by slot area, boundary-layer behavior, and downstream separation, so the drag-dump benefit may be smaller and less controllable than implied.",
+            "Durability and repeatability of rubberized seals under high dynamic pressure, vibration, and contamination (rubber debris, marbles) is a real risk; fraying or partial opening would cause asymmetric/variable aero.",
+            "Peeling/opening seals against aerodynamic suction loads likely requires significant actuation force and robust tether routing; risk of flutter and audible/visible oscillation of the seal/edge at speed.",
+            "Cutting \u2018large vertical bleed slots\u2019 through the mainplane compromises stiffness and could drive local buckling or require heavy reinforcement, eroding mass and aero benefits."
+          ],
+          "summary": "As a pure mechanics/physics concept it\u2019s buildable, but as described it relies on creating additional bleed openings through the mainplane, which is a clear regulatory dealbreaker in current F1."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Kinematic Separator Slot-Gap Modulation",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Designing the 3 to 5 pairs of rear wing separators with a compliant kinematic hinge. When the single actuator drives the flap open into SLM, the mechanical movement of the flap pulls on the separators, which in turn physically yank the trailing edge of the fixed mainplane upwards by a few millimeters.",
+      "performance_mechanism": "This dynamic reshaping of the slot gap aggressively alters the upwash field coming off the rear wing. The sudden loss of specific upwash perfectly triggers a passive fluidic stall in the underbody diffuser, shedding massive amounts of floor drag synchronously with the wing opening.",
+      "lay_summary": "The small vertical fins connecting the main wing to the flap act as mechanical levers. When the flap opens on the straight, these levers tug on the main wing, reshaping the airflow just enough to intentionally stall the floor underneath the car, dumping a massive amount of drag.",
+      "enabling_articles": [
+        "C3.11.7",
+        "C3.11.6"
+      ],
+      "regulatory_hook": "C3.11.7 requires separators to maintain the relationship between wing volumes, but includes a critical exception: this relationship 'can only change whilst the car is in motion in accordance to Article C3.11.6' (the permitted transition into Straight-Line Mode).",
+      "feasibility_and_risk": "Requires a highly flexible mainplane trailing edge that can survive constant micro-deflections without delaminating. The exact timing of the diffuser stall must be perfectly correlated to the wing opening to avoid sudden porpoising.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both cited enabling articles exist and C3.11.7(b)(iv) directly states the relationship between wing volumes can only change in motion in accordance with C3.11.6, which defines the permitted Straight-Line Mode transition.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.11.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.11.7(b)(iv) explicitly requires Rear Wing Separators to be designed/arranged so the relationship between Rear Wing Profiles volumes can only change whilst the car is in motion in accordance with Article C3.11.6, matching the claim\u2019s stated exception/condition."
+            },
+            {
+              "article": "C3.11.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.11.6 defines the Rear Wing Adjuster System and permits two fixed positions (Corner Mode and Straight-Line Mode) with a transition between them, and ties operation to in-motion/activation-zone conditions; this is the mechanism C3.11.7 references for when the relationship may change."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist and C3.11.7(b)(iv) directly states the relationship between wing volumes can only change in motion in accordance with C3.11.6, which defines the permitted Straight-Line Mode transition."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the concept uses separator motion to move the fixed rear wing profiles during SLM, conflicting with C3.11.6 requirements that the adjuster system is flap rotation and must maintain compliance of all other bodywork.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.11.6(g)(ii) (and C3.11.6(c)(i) by consequence)",
+          "violation_explanation": "The concept intentionally uses Rear Wing Separators as a kinematic linkage so that, when the single actuator rotates the RW Flap into Straight-Line Mode, it also displaces the trailing edge of the fixed mainplane (a volume of Rear Wing Profiles) upward by a few millimetres. That means the adjustment of RW Flap does not maintain compliance with all bodywork regulations except C3.11.1, because it causes the non-adjustable Rear Wing Profiles to change geometry/position during SLM operation. It also undermines the requirement that the Corner Mode position of Rear Wing Profiles remains identical following any SLM operation (C3.11.6(c)(i)), since the fixed mainplane has been deliberately moved as part of the actuation event (even if it returns).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.11.6 defines the Rear Wing Adjuster System as adjustment of RW Flap about a fixed axis of rotation and requires that any adjustment of RW Flap maintain compliance with all bodywork regulations (except C3.11.1). Using separators/hinges to move the fixed Rear Wing Profiles turns SLM into a multi-element morphing rear wing rather than a flap-only adjustment, which is contrary to the system definition and control intent (single actuator controlling only RW Flap between two fixed positions).",
+          "missed_objection": true,
+          "missed_objection_detail": "The enabling argument relies on C3.11.7(b)(iv), but that clause is not a permission to move Rear Wing Profiles; it is a design constraint on separators to ensure the only permitted change in inter-volume relationship is the allowed RW Flap transition per C3.11.6. Deliberately causing a further change (mainplane displacement) exceeds what C3.11.6 permits (flap rotation only) and therefore cannot be justified by C3.11.7.",
+          "summary": "FAIL: the concept uses separator motion to move the fixed rear wing profiles during SLM, conflicting with C3.11.6 requirements that the adjuster system is flap rotation and must maintain compliance of all other bodywork."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Mechanically feasible in principle, but it likely fails a basic sanity check because it amounts to an extra, intentionally induced rear-wing shape change during DRS that would almost certainly be prohibited by bodywork rigidity/DRS actuation rules.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "This would constitute an additional moving aerodynamic device not directly and rigidly linked to the mandated DRS flap motion; deliberately deforming the mainplane trailing edge via compliant separators during SLM is very likely illegal under rear wing/DRS bodywork rigidity and single-degree-of-freedom actuation constraints, making it a rules dealbreaker rather than a build/physics issue.",
+          "concerns": [
+            "Even if somehow rule-compliant, millimeter-level cyclic bending of a rear wing mainplane trailing edge at F1 loads risks rapid fatigue/delamination and loss of stiffness consistency over a race distance.",
+            "Coupling diffuser stall to a mechanically induced upwash change is highly sensitive to ride height, yaw, and crosswind; the stall trigger would be inconsistent and could create unpredictable balance shifts (snap oversteer/porpoising) rather than a clean, repeatable drag dump.",
+            "The separators (endplates/slot separators) are heavily loaded; adding kinematic compliance and linkages increases the risk of aeroelastic flutter and separator cracking.",
+            "The aero benefit claim (reliably forcing a diffuser stall on command purely via rear-wing upwash change) is uncertain; diffuser flow is dominated by floor geometry and local pressure field, so correlation may be weak without extremely aggressive (and likely unstable) operating points."
+          ],
+          "summary": "Mechanically feasible in principle, but it likely fails a basic sanity check because it amounts to an extra, intentionally induced rear-wing shape change during DRS that would almost certainly be prohibited by bodywork rigidity/DRS actuation rules."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Central Wake Diverter Brackets",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Mounting massive, structurally over-engineered carbon 'Rotation Brackets' inboard at Y=15. These brackets do not physically connect to the moving flap or act as hinges; instead, they are shaped as aggressive, outward-curved aerodynamic flow conditioners sitting purely on the fixed mainplane.",
+      "performance_mechanism": "These pseudo-brackets act as structural stators that catch the turbulent, dirty wake coming off the engine cover and divert it laterally outwards. This protects the central span of the rear wing from low-energy air, maximizing the efficiency of the wing's highest-loaded section.",
+      "lay_summary": "We place large, curved carbon brackets near the center of the rear wing. While they are legally classified as 'rotation brackets', they don't actually rotate anything. Instead, they act as aerodynamic plows, pushing dirty air out of the way so the wing can generate more downforce.",
+      "enabling_articles": [
+        "C3.11.7"
+      ],
+      "regulatory_hook": "Article C3.11.7 mandates that rotation brackets outboard of Y=520 must intersect both the fixed profile and moving flap. By omission, brackets inboard of Y=20 have no intersection requirement, allowing them to exist solely as aerodynamic devices on the mainplane.",
+      "feasibility_and_risk": "Extremely feasible and easy to manufacture. The primary risk is a targeted technical directive redefining 'Rotation Brackets' to require a functional kinematic purpose, so a token, non-load-bearing connection to the flap may be required as a backup.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited article exists and does require outboard (Y>520) rotation brackets to intersect both fixed Rear Wing Profiles and RW Flap, but the claim\u2019s inference that inboard (Y<20) brackets therefore have no intersection requirement and can be purely aerodynamic is not supported by the provided text.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.11.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.7(d)(iii) only imposes an intersection requirement for rotation brackets that are outboard of Y=520; it does not state (or imply) that inboard-of-Y=20 brackets may avoid intersecting the moving flap and/or be used solely as aerodynamic devices on the mainplane."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists and does require outboard (Y>520) rotation brackets to intersect both fixed Rear Wing Profiles and RW Flap, but the claim\u2019s inference that inboard (Y<20) brackets therefore have no intersection requirement and can be purely aerodynamic is not supported by the provided text."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the proposed parts are not legitimately \u2018Rear Wing Rotation Brackets\u2019 but standalone aerodynamic devices, and they also risk breaching the \u2018not visible from below\u2019 constraint.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.11.7(d) (definition/intent of Rear Wing Rotation Brackets as an auxiliary component fitted to enable rotation/adjustment of RW Flap) and C3.11.7(e) (must be Trimmed and Combined with Rear Wing Assembly)",
+          "violation_explanation": "The concept describes \u201cRotation Brackets\u201d that do not physically connect to the moving flap or provide any hinge/bearing/rotation function, and are instead used purely as aggressive aerodynamic flow conditioners on the fixed mainplane. Even though C3.11.7(d)(iii) only explicitly requires intersection with both fixed profiles and RW Flap when outboard of Y=520, the component is still a \u2018Rear Wing Rotation Bracket\u2019 under C3.11.7(d) and must therefore be a bracket associated with the flap\u2019s rotation/adjustment. A non-functional, purely aerodynamic device cannot credibly be classified as a \u2018Rotation Bracket\u2019; re-labelling an aero device as a permitted auxiliary component is not consistent with the meaning of the permitted item or the purpose of the exemption from C3.2.4. Additionally, if it truly sits \u2018purely on the fixed mainplane\u2019 and does not interface with the adjustable system, it is difficult to justify it as being legitimately \u2018Combined with Rear Wing Assembly\u2019 as a rotation-bracket feature rather than an added aerodynamic appendage.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.11.7 is a narrow permission for specific auxiliary parts otherwise banned by C3.2.4; those parts are functionally defined (hangers, separators, SLM fairing, rotation brackets). Using the rotation-bracket allowance to add large, over-engineered, non-functional aero furniture inboard of Y=20 is a purposive circumvention: it is not a \u2018rotation bracket\u2019 in any ordinary technical sense and would be treated as an unauthorised aerodynamic device that should have been prohibited absent the exemption.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on the omission of an intersection requirement in C3.11.7(d)(iii) for inboard brackets, but ignores C3.11.7(g): auxiliary components \u201cmust be arranged such that they are not visible from below with Rear Wing Assembly in place.\u201d Aggressive outward-curved flow conditioners mounted on the mainplane will commonly be visible from below depending on section and placement; if visible, they would independently fail C3.11.7(g) regardless of any intersection debate.",
+          "summary": "FAIL: the proposed parts are not legitimately \u2018Rear Wing Rotation Brackets\u2019 but standalone aerodynamic devices, and they also risk breaching the \u2018not visible from below\u2019 constraint."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "As a purely fixed carbon aero flow-conditioning feature on the mainplane, the concept is physically buildable and not a physics/packaging impossibility, with the primary risks being regulatory interpretation and aero side-effects.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: if the part is defined as a 'rotation bracket' in the rules, stewards may require a genuine kinematic/structural function or may class it as an illegal aerodynamic device; legality/wording is the main threat, not engineering.",
+            "Aerodynamic risk: a large inboard flow conditioner could create separation or add drag and reduce rear-wing effectiveness if it sheds strong vortices or blocks clean feed to the beam wing/central wing section; benefit is highly setup- and flowfield-dependent.",
+            "Structural/practical: if it's truly 'massive/over-engineered' it could add unnecessary mass high and rearward and may complicate rear-wing assembly/crashworthiness targets, but it's still buildable."
+          ],
+          "summary": "As a purely fixed carbon aero flow-conditioning feature on the mainplane, the concept is physically buildable and not a physics/packaging impossibility, with the primary risks being regulatory interpretation and aero side-effects."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Longitudinal Spine-Mounted Primary Heat Exchangers",
+      "car_area": "cooling",
+      "concept_description": "A radical architectural rethink where the primary ICE and ERS radiators are removed from the sidepods entirely and stacked horizontally in a longitudinal spine above the engine block, venting their heat strictly through the EC Rocket aperture.",
+      "performance_mechanism": "Relocating the massive radiator cores frees up unprecedented volume in the lower sidepods. This allows for an extreme high-waisted double-floor undercut, channeling a massive, undisturbed tunnel of high-energy air directly over the diffuser roof and into the beam wing, massively multiplying rear aerodynamic load.",
+      "lay_summary": "We move the car's main radiators out of the sidepods and stack them flat on top of the engine. This completely empties out the sides of the car, allowing us to sculpt massive tunnels that channel clean air straight to the back of the car for huge downforce gains.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.1.1",
+        "C3.16.13"
+      ],
+      "regulatory_hook": "Article C7.4.1 meticulously restricts the materials, tube thickness, and fin dimensions of primary heat exchangers, but grants broad freedom regarding their geometric packaging, orientation, and placement within the allowed bodywork volumes.",
+      "feasibility_and_risk": "This is a massive system-level commitment. Moving dense, fluid-filled heat exchangers to the top of the car severely raises the Center of Gravity, hurting mechanical grip. The immense aero gain from the sidepod undercut must heavily out-weigh the cornering penalty of the higher CoG.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist, none of them state or substantiate the claimed broad freedom over primary heat exchanger geometric packaging/orientation/placement, so the core enabling support is missing.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.1 does restrict materials, tube wall thickness, tube internal cross-section area, and fin thickness, but it does not mention or grant freedom about geometric packaging, orientation, or placement within allowed bodywork volumes."
+            },
+            {
+              "article": "C3.1.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.1.1 defines what is considered Bodywork and explicitly includes primary heat exchangers, but it does not address packaging/orientation/placement freedom within allowed bodywork volumes."
+            },
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.13 appears to be a location/aperture constraint related to an engine/efflux/cover volume; it does not discuss primary heat exchangers or their packaging/orientation/placement."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although the cited articles exist, none of them state or substantiate the claimed broad freedom over primary heat exchanger geometric packaging/orientation/placement, so the core enabling support is missing."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the cited clauses clearly prohibits the layout, but legality likely hinges on other bodywork volume and cooling aperture restrictions not included, and the strongest objection is probable non-compliance with those geometric constraints.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "None of the cited provisions (C7.4.1, C3.1.1, C3.16.13) actually defines an explicit permitted volume for the primary heat exchangers or explicitly forbids placing them above the ICE; C7.4.1 is a technology/material spec only, C3.1.1 is a classification rule (heat exchangers are Bodywork), and C3.16.13 only constrains the EC Rocket aperture(s) area/location. Whether a longitudinal radiator spine above the engine is legal therefore turns on other bodywork volume, height, and cooling-inlet/outlet and engine-cover definitions not provided here, and on whether the installation would be interpreted as an attempt to use the heat exchanger itself as an aerodynamic device beyond what is intended.",
+          "strongest_objection": "Because primary heat exchangers are explicitly defined as Bodywork (C3.1.1(a)(iv)), they must comply with all the geometric bodywork legality volumes and cross-sections for the engine cover/sidepod/coke-bottle regions; a radiator pack placed 'above the engine block' is very likely to protrude outside the allowed engine cover/bodywork volumes or exceed local maximum height/width constraints, and the concept also relies on all heat rejection exiting solely via the EC Rocket aperture which is itself tightly bounded in area/location (C3.16.13) and may be insufficient for the required cooling outlet area once other outlet restrictions are applied elsewhere in C3 (not shown).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes packaging freedom from C7.4.1, but the stronger legality risk is that making the heat exchangers Bodywork subjects them to the full C3 bodywork volume prescriptions (not provided), so the real constraint is geometric legality/volumes (and potential 'aerodynamic effect' concerns), not heat-exchanger construction.",
+          "summary": "GREY: nothing in the cited clauses clearly prohibits the layout, but legality likely hinges on other bodywork volume and cooling aperture restrictions not included, and the strongest objection is probable non-compliance with those geometric constraints."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The aerodynamic intent is understandable, but the combined radiator size, duct losses, and outlet-area/massflow limits make a single high spine stack venting only through a rear/top aperture a basic packaging and cooling showstopper.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Packaging and heat-rejection are fundamentally incompatible: a full-size F1 cooling pack (ICE + ERS) cannot realistically be stacked above the engine within the allowed bodywork envelope and still get enough massflow/pressure recovery through a single rear/top aperture without catastrophic cooling shortfall, plus it would severely compromise the engine/gearbox/plenum/turbo installation volume.",
+          "concerns": [
+            "Even if it fit, the required ducting from side inlets to a high, central radiator stack would be long and highly lossy (pressure drop), forcing larger inlets/outlets that erode the supposed sidepod aero gain.",
+            "Hot-air discharge concentrated near the rear wing/beam wing would increase local temperatures and reduce air density, typically hurting aero efficiency and risking heat-soak of nearby systems (electronics, hydraulics, intercooler plumbing).",
+            "Cooling circuit routing would be longer with more volume and higher pump power, and it would be harder to manage air bleed/fill and local boiling margins at the high points.",
+            "CoG rise is real but not the primary blocker; the cooling-air massflow requirement and packaging clash are.",
+            "Structural/crash considerations: placing heavy, fluid-filled cores high demands strong mounting and protection; F1 survival cell/roll-hoop structures and engine cover constraints make this especially difficult."
+          ],
+          "summary": "The aerodynamic intent is understandable, but the combined radiator size, duct losses, and outlet-area/massflow limits make a single high spine stack venting only through a rear/top aperture a basic packaging and cooling showstopper."
+        }
+      }
+    }
+  ]
+}

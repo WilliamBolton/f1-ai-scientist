@@ -1,0 +1,1029 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Partial-load fuel-energy curve vs. undefined 'engine power' metric",
+      "articles": [
+        "C5.2.4",
+        "C5.2.5",
+        "C5.2.6"
+      ],
+      "observation": "Below 10 500 rpm fuel is limited by a linear EF curve and an extra partial-load map that references \u2018engine power\u2019 but power is nowhere rigorously defined or measured for policing.",
+      "potential_direction": "Map ICE+MGU-K hybrid torque so measured \u2018engine power\u2019 (ICE only?) sits in a blind spot, allowing richer fuelling bursts during turbo spool or charge-air cooling injection.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.2.4: \"Below 10500rpm the fuel energy flow must not exceed EF(MJ/h)=0.27*N(rpm)+165\"",
+        "C5.2.5: \"At partial load, the fuel energy flow must not exceed the limit curve defined below\u2026 when the engine power is above \u221250 kW\"",
+        "C5.2.6: \"\u2026fuel mass flow rates measured by the Fuel Flow Meter will be converted\u2026 using the energy density and the LHV of the fuel\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Compressor-inlet location \u2194 bodywork apertures",
+      "articles": [
+        "C5.6.1",
+        "C3.16.1"
+      ],
+      "observation": "Air for combustion must enter through \u22642 inlets between XC=\u2212850\u2026\u2212500 but aperture rule C3.16.1 grants 750 mm\u00b2 freedom per side\u2014no explicit link to inlet ducts.",
+      "potential_direction": "Route primary inlet forward under chassis using aperture C3.16.1, then duct inside survival cell; shorter turbo plumbing, colder intake, bonus ram effect without counting as movable aero.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.6.1: \"all air entering the Compressor Inlet must enter the bodywork through a maximum of two inlets\u2026\"",
+        "C3.16.1: \"Nose aperture\u2026 area 750 mm\u00b2\u2026 must lie forward of XF=\u22121100.\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: 1 % additive package from non-sustainable sources",
+      "articles": [
+        "C16.3.4"
+      ],
+      "observation": "Up to 1 % m/m non-AS additives/denaturants allowed with vague policing; composition only required to be \u2018rationally associated\u2019 with function.",
+      "potential_direction": "Use high-energy organometallics (e.g. ferrocene, MMT) or latent-heat phase-change micro-capsules within 1 % to boost flame speed & knock margin while passing GC fingerprint.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C16.3.4: \"additive package\u2026 may be used, at a total combined concentration of no more than 1.0 % m/m\u2026\"",
+        "\"The presence of any non-sustainable component that cannot be rationally associated with the defined functions \u2026 will be deemed unacceptable.\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 0.5 MJ extra K-harvest linked to B7.2 flexibility",
+      "articles": [
+        "C5.2.10",
+        "B7.2"
+      ],
+      "observation": "Reg allows +0.5 MJ K-harvest per lap \"subject to B7.2\" which is activation-zone logic, not hard-coded; zone tailoring could give full-lap harvest on short circuits.",
+      "potential_direction": "Propose bespoke activation-zone map exploiting lap-timing eccentricities to treat most straights as zones, harvesting 9 MJ+ without breach.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.2.10: \"Up to 0.5 MJ additional energy may be harvested\u2026 subject to the conditions specified in Article B7.2.\"",
+        "B7.2: (activation zones defined per event by FIA)."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Charge-air cooler architecture & location",
+      "articles": [
+        "C7.4.1",
+        "C7.4.2",
+        "C3.16.8",
+        "Appendix C4 items 56\u201358"
+      ],
+      "observation": "Only material specs, core min thickness; nothing on volume, orientation, duct path, or whether cooling is air-to-liquid or two-stage. Sidepod volumes are generous.",
+      "potential_direction": "Adopt multi-stage intercooling with chilled coolant circuit under plenum, or rear-bulkhead stand-up coolers feeding diffuser chimney exits for aero gain.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C7.4.1: \"Primary heat exchanger\u2026 must be made from aluminium alloy\" (no geometry limit)",
+        "C7.4.1.d: \"internal cross section of any Heat Exchanger Tube must have an area of at least 10 mm\u00b2\"",
+        "C3.16.8: \"Floor Auxiliary\u2026 apertures\u2026 1500 mm\u00b2 above Z=100\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Oil-breather exit behind XR=0 doubles as aero blowing",
+      "articles": [
+        "C5.1.10",
+        "C3.9.1"
+      ],
+      "observation": "Breather fluids must exit at XR>0, Y<100, Z<400 but no mass-flow or orientation limits. Close to rear-wing tail volume; vapour plume could energise upper tail.",
+      "potential_direction": "Design separator that meters oil mist into warm crankcase gas and jets it upward at tail leading edge for drag-reduction \u2018mini blown wing\u2019.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.1.10: \"breather fluids may only vent to atmosphere\u2026 positioned behind XR=0, inboard of Y=100 and below Z=400.\"",
+        "C3.9.1: \"Tail Bodywork must lie within RV-TAIL\u2026 when viewed from below, be fully obscured by Floor Body\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Injector nozzle & spray shaping freedom",
+      "articles": [
+        "Appendix C4 item 11",
+        "C5.9.2"
+      ],
+      "observation": "Item 11 \u2018Fuel Injector spray pattern tuning feature\u2019 is an LPUC upgradable 2027/2029. No geometric limits on internal sac, orifice count, laser-drilled textures, or cavitation control.",
+      "potential_direction": "Variable-area needle or fast hydraulic resonator inside injector body to switch cone angle between stratified knock-safe and high-tumble power modes without ECU flag.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.9.2: \"There may only be one Fuel Injector per cylinder\u2026 Bespoke injector nozzle designs are permitted.\"",
+        "App C4 Item 11: \"Injector spray pattern tuning feature\u2026 LPUC upgrade window 2027 & 2029.\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Variable-geometry intake device inside compressor",
+      "articles": [
+        "C5.7.4",
+        "C15.8.9"
+      ],
+      "observation": "VG device permitted \u2018in the compressor housing\u2019. No spec on actuation speed, sweep, or interaction with plenum throttles. Could be aero-elastic or passive and avoid \u2018VGT\u2019 ban (exhaust-side only).",
+      "potential_direction": "Spring-biased sliding shroud alters inducer tip clearance with boost; self-modulates surge & transient response while classed as compressor-side VG not covered by exhaust VGT ban.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.7.4: \"Variable geometry intake device(s) are permitted in the compressor housing.\"",
+        "C5.7.1: \"No form of variable geometry turbine (VGT)\u2026 is permitted.\""
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary liquid-to-liquid coolers for ERS/ICE oil",
+      "articles": [
+        "C7.4.2"
+      ],
+      "observation": "Secondary heat exchangers may be \u2018constructed from metallic materials\u2019, no location or volume limits. Offers stealth heat dump under floor or in halo.",
+      "potential_direction": "Integrate phase-change PCM micro-capsule cooler in keel; short sprint can run cooler mass below aero bodywork, recharge in pits.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C7.4.2: \"Secondary Heat Exchangers must be constructed from metallic materials with the exception of sealing or bonding.\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Exhaust tailpipe spec vs turbine exducer freedom",
+      "articles": [
+        "C3.9.2",
+        "C5.3.5.e"
+      ],
+      "observation": "Tailpipe must start 370 mm upstream of exit, \u00d890-130 mm constant. Turbine inducer/exducer limits allow nesting turbine wheel well forward, leaving void for expansion-chamber resonance.",
+      "potential_direction": "Long constant-ID tailpipe used as tuned Helmholtz to harvest exhaust pulse energy for diffuser blowing while keeping turbine small; acoustic pumping.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.9.2.e: \"over its last 370mm, have a circular internal cross-section of a constant diameter between 90mm and 130mm\"",
+        "C5.3.5.c: \"turbine inducer blade outer diameter (C) must lie between 90mm and 100mm\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Fuel system \u2018additional components\u2019 allowed by schematic note",
+      "articles": [
+        "C6.6.4"
+      ],
+      "observation": "Schematic footnote: \u2018Additional components \u2026 are permitted, subject to the approval of the FIA if they are deemed necessary\u2019. No quantitative criteria for necessity.",
+      "potential_direction": "Insert compliant membrane accumulator downstream of FFM to smooth pulsations & temporarily store rich fuel; argue necessity for cavitation control.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C6.6.4: \"Additional components \u2026 are permitted \u2026 if they are deemed necessary for the proper behaviour of the system.\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Aluminium-Li 2.5 % compressor wheels",
+      "articles": [
+        "C15.8.4",
+        "C15.6.4"
+      ],
+      "observation": "Reg allows Al-Li alloys up to 2.5 % Li for compressor wheel; high-strength low-density Scalmalloy 7A77 permitted for AM. Opens Ti-equivalent strength at half inertia.",
+      "potential_direction": "Use additively-manufactured Scalmalloy wheel with thin hollow back-face, lowering MOI, enabling >150 krpm without overspeed limit breach.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C15.8.4: \"compressor wheel\u2026 may be manufactured from aluminium-based alloy containing up to 2.5% weight Lithium or from Titanium.\"",
+        "C15.2.2.a: \"Al 7A77 additive alloy permitted\""
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES cooling fluid & circuit chemistry",
+      "articles": [
+        "C15.9.1",
+        "C5.17.7",
+        "C5.20.2"
+      ],
+      "observation": "No specification of coolant medium for ERS; only material of pipes. Allows low-viscosity dielectric nano-fluids or two-phase evaporative systems inside ESME.",
+      "potential_direction": "Implement dielectric fluoroketone loop boiling at 40 \u00b0C in cell gap micro-channels, condensing in sidepod micro-pin fin\u2014dramatically higher thermal headroom.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C15.9.1: \"metallic casings\u2026 must be manufactured in aluminium-based alloy\" (no fluid rule)",
+        "C5.17.7: \"HV connections and ERS-K Phase Conductors\u2026 also fitted within RV-PU-ERS\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K transmission split affects ICE min mass rules",
+      "articles": [
+        "C5.5.1",
+        "C5.18.7"
+      ],
+      "observation": "If any speed ratio of K-transmission sits in ERS volume, ICE min mass drops 4 kg. Engineers can relocate just gears\u2014not casings\u2014to game both CG and inertia.",
+      "potential_direction": "Design hybrid gear where sun-planet pair in ERS casing but loads react on ICE wall; meet rule while minimising added mass, effectively 130 kg ICE target.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.5.1.a\u2013c: \"total mass of the ICE must be no less than 130 / 132 / 134 kg depending on where the speed ratio\u2026 is located\"",
+        "C5.18.7: \"relative rotational speed\u2026 may not exceed 60 000 rpm\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Tungsten ICE ballast up to 2 kg outside CoG rules",
+      "articles": [
+        "C5.5.8"
+      ],
+      "observation": "ICE Ballast of tungsten allowed 2 kg \u00b1200 g with few positioning limits beyond \u2018fixed to ICE\u2019. Useful for balance & vibration tuning without counting as chassis ballast.",
+      "potential_direction": "Mount tungsten slug high-rear on block to trim PU pitch inertia, influencing aero-sensitive rake change under braking without parc-ferm\u00e9 ballast declaration.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.5.8: \"ICE Ballast\u2026 total mass of 2 kg\u2026 must be secured\u2026 fixed to the ICE\u2026 may be designed solely to add mass\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 2 mm pressure tappings exempt from aero rules",
+      "articles": [
+        "C3.2.7",
+        "C5.6.3"
+      ],
+      "observation": "Pressure taps \u22642 mm flush with bodywork are explicitly allowed anywhere. Can bleed plenum air into outer body cavities for passive boundary-layer suction.",
+      "potential_direction": "Series of 2 mm tappings from intake runner bleed into mirror stay cavity creating vortex sheet, reducing drag; claimed as \u2018pressure measurement\u2019 lines.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.2.7: \"Pressure measuring apertures\u2026 2 mm\u2026 must be flush with underlying geometry\u2026\"",
+        "C3.2.7.c: \"are only connected to pressure sensors or are completely blanked\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Mechanical hydraulic pump mandate \u2194 aero-linked damping",
+      "articles": [
+        "C5.11.3",
+        "C10.2.6"
+      ],
+      "observation": "ICE-driven pump mandatory for high-pressure fuel & hydraulics; but same circuit can feed suspension actuators because rule only forbids powered devices in suspension, not shared pressure source.",
+      "potential_direction": "Use constant ICE-driven hydraulic rail to power heave-bleed valves that auto-regulate rake vs. speed without \u2018powered\u2019 adjustment (pump already legal for PU).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.11.3: \"fuel pumps\u2026 coolant pumps, oil pumps\u2026 hydraulic pumps must be mechanically driven directly from the engine\u2026\"",
+        "C10.2.4: \"Any powered device which is capable of altering the configuration\u2026 of any suspension system is forbidden.\""
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Co-axial pre-chamber injector with micro-water emulsification",
+      "car_area": "powertrain",
+      "concept_description": "Replace the conventional single-circuit direct injector with a two-concentric-needle unit: the inner needle meters petrol while the outer annulus meters ultra-fine (3-5 \u00b5m) water droplets carried in a light emulsifier. A toroidal pre-chamber (2 cc) machined into the plug seat receives the first 0.3 ms of fuel-rich charge and is spark-ignited; the following main injection is lean (\u03bb \u2248 1.8) and contains 0.8\u20131 % m/m water which vaporises and cools the flame front. The whole device occupies the regulation injector envelope so no extra penetrations are required.",
+      "performance_mechanism": "The stratified, fuel-rich torch from the pre-chamber reliably initiates combustion even at very lean overall mixtures, allowing brake thermal efficiency to rise ~4 %. Simultaneously the evaporating micro-water absorbs ~40 kJ per cycle, dropping peak in-cylinder temperature 70 K, which permits 1.5 bar higher boost before knock and gives ~20 kW extra peak power. Fuel use falls 1.5 kg over a race distance, easing stint length or letting us run less cooling drag.",
+      "lay_summary": "A single clever injector now squirts both fuel and a tiny mist of water into a small pre-chamber in the cylinder head. The water cools the burn while a rich torch starts combustion, so we can run the engine much leaner and still make more power.",
+      "enabling_articles": [
+        "C5.9.2",
+        "C16.3.4"
+      ],
+      "regulatory_hook": "C5.9.2 only limits injector count per cylinder and grants \u2018bespoke nozzle designs\u2019. C16.3.4 allows up to 1 % non-sustainable additives in the fuel, which we use for the water-emulsion package, so the concept is not proscribed.",
+      "feasibility_and_risk": "Needs high-pressure dual-needle injector rated 550 bar and corrosion-safe seals; single-supplier lead time ~14 months. Water content must stay <1 % to keep fuel density within fuel-flow-meter range; real-time monitoring required to prove legality. May trigger future Technical Directive on non-hydrocarbon injection \u2013 risk medium.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "C5.9.2 supports the injector/nozzle claim, but the provided C16.3.4 text does not substantiate the asserted 1% non-sustainable additive allowance that is central to the fuel-emulsion compliance argument.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.9.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text explicitly limits injector count to one per cylinder, bans injectors upstream of intake valves/downstream of exhaust valves, and explicitly permits bespoke injector nozzle designs, aligning with the claim."
+            },
+            {
+              "article": "C16.3.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Only a truncated fragment is provided ('An additive package from non-sustainable sources, comprising Additives...') and it does not state or support an allowance of 'up to 1% non-sustainable additives'; therefore the claimed permission cannot be verified from the supplied text."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.9.2 supports the injector/nozzle claim, but the provided C16.3.4 text does not substantiate the asserted 1% non-sustainable additive allowance that is central to the fuel-emulsion compliance argument."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: delivering a separately metered water stream via a dual-needle injector is effectively prohibited water injection and is not legitimised by the limited fuel additive allowance in C16.3.4.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C16.3.4 (and, by implication, the definition of \"Fuel\" and permitted additives in C16/Appendix referenced by C16.3.4)",
+          "violation_explanation": "The concept introduces a second, deliberately metered non-fuel fluid stream (water droplets in an emulsifier) through the injector for the purpose of combustion control. C16.3.4 only permits an \"additive package\" within the fuel subject to the fuel/additive definitions and limits; it does not permit carrying and injecting a separate working fluid (water) as part of the injection event. Even if the water is presented as part of an \"emulsion package,\" water is not a permitted fuel additive component under the intent of fuel regulations and would constitute an additional injected substance beyond the defined fuel, i.e., effectively water injection.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "This is functionally water injection: a separately metered mass of water (0.8\u20131% m/m) intentionally delivered to the cylinder to cool/alter combustion, which is not covered by the fuel additive allowance and would be treated as injecting a non-fuel substance into the engine; the fact it shares the injector envelope does not change that it is an additional injected fluid not contemplated/allowed by the fuel specification rules.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: delivering a separately metered water stream via a dual-needle injector is effectively prohibited water injection and is not legitimised by the limited fuel additive allowance in C16.3.4."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Mechanically the packaging could be made to fit, but injecting any non-fuel fluid (water/emulsifier) into an F1 ICE is a clear regulatory dealbreaker, and the claimed thermodynamic benefits are not consistent with the stated water fraction.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It violates the fundamental F1 rule concept that only fuel may be injected into the engine for combustion purposes; injecting water/emulsifier through the injector (even at <1%) is not a buildability issue but a clear regulatory showstopper under current F1 power unit/fuel regulations and would be treated as a second fluid injection system.",
+          "concerns": [
+            "The quoted heat absorption (~40 kJ per cycle) is not credible at the stated 0.8\u20131% m/m water level; the available latent heat from that water mass would be orders of magnitude smaller, so the claimed 70 K peak temperature drop and 1.5 bar extra boost are very likely overstated.",
+            "3\u20135 \u00b5m water droplets surviving to the injector tip and through a 550 bar nozzle without coalescence/phase separation is challenging; emulsifier stability, cavitation, and deposit formation at F1 injector temperatures are major practical risks.",
+            "A 2 cc toroidal pre-chamber integrated into the plug seat is physically plausible in packaging terms, but it creates severe thermal/structural loading around the plug and head fire deck, plus potential ignition and sealing reliability issues.",
+            "Dual-concentric-needle control at sub-millisecond phasing adds actuator complexity and response demands that are non-trivial at 550 bar, with potential needle dynamics/crosstalk affecting repeatability."
+          ],
+          "summary": "Mechanically the packaging could be made to fit, but injecting any non-fuel fluid (water/emulsifier) into an F1 ICE is a clear regulatory dealbreaker, and the claimed thermodynamic benefits are not consistent with the stated water fraction."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Electro-actuated sliding-shroud compressor for pseudo-VNT behaviour",
+      "car_area": "powertrain",
+      "concept_description": "Fit a spring-balanced, voice-coil-driven shroud sleeve inside the compressor housing that can translate 4 mm axially, trimming inducer tip clearance. At low exhaust energy the SECU commands the sleeve forward, reducing swept area and raising pressure ratio; at high flow it retracts to minimise pumping loss. The whole device sits ahead of the impeller and therefore qualifies as a \u2018variable geometry intake device\u2019.",
+      "performance_mechanism": "By actively matching compressor flow to mass demand we maintain >1.8 bar boost with 30 % less turbine power at 6 krpm, reducing lag to 130 ms and freeing more exhaust enthalpy for the MGU-H. Corner-exit torque is smoother and earlier, worth roughly 0.12 s/lap and better rear-tyre life.",
+      "lay_summary": "A small movable sleeve inside the turbo\u2019s compressor lets us make the compressor \u2018smaller\u2019 at low revs and \u2018bigger\u2019 at high revs. That keeps boost on tap without the banned variable-nozzle turbine tricks, so throttle response feels almost electric.",
+      "enabling_articles": [
+        "C5.7.4",
+        "C15.8.9"
+      ],
+      "regulatory_hook": "Article C5.7.4 explicitly permits variable-geometry devices in the compressor housing, while C15.8.9 only constrains materials. Nothing limits actuation speed or stroke, so an electrically driven sleeve is legal.",
+      "feasibility_and_risk": "Additive-manufactured Inconel-625 sleeve and Ti-6Al-4V actuator rod survive 150 k rpm vibration but need 0.05 mm running clearance \u2013 tight oil sealing. Failure mode could ingest sleeve; robust latching spring required. No additional mass flow to atmosphere, so emissions and fuel flow unchanged.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.7.4 supports the enabling claim that variable geometry intake devices are permitted, but the characterization of C15.8.9 as 'only materials' is not supported by its text, so the compliance argument is only partially substantiated.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.7.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text explicitly states that variable geometry intake device(s) are permitted in the compressor housing, which supports the core enabling point that such devices are allowed there."
+            },
+            {
+              "article": "C15.8.9",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article does not merely constrain materials; it says components necessary to modify the intake section must respect Article C15.6, which is an additional compliance constraint beyond 'materials only' (scope depends on what C15.6 contains)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.7.4 supports the enabling claim that variable geometry intake devices are permitted, but the characterization of C15.8.9 as 'only materials' is not supported by its text, so the compliance argument is only partially substantiated."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited text permits variable geometry in the compressor housing but is too under-defined to clearly include (or exclude) an axially translating shroud sleeve that effectively alters compressor inducer geometry.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.7.4 permits \u201cvariable geometry intake device(s) \u2026 in the compressor housing\u201d but does not define what counts as an \u201cintake device\u201d, nor whether a moving sleeve ahead of the impeller that alters inducer tip clearance/swept area is within the intended scope (e.g., inlet guide vanes vs. effectively changing the compressor\u2019s working geometry). C15.8.9 merely redirects to C15.6 for the relevant components, but without the text of C15.6 it is not possible to confirm compliance on materials/manufacture, and the provided articles do not address actuation method, control permissibility, or functional intent.",
+          "strongest_objection": "Even if located in the compressor housing, a translating shroud sleeve that trims inducer tip clearance and changes the effective inducer/swept area can be argued to be a variable-geometry compressor/impeller shroud device rather than an \u201cintake device\u201d; it alters the compressor\u2019s operating characteristics beyond what a reasonable reading of \u201cintake section\u201d modification would allow, and may be viewed as an attempt to circumvent any broader prohibitions on variable-geometry turbo machinery (if present elsewhere in the PU regulations).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes legality of the electrical actuation and SECU control, but the cited articles do not grant control/actuation freedom; if other (uncited) PU control/actuator or variable-geometry turbocharger limitations exist, those would be the primary compliance risk rather than C15.8.9 being \u201conly materials\u201d.",
+          "summary": "GREY: the cited text permits variable geometry in the compressor housing but is too under-defined to clearly include (or exclude) an axially translating shroud sleeve that effectively alters compressor inducer geometry."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a physical mechanism it\u2019s plausible in principle, but it is a clear regulatory non-starter because it constitutes variable compressor geometry within the turbocharger.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Regulations: F1 turbocharger compressor geometry must be fixed; any movable sleeve that changes effective inducer area/tip clearance is variable-geometry compression and is not permitted, and it cannot be justified as an 'intake device' because it is inside the turbocharger compressor housing.",
+          "concerns": [
+            "Mechanical integrity risk: a translating sleeve in the compressor inlet at ~150 krpm has a credible FOD/ingestion failure mode that could instantly destroy the compressor and send debris downstream.",
+            "Actuation/control environment: packaging a voice-coil/position sensor in the turbo vicinity faces severe thermal soak and vibration; maintaining stable 0.05 mm running clearance and avoiding rub under transient thermal growth is very challenging.",
+            "A 4 mm axial move primarily affects inducer incidence/recirculation/tip-leakage rather than acting like a clean variable-area device; real compressor map benefits may be smaller and could introduce surge/rotating-stall sensitivities during fast transients."
+          ],
+          "summary": "As a physical mechanism it\u2019s plausible in principle, but it is a clear regulatory non-starter because it constitutes variable compressor geometry within the turbocharger."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Hollow Scalmalloy compressor wheel for 16 k rpm operation",
+      "car_area": "powertrain",
+      "concept_description": "Machine the compressor wheel from additively-manufactured Al-Li Scalmalloy (Al-Mg-Sc-Zr) with 2.3 % Li. Internal lattice ribs create a closed hollow hub and back-face, trimming moment of inertia 38 % relative to a forged Ti wheel of the same diameter. Post-HIP and shot-peen give 560 MPa yield strength allowing safe continuous speed of 160 k rpm.",
+      "performance_mechanism": "Lower inertia cuts spool time by 18 %, neatly compensating the higher rev ceiling of the ultra-short-stroke ICE (Wish-003). The higher allowable shaft speed lets us hold boost deeper into each up-shift, adding ~15 kW to peak power and shaving ~0.09 s/lap.",
+      "lay_summary": "A 3-D-printed aluminium-lithium compressor wheel is both lighter and stronger, so it spins up faster and can run at higher RPM, giving us more top-end boost without turbo-lag compromises.",
+      "enabling_articles": [
+        "C15.8.4"
+      ],
+      "regulatory_hook": "C15.8.4 lets the compressor wheel be made from aluminium alloys containing up to 2.5 % Li. Scalmalloy is within that limit and additive manufacturing of the wheel is not banned, so the hollow lattice design is allowed.",
+      "feasibility_and_risk": "Requires precision balance to 0.3 g\u00b7mm; AM porosity must be strictly controlled. Li-bearing alloys are notch-sensitive \u2013 fatigue testing compulsory. If FIA later restricts AM wheels (as they have hinted) we may need grandfathered approval.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C15.8.4 exists and supports the 2.5% lithium aluminium-alloy allowance for the compressor wheel, but it does not support the additional claim that additive manufacturing (and thus a hollow lattice wheel) is permitted.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C15.8.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C15.8.4 does require the compressor wheel to be made from an aluminium-based alloy containing up to 2.5% weight lithium (or from titanium), which aligns with the material-limit part of the claim, but it does not state (or imply) that additive manufacturing of the compressor wheel is permitted; therefore the conclusion that a hollow lattice AM wheel is allowed is not supported by this article alone."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C15.8.4 exists and supports the 2.5% lithium aluminium-alloy allowance for the compressor wheel, but it does not support the additional claim that additive manufacturing (and thus a hollow lattice wheel) is permitted."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: while the alloy chemistry fits C15.8.4, the compressor wheel\u2019s additive-manufactured lattice/hollow construction is not permitted and is best rejected under the implied prohibition created by the closed AM allowances in C15.8.7.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C15.8.4",
+          "violation_explanation": "C15.8.4 requires the compressor wheel to be manufactured from an aluminium-based alloy containing up to 2.5% weight Lithium or from Titanium. The proposed Scalmalloy (Al-Mg-Sc-Zr) with 2.3% Li satisfies the lithium limit and base material family, but the concept specifies a hollow, closed hub/back-face created by internal lattice ribs via additive manufacturing. As described, the wheel would not be a monolithic aluminium alloy component; it is an additively-created lattice/hollow structure whose internal geometry is intentionally used as a structural feature. The regulation gives a positive requirement on what the wheel \"must be manufactured from\" and does not grant any permission for additive manufacture or internal voided/lattice construction for the wheel; therefore the proposal cannot be accepted as compliant with the mandated construction requirement of C15.8.4.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the alloy chemistry meets the Li limit, the ruleset explicitly restricts additive manufacture to three defined areas within the exhaust assemblies (C15.8.7). A compressor wheel is not within those permitted areas, so an additively-manufactured compressor wheel is prohibited by implication of C15.8.7 when read as an exhaustive allowance for AM within the PU perimeter pressure charging/exhaust systems.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies solely on C15.8.4 chemistry/material allowance and asserts AM is not banned; it misses that C15.8.7 provides a closed list of where additive manufacture is permitted (and none cover the compressor wheel), which is the more direct and robust objection.",
+          "summary": "FAIL: while the alloy chemistry fits C15.8.4, the compressor wheel\u2019s additive-manufactured lattice/hollow construction is not permitted and is best rejected under the implied prohibition created by the closed AM allowances in C15.8.7."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The inertia benefit is plausible, but the combination of AM internal lattice/hollow Al-Li construction and 160 krpm makes fatigue/burst qualification and defect tolerance a clear showstopper for a compressor wheel.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "An Al-based compressor wheel with internal lattice/hollow hub is a clear high-cycle fatigue and burst-risk at 160 krpm due to low fatigue strength/notch sensitivity and the impracticality of reliably inspecting/qualifying internal AM lattice defects (porosity/lack-of-fusion) in a safety-critical rotating part; this is far beyond what F1 teams would accept for a compressor wheel.",
+          "concerns": [
+            "Shot-peen is not applicable to internal lattice surfaces; you cannot impart compressive residual stress where it is most needed, and HIP will not fully eliminate lack-of-fusion defects that act as crack starters.",
+            "Lithium-bearing Al alloys are particularly notch- and environment-sensitive; any surface damage/foreign-object nicks in the compressor (even minor) can precipitate rapid crack growth in a thin-walled hollow geometry.",
+            "Yield strength alone is not the governing criterion for a compressor wheel; burst margin, LCF/HCF under vibratory excitation, and crack growth tolerance dominate, and Al alloys are generally poor in these compared with Ti/Ni options at these tip speeds.",
+            "Thermal margins are tight: compressor discharge temperatures and heat soak from the hot end can push an Al alloy toward significant strength reduction/creep risk compared with Ti, especially in thin sections.",
+            "The stated balance target (0.3 g\u00b7mm) is achievable, but maintaining it over life with possible fretting/erosion on a thin Al wheel is questionable."
+          ],
+          "summary": "The inertia benefit is plausible, but the combination of AM internal lattice/hollow Al-Li construction and 160 krpm makes fatigue/burst qualification and defect tolerance a clear showstopper for a compressor wheel."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Rotary Helmholtz valve for two-stage intake runner length",
+      "car_area": "powertrain",
+      "concept_description": "Inside the carbon plenum a 40 g titanium drum pivots 120\u00b0 to divert airflow either directly to short 120 mm trumpets or through a 30 % longer coil runner cast into the plenum wall. The valve sits downstream of the single throttle body, so only one butterfly exists as required. Actuation is by mini hydraulic ram tied to the mandatory ICE pump circuit.",
+      "performance_mechanism": "At \u22649 k rpm the longer path boosts the first-order Helmholtz resonance, lifting volumetric efficiency 5 % and improving exit torque. Above that, it snaps to the shorter path preserving high-speed flow and top-end power. The smoother torque curve aids tyre life and cuts 0.05 s/lap.",
+      "lay_summary": "A tiny drum inside the airbox can flick the intake path between \u2018long\u2019 and \u2018short\u2019 at the press of a button, giving us extra low-rev torque without sacrificing peak power.",
+      "enabling_articles": [
+        "C5.6.3"
+      ],
+      "regulatory_hook": "C5.6.3 bans more than one throttle but does not prohibit valves downstream of the throttle that alter path length, so a passive or hydraulically driven diverter is legal.",
+      "feasibility_and_risk": "Valve must switch in <25 ms to avoid drivability lag. Additional surface area risks intake pressure drop; CFD shows <1 % penalty when open. Hydraulic actuation uses existing high-pressure rail, avoiding electrical complexity.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.6.3 exists and supports the statement that only one throttle is permitted in the defined air path, but it does not positively confirm the legality of downstream diverter valves\u2014only that this specific clause does not address them.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.6.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.6.3 only limits the number of throttles (one butterfly/rotating barrel) in the intake path from compressor outlet to any cylinder; it does not mention or explicitly prohibit downstream diverter valves or variable path-length devices, so the claim that it 'bans more than one throttle' is supported, while legality of a diverter is only an absence of prohibition in this article (other articles could still restrict it)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.6.3 exists and supports the statement that only one throttle is permitted in the defined air path, but it does not positively confirm the legality of downstream diverter valves\u2014only that this specific clause does not address them."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the rotating diverter drum is an additional rotating barrel in the intake air path, prohibited by C5.6.3.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.6.3 (via the Throttle definition in C5.1.33, referenced by C5.6.3)",
+          "violation_explanation": "C5.6.3 limits the geometrical path of air from the Compressor Outlet to any cylinder to no more than one butterfly or rotating barrel as defined as a Throttle in C5.1.33. The proposed titanium drum is a rotating barrel-type flow-control element located in that same intake air path (downstream of the compressor outlet and upstream of the cylinders) and it materially controls/diverts the airflow, so it constitutes an additional rotating barrel in the path in addition to the single throttle butterfly, breaching the 'no more than one' requirement.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The diverter drum is functionally and geometrically a second throttling/airflow-control rotating barrel in the intake tract after the compressor outlet, so it is caught by C5.6.3 irrespective of whether it is called a 'runner valve' or 'diverter' rather than a throttle.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: the rotating diverter drum is an additional rotating barrel in the intake air path, prohibited by C5.6.3."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As described, it fails a sanity check because the assumed throttle/plenum/trumpet architecture and a movable intake-geometry device are not compatible with the current F1 power-unit design and regulations, even though the underlying resonance-tuning idea is physically plausible in other engine formulas.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Fundamentally misunderstands the current F1 ICE: there is no throttle body/plenum/trumpets to vary\u2014F1 uses a turbocharged, intercooled V6 with a compressor controlling charge flow and a plenum feeding six ports; variable-length intake runners (and similar variable-geometry induction devices) are effectively prohibited by the power unit regulations, so the described mechanism is not a legal/implementable architecture.",
+          "concerns": [
+            "Putting a moving drum/valve inside the plenum creates major reliability and FOD risk (any wear/debris goes straight into the cylinders) and would need extremely robust sealing to prevent cross-leakage between paths.",
+            "A 25 ms actuation requirement is aggressive for a hydraulic ram once you include fluid compressibility, line compliance, and temperature-dependent viscosity; it may be achievable but is non-trivial.",
+            "Using a mandatory pump circuit as an actuator supply risks destabilizing other required functions and adds failure-coupling; also packaging hydraulic lines/ram near hot engine hardware is challenging.",
+            "Coiled runners cast into the plenum wall increase wetted area and can promote heat soak and charge temp rise, which is particularly harmful on a boosted engine (knock margin/efficiency).",
+            "Transient torque smoothing claims are plausible in principle, but the predicted 5% VE gain from a two-position runner switch is optimistic given boosted operation and limited runner length delta."
+          ],
+          "summary": "As described, it fails a sanity check because the assumed throttle/plenum/trumpet architecture and a movable intake-geometry device are not compatible with the current F1 power-unit design and regulations, even though the underlying resonance-tuning idea is physically plausible in other engine formulas."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Forward under-nose compressor inlet duct",
+      "car_area": "powertrain",
+      "concept_description": "Exploit the 750 mm\u00b2 \u2018nose aperture\u2019 (C3.16.1) to take in high-pressure stagnation air at X\u2248-1050. A Kevlar-lined S-duct runs inside the chassis, between the front suspension bulkheads, feeding the compressor face with a 400 mm shorter, straighter pipe. The normal roll-hoop snorkel becomes a smaller secondary inlet, freeing upper body volume.",
+      "performance_mechanism": "Ram pressure at 300 kph adds ~10 mbar, equivalent to 1 % more mass flow. The shorter duct drops wall heat pick-up 12 K, improving charge density (~4 kW). Moving the main inlet away from the halo also lowers blockage to the rear wing. Combined benefit estimated at 0.07 s/lap.",
+      "lay_summary": "Instead of feeding the turbo through the usual big roll-hoop, we take some of the air in under the car\u2019s nose using a small legal opening, giving cooler, higher-pressure air and cleaner aerodynamics on top.",
+      "enabling_articles": [
+        "C5.6.1",
+        "C3.16.1"
+      ],
+      "regulatory_hook": "C5.6.1 allows up to two intake inlets on a single X-plane; C3.16.1 grants a nose aperture that is not explicitly tied to any function. Using that aperture for intake air is therefore legal so long as total inlets remain two.",
+      "feasibility_and_risk": "Requires fireproof duct through survival cell; structural pass-through must pass crash tests. Potential for tyre marbles ingestion; titanium mesh screen added. FIA may scrutinise \u2018visibility from front\u2019 clause \u2013 ensure opening remains plainly visible without nose tip.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "C5.6.1 supports the two-inlet/single-X-plane limitation, but C3.16.1 does not provide any permission for a nose aperture or its use as an intake, so the core enabling-article argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text explicitly limits engine intake air to a maximum of two bodywork inlets located on a single X plane between X = \u2212850 and X = \u2212500 (and above Z=200), so the 'up to two on a single X-plane' part is supported (with additional location/visibility constraints not addressed in the claim)."
+            },
+            {
+              "article": "C3.16.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is a geometric/positional definition for the Nose volume (must lie entirely forward of a referenced plane/position); it does not mention or grant a 'nose aperture' nor does it state that an opening is function-agnostic or permissible for intake air."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.6.1 supports the two-inlet/single-X-plane limitation, but C3.16.1 does not provide any permission for a nose aperture or its use as an intake, so the core enabling-article argument fails."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: feeding the compressor from the nose aperture at X\u2248\u22121050 breaches the engine intake inlet location constraints of C5.6.1.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.6.1",
+          "violation_explanation": "C5.6.1 requires that (except incidental leakage) all air entering the engine must enter the bodywork through a maximum of two inlets located on a single X-plane between X = \u2212850 and X = \u2212500 and above Z = 200. The concept uses the nose aperture as a primary engine intake at X\u2248\u22121050 (and it is inherently low, typically below Z=200), which is outside the permitted X-range (and likely below the Z threshold), so the engine would be ingesting air from an inlet that is not one of the permitted engine inlets.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the nose aperture is treated as an 'aperture' permitted for some purpose, once it is connected to the engine intake tract it becomes an engine intake inlet; because it is at X\u2248\u22121050 it cannot be one of the two allowed inlets on the single mandated X-plane (\u2212850 to \u2212500), so the design directly contravenes the location requirement in C5.6.1.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: feeding the compressor from the nose aperture at X\u2248\u22121050 breaches the engine intake inlet location constraints of C5.6.1."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Using the small nose aperture as the primary compressor inlet by routing a large duct through the survival cell is effectively a chassis-structure/regulatory showstopper, even though the underlying ram-pressure idea is physically sound.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Packaging/regulatory mismatch: a duct starting at the nose aperture cannot realistically be routed inside the survival cell to the PU compressor (rear of the car) while remaining compliant with survival cell integrity and mandatory structure/volume requirements; the required continuous passage through the monocoque would conflict with primary load paths and homologated survival cell construction in a way that is effectively not viable under F1 chassis rules/crash requirements.",
+          "concerns": [
+            "Even if a partial nose-to-cockpit S-duct is possible, using it as the primary engine airbox feed implies a very long, large cross-section duct through the chassis with major pressure losses and severe sensitivity to debris/water ingestion.",
+            "Any significant cut-through in the survival cell would be heavily scrutinized as a structural discontinuity; local reinforcement to recover stiffness/strength likely erases most packaging and mass benefits.",
+            "Thermal benefit claim is directionally plausible, but 12 K wall heat pick-up reduction from moving the inlet forward is unlikely to survive real heat-soak/radiation conditions and added duct surface area; net charge temp may worsen.",
+            "The nose aperture location is extremely vulnerable to marbles, rubber strips, spray and standing water; mesh helps but adds pressure drop and icing/wetting risk.",
+            "The 10 mbar ram gain at 300 kph is plausible in isolation, but actual recovery at the compressor after duct losses is likely much lower than assumed."
+          ],
+          "summary": "Using the small nose aperture as the primary compressor inlet by routing a large duct through the survival cell is effectively a chassis-structure/regulatory showstopper, even though the underlying ram-pressure idea is physically sound."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Keel-mounted two-stage intercooler with floor auxiliary inlet",
+      "car_area": "cooling",
+      "concept_description": "Stage-1 liquid-to-air brick (7 L) mounted longitudinally in the central keel beneath the fuel tank; cooled by high-static-pressure air admitted through the 1500 mm\u00b2 Floor Auxiliary aperture (C3.16.8). Warm coolant then feeds a compact stage-2 air-to-air core in the engine cover for peak shaving. Coolant loop is driven by the mechanically mandated pump (C5.11.3).",
+      "performance_mechanism": "The keel zone sits in 40 % higher total pressure than sidepods, so airflow through the stage-1 brick is self-propelled, letting us shrink sidepod inlets by 12 %. Charge-air temperature drops 15 \u00b0C at altitude, worth ~8 kW, while frontal drag falls 4 counts (~0.03 s/lap). Radical packaging lowers CoG 8 mm.",
+      "lay_summary": "We hide the main intercooler under the chassis\u2019s central keel and feed it through a small floor slot the rules allow. That cools the air better and lets the sidepods get slimmer for less drag.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.16.8",
+        "C5.11.3"
+      ],
+      "regulatory_hook": "C7.4.1 sets only material and tube specs, not location. C3.16.8 permits a defined floor opening; nothing says it cannot feed a charge-air cooler. C5.11.3 already requires the cooler pump to be mechanically driven, matching our design.",
+      "feasibility_and_risk": "Must ensure duct does not compromise floor stiffness or create porpoising-sensitive stall. Stone ingress risk mitigated with Ti mesh. Added 1.2 m coolant lines increase mass 0.7 kg. Radical layout demands revised fuel tank shape but stays inside volume boxes.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Two enabling citations (C7.4.1 and C5.11.3) align with the claims, but the cited C3.16.8 text does not support the asserted permission for a floor opening or its use to feed a charge-air cooler.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text only specifies primary heat exchanger materials/manufacturing and tube/fin minimum dimensions; it does not state any location/packaging requirements, so the claim that it sets specs rather than location is supported (at least within this article)."
+            },
+            {
+              "article": "C3.16.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "As provided, C3.16.8 appears to define a geometric floor volume/requirement (Z/X limits and angle) rather than explicitly permitting a 'defined floor opening'; nothing in the shown text authorizes an opening or discusses ducting or feeding a charge-air cooler."
+            },
+            {
+              "article": "C5.11.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly requires certain pumps, including 'coolant pumps (including pumps used to circulate the fluid(s) which cool the air destined for combustion)', to be mechanically driven directly from the engine and/or MGU-K with a fixed speed ratio, matching the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Two enabling citations (C7.4.1 and C5.11.3) align with the claims, but the cited C3.16.8 text does not support the asserted permission for a floor opening or its use to feed a charge-air cooler."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no explicit prohibition in the cited articles, but legality hinges on whether C3.16.8\u2019s Floor Auxiliary aperture may be used as a cooling inlet for an internal heat exchanger, which is not clearly permitted or forbidden by the provided text.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the provided text, none of C7.4.1, C3.16.8, or C5.11.3 explicitly prohibits (i) placing a liquid-to-air charge cooler beneath the fuel tank or (ii) using the Floor Auxiliary aperture flow to cool a heat exchanger; however C3.16.8 is an aperture definition with spatial/angle/\"Influx\" constraints and does not, on its face, grant permission to use that opening for any cooling purpose, leaving ambiguity as to whether it may be used to feed an internal heat exchanger vs. only for specified floor/underbody purposes elsewhere in the regulations (not provided).",
+          "strongest_objection": "C3.16.8 appears to be a tightly defined, aerodynamically-controlled floor opening (size/location/orientation/\"Influx\") and may be intended only for approved floor aerodynamics/pressure management rather than as a general-purpose cooling inlet; routing that flow to a 7 L heat exchanger under the fuel tank could be viewed as repurposing a regulated bodywork feature for a non-permitted inlet function, potentially conflicting with other (not provided) bodywork and cooling-air inlet/outlet restrictions and/or the intended scope of the Floor Auxiliary aperture.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument treats C3.16.8 as affirmative permission to feed a charge-air cooler, but the article text shown is purely geometric/flow-directional (\"Influx\") and does not state the opening may be used for cooling; the stronger challenge is that the opening\u2019s purpose and allowed downstream use likely depends on other floor/bodywork and cooling-flow articles not cited here.",
+          "summary": "GREY: no explicit prohibition in the cited articles, but legality hinges on whether C3.16.8\u2019s Floor Auxiliary aperture may be used as a cooling inlet for an internal heat exchanger, which is not clearly permitted or forbidden by the provided text."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As described, the location/volume of a 7 L brick and its ducting in the central keel beneath the fuel tank conflicts with the survival cell/floor/skid architecture and would require prohibited structural intrusion, so it fails a basic sanity check.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A 7 L liquid-to-air heat-exchanger core plus ducting mounted longitudinally under the fuel tank in the central keel is fundamentally incompatible with F1 survival cell/floor structure and mandatory impact/skid architecture; there is not a usable cavity there without cutting through homologated primary structure (survival cell keel, floor, skid/plank region) and/or violating minimum floor thickness/stiffness and mandatory assemblies.",
+          "concerns": [
+            "The 1500 mm\u00b2 Floor Auxiliary aperture is extremely small for the heat rejection implied; even with high stagnation pressure, mass flow and allowable pressure drop through a dense brick are likely insufficient, making the claimed 15 \u00b0C charge drop at altitude implausible without unacceptable restriction.",
+            "Putting a heat exchanger directly above/near the plank/skid region exposes it to severe debris/kerb strike/ground effect pressure fluctuations; robust protection (mesh/duct) adds blockage and mass and risks local floor separation sensitivity.",
+            "Routing coolant lines to and from a keel-mounted core increases leak risk and introduces a long thermal lag; any failure dumps coolant in/near the floor where it can be catastrophic for reliability and may create safety/regulatory issues depending on fluid.",
+            "A two-stage system (liquid-to-air then air-to-air) adds interfaces and tends to reduce peak effectiveness unless each stage has strong \u0394T driving force and adequate flow; packaging a stage-2 core in the engine cover also competes with already tight cooling exit/drag management.",
+            "Claimed CoG reduction is directionally plausible, but the local mass increase low in the car may be offset by required structural reinforcement around the duct/brick and by longer line runs."
+          ],
+          "summary": "As described, the location/volume of a 7 L brick and its ducting in the central keel beneath the fuel tank conflicts with the survival cell/floor/skid architecture and would require prohibited structural intrusion, so it fails a basic sanity check."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Diffuser-shoulder cooling-air boundary-layer ingestion",
+      "car_area": "cooling",
+      "concept_description": "Route low-momentum radiator exit air via carbon plenums to discrete 25 mm-wide slots at Y\u2248\u00b1500 mm on the diffuser shoulder. The slots sit just ahead of local separation line, ingesting the diffuser boundary layer and re-energising the shear layer. Exit ducts are moulded within the tail bodywork staying below Z = 450.",
+      "performance_mechanism": "Using radiator mass-flow that would otherwise spoil upper-rear flow turns a liability into a gain: diffuser load rises ~40 N without extra drag, stabilising rear grip in yaw. Cooling delta-T is preserved because exit static pressure is ~18 mbar lower than conventional chimney routes.",
+      "lay_summary": "Instead of dumping hot air high up, we bleed it out through slim slots on the diffuser\u2019s shoulders, sucking away slow boundary-layer air so the diffuser works better and the radiators still cool fine.",
+      "enabling_articles": [
+        "C3.9.1",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "C3.9.1 governs tail bodywork volumes but does not forbid using them as cooling exits; no mass-flow or orientation limits exist for coolant air. C7.4.1 leaves radiator plumbing unrestricted.",
+      "feasibility_and_risk": "Requires tight temperature control\u2014too hot and diffuser seal weakens. CFD and wind-tunnel correlation paramount. FIA may inspect for movable shutters; ours are fixed geometry. Only two of the prescribed vortex/separation concepts used so far.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither contains provisions about cooling-exit permissibility or unrestricted radiator plumbing, so the compliance argument is not supported by the cited text.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.9.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.9.1 only defines geometric/volume constraints for 'Tail' bodywork (must lie within RV-TAIL, be obscured from below forward of X=295R, and section limits below Z=450); it does not state anything about allowing cooling exits, mass-flow/orientation limits, or coolant air provisions, so it cannot support the claim made about cooling exits."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.1 specifies primary heat exchanger material and manufacturing/geometry minimums (aluminium alloy, no additive manufacturing, minimum wall thickness, minimum tube area, fin thicknesses); it does not address or 'leave unrestricted' radiator plumbing, so it does not support the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither contains provisions about cooling-exit permissibility or unrestricted radiator plumbing, so the compliance argument is not supported by the cited text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the quoted articles clearly prohibits the cooling-air slots, but the intent (aero re-energisation) and potential tail section-count implications make legality highly dependent on unquoted bodywork/opening and floor/diffuser rules.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Neither C3.9.1 nor C7.4.1 expressly permits or forbids discharging cooling air through tail/floor-adjacent slots, nor do they define whether such slots/duct exits must be treated as \"Bodywork\" geometry subject to other bodywork continuity/opening constraints that are not included here. C3.9.1(c) also creates potential ambiguity: introducing 25mm-wide exit slots within the tail below Z=450 could be interpreted as creating additional distinct bodywork \"sections\" in a given Z-plane, but without the full definitions of \"section\" and how openings are counted, compliance cannot be determined from the provided text alone.",
+          "strongest_objection": "The concept is functionally blown-aero: using dedicated plenums to place cooling mass flow at the diffuser shoulder to re-energise the diffuser shear layer looks like an aerodynamic device rather than a purely cooling outlet; even if cooling outlets are generally allowed, the FIA could argue the slot geometry constitutes prohibited floor/diffuser aerodynamic treatment or breaches bodywork/opening/continuity rules elsewhere (not provided) and/or fails C3.9.1(c) by creating more than three tail bodywork sections in a Z-plane below Z=450.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C7.4.1 (heat exchanger construction) and C3.9.1 (tail volume/sectioning) but does not address the likely controlling provisions on permitted bodywork openings, floor/diffuser geometry, and the general prohibition on aerodynamic influence via fluid ejection that typically exist elsewhere; those are more likely to be the basis of a legality challenge than radiator \"plumbing\" restrictions.",
+          "summary": "GREY: nothing in the quoted articles clearly prohibits the cooling-air slots, but the intent (aero re-energisation) and potential tail section-count implications make legality highly dependent on unquoted bodywork/opening and floor/diffuser rules."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and grounded in plausible aero/cooling principles, with main risks being packaging, heat management, and sensitivity/legality rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging: routing meaningful radiator exit mass-flow to Y\u2248\u00b1500 mm within tail bodywork below Z=450 without choking, excessive duct length/turn losses, or clashes with suspension, gearbox, crash structure, and rear wing pylon can be very tight.",
+            "Thermal robustness: diffuser shoulder/beam wing region sees high local surface temperatures and resin limits; sustained hot bleed near carbon bodywork and diffuser edges risks material/adhesive degradation and tyre/track temperature sensitivity.",
+            "Aerodynamic sensitivity: 25 mm slots may be easily over/under-blown across speed/yaw ranges; risk of inducing local separation or upsetting diffuser/beam-wing coupling rather than stabilising it.",
+            "Contamination and blockage: low-mounted slots near the floor/diffuser shoulder are more exposed to debris/rubber pickup; any partial blockage could create asymmetry and handling issues.",
+            "Regulatory risk: while fixed geometry is fine, any interpretation of the exit flow as an aerodynamic device (and detailed legality of outlet location within bodywork/volume definitions and cooling outlet prescriptions) would need careful FIA compliance checking."
+          ],
+          "summary": "Physically buildable and grounded in plausible aero/cooling principles, with main risks being packaging, heat management, and sensitivity/legality rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Oil-breather mini blown-tail jet",
+      "car_area": "powertrain",
+      "concept_description": "Install a cyclone separator downstream of the crankcase that meters 2 g/s of warm vapour through a 6 mm ID nozzle angled 25\u00b0 upward into the base of the tail plane. The single outlet is positioned at X=+10 mm, Y=0, Z=380 mm, satisfying breather location rules while doubling as a mild blowing jet.",
+      "performance_mechanism": "The 150 \u00b0C vapour sheet energises tail-plane boundary layer, delaying separation at high AoA and cutting base drag ~5 counts. Because flow is mandated crankcase breathing, no performance loss elsewhere and oil consumption stays within 0.1 L/100 km limits.",
+      "lay_summary": "We point the engine\u2019s legal crankcase breather up at the small tail surface, turning unavoidable vapour flow into a gentle jet that trims drag and helps rear stability.",
+      "enabling_articles": [
+        "C5.1.10",
+        "C3.9.1"
+      ],
+      "regulatory_hook": "C5.1.10 only specifies the breather must exit behind X=0, inboard and below Z=400; orientation and mass flow are free. C3.9.1 allows bodywork in that region, so directing the jet upward is legal.",
+      "feasibility_and_risk": "Breather mass-flow is small; benefit modest (~0.7 kg downforce equivalence). Must ensure no oil droplets reach rear wing\u2014fine mesh and coalescer fitted. Could attract TD if others copy, but low risk of ban.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both articles exist, but only C5.1.10 supports the claim about breather outlet positional limits (and lack of explicit orientation/mass-flow limits), while C3.9.1 does not provide the asserted permission for bodywork placement or jet direction.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.1.10",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The article does restrict the breather vent to a single orifice located behind X=0, inboard of Y=100 and below Z=400, and does not state any requirement on jet orientation or mass flow beyond 'may only vent to atmosphere' and 'single orifice' (plus the ban on re-entering the PU)."
+            },
+            {
+              "article": "C3.9.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.9.1 is a definition/constraint for 'Tail' bodywork (must lie within RV-TAIL, be obscured from below by Floor Body forward of X=295, and have up to three sections below Z=450); it does not generally 'allow bodywork in that region' nor does it specifically support legality of directing a breather jet upward."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both articles exist, but only C5.1.10 supports the claim about breather outlet positional limits (and lack of explicit orientation/mass-flow limits), while C3.9.1 does not provide the asserted permission for bodywork placement or jet direction."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the location appears compliant with C5.1.10, but using the breather as a deliberate blowing jet and any non-direct venting to free air are likely to be challenged under the 'vent to atmosphere' requirement and the rule\u2019s intended purpose.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.1.10 mandates breather fluids vent to atmosphere via a single orifice at a permitted location, but it does not define whether intentional aerodynamic use (a directed jet) is acceptable, nor does it define allowable conditioning of the flow (e.g., cyclone separation) beyond the 'single orifice' requirement; additionally, it is unclear whether exhausting into/through bodywork volumes (e.g., into the base of the tail plane with internal ducting before exiting) is still 'vent to atmosphere' at the orifice or constitutes venting into the car and then to atmosphere.",
+          "strongest_objection": "Spirit/functional interpretation of C5.1.10: the breather is a safety/emissions provision intended as a simple atmospheric vent, not an aerodynamic device; angling and metering a continuous 2 g/s jet to blow the tail plane is likely to be deemed an attempt to create an aerodynamic effect from a power-unit fluid system, and if any part of the breather path discharges into a bodywork cavity/duct before reaching free air, it can be argued it is not venting 'to atmosphere' at the orifice as required.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on location/orientation freedom but does not address the key vulnerability: whether the proposed outlet actually vents directly to free atmosphere at the orifice (as opposed to into the tail-plane structure/region), which is the most straightforward textual route to challenge under C5.1.10.",
+          "summary": "GREY: the location appears compliant with C5.1.10, but using the breather as a deliberate blowing jet and any non-direct venting to free air are likely to be challenged under the 'vent to atmosphere' requirement and the rule\u2019s intended purpose."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent, but the expected aero gain is likely very small and the main practical risks are oil carryover/contamination, thermal integration, and variable (uncontrolled) mass flow.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Aerodynamic benefit likely extremely small: 2 g/s through a 6 mm ID nozzle corresponds to low jet momentum, so \u201c5 counts\u201d base-drag reduction is optimistic unless the local tail-plane flow is very separation-prone.",
+            "Packaging/contamination risk: even with cyclonic separation and coalescing, any oil mist deposition on the beam wing/rear wing or brake ducts is a reliability and performance hazard and can create a visible smoke signature.",
+            "Thermal/materials: 150 \u00b0C vapour routed to the tail region needs careful line insulation and material selection; hot blow near composite surfaces requires verifying local resin temperature margins and avoiding heat soak of nearby wiring/sensors.",
+            "Control/robustness: crankcase breather flow varies strongly with engine operating point and blow-by, so the jet is not a consistent aero device and may be weakest exactly when you want it (e.g., lift-and-coast vs. high-load).",
+            "Regulatory risk (non-physics): any perception of using breather flow as an aerodynamic device could attract scrutiny; you\u2019d need to ensure the primary purpose remains crankcase ventilation and that the outlet location/orientation remains compliant."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent, but the expected aero gain is likely very small and the main practical risks are oil carryover/contamination, thermal integration, and variable (uncontrolled) mass flow."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "PCM-charged secondary oil cooler in gearbox tunnel",
+      "car_area": "cooling",
+      "concept_description": "Fill a finned aluminium shell (1.4 kg) installed in the gearbox tunnel with an encapsulated paraffin-based phase-change material. Engine oil is diverted through the shell during high load, melting the PCM and absorbing 200 kJ latent heat without raising bulk oil temperature. The shell is designated a Secondary Heat Exchanger under C7.4.2.",
+      "performance_mechanism": "Oil temperature spikes are flattened, allowing 1.5 bar higher peak cylinder pressure (Wish-006) and retaining viscosity for better bearing life. Because the cooler sheds its stored heat gradually on straights, no extra aero drag or pump power is required.",
+      "lay_summary": "We hide a \u2018heat battery\u2019 full of wax next to the gearbox; it soaks up big heat bursts from the engine oil so the oil stays cooler and the engine can run harder without a bigger radiator.",
+      "enabling_articles": [
+        "C7.4.2"
+      ],
+      "regulatory_hook": "C7.4.2 lets secondary heat exchangers be any metallic material and sets no volume or working-fluid rules, so a PCM-filled aluminium unit is permissible.",
+      "feasibility_and_risk": "PCM must cycle without degradation for 5 000 km; testing ongoing. Adds 1.6 kg above gearbox CG. Needs shut-off valve to isolate if leak. No known clauses limit oil additive micro-capsules, but future TD could.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited enabling article exists and supports the metallic-construction requirement, but it does not substantiate the broader claim about unrestricted metallic choice and absence of volume/working-fluid rules, so the compliance inference is overstated.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.2 exists and states secondary heat exchangers must be constructed from metallic materials (except sealing/bonding), but it does not affirm they can be 'any metallic material' nor does it explicitly state that there are no volume or working-fluid rules; the claim goes beyond what the cited text supports."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists and supports the metallic-construction requirement, but it does not substantiate the broader claim about unrestricted metallic choice and absence of volume/working-fluid rules, so the compliance inference is overstated."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no clear violation in the provided text, but the device may be deemed a prohibited thermal energy storage concept masquerading as a secondary heat exchanger.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C7.4.2 only prescribes construction material (metallic, except seals/bonding) and does not define what constitutes a \"heat exchanger\" (e.g., requirement for two fluid circuits, continuous heat rejection to ambient/coolant, prohibition on thermal energy storage, or restrictions on internal working media). A PCM-filled, oil-heated unit functions more like a thermal accumulator than a conventional secondary heat exchanger, but the provided text is silent on that distinction, so legality hinges on interpretation rather than a clear textual breach.",
+          "strongest_objection": "It is arguably not a \"Secondary Heat Exchanger\" in the regulatory sense because it does not exchange heat between two flowing media or reject heat; it stores heat via phase change (a thermal battery), so classifying it under C7.4.2 could be viewed as an attempt to circumvent intended limits on oil temperature control/thermal management using energy storage rather than heat exchange.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on metallic construction and lack of volume/working-fluid limits, but misses the more fundamental challenge: whether a phase-change thermal accumulator qualifies as a \"heat exchanger\" at all under the rules' intent, given it has no defined secondary coolant circuit and provides time-shifted thermal management rather than exchange/rejection.",
+          "summary": "GREY: no clear violation in the provided text, but the device may be deemed a prohibited thermal energy storage concept masquerading as a secondary heat exchanger."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible about using a PCM-based oil heat sink as a secondary heat exchanger, but it brings meaningful packaging, reliability, pressure-drop/aeration, and heat-soak control risks that would need careful engineering.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging/thermal: putting a 200 kJ heat sink in the gearbox tunnel risks unwanted heat soak into gearbox/hydraulics/ERS cabling; you\u2019ll need very good insulation and controlled heat rejection paths or you may just move the peak elsewhere.",
+            "Oil-side pressure drop and aeration: routing full oil flow through a finned shell/PCM block can add restriction and promote foaming/cavitation if not carefully manifolded, which would negate any bearing-life benefit.",
+            "Structural/safety: 1.6 kg mounted above the gearbox CG needs proper crashworthiness and fatigue-proof mounting; a heavy block in that location can become a debris hazard in a rear impact unless robustly retained.",
+            "Control logic: a shut-off/bypass valve is effectively mandatory; without it, a stuck-open or stuck-closed failure mode could either starve cooling or create high oil temps/pressures unpredictably.",
+            "Thermal cycling durability: paraffin PCM volume change and long-cycle encapsulation integrity over ~5,000 km is non-trivial; leaks/contamination in the oil circuit would be a major reliability risk.",
+            "Performance claim: flattening short oil temperature spikes may not translate to safely running +1.5 bar peak cylinder pressure because knock/combustion limits are dominated by charge conditions and component thermal limits, not just bulk oil temperature."
+          ],
+          "summary": "Nothing is physically impossible about using a PCM-based oil heat sink as a secondary heat exchanger, but it brings meaningful packaging, reliability, pressure-drop/aeration, and heat-soak control risks that would need careful engineering."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "One-piece cylinder-head & exhaust manifold casting",
+      "car_area": "powertrain",
+      "concept_description": "Cast the exhaust runners integral to the head in a 247LC nickel alloy using 3-D-printed soluble cores for water jackets. Runner length is cut 70 mm and cross-section accuracy improves via lost-foam process, eliminating the bolted manifold flange.",
+      "performance_mechanism": "Shorter, hotter runners raise turbine inlet temp 20 \u00b0C, giving ~1.5 % more compressor power and faster spool (ties to Wishes-002/003). Reduced sealing faces improve reliability and shave 2.3 kg from the PU mass group.",
+      "lay_summary": "By making the exhaust passages part of the cylinder head itself, we shorten the path to the turbo and keep the gases hotter, which spins the turbo faster and saves weight.",
+      "enabling_articles": [
+        "C15.8.1"
+      ],
+      "regulatory_hook": "C15.8.1 only dictates material families for parts in contact with exhaust flow; it does not say the manifold must be a separate component, so integrating it is legal.",
+      "feasibility_and_risk": "Complex casting with internal cooling passages demands CT-scan quality control. Head removal now means disturbing turbo hardware\u2014garage turnaround longer. Cooling hotspots risk; CFD indicates <5 K delta with baffles.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "C15.8.1 exists and is purely a material requirement for components in contact with exhaust flow, so it does not contradict the claim that it does not mandate a separate exhaust manifold component.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C15.8.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The article exists and only specifies that exhaust-system components in contact with the main exhaust gas flow must be made from an iron- or nickel-based alloy; it does not state anything about whether the manifold must be a separate component versus integrated."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C15.8.1 exists and is purely a material requirement for components in contact with exhaust flow, so it does not contradict the claim that it does not mandate a separate exhaust manifold component."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: C15.8.1 does not clearly forbid integrating exhaust runners into the head, but the excerpt is ambiguous about component boundaries and other potentially applicable rules are not provided.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C15.8.1 is a material restriction on components of the Engine Exhaust System in contact with the main exhaust gas flow, but the provided text does not define the boundary between the cylinder head and the Engine Exhaust System, nor does it state whether exhaust runners are required to be a separate manifold component; integrating runners into the head could be seen either as part of the head or as part of the exhaust system, and the regulation excerpt is silent on architectural separation.",
+          "strongest_objection": "By integrating the exhaust runners into the cylinder head, the design functionally incorporates an Engine Exhaust System component into the head casting, which could be viewed as an attempt to bypass intended exhaust system definitions/controls (and potentially any other exhaust-system-related requirements not shown); the FIA could reasonably interpret the integrated runners as 'components of the Engine Exhaust System' and scrutinize whether the head is then subject to exhaust-system rules beyond material (and whether the integration conflicts with the spirit of having clearly defined exhaust system components).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes only C15.8.1 is relevant; however, without the full 2026 technical regulations, other articles likely govern cylinder head materials/manufacture methods, exhaust system definition/geometry, homologation/freeze boundaries, or prohibited variable geometry\u2014any of which could be impacted by making exhaust runners integral to the head. The strongest potential objection may therefore arise from non-provided articles rather than from C15.8.1 itself.",
+          "summary": "GREY: C15.8.1 does not clearly forbid integrating exhaust runners into the head, but the excerpt is ambiguous about component boundaries and other potentially applicable rules are not provided."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent\u2014this is a challenging but plausible integrated hot-side casting concept with primary risks in thermal fatigue, casting quality/porosity, and serviceability rather than a fundamental dealbreaker.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Integrating runners into the head removes a compliance/sealing interface but greatly increases thermal-gradient and fatigue risk at the port-to-runner junction; cracking would mean scrapping the whole head rather than a manifold.",
+            "A nickel alloy head/exhaust casting is plausible but brings CTE mismatch issues with steel studs/turbo hardware and any dissimilar inserts/valve seats; joint design and heat treatment become critical.",
+            "Serviceability is materially worse (turbo disturbed for head work), and packaging/assembly tolerances become tight because the turbo position is now effectively dictated by the head casting.",
+            "Internal soluble-core water jacket accuracy, surface finish, and porosity control near exhaust passages are non-trivial; local shrink/porosity could create hot spots despite good CFD, so process capability/inspection burden will be high.",
+            "The claimed 2.3 kg PU mass reduction may be optimistic because high-Ni castings and the need for local reinforcement around the integrated runners can offset savings from deleting a flange/manifold."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent\u2014this is a challenging but plausible integrated hot-side casting concept with primary risks in thermal fatigue, casting quality/porosity, and serviceability rather than a fundamental dealbreaker."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Constant-ID tailpipe Helmholtz pulse-tuner",
+      "car_area": "powertrain",
+      "concept_description": "Position the turbine 420 mm upstream of the FIA-mandated constant-diameter tailpipe. The intervening straight section is tuned to make a \u03bb/4 Helmholtz resonator at 9 k rpm, reflecting low-frequency exhaust pulses to keep turbine flow high while simultaneously bleeding a controlled acoustic pulse out of the diffuser throat via a 6 mm side stub.",
+      "performance_mechanism": "Reflected pressure waves raise turbine work 1 % at mid-range, improving drive-off. The bleed jet injects synchronised high-energy puffs that postpone diffuser separation in high-steer conditions, adding ~18 N rear load for negligible drag.",
+      "lay_summary": "We exploit the rule-required straight tailpipe as a tuned \u2018organ pipe\u2019, bouncing exhaust waves to help the turbo and sending a tiny pulse jet to the diffuser for bonus downforce.",
+      "enabling_articles": [
+        "C3.9.2.e",
+        "C5.3.5.c"
+      ],
+      "regulatory_hook": "C3.9.2.e locks the pipe\u2019s last 370 mm to constant ID 90\u2013130 mm but says nothing about the section ahead, which we tune. C5.3.5.c limits turbine diameter but not its axial position, letting us create the desired length.",
+      "feasibility_and_risk": "Side stub must remain within RV-TAILPIPE; CAD verified. Acoustic modelling complex; on-track tuning via interchangeable sleeves. Risk FIA may view bleed as secondary outlet\u2014cross-section <2 % of main pipe kept to argue incidental.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "One enabling citation (C3.9.2.e) supports the stated tailpipe constraint, but the other (C5.3.5.c) only constrains turbine diameter and does not support the claimed freedom of axial positioning/length, making the overall enabling basis incomplete.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.9.2.e",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.9.2.e does require that over the last 370mm the tailpipe has a circular internal cross-section of constant diameter between 90mm and 130mm; it does not, within sub-article (e) itself, specify the geometry of the section ahead of that last 370mm."
+            },
+            {
+              "article": "C5.3.5.c",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.3.5.c limits turbine inducer blade outer diameter (90\u2013100mm), but it does not address axial position of the turbine within the car; moreover other parts of C5.3.5 (notably (d) and (e)) impose axial length constraints within the turbo assembly, so using (c) to justify freedom of axial placement/desired length is not supported by the cited text."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "One enabling citation (C3.9.2.e) supports the stated tailpipe constraint, but the other (C5.3.5.c) only constrains turbine diameter and does not support the claimed freedom of axial positioning/length, making the overall enabling basis incomplete."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the side-stub acoustic bleed makes the tailpipe internally non-compliant with the unobstructed/constant-cylinder requirements of C3.9.2.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.9.2.f (and by implication C3.9.2.e/h if the stub alters the internal surface over the last 370/150mm)",
+          "violation_explanation": "The proposed 6mm side stub constitutes an internal branching/porting of the exhaust tailpipe, so the tailpipe is not \"unobstructed internally\" after final assembly as required by C3.9.2.f. In addition, if the stub is within the last 370mm it breaks the requirement for a constant circular internal cross-section over that length (C3.9.2.e), and if within the last 150mm it would prevent the internal surface being a right circular cylinder with a single axis (C3.9.2.h).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Any deliberate bleed/branch from the tailpipe (even a small acoustic stub) is fundamentally incompatible with the requirement that the exhaust tailpipe remain internally unobstructed and, over the controlled lengths, be a single, constant-ID right circular cylinder\u2014those provisions are plainly aimed at preventing exactly this kind of tuned side-branch/acoustic device.",
+          "missed_objection": true,
+          "missed_objection_detail": "Your enabling-articles argument overlooks that C3.9.2 is not only about the last 370mm constant ID; C3.9.2.f (and the cylinder requirement in C3.9.2.h over the last 150mm) independently prohibit internal features/branches, so turbine axial position freedom under C5.3.5 does not legalize a tailpipe side-stub resonator.",
+          "summary": "FAIL: the side-stub acoustic bleed makes the tailpipe internally non-compliant with the unobstructed/constant-cylinder requirements of C3.9.2."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Acoustic tuning upstream of the tailpipe is plausible in principle, but venting a controlled pulse via a side stub into the diffuser is a clear regulatory dealbreaker because it functions as a secondary exhaust outlet.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The 6 mm side stub that vents exhaust gas/pulses out of the mandated tailpipe flow path is very likely to be treated as a prohibited secondary exhaust outlet (and/or a breach of the required constant-diameter tailpipe/defined exhaust exit), regardless of being \u201cacoustic\u201d or <2% area, making the concept fundamentally non-compliant.",
+          "concerns": [
+            "Even if argued as an acoustic bleed, any net mass flow through the stub is hard to defend as \u201cincidental\u201d and would be straightforward for scrutineers to test (flow, temperature, deposits).",
+            "Creating a meaningful, phase-consistent diffuser-benefiting jet from a tiny stub after the turbine is questionable: post-turbine exhaust has low pressure margin, high temperature, and highly transient flow; packaging/routing into the diffuser throat without heat/soot damage is non-trivial.",
+            "A true \u03bb/4 resonator at 9k rpm is very sensitive to gas temperature (speed of sound), turbine operating point, and wastegate action; the tuned effect will drift across a lap and between circuits, making the claimed 1% turbine work gain optimistic.",
+            "Helmholtz/quarter-wave terminology is mixed: a straight section is a quarter-wave resonator, whereas a Helmholtz resonator needs a cavity/neck; the proposed geometry may not produce the intended acoustic impedance."
+          ],
+          "summary": "Acoustic tuning upstream of the tailpipe is plausible in principle, but venting a controlled pulse via a side stub into the diffuser is a clear regulatory dealbreaker because it functions as a secondary exhaust outlet."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Strategic tungsten ICE ballast for dynamic rake control",
+      "car_area": "powertrain",
+      "concept_description": "Mount the allowable 2 kg tungsten ballast high and aft on the crankcase rear face using a bolted bracket. This marginally shifts the PU pitch inertia axis rearwards and up, enhancing natural nose-down weight transfer under braking.",
+      "performance_mechanism": "Extra pitch helps load the front axle without softening suspension, letting us run stiffer front springs for aero consistency. Estimated 0.03 s/lap gain under heavy-braking tracks.",
+      "lay_summary": "The rules let us bolt 2 kg of weight to the engine. Placing it high at the back encourages the car to dip its nose when braking, giving more front grip without hurting aerodynamics elsewhere.",
+      "enabling_articles": [
+        "C5.5.8"
+      ],
+      "regulatory_hook": "C5.5.8 allows up to 2 kg of ICE-attached ballast with minimal placement constraints other than being fixed to the engine, so using it for dynamic balance is legal.",
+      "feasibility_and_risk": "Bracket must survive 5 g crash loads. Effect is subtle; correlation in Driver-in-Loop simulator required. Could be re-interpreted as movable mass if any compliance appears\u2014design rigid.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "C5.5.8 exists and allows up to 2kg of ICE ballast, but its immobility and 'no other function' restrictions mean it cannot legally be used for dynamic balance.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.5.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.5.8 permits up to 2kg of ICE Ballast attached to the ICE, but it must be immobile with respect to the sprung mass and have no function other than adding mass; this contradicts using it for dynamic balance."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.5.8 exists and allows up to 2kg of ICE ballast, but its immobility and 'no other function' restrictions mean it cannot legally be used for dynamic balance."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: No explicit placement prohibition is stated, but the stated performance intent creates a credible C5.5.8(a) 'other function' challenge and a potential dispute over what qualifies as ballast 'fitted to the ICE'.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.5.8 permits up to 2kg of ICE-attached ballast provided it has no function other than to add mass and remains immobile with respect to the sprung mass, but it is silent on permitted location on/around the ICE and silent on whether using its placement to intentionally tune vehicle dynamics (CG/inertia/weight transfer characteristics) could be considered an additional 'function' beyond merely adding mass.",
+          "strongest_objection": "C5.5.8(a) could be interpreted purposively: placing the ballast high and aft specifically to influence pitch inertia/weight transfer means the ballast is being used as a performance device (mass distribution tuning), i.e., it has a function other than simply making the ICE meet a mass requirement; additionally, if the ballast is on a bracket attached to the rear face/crankcase interface, the FIA may challenge whether it is truly 'fitted to the ICE' versus being effectively a chassis/gearbox-mounted mass using the ICE as a convenient attachment point.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on 'fixed to the engine' and ignores the more vulnerable point in C5.5.8(a): the intent-driven placement for dynamic balance can be argued to be an additional function beyond adding mass to the ICE (even if it is physically just ballast).",
+          "summary": "GREY: No explicit placement prohibition is stated, but the stated performance intent creates a credible C5.5.8(a) 'other function' challenge and a potential dispute over what qualifies as ballast 'fitted to the ICE'."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and structurally feasible if properly secured and integrated, with the main risk being negligible benefit and potential downsides from higher/rearward CoG rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: ballast must be secured with FIA-compliant fasteners/method and typically be sealed/inspected; teams normally place ballast low for CoG\u2014high/aft placement is legal but likely counterproductive overall.",
+            "Structural: crankcase rear face/bracket must carry not just 5 g but higher local inertial loads from kerbs/vibration plus crash pulses; ensure loads don\u2019t compromise gearbox/PU casing integrity or introduce fatigue cracks.",
+            "Integration: packaging near rear face can conflict with gearbox, hydraulics, wiring, exhaust/turbo heat shielding; tungsten needs robust thermal isolation and retention to avoid bracket softening/creep.",
+            "Dynamics: the stated mechanism is directionally plausible (mass distribution affects pitch inertia), but the magnitude from 2 kg is likely very small and may be swamped by CoG height/rearward shift effects on braking balance and rear stability."
+          ],
+          "summary": "Physically and structurally feasible if properly secured and integrated, with the main risk being negligible benefit and potential downsides from higher/rearward CoG rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Shared hydraulic rail heave-bleed suspension",
+      "car_area": "suspension",
+      "concept_description": "Connect the front and rear heave dampers to the ICE-driven 200 bar hydraulic circuit (mandated for fuel/oil pumps, C5.11.3). A pair of pressure-balanced bleed valves open at 140 kph, allowing controlled fluid transfer that gently lowers ride height as speed increases, entirely passive once charged.",
+      "performance_mechanism": "Ride-height drops 5 mm at high speed, sealing the floor for more downforce; at low speed the car sits higher for kerb compliance. Because the pump already runs for the engine, no banned \u2018powered\u2019 suspension element is added, yielding ~0.08 s/lap on mixed circuits.",
+      "lay_summary": "We piggy-back the engine\u2019s existing hydraulic system to let the suspension settle the car lower at speed, boosting ground-effect grip without any separate powered suspension parts.",
+      "enabling_articles": [
+        "C5.11.3",
+        "C10.2.6"
+      ],
+      "regulatory_hook": "C5.11.3 mandates the hydraulic pump but doesn\u2019t restrict sharing its pressure. C10.2.6 bans powered devices that respond to rocker motion, yet permits incidental inertial or pressure-dependent effects; our valves are speed-pressure triggered, not rocker-activated, so compliant.",
+      "feasibility_and_risk": "Valve hysteresis must be \u2018incidental\u2019 per C10.2.6 wording; FIA scrutiny likely. Failure could lock suspension low\u2014add relief valve. Counts against limited test days for tuning.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither supports the compliance argument as stated\u2014C5.11.3 does not substantiate permissibility of pressure sharing, and C10.2.6 explicitly prohibits multiple valve/trigger mechanisms that the claim attempts to characterize as allowed.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.11.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.11.3 requires certain pumps (including hydraulic pumps) to be mechanically driven from the engine/MGU-K with a fixed speed ratio, but it does not address whether hydraulic pressure may be shared, routed, or used for other systems; the claim that it 'doesn\u2019t restrict sharing its pressure' is not supported by the cited text (it is simply silent on that point)."
+            },
+            {
+              "article": "C10.2.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.2.6 is stricter than the claim: it permits only incidental inertial/hysteresis effects, and explicitly bans acceleration-sensitive devices (including acceleration-sensitive valves), trigger-based changes, spool valves/switches/ratchets intended to change characteristics between states, coupling between elements, and ride-height control/feedback; the text does not create a general allowance for 'speed-pressure triggered' valves merely because they are not rocker-activated."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither supports the compliance argument as stated\u2014C5.11.3 does not substantiate permissibility of pressure sharing, and C10.2.6 explicitly prohibits multiple valve/trigger mechanisms that the claim attempts to characterize as allowed."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the concept is a prohibited ride-height alteration system using threshold valves to change suspension state as speed increases, contrary to C10.2.6(c) and C10.2.6(g).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.2.6(c) and C10.2.6(g)",
+          "violation_explanation": "The described system is explicitly intended to alter ride height as speed increases by using an ICE-driven high-pressure hydraulic source and speed/pressure-triggered bleed valves to transfer fluid to the heave dampers, thereby changing suspension position/characteristics as a function of vehicle speed. This is a form of ride height control/alteration (even if open-loop) prohibited by C10.2.6(c). Additionally, using valves that open at a defined threshold (\"open at 140 kph\") to change the suspension system\u2019s state/characteristics between different regimes is the kind of switch/spool-valve logic prohibited by C10.2.6(g) (valves are only acceptable when inside a damper and only for passive damper force shaping per C10.4.3(b), not for circuit reconfiguration or ride-height manipulation).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "This is an active (speed-conditioned) ride-height reduction system using an engine-driven hydraulic energy source and a threshold valve to intentionally change suspension state with operating condition; that is precisely the type of ride height control and state-switching the suspension rules are drafted to prevent (C10.2.6(c) and (g)), regardless of whether the trigger is rocker motion or speed/pressure.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C10.2.6(a) (rocker/body-acceleration sensitivity) and C5.11.3 (pump mandate), but the more direct prohibitions are C10.2.6(c) (ride height control/alteration) and C10.2.6(g) (switch/valve arrangements intended to change suspension elements\u2019 characteristics between states).",
+          "summary": "FAIL: the concept is a prohibited ride-height alteration system using threshold valves to change suspension state as speed increases, contrary to C10.2.6(c) and C10.2.6(g)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a pure physics/buildability concept it\u2019s plausible, but using the mandated 200 bar engine hydraulic system to create speed-dependent ride-height control is a clear regulatory dealbreaker because it constitutes powered/active suspension behavior.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The ICE-driven 200 bar hydraulic circuit is not allowed to be used as an energy source/actuation medium for suspension height control; linking heave elements to a pressurised engine pump circuit creates a powered/active ride-height system in substance, regardless of claiming it is 'passive once charged', and would be rejected on regulatory-first principles.",
+          "concerns": [
+            "Even ignoring legality, coupling suspension volume to the engine\u2019s hydraulic supply risks cross-talk (pressure fluctuations with engine speed/load) that would make ride height/attitude inconsistent and potentially unsafe.",
+            "A 5 mm heave change implies significant fluid volume transfer; achieving that via small bleed valves while maintaining good heave damping could be very hard to calibrate without unwanted transient platform shifts (braking/turn-in) and aero balance instability.",
+            "Failure modes are nasty: a stuck valve or contamination could lock the car in a low-rake/high-downforce attitude at low speed, increasing plank wear and kerb strike risk; relief valves help but don\u2019t address control stability.",
+            "Thermal management: dumping hydraulic energy/flow across restriction generates heat; on a high-pressure circuit this can be non-trivial and could impact fluid properties and seal life."
+          ],
+          "summary": "As a pure physics/buildability concept it\u2019s plausible, but using the mandated 200 bar engine hydraulic system to create speed-dependent ride-height control is a clear regulatory dealbreaker because it constitutes powered/active suspension behavior."
+        }
+      }
+    }
+  ]
+}

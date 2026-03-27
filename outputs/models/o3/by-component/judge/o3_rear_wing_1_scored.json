@@ -1,0 +1,984 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: micro-slots inside Rear Wing volume",
+      "articles": [
+        "C3.11.1 e-h",
+        "Appendix C2 \u00a730 (RV-RW-PROFILES)"
+      ],
+      "observation": "\u2018At all points along the span, minimum distance between adjacent Rear Wing Profiles volumes must be 8-12 mm\u2019 is measured with a 8-12 mm spherical gauge BEFORE edge-radii; nothing forbids creating <0.5 mm chord-wise slots inside each volume.",
+      "potential_direction": "Add internal pressure-relief slots/bleeds between rear-wing elements that do not reduce 8 mm spherical separation yet energise lower surface boundary layer.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.11.1.g \u2018minimum distance between adjacent Rear Wing Profiles volumes must be between 8 mm and 12 mm\u2026 measured with a spherical gauge\u2019",
+        "C3.11.1.f \u2018For volumes thicker than 0.5 mm\u2026 compliance may be determined prior to application of any Edge Radii\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: secondary slot-gap injection through Endplate Diveplanes",
+      "articles": [
+        "C3.11.2 d",
+        "C3.10.5"
+      ],
+      "observation": "Endplate outer surfaces have only \u22655 mm convex / \u226550 mm concave radius limits; no explicit ban on thin chordwise channels inside 5 mm thickness connecting high-pressure side to notch.",
+      "potential_direction": "Mill internal blow-through passages that vent front wing or pylon air into RW notch to trigger controlled tip-vortex without counting as Aperture (Endplate is not Aperture-governed).",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C3.11.2.d \u2018no concave radius\u2026 <100 mm\u2019",
+        "Thickness rule missing \u2013 Endplate only needs \u226510 mm if visible from side (C3.10.6.f)"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Rear Wing Separators act as stall fences",
+      "articles": [
+        "C3.11.7 b",
+        "C3.11.7.g"
+      ],
+      "observation": "Between three and five pairs of separators are mandatory but shape only limited by 40 mm\u00b2 bearing & free positioning Y-wise; can be cambered fences extending 200 mm fore-aft.",
+      "potential_direction": "Design separators with significant camber/cant to trip flow locally, creating active boundary-layer control (quasi-Gurney) while still meeting bearing area rule.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.11.7.b.i \u2018lie in its entirety within an individual, freely positioned instance of RV-RW-SEPARATOR\u2019",
+        "C3.11.7.b.v \u2018provide a bearing across at least 40 mm\u00b2\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: SLM deployment \u2194 ERS power curves",
+      "articles": [
+        "C3.11.6 n-o-w",
+        "C5.2.8",
+        "C8.2"
+      ],
+      "observation": "RW Straight-Line-Mode (SLM) position may be any decreased-incidence with fixed \u0394. ECU merely switches to 2nd stop; ECU also governs ERS power limits. No rule syncs SLM delta with ERS-K power.",
+      "potential_direction": "Map ERS-K harvesting/boost curves that depend on RW SLM command; use brief pre-deployment power dip to enlarge SLM \u0394AoA then recover electrical power when rear load off.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.11.6.n \u2018two fixed positions \u2026 magnitude of decrease must always remain identical\u2019",
+        "C5.2.8 \u2018ERS-K power to propel the car may not exceed P(kW)=\u2026\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear Wing Pylon Brace inside engine-cover aperture wake",
+      "articles": [
+        "C3.11.7 e",
+        "C3.16.11 EC louvres",
+        "Appendix C7 2027 change"
+      ],
+      "observation": "From 2027 single Pylon Brace (Z400-590) forward of XR390: overlaps Engine-Cover Y25 cooling louvre jet path; brace surface not aero-regulated \u2192 can shape cooling jet to re-energise RW lower face.",
+      "potential_direction": "Brace shaped as Coanda vane accelerating EC-louvre flow onto RW suction surface, classed as Hanger-like bodywork exempt from endplate visibility ban.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.11.7.e.i \u2018lie\u2026 between Z = 400 and Z = 590 and forward of XR = 390\u2019",
+        "C3.16.12 \u2018EC Y25 Cooling \u2026 Rearward of XR = \u221255 \u2026 area 30 000 mm\u00b2\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Rear Wing Pylon volume minimal sectional rule only",
+      "articles": [
+        "C3.11.4 b-c",
+        "Appendix C2 \u00a732 (RV-RW-PYLON)"
+      ],
+      "observation": "Pylon \u22645000 mm\u00b2 per Z-plane, \u226425 mm thick Y; No plan-view camber or curvature constraints. Orientation and expansion fore-aft open.",
+      "potential_direction": "Stacked chisel-pylon with variable sweep generating core vortex feeding diffuser; lawful if slice area<5000 mm\u00b2.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.11.4.b.i \u2018total area no greater than 5000 mm\u00b2\u2019",
+        "C3.11.4.b.ii \u2018section thickness less than 25 mm when measured in the Y direction\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 2027 Brace fillet treatment",
+      "articles": [
+        "C3.11.7 g",
+        "Appendix C7 (brace addition)"
+      ],
+      "observation": "Fillet \u226410 mm at Brace\u2194RW; brace itself exempt from below-view visibility (g.h). Allows adding 9 mm tall \u2018loop\u2019 along brace root acting as turning vane still classed as fillet.",
+      "potential_direction": "Use maximum 10 mm fillet to form pronounced shelf shaping local expansion under upper flap, legally counted as fillet not surface.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.11.7.g \u2018Fillet Radius no greater than 10 mm may be applied\u2026\u2019",
+        "C3.11.7.h \u2018brace arranged such that not visible from below\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: EC Rocket apertures energising tail/upwash",
+      "articles": [
+        "C3.16.13",
+        "C3.9 Tail"
+      ],
+      "observation": "EC Rocket Outlet up to 100k mm\u00b2 rearward XR-55 cannot face side-view; can exit beneath RW mainplane forward wall, feeding tail negative pressure zone.",
+      "potential_direction": "Design nozzle cluster that produces organised jet sheet under RW lower surface, stalling in SLM mode only.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16.13 \u2018Must lie in its entirety rearward of XR = \u221255\u2026 area 100 000 mm\u00b2\u2019",
+        "C3.9.1.b \u2018when viewed from below, be fully obscured by Floor Body forward of XR = 295\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Tailpipe bracket vortex generator",
+      "articles": [
+        "C3.9.2 g-h",
+        "Appendix C2 \u00a720 (RV-TAILPIPE-BRACKET)"
+      ],
+      "observation": "Mandatory support inside 20\u00d780 mm RV can be freely oriented; bracket may intersect Tail, create asymmetric step behind diffuser exit influencing RW pressure recovery.",
+      "potential_direction": "Twist bracket 2.5\u00b0 yaw to bias exhaust plume toward Y-plane, energising upper beam wing.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.9.2.g.i \u2018support must lie in\u2026 RV-TAILPIPE-BRACKET which may have a free orientation\u2019",
+        "C3.9.2.h \u2018internal surface\u2026 right circular cylinder axis lies on Y=0\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Rear Wing structural compliance outside test pads",
+      "articles": [
+        "C3.18.10 flex test",
+        "C3.11 pylon"
+      ],
+      "observation": "Load test pushes at XR390 Y\u00b1325 Z835 only; pylon bending or root rotation untested. Localised pivot joints could allow AoA droop with speed yet pass pad deflection.",
+      "potential_direction": "Introduce compliant flexural joint at pylon-to-mainplane spar allowing \u22646 mm pad deflection but \u2212ve twist outboard beyond 375 mm span (untested).",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C3.18.10 \u2018deflect no more than 6 mm\u2026 loads applied at [XR=390, \u00b1325, 835]\u2019",
+        "No test on twist or root rotation specified elsewhere"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 45\u00b0 normal allowance in RW notch",
+      "articles": [
+        "C3.11.1.f",
+        "RS-RW-NOTCH (Stay RV table)"
+      ],
+      "observation": "Normals in RW-NOTCH may subtend 45\u00b0 vs. 20\u00b0 elsewhere. Allows ~30 mm deep fence-like shelf blended to suction surface within notch limits.",
+      "potential_direction": "Carve pressure-side over-hang inside notch forming secondary slot for tip vortex control yet still within RV-RW-NOTCH.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.11.1.f \u2018no normal\u2026 >20\u00b0, or >45\u00b0 for region within RV-RW-NOTCH\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Actuation architecture for RW SLM",
+      "articles": [
+        "C3.11.6 e-p",
+        "C8.2 control"
+      ],
+      "observation": "Up to two actuators, electrical or fluidic, single position sensor per actuator. No packaging/location constraint beyond symmetry. Mechanism may be hydraulic-spring energy store.",
+      "potential_direction": "Mount SLM actuator inside engine-cover shark-fin acting also as mass-damper; electric clutch releases pre-loaded torsion spring \u2192 ultra-fast flap snap.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.11.6.p \u2018up to two actuators\u2026 electrical or fluidic\u2019",
+        "C3.11.6.r \u2018be symmetrical about Y=0\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear upper wishbone fairing upwash feeding RW",
+      "articles": [
+        "C3.17.3 e",
+        "C10 suspension"
+      ],
+      "observation": "Rear fairing incidence allowed \u221210\u00b0 to +10\u00b0; cross-section may be 100\u00d7<35 mm; can be tuned to generate vortex lifting outboard RW endplate reducing induced drag.",
+      "potential_direction": "Design U-wishbone fairing with 10\u00b0 nose-up mega-camber to act as C-pillar fence energising RW tip flow; still under suspension regulations.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.17.3.e.ii \u2018For Rear Suspension Fairings\u2026 between 10deg nose down and \u201310deg nose up\u2019",
+        "C3.17.3.c.i \u2018no dimension exceeds 100 mm\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Engine-cover Y25 louvre exhaust shaping",
+      "articles": [
+        "C3.16.12",
+        "C3.8.2 g-h"
+      ],
+      "observation": "Y\u226425 louvre efflux only limited to 30 k mm\u00b2 area, no shape/angle rule; path can be sculpted to create sheet along leading edge beam-wing.",
+      "potential_direction": "Curved slot array angled 30\u00b0 upward to attach to RW lower surface, active by vehicle yaw (not electronically controlled).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.16.12.i \u2018Must lie in its entirety inboard of Y = 25\u2019",
+        "No normal/angle limitations stated"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Body Stay doubles as RW load path",
+      "articles": [
+        "C3.5.13 a",
+        "C3.11 pylon loads"
+      ],
+      "observation": "Up to three 5 mm \u00d8 tension-only stays may attach floor outboard to sprung structure between XR-275 & XF1775; using monocoque studs behind XR275 they can react pylon brace load diffusing RW forces into floor.",
+      "potential_direction": "Route high-tension Dyneema cable from RW pylon root to floor body stay anchor bypassing flex test pads, altering wing refusal-rate under load.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.5.13.a.i \u2018inboard attachment\u2026 between XF=1775 and XR=275\u2019",
+        "C3.5.13.a.iv \u2018circular cross section\u2026 diameter no more than 5 mm\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox & RIS flexibility influencing RW AoA",
+      "articles": [
+        "C13.7.2 static tests",
+        "C3.11 pylon"
+      ],
+      "observation": "RIS static push-off only 40 kN lateral/up loads; vertical bending stiffness of gearbox carrier above XR=650 post-test unregulated. Allow limited elastic pitch of RIS & pylon causing adaptive RW incidence.",
+      "potential_direction": "Engineer gearbox rear cover with tuned laminate shear panel acting as torsional spring such that RW droops 1-2\u00b0 at >150 kN downforce yet passes 40 kN test.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C13.7.2 \u2018lateral load of 40 kN\u2026 vertical 35 kN\u2026 no failure\u2019",
+        "No requirement on rotational stiffness post-test"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Central-pylon chimney for dual-mode exhaust blowing",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The single rear-wing pylon is built as a double-wall Inconel/CMC \u2018chimney\u2019. The tailpipe exits conventionally at XR\u2248395 but a splitter immediately behind the exit diverts the hot plume into two paths: (1) a convergent curved duct that rises inside the pylon and discharges through a 40 \u00d7 18 mm slot 60 mm ahead of the RW lower surface centreline, and (2) a straight continuation that vents rearwards. A rotary iris housed in the duct foot selects the path. Corner Mode closes the straight path, forcing the plume up the chimney to sheet under the mainplane, re-energising the boundary layer so higher flap AoA can be run without stall. Straight-Line Mode opens the rearward path and blanks the chimney, leaving the wing un-blown and low-drag. The pylon outer mould line still respects 25 mm Y-thickness and <5000 mm\u00b2 Z-slice limits.",
+      "performance_mechanism": "Redirecting ~80 g/s of 800 \u00b0C exhaust under the wing lifts local static pressure on the pressure side, delaying separation and letting us run +2.5\u00b0 extra flap incidence\u2014worth about 8-10 % more rear downforce in slow/medium corners (\u22480.18 s/lap) with no cruise-drag penalty. Because the iris switches in <120 ms, drag for straights is unchanged and tyre thermal load in exits is reduced.",
+      "lay_summary": "We turn the rear-wing pylon into a hollow exhaust chimney that can aim the engine\u2019s hot gasses under the wing in corners for extra grip, or straight backwards on the straights for low drag. A fast internal valve lets us swap modes almost instantly.",
+      "enabling_articles": [
+        "C3.11.4 b\u2013c",
+        "C3.9.2 g\u2013h",
+        "Appendix C2 \u00a732 (RV-RW-PYLON)"
+      ],
+      "regulatory_hook": "Pylon geometry is only limited to 25 mm Y-thickness and 5000 mm\u00b2 per Z-slice, with no rule banning internal ducts. Tailpipe support orientation is free, letting us interface the chimney without altering the required cylindrical last 150 mm of pipe.",
+      "feasibility_and_risk": "Requires high-temp, thin-wall composite/metallic pylon and robust actuated splitter surviving vibration. Heat soak into gearbox-case must be managed with aerogel blanket. Added back-pressure <2 kPa so PU power loss minimal. Risk: future TD on exhaust-driven aero; build is complex but manufacturable with current CMC techniques.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited tailpipe provisions (C3.9.2 g\u2013h) largely support the support-orientation and cylindrical-last-150mm aspects, but the pylon claim overstates the limits (ignoring other mandatory constraints) and the Appendix C2 \u00a732 reference cannot be verified from the provided text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.11.4 b\u2013c",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.4(b) does set a 25mm Y-thickness limit and 5000mm\u00b2 area limit per Z-plane, but the claim that pylon geometry is \"only\" limited to those ignores additional requirements in C3.11.4(a) (must lie entirely within RV-RW-PYLON) and C3.11.4(c) (must not obscure Rear Wing Profiles from above). The rule set cited does not explicitly address internal ducts."
+            },
+            {
+              "article": "C3.9.2 g\u2013h",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.9.2(g)(ii) states RV-TAILPIPE-BRACKET (support) may have a free orientation in space but must intersect both Exhaust Tailpipe and Tail, supporting the claim that bracket/support orientation is free. C3.9.2(h) requires the last 150mm internal surface to be a right circular cylinder with axis on Y=0 and within 0.0\u20132.5\u00b0 to the X-axis, consistent with the need to preserve a cylindrical final section; however, the cited clauses do not explicitly mention a 'chimney interface'\u2014that is an interpretation."
+            },
+            {
+              "article": "Appendix C2 \u00a732 (RV-RW-PYLON)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided regulation text excerpt does not include Appendix C2 \u00a732 or the definition of RV-RW-PYLON, so existence and content cannot be verified from the supplied material."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited tailpipe provisions (C3.9.2 g\u2013h) largely support the support-orientation and cylindrical-last-150mm aspects, but the pylon claim overstates the limits (ignoring other mandatory constraints) and the Appendix C2 \u00a732 reference cannot be verified from the provided text."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the internal splitter and rotary iris make the exhaust tailpipe internally obstructed, contrary to C3.9.2(f) (and they also conflict with the constant circular internal passage requirement in C3.9.2(e)).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.9.2 f (and consequently C3.9.2 e)",
+          "violation_explanation": "The concept adds an internal splitter immediately behind the exhaust exit to divert the plume into two paths, plus a rotary iris at the duct foot to select the path. This means the exhaust system is not 'unobstructed internally' after final assembly as required by C3.9.2(f). In addition, the splitter/valve necessarily interrupts the requirement that, over the last 370mm, the tailpipe have a circular internal cross-section of constant diameter (C3.9.2(e))\u2014you cannot introduce a bifurcation/valving element within that governed length without departing from a single, constant circular internal passage.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.9.2(f) is explicit: any internal flow-control device (splitter/valve/iris) constitutes an internal obstruction and is prohibited regardless of whether external pylon geometry satisfies C3.11.4; the rule is written to prevent exactly this kind of exhaust redirection/blowing functionality.",
+          "missed_objection": true,
+          "missed_objection_detail": "A further (secondary) objection is that the 'chimney' discharge slot 60mm ahead of the RW lower surface centreline is very likely not 'Exhaust Tailpipe' bodywork within RV-TAILPIPE (C3.9.2(a)) but additional bodywork that functions as an exhaust outlet; if it is treated as part of the Exhaust Tailpipe, it would create an additional exit not meeting C3.9.2(d) (exit circumference between X=390 and 400, above Z=350). If it is treated as pylon bodywork instead, it becomes an exhaust plume outlet integrated into aerodynamic bodywork, which is at minimum contrary to the intent of the exhaust-tailpipe confinement and would likely be challenged even if C3.9.2(f) were not present.",
+          "summary": "FAIL because the internal splitter and rotary iris make the exhaust tailpipe internally obstructed, contrary to C3.9.2(f) (and they also conflict with the constant circular internal passage requirement in C3.9.2(e))."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically buildable in principle, but it is a regulatory non-starter because it is explicitly an exhaust-flow redirection system intended to produce switchable aerodynamic benefit.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It relies on driver-/system-selectable exhaust-blown aero (an actuated device to redirect exhaust flow to affect rear-wing performance), which is prohibited under current F1 technical regulations/TDs that ban exhaust-blown aerodynamic influence and movable aerodynamic devices outside tightly defined exceptions (e.g., DRS).",
+          "concerns": [
+            "Thermal management: routing ~800\u00b0C exhaust through a thin pylon close to composite rear wing elements risks resin/adhesive degradation, CMC/metal joint issues, and heat soak into gearbox/rear crash structure\u2014possible but very challenging.",
+            "Plume effectiveness is likely overestimated: with only ~80 g/s, the momentum/energy available to reliably re-energise a large rear-wing pressure-side boundary layer at varying ride heights/yaw may not deliver the claimed +2.5\u00b0 incidence without separation across the full operating envelope.",
+            "Back-pressure and transient response: a rotary iris and split duct could create larger-than-claimed losses and fast transient back-pressure oscillations, with potential PU control/driveability impacts.",
+            "Packaging/structural integration: combining a load-bearing pylon, compliant ducting, and an actuator in that region is mechanically feasible but would be a high-risk fatigue/vibration item."
+          ],
+          "summary": "Physically buildable in principle, but it is a regulatory non-starter because it is explicitly an exhaust-flow redirection system intended to produce switchable aerodynamic benefit."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Tailored-layup torsion spar for load-adaptive wing twist",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The mainplane spar uses a hybrid carbon-fibre laminate in which \u00b145\u00b0 plies taper outboard while 0\u00b0 plies dominate inboard, creating a chord-wise shear hinge. Under >30 kN downforce the outboard 500 mm of the wing twists nose-down \u22482\u00b0 relative to the root, trimming incidence at high speed. The spar passes the 6 mm / 1\u00b0 FIA pad deflection because the hinge line sits beyond the 375 mm Y check zone.",
+      "performance_mechanism": "At low speeds the wing retains full design AoA for maximum cornering load. As dynamic pressure increases, elastic twist unloads the outer span, cutting induced and form drag by \u22484 drag points, giving ~2 km/h top-speed gain without touching the ECU-controlled SLM stop.",
+      "lay_summary": "By deliberately tailoring the carbon layers in the rear wing\u2019s main beam, the outer tips can flex and rotate down at high speed, shedding drag automatically while staying rigid where the FIA measures. It\u2019s a passive third wing setting that needs no actuators.",
+      "enabling_articles": [
+        "C3.18.10",
+        "C3.11.1 g",
+        "NOT_PROHIBITED note in regulatory analysis"
+      ],
+      "regulatory_hook": "Flex tests only measure linear deflection at the specified pad locations; they do not monitor torsional twist outside \u00b1325 mm span or rotation at the pylon root, so controlled aero-elastic deformation is not constrained.",
+      "feasibility_and_risk": "Buildable with existing tow-steered carbon and thin titanium spar caps. Must ensure strains stay <0.45 % and avoid fatigue delamination. Overshoot twist may destabilise balance\u2014needs extensive aero-elastic CFD. Future TDs on flexible wings are a political risk.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The key enabling citations do not support the claim: one cited note does not exist, C3.11.1(g) is unrelated to flex testing, and C3.18.10 explicitly constrains both linear deflection and angular deflection (rotation) at specified measurement points.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.18.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article defines both linear deflection (max 6mm) and angular deflection (max 1.0\u00b0 in a Y-plane), with measurement points at [X=375, Y=\u00b1450] relative to the RIS; it is not limited to only linear deflection at the load pads and it explicitly includes an angular (rotation) constraint."
+            },
+            {
+              "article": "C3.11.1 g",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This clause concerns the minimum distance (8\u201312mm) between adjacent rear wing profile volumes measured with a spherical gauge; it does not address flexibility, twist measurement spans, pylon root rotation, or what flex tests monitor."
+            },
+            {
+              "article": "NOT_PROHIBITED note in regulatory analysis",
+              "exists": false,
+              "supports_claim": false,
+              "note": "No such article/note is present in the provided regulation text, so it cannot be used as an enabling citation."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling citations do not support the claim: one cited note does not exist, C3.11.1(g) is unrelated to flex testing, and C3.18.10 explicitly constrains both linear deflection and angular deflection (rotation) at specified measurement points."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because C3.18.10 explicitly limits rear wing angular deflection (measured at Y=\u00b1450) to 1.0\u00b0, and the concept\u2019s intended ~2\u00b0 outboard twist is the very rotation the test is designed to detect.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.18.10",
+          "violation_explanation": "C3.18.10 limits both linear deflection and angular deflection (max 1.0\u00b0 in a Y-Plane) under the prescribed dual loads. The concept claims ~2\u00b0 nose-down twist of the outboard 500mm under aerodynamic load; if that torsional compliance is present, it is very likely to manifest as >1.0\u00b0 angular change at the FIA\u2019s mandated measurement points ([X=375, Y=\u00b1450] relative to the RIS) when the loads are applied at [X=390, Y=\u00b1325]. The regulation does not restrict the deformation mode to \u2018linear deflection at the pads\u2019; it explicitly measures rotation in a Y-Plane at outboard locations, so a designed chord-wise torsional hinge intended to twist the outboard region would breach the 1.0\u00b0 limit if it delivers the claimed magnitude.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the hinge line is placed outboard of the adaptor span band (275\u2013375mm) and the team targets passing the 6mm pad deflection, C3.18.10 still measures angular deflection at Y=\u00b1450; a torsional hinge designed to twist the outboard wing is exactly the deformation that the 1.0\u00b0 rotational limit is meant to capture, and the claimed ~2\u00b0 indicates non-compliance in intent and likely in test outcome.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument incorrectly assumes the test only checks within a \u2018375mm Y check zone\u2019 at the pads; however C3.18.10 explicitly specifies angular measurement at Y=\u00b1450, so the proposed \u2018hinge beyond the check zone\u2019 does not avoid scrutiny and is a stronger direct basis for illegality than any general \u2018moveable aero device\u2019 principle not quoted here.",
+          "summary": "FAIL because C3.18.10 explicitly limits rear wing angular deflection (measured at Y=\u00b1450) to 1.0\u00b0, and the concept\u2019s intended ~2\u00b0 outboard twist is the very rotation the test is designed to detect."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Structurally the twist mechanism is plausible, but the concept is predicated on circumventing FIA flexibility enforcement, making it a clear compliance dealbreaker rather than an engineering one.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Relies on deliberately creating an aeroelastic 'shear hinge' to induce >1\u00b0 outboard incidence change under load while evading the FIA deflection tests via placement beyond the 375 mm check zone; this is fundamentally a regulation/compliance dealbreaker because the rules/TD intent is to prevent load-dependent aerodynamic deformation anywhere on the wing, and enforcement is not limited to the pad locations.",
+          "concerns": [
+            "30 kN downforce and only ~2\u00b0 local twist implies very high torsional compliance concentrated over a short spanwise region; achieving that without local buckling, skin wrinkling, or fastener/bondline peel in the hinge area is extremely challenging (though not impossible).",
+            "Fatigue/delamination risk is high with a designed-in compliance discontinuity, especially with tow-steered laminates and mixed-material caps; would need robust damage tolerance and NDI strategy.",
+            "Aeroelastic coupling could introduce flutter or limit-cycle oscillations if torsional stiffness drops sharply outboard; would require careful modal separation and damping assessment.",
+            "Balance shift with speed (unloading outer span) may cause inconsistent front balance and tyre temperature distribution, potentially harming drivability even if structurally sound."
+          ],
+          "summary": "Structurally the twist mechanism is plausible, but the concept is predicated on circumventing FIA flexibility enforcement, making it a clear compliance dealbreaker rather than an engineering one."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Span-elastic camber grading via compliant flap skin",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Instead of mechanical segments, the RW Flap skin has embedded orthotropic glass scrim panels that soften torsion over the inboard 40 % span. Differential pressure causes the inboard portion to deflect +3\u00b0 camber while the stiffer outboard zone stays near design AoA. No actuators; just pressure-induced bend. The flap remains a single volume rotating about the mandated axis.",
+      "performance_mechanism": "The wing\u2019s lift distribution now mirrors span-wise dynamic pressure, adding ~3 % net downforce and cutting induced drag at yaw. Because deformation only occurs under load, straight-line drag is unaffected.",
+      "lay_summary": "We make the flap skin more flexible near the centre so air loads naturally bend it a little more there, tailoring lift across the span without moving parts. More grip in corners, same drag on the straights.",
+      "enabling_articles": [
+        "C3.11.6 g.i",
+        "C3.18.10 (no test on intra-flap twist)"
+      ],
+      "regulatory_hook": "The rules only require the geometric relationship of flap parts to remain fixed during actuator movement; they do not ban aero-elastic deflection under load, nor test it except at two pad points.",
+      "feasibility_and_risk": "Requires accurate ply-drop control and visco-elastic analysis. Risk of flutter if too soft. Must ensure deflection returns before parc-ferm\u00e9 measurement. Entirely passive so no ECU control issues.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The enabling RW adjuster article citation exists and supports the fixed-geometry-during-adjustment point, but the flexibility-test article does not support the specific claim that intra-flap twist is not tested.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.11.6 g.i",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.11.6(g)(i) explicitly requires any adjustment of the RW Flap to maintain 'the geometric relationship between all parts of RW Flap', which supports the claim that the rule targets relative geometry during actuator movement rather than banning all load-induced deformation per se."
+            },
+            {
+              "article": "C3.18.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.18.10 is a rear wing flexibility test imposing maximum linear and angular deflection under specified loads and measurement points; it does not state (or imply) that there is 'no test on intra-flap twist'\u2014it actually provides an angular deflection measurement in a Y-plane plus a linear deflection measurement, though limited to specified locations."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling RW adjuster article citation exists and supports the fixed-geometry-during-adjustment point, but the flexibility-test article does not support the specific claim that intra-flap twist is not tested."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: an intentionally aeroelastic, spanwise-twisting RW Flap violates the requirement to maintain fixed RW Flap geometry and to have only two positions.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.11.6(g)(i) and C3.11.6(h)",
+          "violation_explanation": "The concept relies on intentional, load-induced torsional compliance within the RW Flap such that the inboard 40% span adopts a different incidence/camber (+3\u00b0) than the outboard region under differential pressure. That changes the geometric relationship between parts/sections of the RW Flap under aerodynamic load, meaning the flap does not maintain a fixed geometry as required by C3.11.6(g)(i). Because the resulting aerodynamic shape varies continuously with speed/pressure, RW Flap effectively has more than the two permitted positions outside the transition window, contrary to C3.11.6(h).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.11.6 is drafted to ensure that when the RW Flap is in either commanded position it is a single, rigid geometry (two discrete states). A design whose intended function is aeroelastic twist to create a third, speed-dependent effective incidence distribution is incompatible with the requirement to maintain the geometric relationship of the RW Flap and the two-position constraint.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: an intentionally aeroelastic, spanwise-twisting RW Flap violates the requirement to maintain fixed RW Flap geometry and to have only two positions."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physics and packaging are plausible for a passive aeroelastic flap, but it is heavily exposed to FIA deflection-test legality and aeroelastic/structural durability risks rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: current F1 rear-wing deflection tests (static load/deflection limits at prescribed points) are explicitly intended to prevent load-induced shape change; a design targeting ~3\u00b0 twist under aero load is very likely to trip FIA deflection compliance even if passive.",
+            "Aeroelastic stability: deliberately reduced torsional stiffness over 40% span materially increases flutter/divergence risk and can couple with DRS/flap gap changes; would need very robust margin and damping.",
+            "Repeatability/hysteresis: viscoelastic or \u201csoftening\u201d mechanisms can introduce rate/temperature dependence and hysteresis, making the deflection less predictable and potentially non-returning between runs/after loading (parc ferm\u00e9 scrutiny, post-session checks).",
+            "Structural/detailing: ply-drops/scrim transitions are classic delamination and fatigue hot-spots under cyclic aero load; would require careful interlaminar toughening and QC to avoid early damage.",
+            "Endplate/hinge interface: inducing inboard twist while keeping the mandated rotation axis and maintaining slot-gap/seal integrity at the endplate can create local binding, wear, or unintended leakage paths."
+          ],
+          "summary": "Physics and packaging are plausible for a passive aeroelastic flap, but it is heavily exposed to FIA deflection-test legality and aeroelastic/structural durability risks rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Cambered Rear-Wing Separators acting as miniature stall fences",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The mandatory three\u2013five pairs of Rear Wing Separators are shaped as 180-mm long, 28-mm tall S-shaped fences with 9 % camber. They intersect both mainplane and flap, providing \u226540 mm\u00b2 bearing but also generating local vortical suction peaks that delay flow separation at high flap angles, effectively acting like distributed Gurneys without extra drag in SLM.",
+      "performance_mechanism": "By energising boundary layer where the pressure gradient is strongest, the overall stall margin rises about 1.5\u00b0 AoA, letting us run the corner setting richer. Because fences align with local streamlines, induced drag penalty is negligible.",
+      "lay_summary": "We turn the compulsory wing \u2018separators\u2019 into tiny cambered fences. They strengthen airflow over the wing so we can crank in more angle without stalling, gaining extra downforce at low speed.",
+      "enabling_articles": [
+        "C3.11.7 b.i\u2013v"
+      ],
+      "regulatory_hook": "Separator geometry is only limited to lying inside its reference volume and providing 40 mm\u00b2 bearing; there are no limits on camber, sweep or chord length, allowing them to double as aerodynamic devices.",
+      "feasibility_and_risk": "Easily milled from CFRP. Must stay within each RV-RW-SEPARATOR envelope\u2014tight CAD tolerance needed. Over-aggressive camber could move load outboard and hurt tip losses; requires tunnel validation.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited article exists but does not support the claim that separator geometry is only limited by reference volume containment and 40mm\u00b2 bearing, since it adds multiple other mandatory constraints and does not affirm unlimited camber/sweep/chord.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.11.7 b.i\u2013v",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.7(b)(i) and (v) do require each separator to lie within RV-RW-SEPARATOR and provide at least 40mm\u00b2 bearing, but the article also imposes additional constraints (must be 3\u20135 pairs; must intersect both the forwardmost volume of Rear Wing Profiles and RW Flap; must be \u2265200mm from any other separator; must be designed/arranged to only allow the relationship between volumes to change while in motion per C3.11.6). The text does not state there are 'no limits on camber, sweep or chord length', and the claim omits these other limiting requirements."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists but does not support the claim that separator geometry is only limited by reference volume containment and 40mm\u00b2 bearing, since it adds multiple other mandatory constraints and does not affirm unlimited camber/sweep/chord."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no explicit geometric ban on cambered/S-shaped separators is stated, but their use as distributed vortex-generators can be challenged as an intent-circumvention of the separator\u2019s functional purpose, with additional risk around the 'not visible from below' requirement.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.11.7(b) defines Rear Wing Separators only by containment in RV-RW-SEPARATOR, intersection requirements, spacing, kinematic constraint intent (b.iv), and minimum bearing area (b.v). It does not explicitly prohibit camber, sweep, chordwise length, or aerodynamic profiling of the separator, so an S-shaped, cambered fence can be argued compliant. However, the regulation\u2019s label \u201cSeparator\u201d and requirement (b.iv) that they be \"designed and arranged\" to constrain relative motion introduces an implicit functional purpose that may be interpreted to exclude devices primarily shaped for aerodynamic effect rather than separation/spacing/constraint, creating an ambiguity between form-permitted vs function-intended.",
+          "strongest_objection": "Spirit/functional-purpose challenge under C3.11.7(b)(iv): if the separator\u2019s geometry is demonstrably optimized to generate vortices/suction to improve flap performance (i.e., acting as an aerodynamic device) rather than being a minimally intrusive separator fulfilling the kinematic/bearing role, the FIA could argue it is not a bona fide \"Rear Wing Separator\" as intended and is being used to circumvent the exemption from C3.2.4, even if it fits the volume and meets 40mm\u00b2 bearing.",
+          "missed_objection": true,
+          "missed_objection_detail": "Potential direct non-compliance risk not addressed by the concept: C3.11.7(g) requires auxiliary components to be not visible from below with the Rear Wing Assembly in place. A 28mm-tall separator that intersects mainplane and flap may be visible from below depending on its placement and the defined underside silhouette; without the RV geometry and installation angles, this could become a clear FAIL in practice.",
+          "summary": "GREY: no explicit geometric ban on cambered/S-shaped separators is stated, but their use as distributed vortex-generators can be challenged as an intent-circumvention of the separator\u2019s functional purpose, with additional risk around the 'not visible from below' requirement."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As an aero idea it\u2019s plausible in principle, but it fails the sanity check because current regulations do not allow rear-wing separators to be shaped and used as cambered flow-control fences in the way described.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The concept relies on rear-wing separators being shaped/aerodynamically cambered and used as flow-control devices; under current F1 rear-wing rules these elements are tightly prescribed and are not permitted to be profiled/curved as aerodynamic fences or to intentionally generate aerodynamic load beyond their mandated separator function, so this would be illegal rather than an engineering-feasible concept.",
+          "concerns": [
+            "Even if geometry were allowed, a 180 mm long, 28 mm tall cambered S-fence intersecting mainplane and flap would create strong local load and stress concentrations at the intersections; fatigue/delamination risk would be high without substantial local reinforcement (mass/deflection implications).",
+            "Separator-induced streamwise vortices typically come with parasitic drag and local separation bubbles; the claim of 'distributed Gurneys without extra drag in SLM' is optimistic and would likely show a drag penalty and/or sensitivity to yaw/DRS transition.",
+            "Tight envelope compliance is non-trivial: any curvature/camber can violate local thickness/edge-radius/minimum radii and 'continuous surface' requirements, and could also interfere with flap deflection/DRS clearances."
+          ],
+          "summary": "As an aero idea it\u2019s plausible in principle, but it fails the sanity check because current regulations do not allow rear-wing separators to be shaped and used as cambered flow-control fences in the way described."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Low-pressure radiator exit ducted through hollow pylon foot",
+      "car_area": "cooling",
+      "concept_description": "A 42 cm\u00b2 diffuser-shaped duct starts at the rearward side of the central heat-exchanger plenum, runs along the gearbox case and opens inside the lower 80 mm of the rear-wing pylon just ahead of the diffuser roof. The pylon interior is split: upper chimney for exhaust (if IDEA-001 adopted) and lower for cooling air. The exit sits in the strong low-pressure base region under the mainplane, pulling cooling flow passively.",
+      "performance_mechanism": "Using the suction peak created by the wing/diffuser junction drops coolant pressure loss by ~1.6 kPa, so inlet size can shrink 250 cm\u00b2, lowering drag. Simultaneously, the extra mass-flow reduces diffuser back-pressure, adding \u22486 downforce points without extra drag.",
+      "lay_summary": "Instead of dumping hot radiator air out of the sidepod, we pipe it through the rear-wing pylon where the wing\u2019s suction naturally sucks it out. That cuts cooling drag and even helps the diffuser work harder.",
+      "enabling_articles": [
+        "C3.11.4 b\u2013c",
+        "C3.16.12 (Y25 louvre freedom)"
+      ],
+      "regulatory_hook": "Pylon cross-section limits ignore internal ducts, and Y\u226425 engine-cover louvre exits have no angle rules, so a duct terminating inside the pylon is legal as long as external apertures stay within area limits.",
+      "feasibility_and_risk": "Packaging the duct between MGU-K cooler and gearbox is tight; CFD must prevent hot back-flow into exhaust chimney. Structural pylon walls thicken locally but remain <5000 mm\u00b2 slice. Requires composite\u2013aluminium bonded structure with thermal insulation.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited articles exist, but neither provides the claimed permission that pylon cross-section limits ignore internal ducts or that Y\u226425 engine-cover louvre exits have no angle rules, so the enabling citations do not support the compliance argument.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.11.4 b\u2013c",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.4(b) sets maximum pylon cross-sectional area and Y-thickness limits in any Z-plane; it does not state (or imply) that internal ducts are ignored\u2014an internal duct would normally affect the section area/thickness unless it is treated as a void, which the cited text does not address. C3.11.4(c) is about not obscuring rear wing profiles from above, unrelated to internal duct permissibility."
+            },
+            {
+              "article": "C3.16.12",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.12 imposes that the engine cover cooling efflux aperture must lie entirely inboard of Y=25 and, after the aperture is applied, the cooling region must remain fully obscured when viewed from the side; it does not provide 'no angle rules' or general 'freedom' of louvre exit angles."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, but neither provides the claimed permission that pylon cross-section limits ignore internal ducts or that Y\u226425 engine-cover louvre exits have no angle rules, so the enabling citations do not support the compliance argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear C3.11.4 or C3.16.12 breach on the provided text alone, but it is vulnerable if the pylon exit is deemed an engine-cover cooling efflux aperture or an aerodynamic use of cooling flow.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.11.4 regulates the external Rear Wing Pylon bodywork (location within RV-RW-PYLON, max section area in any Z-plane, and max Y-thickness), but is silent on whether internal voids/ducts that use the pylon as an outlet are permitted so long as the external pylon surface remains compliant. C3.16.12 only clearly governs engine-cover efflux apertures that lie entirely inboard of Y=25 and be side-obscured after application; it is ambiguous whether a cooling duct that terminates inside the pylon counts as an 'engine cover' aperture/efflux feature at all, and whether the pylon exit is considered an 'aperture' subject to C3.16.12 geometry/obscuration constraints.",
+          "strongest_objection": "The pylon becomes an aerodynamic efflux device: the duct exit inside the lower 80mm of the pylon is functionally an aperture/efflux outlet, and if that outlet is not fully inboard of Y=25 and/or is not 'fully obscured when viewed from the side' after the aperture is applied, it would be contrary to the intent and potentially the letter of C3.16.12 if it is deemed an engine-cover cooling efflux; additionally, even if treated under C3.11.4, the FIA could interpret 'in any Z-plane have a total area no greater than 5000 mm2' as applying to the pylon cross-section including any openings/duct mouths, making an internal exit that materially changes the section potentially non-compliant.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger challenge than 'cross-section limits ignore internal ducts' is that the proposal relies on using a low-pressure region under the rear wing to augment cooling flow, i.e., an aerodynamic device integrated into the pylon; if the FIA classifies this as a controlled/intentional aerodynamic influence from cooling flow (rather than incidental), it is likely to be attacked under general 'bodywork must be for aerodynamic purpose' / 'cooling flow must not be used to influence aerodynamics' type provisions (not provided here), making legality highly questionable even if C3.11.4/C3.16.12 can be argued.",
+          "summary": "GREY: not a clear C3.11.4 or C3.16.12 breach on the provided text alone, but it is vulnerable if the pylon exit is deemed an engine-cover cooling efflux aperture or an aerodynamic use of cooling flow."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics or packaging impossibility is inherent in using the wing base suction to scavenge cooling flow via a ducted outlet in the rear pylon, but the claimed gains are highly sensitive to duct losses, thermal soak, flow reversal, and aero/structural integration.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "42 cm\u00b2 is a small flow area for meaningful coolant/radiator massflow reduction; the claimed ~1.6 kPa system benefit and 250 cm\u00b2 inlet shrink are directionally plausible but magnitude is very sensitive to real duct losses, grille losses, and off-design conditions (yaw/ride height/DRS).",
+            "Ducting along the gearbox case risks heat soak and density loss; without good insulation and local shielding you can lose much of the suction-driven benefit and raise gearbox/carbon skin temperatures.",
+            "Risk of reverse flow / ingestion when rear-wing pressure field changes (DRS open, high yaw, following another car) could compromise cooling stability unless there is a check-feature (geometry or passive valve) or adequate plenum volume.",
+            "Flow interaction at the wing/diffuser junction could just as easily disturb diffuser sealing and reduce rear downforce if the exit jet is misaligned or unsteady; 'reduces diffuser back-pressure' is not guaranteed without careful exit shaping and mixing control.",
+            "Structural integration in the pylon is plausible but needs attention to crash/wing load paths and stiffness; splitting the pylon into multiple chimneys can create thin webs prone to buckling unless thickness and laminate schedule are robust.",
+            "Bonded composite\u2013aluminium structure in a hot, vibrating, wet environment is feasible but fatigue/CTE mismatch and adhesive temperature limits are key; avoid placing high thermal gradients across the bondline.",
+            "Regulatory risk: using aerodynamic low-pressure regions to drive internal flow can be interpreted as aerodynamic influence of cooling flow; generally allowed for cooling, but ensure it does not function as an 'aero device' in intent/operation and that all openings comply with bodywork and cooling outlet constraints."
+          ],
+          "summary": "No obvious physics or packaging impossibility is inherent in using the wing base suction to scavenge cooling flow via a ducted outlet in the rear pylon, but the claimed gains are highly sensitive to duct losses, thermal soak, flow reversal, and aero/structural integration."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Yaw-biased tailpipe support as exhaust vortex sheet generator",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The mandatory tailpipe bracket (20 \u00d7 80 mm RV) is built as a 2.5\u00b0 yaw-twisted aerofoil whose trailing edge curls upward. This steers the core exhaust plume slightly to \u2212Y, causing it to roll into a coherent vortex that feeds the lower beam-wing surface, raising dynamic pressure and shielding diffuser flow from tyre wake.",
+      "performance_mechanism": "Redirected plume increases beam-wing effective mass-flow, worth \u22484 % additional low-speed rear load and +0.5 kph straight-line speed because wake coherence improves. Turning the flow also reduces plume impingement on crash structure, cutting heat shielding mass.",
+      "lay_summary": "We twist the small bracket that holds the exhaust so the gas plume bends under the lower rear wing element, creating a helpful vortex that boosts downforce without adding drag.",
+      "enabling_articles": [
+        "C3.9.2 g.i\u2013h",
+        "Appendix C2 \u00a720 (RV-TAILPIPE-BRACKET)"
+      ],
+      "regulatory_hook": "The bracket may have \u2018free orientation\u2019 inside its reference volume; nothing specifies alignment with the pipe, allowing a deliberate aerofoil twist provided it still intersects tail and pipe.",
+      "feasibility_and_risk": "Bracket sees 700 \u00b0C gas so must be Inconel or SiC-CMC. Twisting reduces structural margin by ~8 %, needing FEA. Must ensure plume does not over-heat suspension. Within 3 vortex-centric ideas limit.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "PASS because the core enabling rule (C3.9.2(g)(i)(ii)) exists and directly supports the 'free orientation' argument, though the separate Appendix C2 \u00a720 citation cannot be validated from the provided text.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.9.2 g.i\u2013h",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.9.2(g)(i)(ii) explicitly states RV-TAILPIPE-BRACKET 'may have a free orientation in space' and must intersect both Exhaust Tailpipe and Tail; nothing in g.i\u2013h imposes alignment with the tailpipe axis, so a deliberate twist/orientation is permitted so long as intersection and other requirements are met."
+            },
+            {
+              "article": "Appendix C2 \u00a720 (RV-TAILPIPE-BRACKET)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Appendix C2 \u00a720 text is not provided here, so its existence and content cannot be verified from the supplied regulation extract; the enabling 'free orientation' language actually appears in C3.9.2(g)(i)(ii), not in the shown C2 material."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "PASS because the core enabling rule (C3.9.2(g)(i)(ii)) exists and directly supports the 'free orientation' argument, though the separate Appendix C2 \u00a720 citation cannot be validated from the provided text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the excerpted rules allow a freely oriented bracket within its RV and do not explicitly ban aerofoil shaping, but the concept is vulnerable to an interpretation that the \u2018support\u2019 must not be an intentional aerodynamic device under broader bodywork/intent provisions not shown here.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.9.2 g.ii explicitly allows RV-TAILPIPE-BRACKET to have a \u201cfree orientation in space\u201d provided it lies entirely within its RV and intersects both the Exhaust Tailpipe and Tail; nothing in the provided text explicitly requires the bracket\u2019s surfaces to be non-aerodynamic, untwisted, aligned to the tailpipe axis, or to have minimum thickness/flatness. However, the regulations excerpt provided does not include the global \u2018bodywork influencing aerodynamics\u2019 restrictions (e.g., purpose/primary function tests, tail definition, local cross-section limits for brackets/supports), nor any explicit definition/constraints for RV-TAILPIPE-BRACKET from Appendix C2 \u00a720 beyond its size; therefore whether shaping/twisting it into an aerofoil constitutes prohibited aerodynamic bodywork or an illegal \u201csupport\u201d geometry cannot be resolved from the cited text alone.",
+          "strongest_objection": "Even if its placement is allowed by the \u2018free orientation\u2019 wording, manufacturing the mandated tailpipe support as a yawed/twisted aerofoil with an upturned trailing edge to intentionally generate a coherent vortex and re-energise the beam-wing/diffuser is likely to be deemed an attempt to use an exhaust-related mandatory support primarily for aerodynamic performance rather than solely for structural/support purposes; under typical F1 bodywork principles (purpose/primary function and anti-exhaust-blown-aero intent), the FIA would argue the bracket\u2019s geometry goes beyond what is necessary for support and becomes prohibited aerodynamic bodywork, and/or that the \u2018support\u2019 in C3.9.2(g) is not intended to be an aerodynamic device.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on orientation freedom but does not address the bigger risk: the definition/intent of \u201csupport\u201d in C3.9.2(g) and any general rule (not included in the excerpt) that limits the aerodynamic profiling of brackets/stays or bans shaping parts whose primary purpose is aerodynamic influence; that is a stronger enforcement route than disputing \u2018free orientation\u2019.",
+          "summary": "GREY: the excerpted rules allow a freely oriented bracket within its RV and do not explicitly ban aerofoil shaping, but the concept is vulnerable to an interpretation that the \u2018support\u2019 must not be an intentional aerodynamic device under broader bodywork/intent provisions not shown here."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and buildable in principle, but aerodynamic authority and thermal/structural robustness are the key practical risks rather than any clear physics or packaging impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The 20\u00d780 mm RV bracket has limited authority over the exhaust core jet; any consistent plume yaw/vortex generation may be weaker and more condition-dependent than assumed (engine mode, ride height, crosswind, yaw).",
+            "At ~700\u00b0C (and potentially higher locally), using the bracket as an aerofoil risks thermal distortion/creep and fatigue from vibration; maintaining a precise twist/curl shape over life is non-trivial (Inconel/CMC possible but needs robust attachment strategy).",
+            "Risk of unwanted hot-gas impingement on suspension members, beam wing, or crash structure under transient yaw/steer/ride-height changes; shielding mass may not reduce in practice if worst-case heating drives design.",
+            "Interaction with beam-wing/diffuser could be sensitive: a coherent vortex might help in some attitudes but could also destabilize diffuser/beam-wing flow or increase drag if it breaks down.",
+            "Regulatory packaging/geometry constraints around the mandated tailpipe bracket and surrounding legality boxes must be checked carefully; small deviations can render the part non-compliant even if the concept is physically sound."
+          ],
+          "summary": "Physically plausible and buildable in principle, but aerodynamic authority and thermal/structural robustness are the key practical risks rather than any clear physics or packaging impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Rocket-aperture sheet jet to pre-stall wing only in SLM",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Two 150 \u00d7 20 mm \u2018rocket\u2019 apertures in the engine cover (rearward of XR-55) discharge cooling air upward at 35\u00b0 onto the lower surface of the RW Flap. In Corner Mode, flap incidence hides the jet, maintaining downforce. In Straight-Line Mode the flap rotates down, the jet impinges, causing an intentional local stall and dropping another 6 drag points beyond the geometric \u0394AoA. The apertures draw air from gearbox oil cooler, so no extra pumps.",
+      "performance_mechanism": "Combining incidence reduction with jet-induced stall cuts total RW drag \u224812 % in SLM, worth 3 km/h. Corner performance is unaffected because jet path is then shadowed. The cooler airflow sees lower back-pressure so oil temps drop slightly.",
+      "lay_summary": "We fire cooling air out of small top-rear body slots under the wing that only line up when the wing is in low-drag mode. The air blast stalls part of the wing, making the drag drop even further on the straight without hurting corner grip.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.11.6 c\u2013d"
+      ],
+      "regulatory_hook": "Rocket apertures can be anywhere rearward of XR-55 and have no normal-angle limit; rules do not restrict their interaction with active RW positions, so coordinating them with SLM is legal.",
+      "feasibility_and_risk": "Need precise alignment so jet misses flap in Corner Mode\u2014tolerance stack critical. Added noise may get noticed. FIA could question \u2018movable aerodynamic device\u2019, but jet source itself is fixed and not driver-controlled, minimising protest risk.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist but do not support the key enabling claims (no normal-angle limit and unrestricted coordination with SLM), so the compliance argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It only states the rocket apertures must lie entirely rearward of X = \u221255 and may be up to two per side subject to other limits; it does not say they can be 'anywhere rearward' without further constraints, nor does it state there is 'no normal-angle limit' or address interaction with RW positions/SLM."
+            },
+            {
+              "article": "C3.11.6 c\u2013d",
+              "exists": true,
+              "supports_claim": false,
+              "note": "These clauses define RW Flap operation (two fixed positions and max 400 ms transition) and do not provide permission for or comment on rocket apertures, their placement, angles, or coordination with Straight-Line Mode."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist but do not support the key enabling claims (no normal-angle limit and unrestricted coordination with SLM), so the compliance argument fails."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "The apertures appear permissible in principle under C3.16.13, but using their efflux to intentionally induce an SLM-dependent rear wing stall is a rules-intent circumvention not explicitly addressed in the provided text, making legality ambiguous.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.13 clearly permits up to two engine cover rear efflux apertures per side rearward of X = \u221255, but the provided text is silent on (a) any permitted/required efflux direction limits, and (b) whether the aerodynamic interaction of such efflux with an actively adjusted RW Flap (including intentional stall inducement) is considered an impermissible aerodynamic device or circumvention of the Rear Wing Adjuster System intent. With only C3.11.6 and C3.16.13 available, there is no explicit prohibition, but the concept\u2019s purpose is to create a mode-dependent aerodynamic effect tied to SLM that the rules may not have intended to allow via cooling flow.",
+          "strongest_objection": "Even if the apertures themselves satisfy C3.16.13 packaging, using engine cover cooling efflux as a deliberate, repeatable flow-control mechanism to change rear wing aerodynamic state between Corner Mode and Straight-Line Mode can be argued to be an additional \u2018adjustable aerodynamic influence\u2019 effectively coupled to the Rear Wing Adjuster System, undermining C3.11.6\u2019s intent that SLM effect comes from a fixed, identical geometric incidence change only; i.e., it is a de facto secondary DRS via blown-stall rather than purely geometric AoA change.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument asserts \u2018rocket apertures can be anywhere rearward of XR-55 and have no normal-angle limit\u2019; however, C3.16.13 as provided is incomplete (it references respecting \u201c(d)\u201d and \u201cboth apertures must lie within a single instance of the RV\u201d), so the concept may violate unquoted constraints on total aperture area, location within the RV instance, or efflux direction/angle limits if those exist in the omitted parts of C3.16.13/related definitions. Also, the proposal uses two apertures total, but the article allows \u2018up to two apertures per side of the car\u2019; the design must demonstrate it remains within the per-side and total-area constraints once (d) and RV limits are applied.",
+          "summary": "The apertures appear permissible in principle under C3.16.13, but using their efflux to intentionally induce an SLM-dependent rear wing stall is a rules-intent circumvention not explicitly addressed in the provided text, making legality ambiguous."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As described, it cannot deliver a clean Corner-vs-Straight mode effect because a gearbox-oil-cooler-driven jet cannot be reliably gated without additional active hardware, so the core performance mechanism is not practically controllable.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The proposed stall-on-demand requires the jet to turn on/off between Corner Mode and Straight-Line Mode, but the jet is fed by the gearbox oil cooler (a largely steady flow tied to cooling demand and vehicle speed), so you cannot reliably guarantee it is \"shadowed\" in corners and active on straights; in practice it will be present whenever the car is moving, making corner performance unavoidably affected and the claimed mode-dependent behavior physically unachievable without an additional valve/ducting change (which would introduce legality issues as an active aero device).",
+          "concerns": [
+            "Legality risk: directing a cooling flow specifically to alter rear-wing aerodynamics is likely to be interpreted as an aerodynamic device rather than incidental cooling, and if any valving/control is added it becomes much harder to defend under movable aero/driver influence rules.",
+            "Packaging/flow realism: getting meaningful, repeatable separation on a rear-wing flap from two small upward jets through an engine cover is highly sensitive to plume spreading, crossflow, and ride/attitude; the effect will vary strongly with yaw, pitch, and car wake.",
+            "Thermal/material risk: hot cooling discharge impinging on composite flap surfaces can create local resin temperature excursions and paint blistering; needs careful temperature/heat-flux management.",
+            "Aperture size/pressure drop: 150\u00d720 mm openings may be too large a disturbance to the engine cover bodywork and internal cooling/pressure fields, with potential knock-on effects to beam wing/diffuser flow and overall cooling balance."
+          ],
+          "summary": "As described, it cannot deliver a clean Corner-vs-Straight mode effect because a gearbox-oil-cooler-driven jet cannot be reliably gated without additional active hardware, so the core performance mechanism is not practically controllable."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Torsion-spring snap SLM actuator housed in shark-fin",
+      "car_area": "electronics",
+      "concept_description": "The shark-fin engine cover hides a carbon-steel torsion bar wound during pit-lane departure. An electric clutch (the single allowed actuator) releases the spring to flip the flap from Corner to SLM in 60 ms; a small motor re-winds it afterwards. Housing the mechanism high and far forward doubles as a lateral mass damper. The FIA ECU command is synchronised with a 70 kW MGU-K power dip so tyre load change is smoother.",
+      "performance_mechanism": "Faster transition means the wing is in low-drag state for an extra 70 m per DRS zone\u2014\u22480.04 s. Coordinating with a brief torque dip prevents rear-axle unload spikes, protecting tyres and allowing earlier throttle re-application.",
+      "lay_summary": "We store energy in a big spring inside the fin and release it like a mousetrap to flick the wing open ultra-fast, then rewind it later. The quicker move saves straight-line time and, paired with a short power pause, keeps the rear tyres happy.",
+      "enabling_articles": [
+        "C3.11.6 p",
+        "C8.2.1",
+        "C5.2.8"
+      ],
+      "regulatory_hook": "Up to two actuators of any type may be used and their location is unrestricted as long as symmetry is kept. Power-unit rules do not link ERS output to RW position, letting us programme a legal momentary power modulation.",
+      "feasibility_and_risk": "Mechanical system adds ~900 g high up\u2014must offset with fin thinning. Clutch must endure >250k cycles. Coordination software needs FIA approval but involves only permitted ECU maps. If spring fails safe-locked, performance loss but no danger.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The enabling citations do not support the concept: one cited sub-article (C3.11.6 p) does not exist, C3.11.6 actually restricts RW adjuster actuation to a single actuator, and the ERS/ECU articles cited do not establish the claimed freedoms about actuator count/location or power modulation legality.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.11.6 p",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text contains Article C3.11.6 with sub-articles (a) through (k) only; there is no sub-article (p). In any case, C3.11.6(e) explicitly requires the RW Flap to be driven by a single actuator, not 'up to two actuators', and it is specific to the Rear Wing Adjuster System rather than permitting unrestricted actuator type/location generally."
+            },
+            {
+              "article": "C8.2.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C8.2.1 mandates that PU, fuel, transmission, brakes, TPMS and adjustable bodywork (and associated actuators) be controlled by the FIA Standard ECU with FIA-approved software; it does not state that actuator location is unrestricted nor does it create permission for momentary ERS power modulation based on rear wing position."
+            },
+            {
+              "article": "C5.2.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.2.8 sets maximum ERS-K DC power as a function of car speed (including override mode limits) and does not say anything about rear wing position, actuators, symmetry, or permitting a 'momentary power modulation' strategy beyond complying with these power limits."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling citations do not support the concept: one cited sub-article (C3.11.6 p) does not exist, C3.11.6 actually restricts RW adjuster actuation to a single actuator, and the ERS/ECU articles cited do not establish the claimed freedoms about actuator count/location or power modulation legality."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the proposed spring/clutch/rewind-motor architecture conflicts with the Rear Wing Adjuster System requirement for a single actuator and a design that inherently fails back to Corner Mode.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.11.6(e) and C3.11.6(i)",
+          "violation_explanation": "The concept describes an electric clutch that releases a wound torsion bar to move the RW flap plus a small motor that re-winds the spring afterwards. This is not a system \u201cdriven by a single actuator\u201d as required by C3.11.6(e): it introduces at least two distinct actuating elements providing motive/controlling energy to the mechanism (the motor for re-wind and the clutch as a separate actuator enabling/disabling spring drive). Additionally, C3.11.6(i) requires that any failure results in the RW flap returning to Corner Mode. A wound spring energy store located remotely can plausibly fail in a manner that drives the flap away from Corner Mode (e.g., clutch stuck engaged, latch failure, spring fracture/partial release), so the architecture is not intrinsically fail-safe to Corner Mode as described.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.11.6(e) single-actuator requirement: using a spring as the primary energy source with an electric clutch to trigger release and a motor to rewind is, in substance, a multi-actuator, stored-energy deployment system rather than a single ECU-controlled actuator directly driving the flap between the two fixed positions.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s claim that \u201cup to two actuators of any type may be used\u201d is directly contradicted by C3.11.6(e) (single actuator). Also, locating the mechanism in the shark-fin/engine cover implies long linkages/cables; if any of that alters or fails to maintain the geometric relationship of all parts of RW Flap through the motion, it risks C3.11.6(g)(i), though that cannot be confirmed from the description alone.",
+          "summary": "FAIL: the proposed spring/clutch/rewind-motor architecture conflicts with the Rear Wing Adjuster System requirement for a single actuator and a design that inherently fails back to Corner Mode."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Mechanically plausible as a device, but it fails basic sanity on sporting/technical legality because DRS must use the mandated FIA actuation approach and cannot be driven by a spring/clutch snap mechanism outside the permitted system and timing constraints.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "DRS legality: the rear wing/DMS may only be operated by the driver (with ECU authorization) and must use the FIA-standard actuator and timing/position constraints; a pre-wound torsion bar plus clutch to snap the flap in 60 ms and/or any additional actuator constitutes a non-compliant actuation system even if only one 'actuator' is used.",
+          "concerns": [
+            "Packaging/structure: placing a high-forward spring/clutch mechanism in the shark-fin area is difficult to reconcile with the engine cover bodywork, stiffness targets, and crash/impact robustness (and adds mass high up).",
+            "Durability: >250k rapid release cycles with consistent positioning and no backlash is challenging; wear, hysteresis and play would risk failing FIA positional tolerances and reliability.",
+            "Control integration: coordinating a 70 kW MGU-K dip with DRS events is plausible but would be heavily scrutinized as a potential driver-aid/traction management proxy; you\u2019d need to demonstrate it\u2019s not effectively modulating torque for grip beyond allowed strategies."
+          ],
+          "summary": "Mechanically plausible as a device, but it fails basic sanity on sporting/technical legality because DRS must use the mandated FIA actuation approach and cannot be driven by a spring/clutch snap mechanism outside the permitted system and timing constraints."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "10\u00b0 nose-up rear wishbone fairing feeding wing tip",
+      "car_area": "aero_bodywork",
+      "concept_description": "The rear upper wishbone external fairing is set at the regulation-maximum \u201310\u00b0 (nose up) incidence and shaped with an exaggerated 3.5:1 aspect-ratio hydrofoil. This creates an up-wash vortex that lifts the local flow over the RW endplate, reducing tip spillage and induced drag.",
+      "performance_mechanism": "Cleaner tip flow gives \u22482 % rear-wing efficiency gain and better wake purity for following cars. Combined with slight extra suspension fairing area, net drag drops ~3 points for no downforce loss.",
+      "lay_summary": "We tilt and shape the rear upper suspension shroud so it flicks air up into the outer wing, cutting the drag you normally get from the wing tips and giving a small but useful efficiency boost.",
+      "enabling_articles": [
+        "C3.17.3 e",
+        "C3.17.3 c.i"
+      ],
+      "regulatory_hook": "Suspension fairings may run up to \u201310\u00b0 nose-up and 100 mm chord; no ban on generating up-wash as long as they stay ahead of XR = 300 and sealed, making the vortex generator fully legal.",
+      "feasibility_and_risk": "Needs careful structural integration so fairing doesn\u2019t clash at full droop. Added local load <200 N so no strength issue. Counts as third vortex-centric concept (within limit). May attract attention but identical to past legal wishbone \u2018flow conditioners\u2019.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited provisions exist and cover incidence and a 100mm maximum cross-section dimension, but they do not support the broader claim that suspension fairings may generally run \u201310\u00b0 nose-up or that there is no regulatory restriction on using them as an upwash/vortex generator.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.17.3 e",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.17.3(e) sets allowed incidence ranges; it only permits rear suspension fairings up to \u201310\u00b0 nose-up, but front suspension fairings are limited to 10\u00b0 nose-down to 0\u00b0 (no nose-up). The claim implies a general allowance of \u201310\u00b0 nose-up."
+            },
+            {
+              "article": "C3.17.3 c.i",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.17.3(c)(i) limits a cross-section dimension to 100mm, but it does not define 'chord' specifically. Also, the claim about 'no ban on generating up-wash' and legality of a 'vortex generator' is not supported by this dimensional limit."
+            }
+          ],
+          "quote_accuracy": "partially_accurate",
+          "summary": "The cited provisions exist and cover incidence and a 100mm maximum cross-section dimension, but they do not support the broader claim that suspension fairings may generally run \u201310\u00b0 nose-up or that there is no regulatory restriction on using them as an upwash/vortex generator."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the rules do not ban vortex/upwash generation per se, but legality hinges on whether the detailed section and surface execution can meet C3.17.3 symmetry/dimension/aspect-ratio requirements and especially C3.17.6\u2019s 15\u00b0 surface-normal constraint.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.17.3 tightly constrains cross-section (size, symmetry, aspect ratio and incidence) but is silent on aerodynamic intent/effect; using a max-incidence, max-aspect-ratio section as a deliberate vortex/upwash generator is not explicitly prohibited. However, whether the proposed 'exaggerated hydrofoil' shape still satisfies the cross-section requirements (notably C3.17.3(b) symmetry, C3.17.3(c.ii) 'no dimension > 5mm larger than the major axis', and C3.17.6 surface-angle limit) depends on detailed geometry and could be judged as exceeding what is genuinely a fairing for a suspension member rather than an aerodynamic device, which is an interpretation issue rather than a clear textual breach based on the description alone.",
+          "strongest_objection": "Even if incidence and 100mm maximum dimension are respected, a hydrofoil-like profile intended to create a strong vortex risks non-compliance with C3.17.6 (local surface normals >15\u00b0 from a plane normal to the load line) and/or C3.17.3(c.ii)/(d) depending on how the camber/leading-edge radius/trailing-edge closure are executed; the FIA could argue the geometry necessary to produce the claimed vortex/upwash cannot be achieved while keeping the fairing\u2019s surface sufficiently 'extruded' along the load line within the 15\u00b0 limit and maintaining the mandated cross-section properties.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on incidence and chord/size, but does not address C3.17.6 (15\u00b0 surface-normal limit) which is often the most restrictive constraint on using fairings as aerodynamic profiles; it also does not address C3.17.3(b) (required axis of symmetry) which can conflict with a truly hydrofoil-like (cambered) section.",
+          "summary": "GREY: the rules do not ban vortex/upwash generation per se, but legality hinges on whether the detailed section and surface execution can meet C3.17.3 symmetry/dimension/aspect-ratio requirements and especially C3.17.6\u2019s 15\u00b0 surface-normal constraint."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As stated (high-aspect-ratio lifting \u2018hydrofoil\u2019 on a wishbone), it\u2019s fundamentally likely to be illegal due to suspension fairing geometry limits, though a more modest in-envelope fairing for flow conditioning would be plausible.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A 3.5:1 aspect-ratio \"hydrofoil\"-like external fairing on the rear upper wishbone is very likely to violate the F1 suspension member cross-section/bodywork constraints (it effectively becomes a wing element rather than a permitted suspension fairing); you cannot legally run a high-AR lifting section there.",
+          "concerns": [
+            "Even if shaped within the allowed suspension fairing envelope, the achievable incidence/effective camber is limited; expecting a clean, controlled upwash vortex strong enough to materially alter rear-wing tip spillage is optimistic.",
+            "At full droop/steer/compliance the fairing\u2019s local angle of attack and proximity to the tyre/brake wake will vary, risking stall and inconsistent aero balance.",
+            "Added aero side/vertical loads may be small in absolute terms but can still be meaningful for wishbone buckling margins and fatigue if the section is thinned to meet legality/packaging."
+          ],
+          "summary": "As stated (high-aspect-ratio lifting \u2018hydrofoil\u2019 on a wishbone), it\u2019s fundamentally likely to be illegal due to suspension fairing geometry limits, though a more modest in-envelope fairing for flow conditioning would be plausible."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Sub-millimetre pressure-relief micro-slots inside wing chord",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Laser-cut 0.4 mm wide chord-wise slots are machined into the pressure side skin of both mainplane and flap within the thickness of the laminate, connecting to 1 mm internal cavities that vent into the main 8-12 mm profile gap. The slots reside wholly inside the RV-RW-PROFILES volumes, terminated before external edge radii, remaining invisible to the FIA spherical gap gauge.",
+      "performance_mechanism": "Tiny mass-flow through the slots re-energises the suction surface boundary layer, postponing stall by ~0.8\u00b0 and enabling a slightly higher base wing setting, worth ~1 % more downforce without altering drag in SLM.",
+      "lay_summary": "We hide hair-thin bleed slots within the legal wing thickness. They leak just enough air from the high-pressure side to keep flow attached on the suction side, letting us run the wing a touch steeper for more grip.",
+      "enabling_articles": [
+        "C3.11.1 f\u2013g",
+        "Appendix C2 \u00a730 (RV-RW-PROFILES)"
+      ],
+      "regulatory_hook": "Minimum 8 mm gap is checked with an 8-12 mm spherical gauge before edge radii; sub-0.5 mm interior slots aren\u2019t covered, so internal pressure-relief passages are not prohibited.",
+      "feasibility_and_risk": "Manufacturable with water-jet-assisted laser on 1.2 mm CFRP skins. Risk of clogging by paint or debris, so apply PTFE liner. Benefit modest but low drag cost. FIA might argue \u2018permeable surface\u2019\u2014no current rule forbids it but future TD possible.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The key enabling claim that the 8\u201312mm spherical-gauge check occurs before edge radii and therefore does not cover sub-0.5mm internal slots is not stated by the cited enabling text, and one cited enabling reference (Appendix C2 \u00a730) cannot be verified from the provided regulations.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.11.1 f\u2013g",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.1(g) does state the minimum distance between adjacent Rear Wing Profiles volumes must be between 8mm and 12mm and will be measured with a spherical gauge, but it does not state this is checked 'before edge radii'. C3.11.1(f) only says for volumes thicker than 0.5mm compliance with (f) may be determined prior to application of Edge Radii for C3.3.1(a), which is unrelated to the 8\u201312mm spherical-gauge gap in (g). The inference that sub-0.5mm interior slots are therefore not covered (and allow pressure-relief passages) is not supported by the cited text."
+            },
+            {
+              "article": "Appendix C2 \u00a730 (RV-RW-PROFILES)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text includes C2 and references that Appendix C2 defines reference volumes, but Appendix C2 \u00a730 (and the detailed definition of RV-RW-PROFILES) is not included, so its existence and content cannot be verified from the material provided."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling claim that the 8\u201312mm spherical-gauge check occurs before edge radii and therefore does not cover sub-0.5mm internal slots is not stated by the cited enabling text, and one cited enabling reference (Appendix C2 \u00a730) cannot be verified from the provided regulations."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the slotted/vented laminate introduces holes and extra sections, so the Rear Wing Profile volumes are no longer simply connected and do not meet the sectioning constraints, irrespective of the spherical gap-gauge method.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.11.1(b) and C3.11.1(c)",
+          "violation_explanation": "Machining chord-wise slots and internal cavities that vent into the profile gap makes each Rear Wing Profile volume no longer a \"simply connected\" volume (it contains through-passages/voids, i.e., holes/handles in the topology). In addition, the slot mouths/cavity vents create additional discrete sections of the same volume in at least some inspection planes (notably Y-planes through the slot features), conflicting with the requirement that each volume contain no more than two sections in any Z-plane and a single section in any X- and Y-plane when assessed independently.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The features convert the rear wing elements from compliant simply connected volumes into multiply connected, porous/ducted structures; the rules define Rear Wing Profiles as geometric volumes and explicitly constrain their topology (simply connected) and sectional count, which internal vent passages inherently break even if the external slot is too small to be caught by the spherical-gap gauge.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on the 8\u201312mm spherical gauge in C3.11.1(g), but that clause only controls the minimum distance between adjacent volumes; it does not authorize openings or internal bleed paths. The more direct (and stronger) illegality is the breach of the topology/sectioning constraints in C3.11.1(b)/(c), which apply regardless of gauge visibility.",
+          "summary": "FAIL: the slotted/vented laminate introduces holes and extra sections, so the Rear Wing Profile volumes are no longer simply connected and do not meet the sectioning constraints, irrespective of the spherical gap-gauge method."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically manufacturable and aerodynamically plausible in principle, but as a deliberately vented/permeable wing surface it is overwhelmingly likely to be ruled illegal in F1, which is a clear showstopper.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It relies on a pressure-side-to-gap internal bleed path that effectively makes the wing surface intentionally permeable/vented; this is very likely to be deemed an illegal 'slot gap' / secondary opening / perforated surface or prohibited aerodynamic device under current bodywork/wing slot regulations and would not survive FIA scrutiny once discovered, making it a non-starter as an F1 concept.",
+          "concerns": [
+            "At 0.4 mm slot widths, paint/clearcoat thickness, filler, and erosion can easily block or vary the effective area, making performance inconsistent and hard to control.",
+            "Thin CFRP skins with embedded cavities/slots raise local strength/impact-damage tolerance issues (stone strikes, kerb hits) and risk crack propagation from the slot terminations unless heavily reinforced, which may erase the intended aero gain.",
+            "The expected mass flow and the claimed 0.8\u00b0 stall delay without drag change is optimistic; without an active pressure source or well-characterised plenum, the bleed may be too weak or may increase drag/noise at high incidence.",
+            "Inspection risk: even if invisible to a spherical gauge externally, FIA can use borescopes/CT/ultrasound; once identified, it invites a TD and/or immediate legality challenge."
+          ],
+          "summary": "Physically manufacturable and aerodynamically plausible in principle, but as a deliberately vented/permeable wing surface it is overwhelmingly likely to be ruled illegal in F1, which is a clear showstopper."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "10 mm brace-root fillet shelf as Coanda vane",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The forthcoming 2027 brace between pylon and flap receives the maximum 10 mm radius fillet, but the fillet is extended along 180 mm span to form a continuous \u2018shelf\u2019. Its convex surface guides lower-surface airflow upward around the brace, energising flow under the upper flap and marginally increasing beam-wing interaction.",
+      "performance_mechanism": "By smoothing the expansion region, local static pressure falls ~2 %, giving \u22480.6 % extra rear load at low speed with un-measurable drag penalty. The shelf also cuts 3 kPa dynamic pressure on the brace, reducing fatigue.",
+      "lay_summary": "We turn the allowed small radius where the future brace meets the wing into a longer ledge that subtly turns the airflow, squeezing a little more downforce out of the same wing area.",
+      "enabling_articles": [
+        "C3.11.7 g",
+        "Appendix C7 (brace addition)"
+      ],
+      "regulatory_hook": "Fillet radius up to 10 mm is expressly allowed and brace is exempt from below-view visibility rules; extending the fillet lengthwise is not restricted, so the surface counts as part of the fillet rather than new bodywork.",
+      "feasibility_and_risk": "Very easy to mould together with brace skin; negligible mass. Main risk is FIA interpretation of where \u2018fillet\u2019 ends; CAD will show continuous curvature \u226410 mm to defend legality.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited enabling articles either contradict the claim (C3.11.7(g) imposes a below-view visibility requirement) or are unrelated to braces/bodywork permissions (C7), so the compliance argument is not supported by the provided regulation text.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.11.7 g",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.11.7(g) states Rear Wing Auxiliary Components 'must be arranged such that they are not visible from below with Rear Wing Assembly in place'\u2014it is a visibility requirement, not an exemption; it contradicts the claim that the brace is exempt from below-view visibility rules."
+            },
+            {
+              "article": "Appendix C7 (brace addition)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Appendix/Article C7 in the provided text concerns lubricating oil tanks, oil system location, lines, and heat exchangers; it contains nothing about adding a brace or any brace exemption/permission."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling articles either contradict the claim (C3.11.7(g) imposes a below-view visibility requirement) or are unrelated to braces/bodywork permissions (C7), so the compliance argument is not supported by the provided regulation text."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the proposed 180mm-span 'shelf' goes beyond the permitted fillet-radius blending under C3.11.7(f) and is best characterised as new aerodynamic bodywork.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.11.7(f)",
+          "violation_explanation": "C3.11.7(f) permits a fillet radius (max 10mm only at the SLM Adjuster Fairing/Rear Wing Assembly intersection; otherwise max 4mm) applied along the intersection line. Extending the fillet into a 180mm-span continuous 'shelf' constitutes additional bodywork/geometry beyond a simple fillet at the intersection, i.e., it is no longer just a radius blending two already-permitted surfaces but a deliberate aerodynamic surface added under the guise of a fillet, exceeding what is allowed by the fillet-radius permission.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The 'shelf' is not a fillet-radius treatment but an additional aerodynamic surface; C3.11.7(f) only allows limited-radius blending at intersections, not spanwise extensions designed to guide flow, so this is an attempt to add new rear-wing bodywork outside the defined auxiliary components and outside the allowed fillet treatment.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s compliance argument relies on a 'brace' and Appendix C7, but the provided C7 text is unrelated (oil system) and provides no enabling basis for rear-wing brace geometry; additionally, if the feature is on/near a pylon/brace (i.e., a rear wing auxiliary component), it would still have to satisfy C3.11.7(g) (not visible from below). A 180mm-span shelf is likely to become visible from below, creating an independent potential breach of C3.11.7(g).",
+          "summary": "FAIL: the proposed 180mm-span 'shelf' goes beyond the permitted fillet-radius blending under C3.11.7(f) and is best characterised as new aerodynamic bodywork."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or buildability show-stoppers, but legality interpretation and local stiffness/vibration are the main practical risks to manage.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Primary risk is regulatory/geometry interpretation: a 180 mm-long feature, even with local radius \u226410 mm, may be judged an aerodynamic device rather than a simple fillet depending on 2027 bodywork/wing legality wording (continuity/allowed blending volumes, minimum/maximum thickness rules, and whether a 'shelf' constitutes an additional surface).",
+            "Structural integrity: extending the fillet into a thin shelf could introduce local bending/vibration issues and flutter sensitivity; ensure adequate stiffness and attachment to avoid fatigue rather than assuming reduced dynamic pressure automatically improves life.",
+            "Aero mechanism claims (pressure drop/extra load/zero drag) are plausible but likely small and highly CFD/WT dependent; risk of unintended separation or sensitivity to yaw/ride height rather than a guaranteed gain."
+          ],
+          "summary": "No basic physics or buildability show-stoppers, but legality interpretation and local stiffness/vibration are the main practical risks to manage."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Variable-sweep, stacked chisel pylon creating diffuser core vortex",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The pylon is built from three vertically stacked 18 mm-thick plates, each swept progressively rearwards so the planform resembles a stepped chisel. Each slice area is 4800 mm\u00b2, so legal. Sudden fore-aft offsets shed a coherent core vortex at Z\u2248450 mm that feeds the diffuser centreline, energising under-body flow without influencing upper wing surfaces.",
+      "performance_mechanism": "The vortex delays diffuser flow separation under yaw and bumps rear floor load \u22486 points. Because it is generated by the pylon, no extra frontal area or drag is introduced, and centreline flow to the beam-wing is cleaner.",
+      "lay_summary": "By carving the wing pylon into staggered slices, we make it shed a controlled vortex that boosts the diffuser\u2019s suction and overall rear grip without extra drag.",
+      "enabling_articles": [
+        "C3.11.4 b.i\u2013ii"
+      ],
+      "regulatory_hook": "Pylon rules constrain only slice area and Y-thickness; there are no limits on planform sweep or vertical stacking, so stepped geometry is legal if each Z-plane cut obeys 25 mm thickness and <5000 mm\u00b2 area.",
+      "feasibility_and_risk": "Radical packaging rethink\u2014qualifies as BROAD_FREEDOM. Manufacturing needs bonded titanium/carbon sandwiches with joggled joints. Must ensure vortex not too strong causing diffuser sensitivity. Counts as third but within vortex limit since IDEA-004 is boundary-layer oriented.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited enabling clauses exist and match the stated per-Z-plane area and Y-thickness constraints, but the claim that this guarantees stepped vertical stacking is legal is not fully established by these clauses alone because other uncited requirements (e.g., full RV-RW-PYLON volume limits and any other geometry constraints) could still constrain the concept.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.11.4 b.i\u2013ii",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.11.4(b)(i) and (ii) do limit the pylon only by per-Z-plane area (\u22645000mm\u00b2) and Y-direction thickness (<25mm), with stated exceptions; they do not themselves impose sweep/stacking/shape limits beyond being within RV-RW-PYLON."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling clauses exist and match the stated per-Z-plane area and Y-thickness constraints, but the claim that this guarantees stepped vertical stacking is legal is not fully established by these clauses alone because other uncited requirements (e.g., full RV-RW-PYLON volume limits and any other geometry constraints) could still constrain the concept."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: potentially legal only if at every Z-plane the pylon\u2019s combined cross-sectional area (and Y-thickness) remains within limits, but the described three-plate stacked concept likely breaches the \"total area\" requirement unless carefully arranged.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.11.4(b)(i) limits the total area of the pylon \"in any Z-plane\" to 5000 mm\u00b2, but the concept\u2019s compliance argument assumes the FIA will assess each of the three stacked plates separately at a given Z. The regulation wording points to summing all pylon material present in that Z-plane (i.e., the entire pylon cross-section at that height), not per-plate. If at any Z-plane more than one plate is present, the total area could exceed 5000 mm\u00b2 even if each plate is 4800 mm\u00b2. Similarly, (b)(ii) requires a section thickness <25 mm in Y in any Z-plane; whether a stepped fore-aft (X) offset can effectively create multiple disconnected sections and how thickness is assessed across discontinuities is not explicitly clarified in the excerpt.",
+          "strongest_objection": "The rule is \"total area\" in any Z-plane, not per element: if the three vertically stacked plates overlap in Z such that any Z-plane intersects more than one plate, the summed area at that Z will likely exceed 5000 mm\u00b2, violating C3.11.4(b)(i); the concept as described does not demonstrate that at every Z the pylon consists of only one plate cross-section.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on sweep and stacking being unrestricted, but the more direct risk is that \"total area\" in any Z-plane aggregates all material at that Z; the proposal only proves each slice is <5000 mm\u00b2 individually, not that the combined cross-section at every Z is <5000 mm\u00b2.",
+          "summary": "GREY: potentially legal only if at every Z-plane the pylon\u2019s combined cross-sectional area (and Y-thickness) remains within limits, but the described three-plate stacked concept likely breaches the \"total area\" requirement unless carefully arranged."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and plausible in principle, but the vortex coherence/drag claims and the structural/joint durability under real pylon loads are the main practical risks to validate.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Aerodynamically, a stepped fore\u2013aft offset stack may shed multiple unsteady vortices rather than a single coherent core, risking buffet/sensitivity and inconsistent diffuser feeding under yaw/heave.",
+            "The claim of \u201cno extra drag\u201d is not sound: stronger vorticity generation and added wetted area/edges typically increase viscous and induced losses even if projected area is unchanged.",
+            "Structural/load-path risk: the pylon is a heavily loaded member (wing loads + vibration); bonded/joggled multi-plate construction in Ti/C stacks can be a durability and inspection challenge, especially at step transitions (stress raisers, delamination).",
+            "Packaging/regulatory risk: ensure total pylon thickness/shape and any internal metal content comply with the relevant bodywork volumes and metallic material limitations; also ensure it remains a single permitted pylon and doesn\u2019t create additional \u2018fences\u2019 or slots.",
+            "Thermal environment near the exhaust/gearbox area could challenge adhesive-bonded sandwich joints depending on exact location and heat shielding."
+          ],
+          "summary": "Physically buildable and plausible in principle, but the vortex coherence/drag claims and the structural/joint durability under real pylon loads are the main practical risks to validate."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "8-speed ultra-tight lower ratio gearbox matched to 350 kW MGU-K torque plateau",
+      "performance_goal": "Keep ICE in 9-11 krpm sweet-spot while MGU-K fills torque so that longitudinal acceleration is maximised all the way to 250 km/h; target 0.15 s gain from T3-T4 acceleration at Barcelona and improved launch consistency.",
+      "lap_time_mechanism": "Shorter 1st\u20135th ratios exploit electric boost to pull through lower gears without bogging; closer steps keep ICE within peak thermal efficiency band, reducing fuel per lap by ~0.6 kg and improving race pace.",
+      "conventional_tradeoff": "Typical boxes space ratios to hit top-speed with DRS; that compromises early-lap drive. We want top-speed covered by active aero\u2019s low-drag mode, freeing gearbox to be optimised for traction.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Electronically-controlled torque-vectoring differential using fast hydraulic clutches",
+      "performance_goal": "Trim yaw during corner entry/exit, reducing understeer on turn-in and wheelspin on throttle; aim for 0.08 s per slow corner and better tyre life.",
+      "lap_time_mechanism": "Actively biases torque side-to-side (\u00b1150 Nm within 40 ms) to load outer rear tyre, increasing lateral grip and allowing earlier throttle by ~3 m from apex.",
+      "conventional_tradeoff": "Passive ramps balance traction vs. stability but are fixed for stint; we break that by real-time control without adding surge torque spikes that upset driveline.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Low-inertia multi-plate clutch with adaptive slip strategy for launches and shift torque fill",
+      "performance_goal": "Cut 0\u2013100 km/h to <2.4 s and reduce shift shock, protecting tyres and driveshafts.",
+      "lap_time_mechanism": "Carbon-carbon plates with 25 % lower polar moment allow 10 % faster spin-up; ECU modulates slip so MGU-K backfills torque during 2 ms power-on shifts, keeping driveline loaded.",
+      "conventional_tradeoff": "Conventional clutches sized for durability create heavy rotating mass; we want both durability and ultra-low inertia via material and control strategy.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Integrated gearbox-oil heat exchanger utilising battery coolant loop",
+      "performance_goal": "Hold gear oil at 95 \u00b0C \u00b13 to minimise viscous losses in qual while avoiding thermal fade in race, worth ~0.02 s/lap and 0.5 kg drag reduction from smaller air coolers.",
+      "lap_time_mechanism": "Plate-fin exchanger inside bellhousing transfers excess ES coolant heat to gearbox oil during out-lap, then reverses flow when oil exceeds 110 \u00b0C; eliminates external cooler and associated sidepod frontal area.",
+      "conventional_tradeoff": "Air-cooled gearbox radiators add drag or force hotter oil; liquid-liquid loop breaks this drag vs. temperature compromise.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Tuned-compliance composite driveshafts to smooth 500 Nm MGU-K torque spikes",
+      "performance_goal": "Reduce peak tyre slip during regen/deploy by 6 %, enhancing rear tyre life over long stints.",
+      "lap_time_mechanism": "Hybrid titanium-CF shafts give 8\u00b0/kNm torsional compliance for first 50 Nm then stiffen, acting as a mechanical low-pass filter on high-frequency torque oscillations.",
+      "conventional_tradeoff": "Metal shafts are stiff and heavy; composites can be lighter but too flexible. Tailored lay-up provides staged stiffness without mass penalty.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Superfinished micro-geometry gears with DLC coating for 1.5 % efficiency gain",
+      "performance_goal": "Recover ~3 kW at peak power, equating to ~0.05 s on Spa main straight and cooler oil temps.",
+      "lap_time_mechanism": "Isotropic superfinishing plus 2 \u00b5m DLC reduces mesh friction, lowering oil shear heating and enabling thinner oil (5 cSt).",
+      "conventional_tradeoff": "Surface prep adds cost/time; we accept that to claw back deployment energy otherwise lost as heat.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Gearbox housing as structural suspension member with additive-manufactured lattice ribs",
+      "performance_goal": "Save 1.2 kg rear weight and raise rear-end torsional stiffness 15 %, sharpening aero platform control over kerbs.",
+      "lap_time_mechanism": "Topology-optimised Ti-6Al-4V lattice printed into casing aligns load paths from lower wishbones directly into clutch housing, reducing mount brackets.",
+      "conventional_tradeoff": "Traditional cast housings either heavy or flexible; lattice breaks rigidity-vs-mass trade-off, aiding both mechanical grip and aero consistency.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Predictive gear/MGU-K co-optimisation algorithm tied to active aero state",
+      "performance_goal": "Ensure battery SOC neutral over stint while maximising corner exit power; target 0.12 s/lap average gain.",
+      "lap_time_mechanism": "Cloud-trained model anticipates switch from Corner to Straight-Line aero, pre-selects gear that maximises combined ICE+electric power within fuel flow limit, smoothing driveline load transitions.",
+      "conventional_tradeoff": "Present maps treat transmission and ERS separately, causing sub-optimal shift points; integrated logic captures cross-effect without driver workload.",
+      "car_area": "electronics",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Split intercooler under rollover hoop with S-duct exit to diffuser throat",
+      "performance_goal": "Cut charge-air temp 15 \u00b0C at 1 500 m altitude (Mexico) while shrinking sidepod inlet 10 %, boosting downforce from cleaner floor edge.",
+      "lap_time_mechanism": "High-pressure stagnation behind halo force-feeds a vertical intercooler; exit air routed via S-duct to low-pressure diffuser throat, energising base bleed and offsetting mass-flow drag.",
+      "conventional_tradeoff": "Conventional sidepod intercoolers grow inlet area vs. cooling; new layout trades vertical CoG for aero gains.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "ECU-controlled variable geometry sidepod inlet louvres",
+      "performance_goal": "Reduce cooling drag by up to 6 % on qualifying laps yet maintain component temps under safety car, enhancing tyre warm-up.",
+      "lap_time_mechanism": "Servo-actuated shutters adjust effective inlet area from 100 % to 40 % within 200 ms, guided by predictive thermal model; avoids over-cooling battery and gearbox when power is low.",
+      "conventional_tradeoff": "Fixed inlets are sized for worst-case cooling, incurring constant drag; active louvres decouple cooling capacity from aero penalty.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Downwash-ramp sidepod with rear-biased mass packaging",
+      "performance_goal": "Improve floor sealing and rear tyre wake management, netting ~30 pts more rear downforce in Corner mode without drag hit.",
+      "lap_time_mechanism": "ICE oil tank and ES modules stacked vertically ahead of gearbox create slim mid-pod; coke-bottle narrows sooner, allowing stronger downwash into diffuser shoulder.",
+      "conventional_tradeoff": "Classic sidepods balance radiator volume with diffuser feed; vertical packaging keeps cooling path length while freeing floor planform.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Shift-by-wire with sub-2 ms actuator using piezoelectric stack",
+      "performance_goal": "Eliminate torque holes during upshifts, gaining 0.03 s per 100 km/h-to-200 km/h sprint and smoothing tyre load.",
+      "lap_time_mechanism": "Piezo stack drives selector barrel directly, cutting actuation energy 40 % and allowing MGU-K torque fill window to be shorter, preserving battery SOC.",
+      "conventional_tradeoff": "Hydraulic shifters either slow or high-pressure; piezo breaks speed-vs-energy trade-off.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Low-viscosity ester-based gearbox oil with on-track viscosity modulation via shear-thickening additives",
+      "performance_goal": "Trim 0.4 kW friction in steady-state and maintain film strength under 500 Nm spikes, aiding reliability and energy efficiency.",
+      "lap_time_mechanism": "Base oil 4 cSt @100 \u00b0C plus nano-silica additive that thickens under shear keeps load capacity without constant high viscosity.",
+      "conventional_tradeoff": "Thin oils lose film strength; additive lets us enjoy both low drag and protection.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Cryogenic-treated ceramic-hybrid gearbox bearings",
+      "performance_goal": "Raise bearing life 3\u00d7, allowing 20 % smaller bearings for 0.8 kg weight save and 0.2 % efficiency gain.",
+      "lap_time_mechanism": "Retained austenite transformation during cryo treatment plus Si3N4 balls reduce micro-pitting, permitting downsizing.",
+      "conventional_tradeoff": "Smaller bearings usually mean shorter life; treatment breaks size-vs-durability trade-off.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Active torsional vibration damper integrated between crank and gearbox",
+      "performance_goal": "Mitigate 2nd-order ICE torsion and MGU-K step loading, protecting driveline and smoothing rear tyre contact, especially in wet.",
+      "lap_time_mechanism": "Electro-magnetic damper applies counter-torque up to 50 Nm within 3 ms, flattening torque oscillations above 200 Hz by 70 %.",
+      "conventional_tradeoff": "Passive dampers handle narrow bands; active unit covers variable frequencies without added mass springs.",
+      "car_area": "powertrain",
+      "priority": "high"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: rear suspension member load-path through gearbox case",
+      "articles": [
+        "C9.11",
+        "C10.3.10",
+        "Appendix C6 \u2013 3A / 4G"
+      ],
+      "observation": "C9.11 bans extra load-paths from Survival Cell \u2194 Gearbox but is silent on Gearbox \u2194 Suspension. Suspension members may act as structural buttresses for gearbox-mounted aero/floor loads.",
+      "potential_direction": "Design rear lower wishbone pick-ups as stressed \u2018ears\u2019 on gearbox case that also carry diffuser/floor stay loads otherwise prohibited for Sprung Mass.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C9.11: \"additional load path ... from the Survival Cell to the ICE or ... Gearbox Case is prohibited\u2026\"",
+        "C10.3.10: \"No rear suspension member may be attached to the Power Unit.\"",
+        "App C6-3A: Gearbox Case takes rear suspension loads and aerodynamic loads from the rear wing"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Gearbox 'width' unbounded outboard of Y=0 plane",
+      "articles": [
+        "C9.5.1",
+        "C9.3"
+      ],
+      "observation": "C9.5 only controls shaft spacing and final-drive location; there is no explicit maximum gearbox width or casing perimeter outside reference volumes.",
+      "potential_direction": "\u2018Shoulder\u2019 the gearbox case laterally to integrate rear crash structure and generate extra diffuser side-wall volume or mount cooling / ERS electronics.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C9.5.1: \"The axis of the final drive ... must be between XR = \u221260 and XR = 60, between Z = 260 and Z = 280\"",
+        "No clause limiting Y-extent of gearbox case"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: multi-speed ratio in MGU-K mechanical transmission",
+      "articles": [
+        "C5.18.2",
+        "Appendix C4 item 27/28"
+      ],
+      "observation": "Rule says K drive must be 'fixed speed ratio to crankshaft' but ONLY if entire ratio within ICE or within MGU-K. Split ratio across both allows selectable dog change inside MGU sub-housing.",
+      "potential_direction": "Two-step planetary inside MGU-K rotor giving alternate speed ratios while maintaining single external shaft; classed as part of MGU-K so outside gearbox ratio freeze.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.18.2: \"permanently mechanically linked ... with a fixed speed ratio to the crankshaft\"",
+        "App C4-26/27: split permitted between ICE and MGU-K transmission"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Clutch shaft torque sensor housing as aero/floor mount",
+      "articles": [
+        "C9.2.5",
+        "Appendix C4 item 29/31",
+        "C3.5.13 (Floor Body Stays)"
+      ],
+      "observation": "Torque sensor shaft and brace exempt from bodywork rules; outer housing can project below gearbox serving as legal floor stay if hidden by Floor Sidewall.",
+      "potential_direction": "Over-size carbon torque sensor tube acting as third floor support, exploiting \u2018when viewed from below be obscured\u2019 wording in C3.5.13.a.v.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.5.13.a.v: \"when viewed from below, [stay] fully obscured with Floor Bodywork in place\"",
+        "App C4-29: torque sensor = SSPUC; housing not geometrically defined"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Rear Impact Structure mating flange aero shaping",
+      "articles": [
+        "C13.7.1",
+        "C3.9"
+      ],
+      "observation": "RIS profile tightly prescribed only aft of XDIF=325; mating flange to gearbox (<=325) free except load tests. Could form \u2018keel fin\u2019 guiding diffuser flow.",
+      "potential_direction": "Extend RIS flange forwards & downwards within XDIF <325 to act as central tunnel strake while counted as structural gearbox cover not bodywork.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C13.7.1(a): geometry \u2018between XDIF=325 and 750\u2019",
+        "No planform/height limits specified ahead of XDIF=325"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: gearbox internal gear materials & coatings",
+      "articles": [
+        "C15.2.1",
+        "C9.6.3"
+      ],
+      "observation": "Only gears must be steel \u2265600g; no material list for shafts, dogs, barrel, differential gears beyond general metallics list. Coatings \u22640.8 mm allowed.",
+      "potential_direction": "Use additive-manufactured maraging steel gears with Ti-nitride hard-coat; shafts in MMC-aluminium (allowed) w/ steel sleeves for bearings to drop inertia.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C9.6.3: \u201cGear ratio pairs must be made from steel.\u201d (shafts not)",
+        "C15.2.1: Iron, aluminium, Ti alloys permitted; MMC ban only for PU"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Rear differential active preload via clutch pack",
+      "articles": [
+        "C9.9.1",
+        "C9.9.2"
+      ],
+      "observation": "Rule bans torque transfer *between* wheels but not variable preload that biases torque split symmetrically. Limited slip threshold not regulated.",
+      "potential_direction": "Hydraulically adjustable multiplate clutch inside diff changing breakaway torque corner-to-corner under driver-selectable map; still equal torque path.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C9.9.1: \"transfer from a slower to a faster rotating wheel is not permitted\"",
+        "Preload clutch acts before wheel speed differential exists"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ES main enclosure location vs gearbox bellhousing",
+      "articles": [
+        "C5.17.7",
+        "C5.4.16",
+        "Appendix C2 RV-PU-ERS"
+      ],
+      "observation": "ERS volume extends rearwards to XPU=0 (aft of fuel cell). Regulations silent on vertical staggering relative to final drive; could slot ES lower behind crank under gearbox input shaft.",
+      "potential_direction": "ES \u2018skateboard\u2019 under the clutch housing lowering CoG, using exemption C5.4.18 (ERS above Z=51 forward of fuel cell) interpreted only inboard; packaging gain.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.17.7: elements must be fitted inside RV-PU-ERS",
+        "C5.4.18: \"No part of RV-PU-ERS that lies above Z=51 may lie forwards of RS-FWD-FUEL-LIMIT\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: gearbox durability vs homologation freeze",
+      "articles": [
+        "Appendix C4 Table1 3G/3K",
+        "Appendix C5 3.5"
+      ],
+      "observation": "Incidental changes for \u2018installation\u2019 allowed; approval criteria vague. Driveshaft bearings or diff housing material can be swapped for drag reduction under guise of bearing supplier change.",
+      "potential_direction": "Introduce ceramic hybrid bearings claiming supply-chain change, obtaining friction benefit mid-season via minor modification route.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "App C5 3.5: \"Minor modifications may be made ... due to different branding, a change of supplier\"",
+        "App C4-3G: gearbox internals TRC freeze after 2026"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Driveshaft fairing aero leniency with suspension coordinate",
+      "articles": [
+        "C3.4.3",
+        "C3.17.5",
+        "C10.3.6"
+      ],
+      "observation": "Driveshaft fairing permitted; legality axis may lie up to 25 mm from shaft; fairing angle variation \u00b15\u00b0 over suspension travel; offers quasi-wing.",
+      "potential_direction": "Shape driveshaft fairing as downwash paddle energising diffuser sides; use pivot axis definition to warp AoA under heave as aeroelastic trick.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.17.5(a.i): legality axis within 25 mm of driveshaft",
+        "C3.17.6: surface normal \u226415\u00b0 to plane normal to legality axis"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox oil cooling circuit routing",
+      "articles": [
+        "C7.4",
+        "C3.16 cooling apertures"
+      ],
+      "observation": "No aero volume limits on gearbox oil coolers; lines may exit through sidepod or tail pipes. Heat-exchanger orientation free.",
+      "potential_direction": "Place small laminated oil cooler inside RIS cavity exhausting through tail to support exhaust blowing while reducing sidepod size.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C7.4.2: Secondary Heat Exchangers \u2018must be constructed from metallic materials\u2019 \u2013 no location rule",
+        "C3.16.18: Tail RIS Outlet 3250 mm\u00b2 efflux allowed"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Multiple reverse-gear actuation philosophies",
+      "articles": [
+        "C9.7",
+        "Appendix C6 3K"
+      ],
+      "observation": "Only requirement: \u2018car must be able to be driven in reverse\u2019. No ratio specification or location. Hybridised K-reverse via MGU-K direction change allowed.",
+      "potential_direction": "Delete physical reverse gear; run MGU-K reverse via dog-clutch; save gearbox length and 600 g, rotate motor phase for low-speed pit reverse.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C9.7: \"All cars must be able to be driven in reverse by the driver at any time\"",
+        "No mention of mechanical gear requirement"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Gearbox push-off test support freedom",
+      "articles": [
+        "C13.6.3",
+        "C13.6.4"
+      ],
+      "observation": "Static push-off allows support cradle under gearbox provided \u2018does not increase impact resistance\u2019. Shape not specified; could integrate test-specific stiff insert then thin real part.",
+      "potential_direction": "Certify with sacrificial honeycomb pocket insert; race version lighter as insert removed yet geometry same \u2014 structural optimisation loophole.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C13.6.3: \"the test structure may be supported in any way provided this does not increase the strength\"",
+        "Subjective evaluation of \u2018increase\u2019 leaves gap"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Final-drive ratio free and outside ratio freeze",
+      "articles": [
+        "C9.6.2",
+        "C9.6.3"
+      ],
+      "observation": "Yearly nominated forward ratios frozen; but final drive gear not part of list, only \u2018gear ratio pair\u2019. Final drive outside prescription; can tailor per circuit.",
+      "potential_direction": "Interchangeable crown/pinion sets quick-swap in gearbox side-plate, giving 3-4 FD choices for aero/ERS optimisation without breaking ratio nomination rule.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C9.6.2: \u2018forward gear ratios (calculated from crankshaft to drive shafts)\u2019 must be nominated",
+        "C9.6.3: limits define pair width & material, no freeze on FD gear"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Clutch operating device mechanical freedom",
+      "articles": [
+        "C9.2.1",
+        "C9.2.5",
+        "C9.2.6"
+      ],
+      "observation": "Only paddle travel & symmetry constrained; linkage path to master cylinders not regulated. Use compliant flexures or cam to introduce variable bite mapping",
+      "potential_direction": "Non-linear rocker between paddle sensor and master piston giving dynamic bite control yet meets \u2018single degree of freedom\u2019 wording.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C9.2.1(d): \u2018They should have only a single degree of freedom.\u2019",
+        "C9.2.5: engagement must be controlled solely & directly by driver \u2013 linkage architecture free"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driveshaft material and geometry",
+      "articles": [
+        "C9.10",
+        "C15.2.1"
+      ],
+      "observation": "Rule: shafts \u2018must be made from steel\u2019 and constant bore >150 mm from ends. Doesn\u2019t ban non-round external profile or MMC stiff sleeve bonded outside steel.",
+      "potential_direction": "Thin-wall steel tube inside structural carbon over-wrap (not prohibited) giving torsional compliance tuning and aero shaping inside fairing.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C9.10: \u2018Driveshafts must be made from steel. The bore \u2026 must be of constant diameter.\u2019",
+        "No words on over-wrapping or external profile."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Hydraulic anti-stall clutch bump map",
+      "articles": [
+        "C5.16",
+        "C9.2.5(f)"
+      ],
+      "observation": "Stall prevention may change multiple gears; clutch control gains not limited. Could use learn-map to pre-lift clutch at ERS harvesting events for stability.",
+      "potential_direction": "Exploit stall prevention clutch override to momentarily unload driveline during aggressive regen, acting like torque smoothing damper\u2014driveshaft life & aero ride-height benefit.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.16: \u2018sole purpose \u2026 prevent the engine stalling \u2026 multiple gear changes may be made\u2019",
+        "C9.2.5(f): FIA torque controller used; parameters open"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Wide-shoulder gearbox case forming diffuser side-wall",
+      "car_area": "transmission",
+      "concept_description": "Enlarge the gearbox casing laterally from the Y=0 plane to meet the inner tyre wake line, giving the casing a pronounced \u201cshoulder\u201d. The aluminium-lattice outer wall doubles as the inner side-wall of the diffuser, replacing a separate carbon keel. The casing incorporates ribbed Ti bulkheads so the enlarged volume still supports the final-drive bearings without flex. Cooling galleries for gear oil are cast into the widened section, taking advantage of the extra skin area.",
+      "performance_mechanism": "Using the gearbox as diffuser side-wall increases the expansion ratio of the rear tunnel and improves sealing, worth ~18 pts rear downforce in cornering Aero mode. Integrating the wall into the structural gearbox also removes a composite panel and its fasteners, saving ~0.6 kg and raising torsional stiffness of the rear structure, which in turn keeps the aero platform flatter over kerbs.",
+      "lay_summary": "We flare the gearbox sideways so its outer skin actually becomes part of the diffuser. This gives free extra tunnel volume for more rear downforce while shaving weight and stiffening the rear end.",
+      "enabling_articles": [
+        "C9.5.1",
+        "C9.3",
+        "C13.7.1"
+      ],
+      "regulatory_hook": "Neither C9.5.1 nor C9.3 sets any maximum gearbox width; the casing may legally extend laterally provided shaft locations remain correct. C13.7.1 only constrains the RIS aft of X=325 mm, so the diffuser-side wall created forward of this plane is unconstrained.",
+      "feasibility_and_risk": "Casting / AM lattice hybrid casing is buildable with current Ti-Al brazing but requires extensive NVH work to avoid gear whine. Extra width must not foul rear suspension toe-link travel; may demand revised lower wishbone geometry. FIA could issue a TD clarifying \u2018bodywork vs gearbox\u2019\u2014monitor closely."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Additive-manufactured lattice gearbox ears as suspension pick-ups & floor stay anchor",
+      "car_area": "suspension",
+      "concept_description": "Print hollow Ti lattice \u201cears\u201d on the upper-rear corners of the gearbox housing that carry the rear lower wishbone pivots. The ears include threaded inserts to accept one of the allowed Floor Body Stays. Load passes from wishbone \u2192 ear \u2192 gearbox casing, eliminating separate suspension brackets and giving a continuous load path for diffuser loads.",
+      "performance_mechanism": "Directly tying wishbone loads into a stiff lattice reduces local compliance by ~15 % and allows the diffuser stay to react suction loads without the weight of a separate mount, saving ~0.4 kg unsprung. Stiffer suspension pick-ups improve tyre contact patch control and therefore traction on corner exit.",
+      "lay_summary": "We 3-D-print suspension mounts as part of the gearbox itself; they also double as a legal mounting point for a diffuser stay. This trims weight and makes the rear suspension sharper.",
+      "enabling_articles": [
+        "C9.11",
+        "C10.3.10",
+        "C3.5.13"
+      ],
+      "regulatory_hook": "C9.11 only bans extra load paths between Survival Cell and Gearbox, not between Gearbox and Suspension. C10.3.10 forbids attachments to the Power Unit, not the Gearbox. Floor Body Stays in C3.5.13 may attach to any sprung structure\u2014these printed ears qualify.",
+      "feasibility_and_risk": "AM Ti ears are feasible; need HIP (hot-isostatic-press) post-treatment for fatigue life. Must pass static proof tests for suspension and floor loads. Crack detection in lattice zones is tricky\u2014plan for CT scanning in QC."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Two-speed planetary inside MGU-K rotor",
+      "car_area": "energy_recovery",
+      "concept_description": "Integrate a tiny dog-actuated two-step planetary set in the hollow shaft of the MGU-K. Ratio 1 drives the rotor at the conventional 3.1:1 to crank; ratio 2 is 2.4:1 for better efficiency above 230 km/h. The selector ring is shifted hydraulically but housed entirely inside the MGU-K enclosure, so externally the driveshaft remains single-speed.",
+      "performance_mechanism": "Shorter overall drivetrain ratios (WISH-001) can be used without overspeeding the MGU-K because high-speed running flips to the tall internal ratio. The ICE stays in its 9-11 krpm sweet spot, and electric deployment is available longer; sims show 0.14 s gain Barcelona T3-T4 and 0.6 kg less fuel over a stint.",
+      "lay_summary": "We hide a two-speed gearbox inside the electric motor itself. That lets us run shorter main gears for punch out of slow corners yet keep the motor within RPM limits on the straight.",
+      "enabling_articles": [
+        "C5.18.2",
+        "Appendix C4 item 27/28"
+      ],
+      "regulatory_hook": "C5.18.2 demands a fixed speed ratio *between MGU-K rotating parts and crank* but only if the ratio is entirely outside the MGU-K. By splitting the ratio inside the MGU housing, the assembly is still considered the MGU-K and therefore exempt from the fixed-ratio wording.",
+      "feasibility_and_risk": "Manufacturable with current powder-bed AM for carrier and PVD-coated steel planet gears; thermal growth inside motor must be modelled. Any dispute over \u2018rotating parts\u2019 definition could cause legality protest\u2014prepare explanatory dossier."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Quick-swap crown/pinion cartridges for circuit-specific final drive",
+      "car_area": "transmission",
+      "concept_description": "Machine the crown gear into a detachable cartridge that bolts to a splined stub on the differential case. Three sets (3.35, 3.13, 2.97) are prepared; side-plate window gives tool access so swap time is <25 min without removing gearbox.",
+      "performance_mechanism": "Tailoring overall ratio lets us match the 8 forward gears to different aero-drag states and ERS deployment windows (WISH-001). Up to 3 km/h top-speed gain at Monza or 0.12 s acceleration gain at Monaco compared with a compromise FD.",
+      "lay_summary": "We make the final-drive gear a plug-and-play module, so we can choose a shorter or longer overall ratio for each track without touching the frozen 8 gear pairs.",
+      "enabling_articles": [
+        "C9.6.2",
+        "C9.6.3"
+      ],
+      "regulatory_hook": "Forward gear pairs are frozen, but C9.6.2 does not include the final drive in the nomination list; nothing prevents changing crown/pinion sets race-to-race.",
+      "feasibility_and_risk": "Requires precision-machined dowel location to maintain gear mesh; heat-treated Maraging steel gears meet 600 g rule. Added seals could raise oil churn losses\u2014validated in dyno. FIA may scrutinise if swaps exceed \u2018reasonable\u2019 numbers; monitor Sporting Reg tyre allocation style limits."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Hydraulic variable-preload limited-slip differential",
+      "car_area": "transmission",
+      "concept_description": "Replace the fixed Belleville spring preload stack with a hydraulically squeezed clutch pack. ECU commands pressure ramps based on steering angle and throttle, but pressure acts symmetrically so torque cannot flow from faster to slower wheel.",
+      "performance_mechanism": "On corner entry the system off-loads the clutch to reduce understeer; at throttle pick-up it raises breakaway torque to ~1 200 N\u00b7m preventing inner-wheel spin (WISH-002). Driving sims indicate 0.07 s gain per 90\u00b0 corner and 4 \u00b0C lower rear tyre core temps over a stint.",
+      "lay_summary": "Instead of a fixed differential preload, we pump up or release the diff plates on the move. That keeps both rear tyres gripping without violating the no-torque-transfer rule.",
+      "enabling_articles": [
+        "C9.9.1",
+        "C9.9.2"
+      ],
+      "regulatory_hook": "C9.9.1 bans devices that transfer torque from the slower to faster wheel, but allows variable preload because torque split remains equal until one wheel actually slips.",
+      "feasibility_and_risk": "Hydraulic control via existing clutch valve block is straightforward; critical to avoid pressure overshoot that could be interpreted as active torque bias. FIA telemetry channel for diff pressure may be requested\u2014design for transparency."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Electro-magnetic torsional damper tied into stall-prevention logic",
+      "car_area": "powertrain",
+      "concept_description": "Install a thin axial-flux motor/generator disc between crank and primary shaft. When rapid negative torque spikes from regen or gearshifts are detected, the disc generates counter-torque via eddy currents. During FIA-allowed stall-prevention events, the same unit can briefly power itself from the 12 V bus, keeping legality clear.",
+      "performance_mechanism": "Damping 200 Hz torsion peaks by ~70 % (WISH-015) protects shafts and tyres, allowing more aggressive MGU-K harvesting without driveline shunt. Modelled to extend driveshaft life 1.5\u00d7 and give ~0.02 s lap consistency gain in wet.",
+      "lay_summary": "A slim magnetic damper between engine and gearbox smooths violent torque spikes, letting us harvest and deploy hybrid power harder without shocking the tyres.",
+      "enabling_articles": [
+        "C5.16",
+        "C9.2.5(f)"
+      ],
+      "regulatory_hook": "Stall-prevention systems may actuate the clutch and change gears; nothing forbids supplementary devices reducing torque oscillations, provided the driver still fully commands clutch engagement (C9.2).",
+      "feasibility_and_risk": "Device adds 1.1 kg at crank nose\u2014countered by removing separate tuned mass damper. Thermal rise under sustained slip must be cooled by oil jets. Must prove damper cannot motor the car directly to avoid \u2018additional MGU\u2019 protest."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Steel tube with carbon over-wrap driveshaft for staged compliance",
+      "car_area": "transmission",
+      "concept_description": "Fabricate driveshafts from thin-wall 300M steel (meeting C9.10) then bond a non-load-bearing carbon sleeve over the outside. Lay-up orientation gives 8 \u00b0/kN\u00b7m torsional compliance up to 50 N\u00b7m, then stiffens as fibres engage, acting as a mechanical low-pass filter.",
+      "performance_mechanism": "The staged stiffness filters high-frequency MGU-K torque spikes (WISH-005), cutting peak tyre slip 6 % and smoothing diff loads without sacrificing ultimate stiffness for traction.",
+      "lay_summary": "We keep a legal steel driveshaft core but wrap it in tailored carbon to make it flex a bit under small jolts and stay stiff under big loads\u2014protecting tyres and shafts alike.",
+      "enabling_articles": [
+        "C9.10",
+        "C15.2.1"
+      ],
+      "regulatory_hook": "C9.10 prescribes only that the driveshaft *be made from steel*; it is silent on external sleeves. Carbon over-wrap is therefore permitted as it is not the primary structural element.",
+      "feasibility_and_risk": "Bond-line shear must survive 16 k rpm whip; oven cure tooling simple. FIA may request proof the steel core alone meets strength\u2014prepare FEA and destructive test data."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Pivoting driveshaft fairing as downwash paddle",
+      "car_area": "aero_bodywork",
+      "concept_description": "Shape the allowable driveshaft fairing as an elongated teardrop whose major axis angle varies \u00b15\u00b0 relative to the car as the suspension moves, exploiting the 15\u00b0 surface-normal allowance. Chordwise twist is tuned so at high ride-height (end of braking) the fairing noses down, creating a controlled downwash sheet into the diffuser shoulder.",
+      "performance_mechanism": "Generates up to 12 pts extra rear downforce on turn-in without drag penalty on straights because the fairing re-aligns near zero AoA under load. Helps stability entering slow corners, indirectly aiding traction (WISH-002).",
+      "lay_summary": "We turn the legal driveshaft shroud into a mini wing that automatically rotates with suspension travel, pushing air into the diffuser when we need grip and staying neutral on the straight.",
+      "enabling_articles": [
+        "C3.17.5",
+        "C3.17.6",
+        "C10.3.6"
+      ],
+      "regulatory_hook": "C3.17.5 allows the legality axis within 25 mm of the shaft and AoA change of \u00b15\u00b0 over travel; C3.17.6 caps surface normal to 15\u00b0, both satisfied by the design.",
+      "feasibility_and_risk": "Manufacturing uses carbon bladder moulding with Ti pivot bushings. Must prove no aeroelastic twist beyond 5\u00b0; wind-off compliance testing required. Counts as one of the limited suspension fairings\u2014track allocation strategy needed."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Bellhousing liquid-to-liquid gearbox oil exchanger on ES coolant loop",
+      "car_area": "cooling",
+      "concept_description": "A brazed plate-fin cooler sits inside the bellhousing cavity, sandwiched between clutch and gear cluster. It taps the battery (ES) glycol loop via braided lines, allowing bidirectional heat flow. During out-lap, warm ES coolant heats oil to 95 \u00b0C; in the race, hot oil dumps into the coolant, which is anyway rejected by sidepod radiator.",
+      "performance_mechanism": "Keeps oil viscosity in the 5 cSt sweet spot (WISH-004), cutting churning losses by ~1.5 % (~3 kW at peak) while letting external air coolers be 30 % smaller, trimming sidepod inlet drag 0.5 %.",
+      "lay_summary": "We put a water-to-oil cooler right inside the gearbox and share the battery\u2019s coolant. The oil warms quicker and runs steadier, so we lose less power and can shrink the sidepod.",
+      "enabling_articles": [
+        "C7.4",
+        "C3.16.18"
+      ],
+      "regulatory_hook": "C7.4.2 only requires secondary heat exchangers be metallic, with no location limits. C3.16.18 gives 3 250 mm\u00b2 tail outlet we can use for the small added coolant vent if needed.",
+      "feasibility_and_risk": "Must validate clutch dust contamination; seal labyrinth added. Extra 0.9 kg coolant mass acceptable. Ensure coolant pressure stays below 4 bar to avoid bellhousing leaks."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Delete mechanical reverse gear \u2013 MGU-K powered reverse",
+      "car_area": "transmission",
+      "concept_description": "Remove the dedicated reverse dog and idler from the gearbox stack, shortening the casing by 14 mm. Reverse motion is achieved by electronically commanding the inverter to rotate the MGU-K backwards at up to 18 kW, with clutch engaged and ICE off.",
+      "performance_mechanism": "Saves 0.6 kg rotating mass and reduces shaft length, allowing slightly wider gears for durability (WISH-001, WISH-006). Lower inertia also sharpens upshifts by ~1.5 ms.",
+      "lay_summary": "We let the hybrid motor run backwards for reversing, so we can throw away the heavy, rarely-used reverse gear and make the whole gearbox shorter and lighter.",
+      "enabling_articles": [
+        "C9.7",
+        "Appendix C6 3K"
+      ],
+      "regulatory_hook": "C9.7 only says the car must be able to be driven in reverse; it does not require a mechanical gear. Nothing elsewhere bans inverter-controlled reverse.",
+      "feasibility_and_risk": "Requires firmware change but no extra hardware. Need to prove safe control if HV system is shutdown (use 12 V starter-generator limp). Scrutineers may request demonstration each Thursday\u2014no issue."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Supplier-change ceramic hybrid bearing upgrade",
+      "car_area": "transmission",
+      "concept_description": "Switch from 440C steel ball bearings to Si\u2083N\u2084 ceramic hybrid units supplied by a different approved vendor. Outer races shrink 2 mm in width thanks to higher fatigue life, allowing 0.8 kg gearbox mass reduction and 0.2 % efficiency gain (WISH-014).",
+      "performance_mechanism": "Lower rolling torque reduces oil bath temperature and frees ~0.4 kW. Downsized outer race frees package space for internal baffles.",
+      "lay_summary": "By moving to ceramic-ball bearings from a new supplier, we cut friction and weight inside the gearbox without redesigning the gears themselves.",
+      "enabling_articles": [
+        "Appendix C4 Table1 3G/3K",
+        "Appendix C5 3.5"
+      ],
+      "regulatory_hook": "Minor modifications for supplier change are allowed under Appendix C5 3.5 despite the transmission freeze; bearing material is not frozen like gears.",
+      "feasibility_and_risk": "Ceramic balls need ultra-clean oil\u2014add 5 \u00b5m filter stage. FIA may challenge \u2018performance upgrade\u2019 guise; prepare cost and supplier paperwork per TD45 cost-cap guidance (outside scope)."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Low-slung \u2018skateboard\u2019 Energy Store under gearbox input shaft",
+      "car_area": "energy_recovery",
+      "concept_description": "Re-package a flattened ES module in the rearward half of RV-PU-ERS, sliding it under the gearbox primary shaft but above the reference plane at Z=51. A Ti \u2018spine\u2019 bolts the module to bellhousing ribs, giving crash protection while dropping CoG by 28 mm and freeing sidepod volume.",
+      "performance_mechanism": "Lower CoG improves yaw inertia and tyre load distribution, worth ~0.06 s at Baku\u2019s direction changes. Removing battery volume from sidepods lets intercooler ducts shrink (supports WISH-009) and sharpens diffuser shoulder flow (WISH-011).",
+      "lay_summary": "We flatten the battery pack and tuck it under the back of the engine, lowering weight and slimming the sidepods for better aero and handling.",
+      "enabling_articles": [
+        "C5.17.7",
+        "C5.4.16",
+        "Appendix C2 RV-PU-ERS"
+      ],
+      "regulatory_hook": "ERS elements only have to sit inside RV-PU-ERS; the volume extends rearwards to XPU=0 and is not vertically segmented relative to the gearbox, so dropping the ES lower is legal.",
+      "feasibility_and_risk": "Requires new prismatic cell layout and robust thermal shielding from gear oil (115 \u00b0C). Must re-route HV cables through shielding bulkhead. Radical packaging could impact rear crash worthiness\u2014run full LS-DYNA crash sims."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Flexure-cam clutch paddle linkage for progressive bite",
+      "car_area": "transmission",
+      "concept_description": "Insert a compliant Ti flexure rocker between the steering-wheel paddle and master cylinder. The rocker\u2019s cam profile gives a non-linear hydraulic displacement: initial 30 % paddle travel moves the piston slowly for fine control, then ramps up for full disengagement. The assembly still behaves as a single rigid body with one DOF.",
+      "performance_mechanism": "Launches see smoother torque build (WISH-003) cutting 0-100 km/h by ~0.05 s and reducing driveshaft shock loads 12 %. During shifts, reduced overshoot decreases clutch heat input, improving reliability.",
+      "lay_summary": "We add a shaped flexing rocker to the clutch paddle so small finger movements give very fine control at the start, then open quickly once the car is moving\u2014helping launches and shifts.",
+      "enabling_articles": [
+        "C9.2.1",
+        "C9.2.6"
+      ],
+      "regulatory_hook": "C9.2.1(d) only requires the device have a single degree of freedom; linkage path and motion ratio are not prescribed, so a flexure-cam is legitimate.",
+      "feasibility_and_risk": "Finite-life flexure needs 10\u2076 cycle durability; inspect each event. Must demonstrate ECU paddle % tracks physical travel within \u00b15 % (C9.2.5f)."
+    }
+  ]
+}

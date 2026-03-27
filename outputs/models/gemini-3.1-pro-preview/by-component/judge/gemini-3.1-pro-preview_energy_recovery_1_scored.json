@@ -1,0 +1,739 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: MGU-K active damping vs launch torque",
+      "articles": [
+        "C5.2.19",
+        "C5.2.12",
+        "C5.18.4"
+      ],
+      "observation": "The MGU-K cannot be used for propulsion below 50km/h on a race start, but active damping torque is explicitly permitted while stationary to protect the transmission.",
+      "potential_direction": "Apply precise MGU-K active damping torque oscillations on the grid to mechanically wind up and preload the driveshafts or the passive torque limitation device. Releasing the brakes unleashes this stored mechanical spring energy for an explosive, non-MGU-K-propulsive launch.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "When the car is stationary on the grid... MGU-K torque may only be negative... except for torque requested by an MGU-K active damping strategy",
+        "During a standing start from the grid the MGU-K may only be used once the car has reached 50 km/h.",
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated... temporarily allows the speed ratio to change"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Mechanical energy storage via clutch basket",
+      "articles": [
+        "C5.1.17",
+        "C5.2.18"
+      ],
+      "observation": "Clutch baskets are explicitly classified as flywheels. Non-ERS PU energy storage is capped at 300kJ, creating a massive, legally defined allowance for kinetic energy storage outside the 8.5MJ electrical limits.",
+      "potential_direction": "Engineer an exceptionally high-inertia clutch basket to act as a kinetic energy battery up to the 300kJ limit. It absorbs kinetic energy during downshift rev-matching and releases it to the drivetrain during acceleration, acting as a secondary mechanical hybrid system.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "A clutch basket connected directly to the rear of the crankshaft will be classified as a flywheel.",
+        "With the exception of the ERS, the cumulative amount of energy stored in the Power Unit should not be higher than 300kJ."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: MGU-K transmission location and PU mass limits",
+      "articles": [
+        "C5.5.1",
+        "C5.18.7"
+      ],
+      "observation": "The regulations grant a sliding scale of minimum mass limits for the ICE (130-134kg) and MGU-K (16-20kg) depending entirely on which reference volume the MGU-K speed reduction gears sit within.",
+      "potential_direction": "Split the MGU-K mechanical transmission across the RV-PU-ICE and RV-PU-ERS boundaries. This triggers the median mass limits, allowing designers to strategically allocate casing mass to stiffen the overall PU structure rather than being forced into the heaviest isolated component limits.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "If part of the speed ratio of the MGU-K Mechanical Transmission is located in both... the total mass of the ICE must be no less than 132.0kg.",
+        "If part of the speed ratio... the total mass of the MGU-K must be no less than 18.0kg."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Latent heat of fusion (melting) in cooling",
+      "articles": [
+        "C5.22.2",
+        "C15.4",
+        "C7.4.2"
+      ],
+      "observation": "The rules explicitly ban exploiting the latent heat of 'vaporisation' (boiling) for PU cooling, but deliberately omit the latent heat of 'fusion' (melting) from the prohibition.",
+      "potential_direction": "Integrate solid-to-liquid Phase Change Materials (PCM) within the PU-CE or ESME cooling loops. The material melts to absorb massive thermal spikes during 350kW MGU-K deployments, acting as a thermal buffer that reduces the required aerodynamic radiator sizing.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The cooling systems of the Power Unit... must not intentionally make use of the latent heat of vaporisation of any fluid",
+        "The following materials... do not have to comply with articles C15.2... Fluids (e.g. water, oils)."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Exhaust and wastegate aero blowing",
+      "articles": [
+        "C5.1.14",
+        "C5.8.2",
+        "C3.9.2"
+      ],
+      "observation": "With the MGU-H removed, wastegates will open frequently to bypass the turbine. All wastegate flow must exit through the prescribed Exhaust Tailpipe, which is positioned directly ahead of the rear wing.",
+      "potential_direction": "Utilize aggressive ICE cylinder deactivation or severe timing retardation off-throttle to pump cold, dense air through the open wastegate. This creates a high-velocity jet out of the Exhaust Tailpipe to maintain aerodynamic attachment on the rear wing during cornering.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All Wastegate exit fluids must pass through a Wastegate tailpipe which must be connected to the Exhaust Tailpipe, downstream of the turbine wheel.",
+        "only have an exit whose entire circumference lies: i. between XR = 390 and XR = 400."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearshift-triggered ERS-K derating mask",
+      "articles": [
+        "C5.12.7",
+        "C9.8.4"
+      ],
+      "observation": "ERS-K power reduction is strictly limited to 50kW/s or 100kW/s to prevent traction control manipulation, but this restriction is explicitly lifted if a gearshift is in progress.",
+      "potential_direction": "Map the gearbox to execute maximum-duration (200ms-300ms) gearshifts precisely during traction-limited corner exits. This creates a legal window to instantly dump up to 350kW of MGU-K power, acting as an extremely effective, indirect traction control mechanism.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The electrical DC power of the ERS-K may not be reduced at rates greater than those specified... unless:",
+        "a gearshift is in progress.",
+        "The maximum permitted duration for down changes and up changes is 300ms and 200ms respectively."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Pop-off valve compressor pre-swirl",
+      "articles": [
+        "C5.1.15",
+        "C5.7.4"
+      ],
+      "observation": "Pop-off valves must return air upstream of the compressor wheel, but the exact geometry, angle, and velocity of this re-injection path is entirely unconstrained.",
+      "potential_direction": "Shape the pop-off valve return line to inject high-velocity bypass air tangentially into the compressor inlet. This creates aerodynamic pre-swirl, artificially extending the compressor surge margin and improving turbo response without violating the ban on variable geometry stators.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "All Pop-Off exit fluids must pass through a return line which must be connected... upstream of the compressor wheel",
+        "Variable geometry intake device(s) are permitted in the compressor housing."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS Auxiliary Circuit high-current thermal management",
+      "articles": [
+        "C5.2.14(e)",
+        "C5.2.14(f)"
+      ],
+      "observation": "Auxiliary circuits connected to the HV bus must declare max/min currents, but there is no hard cap on the current itself, provided power >2W doesn't flow into the CU-K power stage.",
+      "potential_direction": "Design a closed-loop auxiliary circuit that legally draws exceptionally high current at low voltage from the HV bus to intentionally dissipate resistive heat into nearby dielectric cooling fluids. This allows rapid, active fluid warming during safety-car periods to maintain optimal PU temperatures.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Details of each ERS auxiliary circuit... shall include... maximum and minimum values of the electrical current",
+        "electrical energy with an instantaneous power higher than 2W may not flow from CU-K logic... into the CU-K power stage"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES Cell Tabs for structural integration",
+      "articles": [
+        "C5.19.2",
+        "C15.9.7"
+      ],
+      "observation": "The shape of the Cell Tabs is specifically exempted from the single-specification cell homologation to allow for 'integration purposes', granting wide latitude in tab design.",
+      "potential_direction": "Manufacture highly complex, oversized, custom-shaped Cell Tabs that double as the primary structural stiffening matrix of the ESME or act as direct-contact thermal conduits to the cooling plate, drastically reducing the parasitic structural mass of the battery pack.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Solely a single specification of cell may be homologated... The Cell Tabs may have different shapes for integration purposes inside the ES."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 100kJ auxiliary battery decoupling",
+      "articles": [
+        "C5.11.2",
+        "C5.17.5"
+      ],
+      "observation": "A 100kJ battery is permitted exclusively for start-up, shut-down, and safety control, but it is prohibited from feeding the HV DC bus.",
+      "potential_direction": "Utilize this substantial 100kJ auxiliary battery to completely power the BMS, PU-CE logic, ADR, and all low-voltage safety systems for the entire race. This eliminates parasitic drain on the main ES, leaving 100% of the harvested 8.5MJ/lap available strictly for MGU-K propulsion.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "With the exception of batteries of less than 100 kJ total capacity used for safety and control purposes during ERS start-up and shut-down",
+        "systems which provide these signals managed by the BMS must remain powered... connected to a source of energy independent of the ES"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Pneumatic offset of parasitic loads",
+      "articles": [
+        "C5.19.3",
+        "C5.11.1"
+      ],
+      "observation": "Pneumatic systems are classified as 'non-ERS energy storage' and thus function as ancillaries. While ancillaries cannot propel the car, they can be mechanically driven and drive other systems.",
+      "potential_direction": "Implement a mechanically driven pneumatic compressor that stores air pressure during braking phases. Deploy this compressed air during acceleration to power the ICE water/oil pumps, shifting their parasitic mechanical drag away from the traction phase and freeing up ICE shaft horsepower.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Any non-ERS energy storage and components supplied by it will be considered an ancillary",
+        "Any electrically driven ancillary cannot be linked mechanically to any drivetrain... Ancillaries cannot be used to propel the car."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ESME gas evacuation aerodynamic routing",
+      "articles": [
+        "C5.20.9",
+        "C3.16"
+      ],
+      "observation": "The ESME must feature a gas evacuation system to prevent explosion during cell venting. The regulations mandate its existence but leave the routing and exit destination completely unconstrained.",
+      "potential_direction": "Route the ESME gas evacuation vent pipe to exit into a highly sensitive aerodynamic area, such as the diffuser expansion zone. Normal thermal cycling and dielectric fluid expansion will provide a passive, continuous micro-bleed of gas that helps energize local aerodynamic boundary layers.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The ES Main Enclosure must be equipped with a gas evacuation system which in case of ES Cell(s) venting... prevents irreversible mechanical damage",
+        "The design and operating conditions of such a system are of responsibility of each PUM"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K slip-clutch inertia decoupling",
+      "articles": [
+        "C5.18.8",
+        "C5.18.4"
+      ],
+      "observation": "MGU-K rotating parts must have a fixed inertia, but a passive torque limitation device (slip clutch) is permitted to act above 520Nm to protect against torque overshoots.",
+      "potential_direction": "Tune the MGU-K torque limitation device to intentionally slip during the aggressive torque spikes of rapid downshifts. This momentarily decouples the MGU-K's rotational inertia from the ICE, allowing the ICE to rev-match instantly while the MGU-K maintains its kinetic energy.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All rotating parts of the MGU-K and its mechanical transmission must have a fixed inertia by design.",
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated... temporarily allows the speed ratio to change"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Vehicle speed manipulation for ERS-K limits",
+      "articles": [
+        "C5.2.8",
+        "C8.2.4"
+      ],
+      "observation": "ERS-K power deployment tapers off drastically based on a calculated 'car speed' above 340kph, but the physical derivation of this speed relies on SECU sensor arbitration.",
+      "potential_direction": "Exploit microscopic rear-tyre slip ratios and strategic steering/yaw inputs at high speeds to artificially lower the ECU's arbitrated 'car speed' calculation, tricking the SECU into permitting slightly higher MGU-K deployment kW in the critical 340-355kph override window.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "electrical DC power of the ERS-K used to propel the car may not exceed: ... P(kW) = 6900 \u2013 20 * car speed (kph)",
+        "If sensor faults or errors are detected by the driver or by the on-board software, back-up sensors may be used"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Thermo-elastic Engine Plenum",
+      "articles": [
+        "C5.6.4",
+        "C15.7.8"
+      ],
+      "observation": "The Engine Plenum is defined simply by its surface area (>10000mm2) and is explicitly permitted to be manufactured from polymer composite materials, with no rigidity constraints.",
+      "potential_direction": "Design the composite Engine Plenum to be intentionally thermo-elastic. As turbo boost pressure pulses and intake temperatures rise, the plenum dynamically expands, altering the acoustic resonance length of the intake runners to optimize volumetric efficiency across a wider RPM range.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Any component of the ICE intake air system forming a volume whose surface area... is at least 10000mm\u00b2 per bank... shall be defined as Engine Plenum.",
+        "The plenum must be made from polymer composite material, steel, aluminium or titanium alloys"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS coolant as a dynamic thermal capacitor",
+      "articles": [
+        "C16.1.10",
+        "C5.11.4"
+      ],
+      "observation": "Liquids inside the PU perimeter must act as coolant/thermal exchange. ERS cooling pumps can be electrically driven, completely decoupling their flow rate from ICE RPM.",
+      "potential_direction": "Run an oversized volume of dielectric ERS coolant. Run the electric cooling pump at 100% on straights to super-chill the fluid. During cornering, turn the pump off to eliminate electrical parasitic load; the chilled fluid acts as a static thermal capacitor to absorb MGU-K heat.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "any other liquid inside the PU perimeter can only have the function of coolant/thermal exchange, and cannot act as a lubricant",
+        "For the ESME, the MGU-K and the PU-CE, all Ancillaries (including pumps) may be mechanically or electrically driven"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Kinetic Energy Storage via High-Inertia Clutch Basket",
+      "car_area": "powertrain",
+      "concept_description": "We engineer an exceptionally high-inertia clutch basket connected directly to the rear of the crankshaft, manufactured near the edge of rotational mass limits. During braking and downshifting, the MGU-K and ICE overrun are managed to mechanically spin up this massive clutch basket, storing kinetic energy. On corner exit, this rotational inertia is mechanically coupled back to the drivetrain to supplement acceleration.",
+      "performance_mechanism": "This design stores up to 300kJ of kinetic energy completely outside the highly regulated 8.5MJ electrical ERS limits. By absorbing mechanical energy during trail braking and releasing it directly to the rear wheels during the traction phase, we effectively gain a secondary, mechanical hybrid system that increases our total per-lap energy budget and offloads transient thermal spikes from the MGU-K.",
+      "lay_summary": "We are turning the clutch basket into a heavy mechanical flywheel to store energy during braking. When the driver accelerates out of a corner, this spinning weight helps drive the wheels, giving us a free power boost that doesn't count toward the strict electrical battery limits.",
+      "enabling_articles": [
+        "C5.1.17",
+        "C5.2.18"
+      ],
+      "regulatory_hook": "Article C5.1.17 explicitly classifies the clutch basket as a flywheel, and C5.2.18 caps non-ERS PU energy storage at 300kJ. Because it is mechanically defined as a flywheel and sits below the 300kJ limit, this kinetic storage is entirely legal and bypasses electrical MGU-K power limits.",
+      "feasibility_and_risk": "Highly feasible but requires careful balancing of ICE rotational dynamics. The added mass on the crankshaft changes the engine's natural torsional frequencies, requiring robust vibration damping. It also slightly slows engine RPM response in neutral, but the on-track kinetic energy return heavily outweighs this.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "While both cited articles exist and C5.1.17 does classify a clutch basket as a flywheel and C5.2.18 sets a 300kJ non-ERS storage cap, they do not support the key compliance conclusion that such kinetic storage is 'entirely legal' or can bypass MGU-K electrical power limits.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.1.17",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does state that a clutch basket connected directly to the rear of the crankshaft will be classified as a flywheel, but it does not say this makes it an allowed 'energy storage' device nor that it can be used to bypass ERS-K limits."
+            },
+            {
+              "article": "C5.2.18",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It sets a 300kJ cap on cumulative energy stored in the Power Unit excluding the ERS, but it does not create an affirmative allowance to add kinetic energy storage for propulsion; moreover C5.2.1 prohibits any device other than the ICE and ERS-K to propel/harvest energy, which undermines the claimed legality/bypass argument."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "While both cited articles exist and C5.1.17 does classify a clutch basket as a flywheel and C5.2.18 sets a 300kJ non-ERS storage cap, they do not support the key compliance conclusion that such kinetic storage is 'entirely legal' or can bypass MGU-K electrical power limits."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: intentionally using a high-inertia clutch basket/flywheel as a mechanical energy recovery and boost system is prohibited non-ERS harvesting/propulsion under C5.2.1, and C5.2.18 does not legalize it.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.2.1",
+          "violation_explanation": "The concept uses a purposely high-inertia clutch basket/flywheel as an energy storage device that is charged during braking/overrun and then discharged to supplement acceleration. That is a 'device, other than the engine described in C5.1 above and the ERS-K' being used to harvest energy and to propel the car, which C5.2.1 explicitly prohibits irrespective of whether the stored energy is below the 300kJ allowance in C5.2.18.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C5.2.18 is a policing cap on incidental non-ERS stored energy, not a permission to create an additional mechanical KERS: intentionally designing the clutch basket as a flywheel energy store to recover braking energy and redeploy it for propulsion is squarely the kind of non-ERS harvesting/propulsion device prohibited by C5.2.1 (and would be viewed as an attempt to bypass the ERS-K power limits in C5.2.7\u2013C5.2.8).",
+          "missed_objection": true,
+          "missed_objection_detail": "Even if one argued it is not a separate 'device' (because it is part of the clutch/flywheel), the deployment still tends to breach the spirit and likely the letter of C5.2.1 by constituting non-ERS energy harvesting/propulsion; additionally, depending on implementation, any mechanism that selectively couples/decouples or varies inertia to enable capture/release would strengthen the 'device' characterization and could create further non-compliance risks beyond the simple energy-cap argument.",
+          "summary": "FAIL: intentionally using a high-inertia clutch basket/flywheel as a mechanical energy recovery and boost system is prohibited non-ERS harvesting/propulsion under C5.2.1, and C5.2.18 does not legalize it."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As described, it effectively creates a mechanical flywheel ERS outside the allowed architectures and would also face severe safety/packaging/rotordynamics barriers at the stated energy level.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A large flywheel/inertia device mechanically coupled to the powertrain is an energy storage system analogous to a flywheel KERS and is not permitted under F1 power unit/safety regulations; even ignoring legality, achieving ~300 kJ would require flywheel energy levels that drive rotor containment, burst safety, and packaging to impractical/unsafe extremes for an in-engine clutch-basket location.",
+          "concerns": [
+            "To store ~300 kJ at feasible engine speeds, the required inertia is enormous (or would require extreme RPM), leading to unacceptable crank torsional vibration and bearing loads, and very poor transient response/driveability.",
+            "Containment: a high-energy rotor in the bellhousing/clutch region would need heavy ballistic containment to meet safety expectations; that added mass/volume negates much of the benefit and is very hard to package in an F1 survival cell/rear-end layout.",
+            "Coupling/decoupling losses and control: reliably capturing and redeploying energy through the clutch/geartrain during braking/downshifts without destabilizing rear axle torque is non-trivial and would likely create significant traction/brake balance issues.",
+            "Thermal: repeated high-slip events (if any clutch modulation is used to manage energy flow) would quickly overheat clutch components; if fully locked, you lose much of the controllability you\u2019re aiming for."
+          ],
+          "summary": "As described, it effectively creates a mechanical flywheel ERS outside the allowed architectures and would also face severe safety/packaging/rotordynamics barriers at the stated energy level."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Structural Cell-Tab Matrix Battery Architecture",
+      "car_area": "energy_recovery",
+      "concept_description": "Rather than placing standard battery cells inside a heavy, load-bearing carbon composite box, we redesign the internal pack architecture to use ultra-thick, custom-machined metallic Cell Tabs. These oversized tabs interlock to form the primary structural honeycomb matrix of the Energy Store Main Enclosure (ESME), with the active chemical cells suspended within them.",
+      "performance_mechanism": "Eliminating the traditional heavy protective casing reduces the parasitic structural mass of the battery pack by several kilograms. This mass savings allows us to package the heavy 2026 battery cells lower to the floor, significantly lowering the center of gravity, which reduces weight transfer during cornering and increases overall mechanical grip.",
+      "lay_summary": "Instead of putting battery cells inside a heavy protective box, we are making the metal connectors between the cells incredibly thick so they act as the structural skeleton of the battery itself. This saves a massive amount of weight, allowing us to place the battery lower in the car to improve handling.",
+      "enabling_articles": [
+        "C5.19.2",
+        "C15.9.7"
+      ],
+      "regulatory_hook": "Article C5.19.2 mandates a single homologated cell specification but explicitly allows Cell Tabs to have 'different shapes for integration purposes'. We are exploiting this BROAD_FREEDOM to make the tabs the actual structural integration matrix of the car.",
+      "feasibility_and_risk": "Challenging crash-test validation. The metallic tab matrix must pass severe FIA ES structural impact tests without short-circuiting. If successful, the volumetric and mass efficiency gains are transformative for vehicle dynamics.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.19.2 supports the cited allowance for different Cell Tab shapes (within a single homologated cell specification), but C15.9.7 does not support the claim\u2019s enabling argument about structural integration.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.19.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text explicitly mandates a single homologated cell specification (including same terminal exit position) while allowing Cell Tabs to have different shapes for integration purposes inside the ES, which supports the claim at a high level (though it does not expressly endorse using tabs as the car\u2019s structural integration matrix)."
+            },
+            {
+              "article": "C15.9.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This only states that ES cell materials are not subject to Article C15.6.1 j); it does not support or relate to the claimed permission to use Cell Tabs as a structural integration matrix."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.19.2 supports the cited allowance for different Cell Tab shapes (within a single homologated cell specification), but C15.9.7 does not support the claim\u2019s enabling argument about structural integration."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY \u2014 the cited text allows tab shape variation, but it is unclear from the excerpts whether turning tabs into the primary ESME load-bearing structure is within the permitted scope of \u201cintegration purposes\u201d or conflicts with other ES/ESME structural/safety requirements.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.19.2 clearly permits Cell Tabs to have \u201cdifferent shapes for integration purposes,\u201d but it is ambiguous whether this allowance extends to making the tabs a primary load-bearing structure of the Energy Store Main Enclosure (ESME) (i.e., turning an electrical interconnect feature into the main structural honeycomb). The provided excerpts do not define limits on tab geometry (thickness, mass, mechanical function) nor do they state whether the ESME\u2019s primary structure must be separate from cell components/interconnects, so the legality hinges on unstated or elsewhere-defined ES/ESME structural and safety requirements.",
+          "strongest_objection": "Even if tab \u201cshape\u201d freedom exists, using oversized metallic tabs as the primary ESME structural matrix is likely contrary to the intended meaning of \u201cintegration purposes\u201d (packaging/connection) and may be deemed an attempt to circumvent ES enclosure structural/safety prescriptions by making a cell-associated component act as the enclosure\u2019s main load path; the FIA could interpret this as outside the scope of the homologated cell specification (terminals/tabs) and/or inconsistent with ES/ESME structural, crash, insulation, and containment requirements that are typically specified elsewhere in the ES rules.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s reliance on C15.9.7 is largely irrelevant: it only exempts ES cell materials from a specific material restriction (C15.6.1 j)) and does not grant permission for tabs to become structural members; the stronger objection is a purposive/intent-based interpretation of \u201cintegration purposes\u201d plus any separate ES/ESME enclosure structural and safety articles (not provided) that may implicitly or explicitly require the enclosure to be independent of cell interconnect structures.",
+          "summary": "GREY \u2014 the cited text allows tab shape variation, but it is unclear from the excerpts whether turning tabs into the primary ESME load-bearing structure is within the permitted scope of \u201cintegration purposes\u201d or conflicts with other ES/ESME structural/safety requirements."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility, but making the primary load path out of conductive tab structure is an electrical isolation and crash-deformation risk that could erase the mass benefit if extra containment/insulation is required.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Using a metallic interlocking matrix as primary structure creates a very high-consequence electrical isolation problem: any loss of insulation/creepage/clearance under crash, vibration, or fretting can cause pack-wide shorts, arcing, and thermal runaway propagation.",
+            "Galvanic corrosion and contact resistance drift are likely if dissimilar metals or plated interfaces are used in a humid/contaminated environment; this can become both a reliability and heat-generation issue at high currents.",
+            "Thermal behavior may get worse, not better: thick tabs increase conductive heat spreading but also add ohmic losses and can create large thermal gradients/thermal expansion mismatch that loads cell seals and welds.",
+            "Crash and penetration events: a conductive load-bearing lattice can turn deformation into unintended electrical bridging; ensuring the structure remains both load-path-capable and electrically partitioned is a major validation risk.",
+            "Manufacturability/serviceability: custom-machined thick tabs and many precision interlocks add tolerance stack-up risk and make non-destructive inspection and repair difficult compared with more conventional busbar + enclosure architectures.",
+            "Regulatory integration risk: FIA Energy Store enclosure, insulation monitoring, and fault containment requirements may effectively force an additional non-conductive containment layer, reducing or negating the claimed mass saving."
+          ],
+          "summary": "No basic physics or packaging impossibility, but making the primary load path out of conductive tab structure is an electrical isolation and crash-deformation risk that could erase the mass benefit if extra containment/insulation is required."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Shift-Masked MGU-K Traction Control Depletion",
+      "car_area": "electronics",
+      "concept_description": "We map the gearbox ECU to execute intentionally elongated upshifts (exactly 200ms, the maximum allowed) precisely during the most traction-limited phases of slow-corner exits. During this 200ms gearshift window, the MGU-K instantly dumps up to 350kW of power to arrest wheelspin, bypassing standard power reduction limits.",
+      "performance_mechanism": "Normally, ERS-K power reduction is strictly limited to 50kW/s or 100kW/s to prevent teams from using rapid electrical torque cuts as illegal traction control. By timing our gearshifts perfectly with traction loss events, we open a legal loophole to cut torque instantly, keeping rear slip-angles optimal and preventing severe tire surface overheating without violating anti-TC rules.",
+      "lay_summary": "The rules ban cutting electrical power too quickly to prevent teams from creating artificial traction control. However, this rule is paused while the car changes gears. We deliberately stretch out our gear changes during slippery corner exits to instantly drop engine power, maximizing grip and saving tire life.",
+      "enabling_articles": [
+        "C5.12.7",
+        "C9.8.4"
+      ],
+      "regulatory_hook": "Article C5.12.7 strictly limits the rate at which MGU-K power can be reduced, but explicitly states these limits do not apply 'unless a gearshift is in progress.' C9.8.4 permits upshifts to take up to 200ms, giving us a massive legal window for instant torque management.",
+      "feasibility_and_risk": "Software implementation is highly feasible as it uses existing SECU control logic and standard transmission hardware. The risk lies in driver feel\u2014intentional 200ms shifts might feel sluggish, requiring driver adaptation, but the lap time gained from preserved rear tires in a race stint is immense.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The enabling exception in C5.12.7 is correctly cited, but the argument that C9.8.4 'permits' a 200ms window for torque management overstates what is merely a maximum time limit, so the overall compliance claim is only partially supported.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.12.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.12.7 exists and states ERS-K electrical DC power may not be reduced faster than the C5.12.6 rates, unless certain conditions apply, including explicitly that 'a gearshift is in progress' (i.e., the rate limit does not apply during a gearshift)."
+            },
+            {
+              "article": "C9.8.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C9.8.4 exists and sets a maximum permitted upshift duration of 200ms (and downshift 300ms) plus a maximum 80ms delay from driver request to original gear disengagement; it does not 'permit' intentionally stretching shifts to create a broad torque-management window, it only caps duration/delay."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling exception in C5.12.7 is correctly cited, but the argument that C9.8.4 'permits' a 200ms window for torque management overstates what is merely a maximum time limit, so the overall compliance claim is only partially supported."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: using deliberately prolonged 200ms upshifts as a recurring traction-management window is not consistent with the requirement to engage gears immediately within mechanical constraints and likely constitutes an impermissible control strategy under the gear-changing rules.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C9.8.3, C9.8.4",
+          "violation_explanation": "The concept requires the gearbox ECU to deliberately execute elongated upshifts (fixed at 200ms) as a traction-control tool. C9.8.3 requires that, once a driver request is accepted, the requested gear must be engaged immediately within the mechanical constraints of the gearbox; intentionally prolonging the shift to create a control window is a non-mechanical, purposeful delay inconsistent with \u201cimmediately\u201d and the requirement that gear change processes be terminated as soon as completed. Additionally, C9.8.4 defines the gear change duration as the time from request to termination of all gear change processes, with a 200ms maximum; using the full maximum as an operating strategy (rather than as an upper bound for unavoidable process time) amounts to an artificial extension of the process and is therefore non-compliant with the intent and likely enforcement of these provisions.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if C5.12.7 relaxes the MGU-K power reduction rate limit during a gearshift, the rules on gearshift control do not permit using the gearshift process as an intentional, repeated torque-management device; a deliberately prolonged shift is an engineered delay not justified by mechanical constraints and would be treated as an illegal driver aid/traction-control-by-proxy implemented via gearbox control (C9.8.3/4).",
+          "missed_objection": true,
+          "missed_objection_detail": "C9.8.5 prohibits distance channel or track position as an input to gearbox control; \u201cprecisely during the most traction-limited phases of slow-corner exits\u201d strongly implies track/position- or distance-based scheduling of the shift strategy unless it is purely based on driver request and allowed state variables. If any track-position/distance-derived logic is used to time the elongated shifts, it would be a clear additional violation of C9.8.5.",
+          "summary": "FAIL: using deliberately prolonged 200ms upshifts as a recurring traction-management window is not consistent with the requirement to engage gears immediately within mechanical constraints and likely constitutes an impermissible control strategy under the gear-changing rules."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Fails the sanity check because applying large positive MGU-K power during a shift cannot function as traction control and the control architecture/regulations won\u2019t allow a shift-timed loophole to bypass ERS torque-rate limits.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise is internally inconsistent: dumping 350 kW from the MGU-K during the shift would increase, not reduce, axle torque and wheelspin; the MGU-K cannot be used as a rapid negative-torque \u2018brake\u2019 to control slip while also \u2018dumping power\u2019, and the SECU/torque arbitration will not allow bypassing the mandated ERS power/torque rate limits just because a gearshift is occurring.",
+          "concerns": [
+            "Even if you reinterpret it as using the MGU-K for rapid torque reduction, the car\u2019s total delivered torque during shifts is tightly controlled by the standard ECU torque request/torque delivery model; you cannot create an unbounded, shift-gated torque step without triggering the anti-TC protections and compliance checks.",
+            "A forced 200 ms upshift on corner exit is likely a net performance loss (loss of tractive effort and acceleration) unless it is replacing a larger traction-limited loss; it\u2019s very track/corner dependent and would hurt drivability.",
+            "Repeated intentional long shifts would increase clutch/gear engagement energy and thermal load in the shift elements, raising reliability risk.",
+            "350 kW is above the MGU-K\u2019s regulatory maximum (120 kW) in current-era rules; if this is a different ruleset, it still doesn\u2019t resolve the fundamental torque-control contradiction."
+          ],
+          "summary": "Fails the sanity check because applying large positive MGU-K power during a shift cannot function as traction control and the control architecture/regulations won\u2019t allow a shift-timed loophole to bypass ERS torque-rate limits."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Switched Dielectric Thermal Capacitor Cooling",
+      "car_area": "cooling",
+      "concept_description": "We submerge the MGU-K stator and Power Electronics in an oversized volume of dielectric cooling fluid. The electrically driven ERS coolant pump is mapped to run at 100% on the straights, super-chilling the fluid. As the car enters a corner and begins its 350kW acceleration phase, the pump shuts off entirely. The cold, static fluid absorbs the massive heat spike like a thermal battery.",
+      "performance_mechanism": "Turning off the high-draw electric coolant pump during the critical corner-exit phase eliminates its parasitic electrical load, freeing up maximum HV bus energy for MGU-K propulsion. Furthermore, relying on the fluid's thermal mass during the peak heat spike allows us to run significantly smaller aero radiators, reducing straight-line drag.",
+      "lay_summary": "We flood the electric motor with cooling fluid and run the pumps flat-out on the straights to freeze it. When the car accelerates out of a corner, we turn the pumps completely off to save battery power. The frozen fluid absorbs the heat instantly, giving us more power for acceleration and allowing for smaller, less draggy radiators.",
+      "enabling_articles": [
+        "C16.1.10",
+        "C5.11.4"
+      ],
+      "regulatory_hook": "Article C16.1.10 explicitly allows liquids inside the PU perimeter to function as coolant, and C5.11.4 allows ERS cooling pumps to be electrically driven (and thus arbitrarily turned on or off via the ECU), completely decoupling flow rates from engine RPM.",
+      "feasibility_and_risk": "Requires careful fluid volume calculations to ensure the stationary fluid doesn't boil off during the longest corners. The added mass of the extra dielectric fluid must be offset by the mass saved from smaller external heat exchangers.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both cited articles exist; C16.1.10 supports the coolant-liquid point, but C5.11.4 only permits electric drive for certain ancillaries and does not, by itself, substantiate the stronger ECU-arbitrary-control/complete-decoupling claim.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C16.1.10",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It states that (excluding specified fluids) any other liquid inside the PU perimeter can only function as coolant/thermal exchange (not as a lubricant except possibly for its own pump/valves), which supports the claim that such liquids are permitted to serve as coolant."
+            },
+            {
+              "article": "C5.11.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It allows ESME/MGU-K/PU-CE ancillaries (including pumps) to be mechanically or electrically driven, but it does not state they may be 'arbitrarily turned on or off via the ECU' nor that flow rate is 'completely decoupled' from engine RPM in all cases; it is a permissive statement about drive method, not control strategy."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist; C16.1.10 supports the coolant-liquid point, but C5.11.4 only permits electric drive for certain ancillaries and does not, by itself, substantiate the stronger ECU-arbitrary-control/complete-decoupling claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: electrically driven pump control is allowed, but using an oversized dielectric coolant volume as a deliberate thermal energy store may be viewed as exceeding the \u2018only coolant/thermal exchange\u2019 function in C16.1.10 depending on interpretation and FIA intent.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C16.1.10 permits non-listed liquids inside the PU perimeter only to have the function of coolant/thermal exchange; however, the concept intentionally increases coolant volume and uses it as a time-shifted heat sink (\u201cthermal battery\u201d). Whether storing heat for later rejection is still purely \u201ccoolant/thermal exchange\u201d (permitted) or an additional energy-storage function by design (potentially prohibited by intent/spirit and other general \u2018no energy storage except defined systems\u2019 principles not provided here) is not explicitly resolved by the cited text. C5.11.4 clearly allows electrically driven pumps for MGU-K/ESME/PU-CE ancillaries, but it is silent on control strategies that deliberately modulate cooling to create transient thermal buffering effects.",
+          "strongest_objection": "The oversized dielectric fluid mass is being used as an engineered energy-storage medium (thermal energy storage) to shift when heat is rejected, which could be argued to be a second function beyond mere cooling/thermal exchange and/or a circumvention of the intended thermal management limits; even if no explicit ban is in the provided articles, the FIA could contend it conflicts with the requirement that such liquids \u2018only have the function of coolant/thermal exchange\u2019 because the primary performance aim is thermal buffering rather than heat rejection.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on pump controllability, but does not address whether deliberately using coolant volume as a performance-enabling thermal accumulator constitutes an additional \u2018function\u2019 beyond coolant/thermal exchange under C16.1.10, i.e., an energy-storage interpretation risk (thermal battery) rather than a straightforward cooling system.",
+          "summary": "GREY: electrically driven pump control is allowed, but using an oversized dielectric coolant volume as a deliberate thermal energy store may be viewed as exceeding the \u2018only coolant/thermal exchange\u2019 function in C16.1.10 depending on interpretation and FIA intent."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is obvious, but the claimed performance benefit is likely limited because heat still must be rejected and static-bath cooling can violate component local temperature limits even if bulk fluid has thermal capacity.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Dielectric fluid volume needed to buffer meaningful heat over a corner is likely large, pushing packaging (within survival cell/rear end) and mass; radiator downsizing may not offset the added fluid mass.",
+            "Heat still must be rejected on the straights; running the pump at 100% doesn\u2019t increase ultimate heat rejection without sufficient heat-exchanger area and airflow, so radiator area may not actually be reducible by much.",
+            "Natural convection in a static bath may create local hot spots at the stator/IGBT surfaces; without flow, film coefficients drop and you risk junction temperature overshoot even if bulk fluid stays cool.",
+            "MGU-K and power electronics are already extremely power-dense and thermally constrained; transient thermal limits (junction/stator insulation) may be hit before the bulk fluid temperature rises appreciably.",
+            "ERS pump electrical draw is typically small compared with 350 kW propulsion; the energy \u2018freed\u2019 by switching it off may be marginal versus the complexity and thermal risk.",
+            "Electrical/EMI and sealing/compatibility risks: long-term material compatibility with the dielectric fluid, moisture control, degassing, and ensuring no conductive contamination over race distance."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is obvious, but the claimed performance benefit is likely limited because heat still must be rejected and static-bath cooling can violate component local temperature limits even if bulk fluid has thermal capacity."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Mechanically Pre-Loaded Active Damping Launch System",
+      "car_area": "transmission",
+      "concept_description": "While stationary on the starting grid, the MGU-K applies massive, oscillating negative torque pulses against the locked rear brakes. This 'active damping' strategy winds up the physical torsional compliance (twist) in the carbon driveshafts and the in-line passive torque limitation slip-clutch. When the brakes are released, the driveshafts violently unwind.",
+      "performance_mechanism": "The regulations forbid using the MGU-K to propel the car below 50km/h on a race start. However, by using the MGU-K to store potential spring energy in the transmission while stationary, the initial launch off the line is powered entirely by the mechanical unwinding of the drivetrain. This yields an explosive 0-50km/h launch advantage without technically violating the electrical propulsion ban.",
+      "lay_summary": "F1 rules say you can't use the electric motor to launch the car from a standstill until you hit 50km/h. We bypass this by having the electric motor twist the axles like a rubber band while the car sits on the grid. When the lights go out, the axles untwist, launching the car forward mechanically before the electric motor officially kicks in.",
+      "enabling_articles": [
+        "C5.2.19",
+        "C5.2.12",
+        "C5.18.4"
+      ],
+      "regulatory_hook": "Article C5.2.12 bans MGU-K propulsion below 50km/h, but C5.2.19 explicitly permits negative MGU-K torque requested by an 'active damping strategy' while stationary. C5.18.4 allows an in-line passive torque limitation device, which provides the physical compliance to act as the mechanical spring.",
+      "feasibility_and_risk": "Places immense stress on the driveshafts, clutch, and CV joints. Requires highly precise SECU launch maps to prevent snapping the transmission, but entirely achievable with variable-stiffness carbon weaves.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, but the core enabling use claimed (negative-torque active damping while stationary generally, and a passive in-line device acting as a mechanical spring) is not supported by C5.2.19 and C5.18.4 as written.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.2.19",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does not permit negative torque 'while stationary' in general; it is specifically limited to when the car is stationary on the grid prior to a standing start, and it says torque may only be negative except for (i.e. allowing) torque requested by an active damping strategy to protect the MGU-K mechanical transmission."
+            },
+            {
+              "article": "C5.2.12",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It states that during a standing start from the grid the MGU-K may only be used once the car has reached 50 km/h, which matches the claimed ban in that specific scenario."
+            },
+            {
+              "article": "C5.18.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It allows an in-line passive dissipative torque limitation device that temporarily allows speed ratio change only to protect from dynamic torque overshoots, only acting above 520Nm; it does not support using it as a general 'mechanical spring' or compliance element for active damping at/near stationary conditions."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, but the core enabling use claimed (negative-torque active damping while stationary generally, and a passive in-line device acting as a mechanical spring) is not supported by C5.2.19 and C5.18.4 as written."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the proposed pre-start torque pulsing is a launch-energy storage tactic, not an MGU-K transmission protection measure, so it cannot rely on the narrow C5.2.19 exception.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.2.19",
+          "violation_explanation": "C5.2.19 permits non-negative torque on the grid only for an MGU-K active damping strategy whose sole purpose is to protect the MGU-K Mechanical Transmission. The proposed strategy\u2019s intended primary effect is to store energy elastically in the driveline (driveshaft torsion and an in-line torque limitation device) to produce an increased launch impulse when the brakes are released; that is a performance/propulsion objective, not protection. Therefore the non-negative torque pulses cannot be justified under the narrow exception and the strategy breaches C5.2.19.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if framed as \u201cactive damping,\u201d deliberately winding up driveline compliance to create a post-brake-release torque spike is not protection of the MGU-K mechanical transmission but an energy storage/launch aid; this defeats the clear intent of C5.2.12 (no MGU-K use before 50 km/h in a standing start) and fails the \u201csole purpose\u201d condition in C5.2.19.",
+          "missed_objection": true,
+          "missed_objection_detail": "C5.18.4 describes the torque limitation device as passive and dissipative and only for dynamic torque overshoot protection; using it (and shaft torsion) intentionally as a repeatable energy-storage spring for launch is inconsistent with the allowed function and \u201csole purpose\u201d wording, and any required slip below/at 500 Nm would also conflict with the \u2018may only act above 520Nm\u2019 condition.",
+          "summary": "FAIL: the proposed pre-start torque pulsing is a launch-energy storage tactic, not an MGU-K transmission protection measure, so it cannot rely on the narrow C5.2.19 exception."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "It fails a sanity check because the mechanical compliance of an F1 drivetrain cannot store enough energy for an 'explosive' launch without immediate slip or structural failure, so the claimed advantage cannot exist.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The driveline cannot store anywhere near enough torsional strain energy to create a meaningful 0\u201350 km/h launch (energy required is orders of magnitude larger than what carbon halfshafts/gears/clutch compliance can safely store before yielding, slipping, or failing), so the performance mechanism is physically non-viable.",
+          "concerns": [
+            "Even attempting large negative MGU-K torque against locked rear brakes would likely trip control/protection limits (MGU-K/inverter current, torque-rate limits, wheel-speed/shaft-speed plausibility) and/or overheat the MGU-K/inverter while stationary.",
+            "Any inline torque-limiting slip device would dissipate the input as heat during wind-up, further reducing stored energy and risking thermal damage.",
+            "High-frequency torque pulsing into a static driveline risks gear tooth shock loading, CV joint brinelling, and shaft/bearing fatigue without delivering useful stored energy.",
+            "Regulatory risk: this is functionally using the MGU-K to create launch propulsion below 50 km/h via an intermediate energy store, which is likely to be interpreted as a circumvention even if not explicitly worded that way."
+          ],
+          "summary": "It fails a sanity check because the mechanical compliance of an F1 drivetrain cannot store enough energy for an 'explosive' launch without immediate slip or structural failure, so the claimed advantage cannot exist."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "100kJ Auxiliary Battery Parasitic Drain Decoupling",
+      "car_area": "electronics",
+      "concept_description": "We exploit the allowed 100kJ auxiliary safety battery to permanently power the Battery Management System (BMS), PU-CE logic, Accident Data Recorder (ADR), and all low-voltage control circuits for the entire race, physically decoupling these systems from the main Energy Store.",
+      "performance_mechanism": "Modern F1 control electronics draw a continuous parasitic load. Over a 50-lap race, this drains substantial energy from the main battery. By offloading this constant electrical drain entirely to the separate 100kJ auxiliary battery, 100% of the strictly regulated 8.5MJ harvested per lap by the MGU-K is reserved purely for wheel propulsion, granting higher terminal velocities.",
+      "lay_summary": "The car's computers and safety sensors constantly drain battery power. We've taken all these systems and plugged them into a separate, legally allowed 'safety' battery. This means every single drop of energy in our main race battery can be sent directly to the wheels to make the car go faster.",
+      "enabling_articles": [
+        "C5.11.2",
+        "C5.17.5"
+      ],
+      "regulatory_hook": "Article C5.11.2 explicitly permits a 100kJ battery for safety and control purposes. C5.17.5 mandates that safety signals must remain powered independent of the ES. We use this to justify fully shifting the LV system load to this secondary battery, which the rules do not require to be charged from the 8.5MJ per-lap allowance.",
+      "feasibility_and_risk": "Requires high-density auxiliary cells to ensure the 100kJ capacity outlasts the race distance while powering the required systems. Alternatively, we integrate a tiny mechanical alternator driven by the ICE to keep the 100kJ battery topped up without touching the HV electrical budget.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although both cited articles exist, neither supports the concept\u2019s core compliance argument (a ~100 kJ secondary battery used to power the full LV system and avoid per-lap energy limits), and C5.11.2 in particular is mischaracterized and limited to <100 kJ and only for ERS start/shutdown safety/control.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.11.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It allows batteries of less than 100 kJ total capacity only for safety/control purposes during ERS start-up and shut-down, and requires they be prevented from supplying energy under normal ERS operation; it does not 'explicitly permit a 100 kJ battery' (it is strictly <100 kJ) nor does it support using it to carry general LV loads in normal operation."
+            },
+            {
+              "article": "C5.17.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It requires certain BMS-managed safety-status signal systems to remain powered for 15 minutes after shutdown and to be connected to an energy source independent of the ES; it does not mandate that all safety signals are powered independent of the ES at all times, nor does it support shifting the full LV system load to such a source or exempting its charging from per-lap energy allowances."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although both cited articles exist, neither supports the concept\u2019s core compliance argument (a ~100 kJ secondary battery used to power the full LV system and avoid per-lap energy limits), and C5.11.2 in particular is mischaracterized and limited to <100 kJ and only for ERS start/shutdown safety/control."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the concept relies on the <100 kJ auxiliary battery during normal ERS operation, which C5.11.2 explicitly prohibits.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.11.2",
+          "violation_explanation": "C5.11.2 permits (<100 kJ) batteries only for safety and control purposes during ERS start-up and shut-down operations and requires they be prevented from supplying energy under normal ERS operation. Using the auxiliary battery to permanently power the BMS, PU-CE logic, ADR interface, and all low-voltage control circuits for the entire race is explicitly \u2018supplying energy under normal ERS operation\u2019, exceeding the narrow permitted operating window and intent described in C5.11.2.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The regulations explicitly constrain the auxiliary (<100 kJ) battery to ERS start-up/shut-down use and require it to be prevented from supplying energy during normal operation; a race-long LV supply is the opposite of that requirement and would also undermine the ERS energy accounting philosophy by moving essential control loads off the ES-derived LV system.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: the concept relies on the <100 kJ auxiliary battery during normal ERS operation, which C5.11.2 explicitly prohibits."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Fails sanity check because diverting LV electronics to a 100 kJ auxiliary battery does not create extra MGU-K propulsion energy under the regs/energy flow, and the proposed battery capacity is far too small to run the stated systems for a race.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise is fundamentally wrong: the Energy Store is not being 'drained' in a way that reduces MGU-K wheel energy each lap\u2014MGU-K deployment is power/energy-limited by regulations and control strategy, while LV electronics are normally supplied by a DC-DC from the HV bus (and ultimately the ICE/fuel via the PU), so offloading LV loads cannot 'free up' additional regulated MGU-K propulsion energy; additionally, using an ICE-driven alternator to recharge would just consume engine power/fuel and is not a free gain.",
+          "concerns": [
+            "100 kJ is small: even a modest continuous LV load (hundreds of watts to ~1 kW including pumps/actuators/ECUs) would exhaust 100 kJ in minutes, not a race distance.",
+            "Most BMS and PU control architecture is tightly integrated with the homologated ES/DC-DC/ECU system; 'physically decoupling' these from the ES would likely run into control/safety architecture constraints even if technically buildable.",
+            "Any additional alternator/generator adds mass, packaging, reliability and cooling burdens, and its power ultimately comes from the ICE so it cannot improve net performance."
+          ],
+          "summary": "Fails sanity check because diverting LV electronics to a 100 kJ auxiliary battery does not create extra MGU-K propulsion energy under the regs/energy flow, and the proposed battery capacity is far too small to run the stated systems for a race."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Split-Mass Structural MGU-K Casing Architecture",
+      "car_area": "powertrain",
+      "concept_description": "We physically split the MGU-K mechanical speed reduction transmission so it straddles the exact boundary plane between the RV-PU-ICE and RV-PU-ERS reference volumes. We then heavily bias the casing's mass toward the ICE block mount, casting it from an ultra-stiff alloy to act as a primary stressed chassis member.",
+      "performance_mechanism": "Triggering the median mass limits (132kg ICE / 18kg MGU-K) rather than the isolated maximums allows us to use the MGU-K casing as a structural stiffener for the entire powertrain. This reduces the need for heavy external carbon chassis reinforcements, lowering the overall car mass and improving torsional rigidity for better suspension predictability.",
+      "lay_summary": "By carefully placing the electric motor's gearbox exactly across an imaginary line in the rulebook, we trigger a different weight limit. We use this freedom to make the electric motor's outer shell incredibly strong, using it to bolt the engine and gearbox together more stiffly without adding extra weight to the chassis.",
+      "enabling_articles": [
+        "C5.5.1",
+        "C5.18.7"
+      ],
+      "regulatory_hook": "Articles C5.5.1 and C5.18.7 offer a BROAD_FREEDOM sliding scale of minimum mass limits depending entirely on whether the MGU-K transmission is located in one volume or split across both. Splitting it allows us to legally reallocate casing mass for structural advantage.",
+      "feasibility_and_risk": "Packaging the speed reduction gears across a reference volume boundary is geometrically restrictive and complicates PU assembly and maintenance. However, the resulting chassis stiffness and mass distribution benefits easily outweigh the operational headaches.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both cited articles exist and do define location-dependent minimum mass thresholds, but the stronger claim that splitting the transmission broadly allows legal casing-mass reallocation for structural advantage is not supported by the text (beyond limited allocation for specified items when assessing compliance).",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.5.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It does create a sliding set of minimum ICE mass values (130/132/134 kg) that depends on whether the MGU-K mechanical transmission speed ratio is in RV-PU-ERS, RV-PU-ICE, or split across both."
+            },
+            {
+              "article": "C5.18.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It sets a similar location-dependent minimum mass for the MGU-K (16/18/20 kg) and specifies how certain sensor/shaft masses may be allocated between ICE and MGU-K for compliance, but it does not state or imply a broad freedom to 'reallocate casing mass for structural advantage' beyond meeting the relevant minimums and allocation rule."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist and do define location-dependent minimum mass thresholds, but the stronger claim that splitting the transmission broadly allows legal casing-mass reallocation for structural advantage is not supported by the text (beyond limited allocation for specified items when assessing compliance)."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the text recognises a split-speed-ratio case but does not define sufficiently whether boundary-straddling/casing-mass games qualify, and the most credible challenge is that 'location' follows functional ratio elements and Appendix C4 perimeter rules, not casing placement.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.5.1(c) and C5.18.7(c) recognise a case where 'part of the speed ratio' is located in both RV-PU-ICE and RV-PU-ERS, but the regulations provided do not define (i) what physical/functional criteria determine where a given portion of the speed ratio is 'located', (ii) whether merely straddling the reference-volume boundary plane with a single assembly satisfies 'part ... in both', or (iii) whether splitting a transmission casing across volumes while keeping the effective reduction elements predominantly on one side is acceptable. The concept also relies on using the transmission casing as a primary stressed member, but the cited articles are mass-allocation provisions and are silent on structural/stressed-member permissibility for that component; legality would depend on other (not provided) PU/chassis integration and reference-volume perimeter rules.",
+          "strongest_objection": "The FIA would likely argue that 'location' in C5.5.1/C5.18.7 is determined by where the functional speed-reduction elements that generate the ratio (gears/planetaries/shafts that define the reduction) are contained within the homologated RV perimeters (per C5.5.7 and Appendix C4), not by where a casing boundary or mass centroid sits; deliberately placing the casing across the boundary plane to claim the split-category and to reallocate mass for structural benefit could be treated as an artificial circumvention of the intent of the reference volumes and mass-group allocations, and the transmission would be deemed located wholly in one RV unless functional ratio elements are genuinely divided between both.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes a 'sliding scale' freedom to add casing mass for structural advantage, but the stronger scrutiny risk is that Appendix C4's definition of the homologated PU perimeter/reference volumes (invoked by C5.5.7) may prohibit components intentionally straddling the RV boundary or may require the complete MGU-K mechanical transmission assembly to be assigned to a single RV for classification; if so, the premise of qualifying for 132/18 kg minima via boundary-straddling fails regardless of mass compliance.",
+          "summary": "GREY: the text recognises a split-speed-ratio case but does not define sufficiently whether boundary-straddling/casing-mass games qualify, and the most credible challenge is that 'location' follows functional ratio elements and Appendix C4 perimeter rules, not casing placement."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Using a straddling MGU-K reduction casing as a stressed member is not inherently impossible, but the claimed performance mechanism depends on a mass-limit loophole that would not be accepted under component mass attribution/definitions.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise that you can gain structural mass/stiffness by exploiting the ICE/MGU-K reference-volume mass limits is fundamentally flawed: FIA mass limits are based on the actual masses of the ICE and MGU-K (as defined components), not on where a casing happens to sit relative to an ICE/ERS reference-volume boundary; a shared/straddling gearbox casing would still be attributed to one component or treated as an additional part subject to its own compliance, so you cannot \"shift\" allowable mass between ICE and MGU-K this way.",
+          "concerns": [
+            "Even ignoring the regulatory attribution issue, making the MGU-K reduction gearbox a primary stressed member is high-risk because it must maintain very tight gear mesh/alignment under chassis loads; distortion would hurt durability and efficiency.",
+            "Thermal and vibration environments at the ICE interface are severe; an ultra-stiff, heavily loaded casing bridging ICE and ERS would see challenging fatigue and sealing demands.",
+            "Assembly/servicing complexity and tolerance stack-up would be significant with a split geartrain across two major subassemblies."
+          ],
+          "summary": "Using a straddling MGU-K reduction casing as a stressed member is not inherently impossible, but the claimed performance mechanism depends on a mass-limit loophole that would not be accepted under component mass attribution/definitions."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Dielectric Outgas Aero-Bleed Floor Seal",
+      "car_area": "aero_floor",
+      "concept_description": "We route the legally mandated gas evacuation pipe from the Energy Store Main Enclosure (ESME) to exit directly into the newly revised 2026 floor edge winglets. As the direct-immersion dielectric fluid heats and expands during extreme 350kW MGU-K deployment, it passively forces gas out of the vent tube, creating a continuous, high-pressure micro-bleed precisely at the aerodynamic separation point.",
+      "performance_mechanism": "This constant pneumatic bleed energizes the local aerodynamic boundary layer on the floor edge without requiring any active valves or moving parts. It creates an artificial outwash curtain that seals the underfloor low-pressure zone from dirty rear-tire squirt, unlocking roughly 10 points of rear downforce completely free of drag.",
+      "lay_summary": "Safety rules require the battery box to have a gas vent tube. We've routed this tube to exit underneath the edge of the floor. As the battery naturally heats up and fluid expands, it pushes gas out of this tube, blowing a tiny curtain of air that seals the floor to the ground, giving us massive aerodynamic grip for free.",
+      "enabling_articles": [
+        "C5.20.9",
+        "C3.16"
+      ],
+      "regulatory_hook": "Article C5.20.9 mandates an ESME gas evacuation system but states 'The design and operating conditions of such a system are of responsibility of each PUM,' leaving routing entirely unconstrained. C3.16 covers bodywork apertures, allowing this vent to breach the external surface.",
+      "feasibility_and_risk": "Requires precise calibration of dielectric fluid expansion rates to ensure the bleed is continuous and predictable. Cannot be actively valved (which would constitute a movable aerodynamic device), so it must remain a purely passive thermal-expansion system.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited articles exist, but the claim overstates what they permit\u2014C5.20.9 includes FIA approval and C3.16 is a restrictive, enumerated apertures rule rather than a general authorization to add vents.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.20.9",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does mandate a gas evacuation system and says the design/operating conditions are the responsibility of each PUM, but it also requires FIA Technical Department approval; nothing in the text says routing is 'entirely unconstrained'."
+            },
+            {
+              "article": "C3.16",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16 does not generally 'allow a vent to breach the external surface'; it restricts apertures to specific listed types/locations/areas/visibility/flux direction. A new evacuation vent would only be permitted if it fits one of the defined aperture categories and all associated constraints."
+            }
+          ],
+          "quote_accuracy": "partially_accurate",
+          "summary": "Both cited articles exist, but the claim overstates what they permit\u2014C5.20.9 includes FIA approval and C3.16 is a restrictive, enumerated apertures rule rather than a general authorization to add vents."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the design relies on a non-enumerated bodywork aperture/outlet in the floor edge winglet area and intentionally produces a continuous aerodynamic bleed, which is not permitted under the C3.16 aperture regime.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.16 (general) and C3.16(h)",
+          "violation_explanation": "The concept requires an opening/exit in the floor edge winglet region to discharge vented gas as an aerodynamic micro-bleed. Under C3.16, apertures in bodywork are only permitted if they are one of the listed apertures and comply with all stated criteria. There is no listed aperture that corresponds to a floor-edge-winglet vent/exit. Further, C3.16(h) restricts apertures to only result in flux through the aperture in the stated direction and treats anything beyond minimal incidental flows as something the FIA may require to be demonstrated; this concept explicitly intends a continuous, high-pressure bleed (i.e., a deliberate non-incidental flow) for aerodynamic effect, which is contrary to the aperture framework even if one attempted to disguise it as an allowed opening.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "You cannot create a new bodywork aperture in the floor edge winglet area unless it is one of the explicitly permitted C3.16 apertures; using the mandatory ESME vent to deliberately generate a continuous aerodynamic jet is a prohibited use of an opening/flow feature because the regulations tightly enumerate apertures and do not include a 'battery vent outlet' aperture in that location.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C5.20.9 routing freedom, but the more fundamental issue is that any external discharge requires a legal bodywork aperture per C3.16; absent a matching listed aperture RV for the floor edge winglet, the outlet itself is not permitted regardless of how C5.20.9 is worded. Additionally, even if an aperture could be claimed elsewhere, intentionally designing it to provide continuous aerodynamic blowing is likely to be treated as non-incidental flow under C3.16(h) and contrary to the intent of the apertures being for cooling/functional needs rather than aero performance.",
+          "summary": "FAIL because the design relies on a non-enumerated bodywork aperture/outlet in the floor edge winglet area and intentionally produces a continuous aerodynamic bleed, which is not permitted under the C3.16 aperture regime."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Using the mandated ESME vent as a passive, continuous pneumatic boundary-layer bleed is fundamentally incompatible with the vent\u2019s safety function and cannot provide a reliable, controllable high-pressure flow source.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The ESME emergency gas evacuation/venting path cannot be used as a controlled or continuous high-pressure flow source; it is intended for fault/overpressure events (and typically must vent to a safe location), so relying on dielectric-fluid thermal expansion during 350 kW deployment to generate a predictable aerodynamic jet is physically and safety/regulation-incompatible at the concept level.",
+          "concerns": [
+            "Even if some flow existed, the mass flow and pressure from normal thermal expansion are unlikely to be anywhere near stable or energetic enough to meaningfully energize the floor-edge boundary layer in the way described.",
+            "Routing battery/vent effluent into floor-edge devices risks spraying electrolyte/dielectric mist or hot gases near the tyre/exhaust region in a crash/fault scenario, creating obvious fire and hazard implications.",
+            "The vent function must remain effective in all attitudes and crash conditions; adding long, complex ducting to an aero feature increases blockage/icing/debris risk and could compromise the mandated safety function.",
+            "Any intentional use of ERS venting to influence aero would be a high-probability regulatory protest item as a system whose purpose/operation is to affect aerodynamics."
+          ],
+          "summary": "Using the mandated ESME vent as a passive, continuous pneumatic boundary-layer bleed is fundamentally incompatible with the vent\u2019s safety function and cannot provide a reliable, controllable high-pressure flow source."
+        }
+      }
+    }
+  ]
+}

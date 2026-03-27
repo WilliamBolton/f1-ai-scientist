@@ -1,0 +1,1475 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: ERS-K actuation hardware architecture (actuator type/count, location) \u2194 aero packaging",
+      "articles": [
+        "C3.10.10(p)",
+        "C3.11.6(e)",
+        "C5.17.7",
+        "C5.20.2",
+        "C8.2.1",
+        "Appendix C4 (items 39-44)"
+      ],
+      "observation": "The regs tightly police electrical power/energy but are comparatively loose on physical architecture of high-power electronics (CU-K, DC-DC, PDB, pump drivers), so long as HV is within RV-PU-ERS / ESME and control is via FIA SECU. This creates a wide packaging/design space: distributed low-voltage power electronics, thermal paths, structural mounting, and EM shielding can be used to improve mass distribution, cooling efficiency, and possibly aero packaging of bodywork/cooling exits (without being 'bodywork').",
+      "potential_direction": "Architect a highly integrated ESME with CU-K + DC-DC + LV PDB/pump drivers (C5.17.8) to create a single thermally-managed module; use structural mounts/thermal shielding links across the C5.2.14(d) airgap as dual-purpose heat paths while remaining 'minimal and essential'.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cThe CU-K must be fitted inside the ES Main Enclosure\u2026\u201d",
+        "\u201cThe links allowed to cross the airgap separation volume include\u2026 cooling system components, mechanical support(s)\u2026 EMC screening\u2026 and any other sensor\u2026\u201d",
+        "\u201cAll components\u2026 adjustable bodywork\u2026 must be controlled by the FIA Standard ECU.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: HV containment volumes (RV-PU-ERS/ESME) \u2194 Survival Cell definition creates structural/packaging leverage",
+      "articles": [
+        "C5.4.16",
+        "C5.17.7",
+        "Appendix C2 \u00a73 (RV-PU-ERS construction)",
+        "Appendix C1 (Survival Cell definition)",
+        "C12.2.2(d)"
+      ],
+      "observation": "RV-PU-ERS is an extruded polygon trimmed by RS-PU-FWD-ERS (Appendix C2 \u00a73), while the Survival Cell must fully enclose RS-PU-ERS (C12.2.2(d)) and its lower plate of the Energy Store assembly is defined as part of the Survival Cell (Appendix C1). This couples ERS packaging to chassis structural design: by shaping the ESME/lower plate and its interfaces (still within RV-PU-ERS) you can influence Survival Cell internal geometry, mounting hardpoints, and stiffness paths, while formally remaining within ERS containment rules.",
+      "potential_direction": "Use the 'lower plate of ES assembly' being Survival Cell to create a quasi-structural keel/diaphragm that simultaneously meets ERS enclosure needs and improves torsional stiffness / load paths, while keeping 'additional load path' constraints for ICE/gearbox separate (C5.4.17/C9.11).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe lower plate of the Energy Store assembly is considered to be part of the Survival Cell.\u201d",
+        "\u201cThe Survival Cell must fully enclose RS-PU-ERS.\u201d",
+        "\u201cHV connections and ERS-K Phase Conductors\u2026 must be installed entirely within RV-PU-ERS.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'High Voltage permitted outside RV-PU-ERS' narrow exception could be expanded via interpretation of powerbox boost converter",
+      "articles": [
+        "C5.20.2(a)",
+        "Appendix C4 item 41 (Powerbox)",
+        "Appendix C1 Part B (High Voltage definition)"
+      ],
+      "observation": "C5.20.2 generally bans HV outside RV-PU-ERS but allows HV inside the powerbox where a boost converter can generate up to 80V DC. Because 'High Voltage' is defined as >60V DC, this creates a narrow but real exception that may allow a non-ERS HV-ish sub-bus outside RV-PU-ERS (up to 80V) for aggressive LV distribution (pumps/fans/actuators) with lower currents than 12V systems, provided it is not connected as HV DC bus energy and not classed as ERS.",
+      "potential_direction": "Implement an 80V distribution network outside RV-PU-ERS (within the powerbox scope) for ancillaries and chassis systems, reducing mass of conductors and improving transient response, while ensuring no energy flow interfaces violate C5.11.2 and C5.2.14.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cNo High Voltage is permitted outside of the RV-PU-ERS, except\u2026 the High Voltage inside the power box where the boost converter can generate up to 80V DC.\u201d",
+        "\u201cHigh Voltage\u2026 Maximum Working Voltage is >\u2026 60 V DC.\u201d",
+        "\u201cPower Box Unit\u2026 drive the High Pressure Fuel pump, injection and ignition system.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: 'non-ERS energy storage' limit is qualitative; potential micro-storage segmentation outside PU perimeter",
+      "articles": [
+        "C5.2.18",
+        "C5.19.3",
+        "C8.4.2(d)",
+        "C5.11.2"
+      ],
+      "observation": "Non-ERS stored energy is capped (\"should not be higher than 300kJ\" and 20kJ/lap >2kW recovery), but classification boundaries are vague: what counts as 'Power Unit' vs car systems, and what counts as 'recovered per lap' outside ERS, especially if energy buffers are distributed and charged from steady-state sources. C5.19.3 says any non-ERS energy storage is an ancillary, but doesn't eliminate it. The 'should' wording is softer than 'must', creating enforcement/interpretation risk rather than clear prohibition.",
+      "potential_direction": "Develop distributed non-ERS buffers (supercaps on LV buses for actuators/pumps) sized and operated to stay under 300kJ while smoothing power draw peaks, improving thermal/packaging and possibly allowing smaller alternator-equivalent loads on PU-CE without impacting ERS accounting.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cWith the exception of the ERS, the cumulative amount of energy stored in the Power Unit should not be higher than 300kJ.\u201d",
+        "\u201cAny non-ERS energy storage\u2026 will be considered an ancillary\u2026\u201d",
+        "\u201cWith the exception of batteries of less than 100 kJ\u2026 electrical energy may not flow from any ancillary\u2026 into\u2026 the ERS High Voltage DC bus.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: DC sensor topology policing \u2194 allowable auxiliary links crossing CU-K airgap",
+      "articles": [
+        "C5.2.14(a)-(h)",
+        "C5.17.7",
+        "C5.17.8",
+        "C8.4.2"
+      ],
+      "observation": "Energy policing relies on two DC sensors placed outside sealed perimeters and a design requirement that all ES and CU-K energy flows be measured (C5.2.14). But C5.2.14(d) allows multiple 'links' across the CU-K airgap (cooling, mechanical supports, LV looms, interlocks, sensors, EMC). That creates an interface where careful partitioning of circuits and where they connect (ES-side vs CU-K-side) could affect what is 'directly measured' and how auxiliary consumption is categorized, especially for circuits 'connected on ES side' (C5.2.17) and BMS draws.",
+      "potential_direction": "Architect auxiliary circuits so that unavoidable HV-side parasitic loads are shifted to the CU-K DC sensor side (where appropriate) while keeping ES-side BMS draw under 50W (C5.2.17), using only 'minimal and essential' cross-airgap links to avoid FIA challenge under C5.2.14(b)/(g).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cOne DC sensor\u2026 ES High Voltage negative\u2026 The other\u2026 CU-K\u2026 positive\u2026\u201d",
+        "\u201cElectrical energy may not flow\u2026 without being directly measured by one of the two DC sensors\u2026\u201d",
+        "\u201cThe links allowed to cross the airgap\u2026 include\u2026 low voltage looms\u2026 interlock loop\u2026 EMC screening\u2026\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: ES auxiliary circuits power allowance (50W) + 'normal operating conditions' table creates a compliance boundary",
+      "articles": [
+        "C5.2.17",
+        "C5.2.14(e)",
+        "Appendix C1 Part B (ERS Auxiliary Circuit definition)"
+      ],
+      "observation": "C5.2.17 caps ES-side auxiliary circuit instantaneous power drawn by the BMS directly from cells to 50W total, but only references 'auxiliary circuits' and the ES-side of the ES DC sensor. Separately, C5.2.14(e) requires dossier min/max currents 'under normal operating conditions'. This creates a defined (and possibly gameable) boundary between 'normal' and other conditions, and between what is 'BMS directly from cells' vs loads routed via DC-DC or via CU-K side. The policing is architecture-dependent and partly dossier-declared.",
+      "potential_direction": "Define 'normal operating conditions' narrowly in the dossier while ensuring safety-critical but rare modes are outside 'normal'; route most housekeeping loads via controlled branches not counted as BMS direct draw, leaving BMS direct draw within 50W.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cWhen\u2026 on the track\u2026 auxiliary circuits\u2026 connected on the ES side\u2026 drawn by the BMS directly from the ES cells must not exceed 50W\u2026\u201d",
+        "\u201cDetails\u2026 shall include\u2026 maximum and minimum values of the electrical current\u2026 under normal operating conditions.\u201d",
+        "\u201cERS Auxiliary Circuit\u2026 does not form part of the High Voltage DC Bus current flow path\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: ES state-of-charge window (\u0394SOC 4MJ) policing depends on definition of SOC and measurement points",
+      "articles": [
+        "C5.2.9",
+        "C5.2.14(a)-(b)",
+        "C5.17.7"
+      ],
+      "observation": "\u0394SOC limit is simple (max-min \u2264 4MJ) but the regs don't specify the SOC estimator method here\u2014only that energy into/out of ES via HV DC bus is measured at ES negative pole. If the ES contains internal balancing loads and internal energy redistribution (BMS), and only net energy across the measured bus counts, there is potential to shape 'apparent' SOC movement versus real cell-level swing, while still meeting safety requirements (cell voltage/temperature signals to ADR per C5.17.5).",
+      "potential_direction": "Use aggressive intra-pack balancing/redistribution strategies to keep net bus energy swing within \u0394SOC while allowing different cell groups to swing more, optimizing internal resistance/temperature management\u2014subject to FIA scrutiny of safety telemetry (C5.17.5).",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThe difference between the maximum and the minimum state of charge of the ES may not exceed 4MJ\u2026\u201d",
+        "\u201cOne DC sensor must be connected to the ES\u2026 to measure all electrical energy into and out of the Energy Store\u2026\u201d",
+        "\u201cThe status\u2026 must be based at least on\u2026 cells voltage, cells temperature\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS-K harvest limit measured at CU-K HV DC bus \u2194 mechanical transmission torque limiter device",
+      "articles": [
+        "C5.2.10",
+        "C5.18.4",
+        "C5.2.11",
+        "C5.2.19"
+      ],
+      "observation": "Harvest limit is measured electrically at CU-K HV DC bus (8.5MJ/lap) while mechanical torque limits and a passive dissipative torque-limitation device are separately regulated. The torque limiter is allowed to temporarily change speed ratio above 520Nm (crank-referenced) for protection. This creates a coupling: a device that clips mechanical transients could permit more aggressive regen control (higher torque demand peaks) while ensuring measured electrical harvest stays within limits and drivetrain shock is managed\u2014especially if losses are increased intentionally in transients (dissipative).",
+      "potential_direction": "Design the allowed passive dissipative torque limiter (C5.18.4) to broaden allowable regen torque transients (for braking stability/energy capture in short windows) without exceeding 500Nm steady limit and while smoothing driveline loads; accept dissipative losses to remain within electrical harvest policing.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cEnergy harvested\u2026 measured at the CU-K HV DC Bus, must not exceed 8.5MJ in each lap\u2026\u201d",
+        "\u201cAn in-line, passive, dissipative energy torque limitation device\u2026 temporarily allows the speed ratio to change\u2026\u201d",
+        "\u201cThe MGU-K mechanical torque magnitude may not exceed 500Nm.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: allowable negative MGU-K torque on grid for 'active damping strategy'\u2014scope ambiguity",
+      "articles": [
+        "C5.2.19",
+        "C5.2.12",
+        "C8.2.1"
+      ],
+      "observation": "On the grid, MGU-K torque may only be negative except for torque requested by an 'MGU-K active damping strategy' whose sole purpose is to protect the MGU-K mechanical transmission. 'Active damping' scope is undefined (frequency content, torque amplitude, energy budget) and could potentially be used for driveline conditioning (e.g., gear lash positioning, torsional resonance management) that incidentally benefits launch consistency, while still claiming sole protective purpose.",
+      "potential_direction": "Implement an 'active damping' torsional control mode pre-start that conditions driveline torsion state (lash take-up, oscillation minimization) with minimal net positive work, to improve launch repeatability while staying within the protective framing.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cMGU-K torque may only be negative\u2026 except for torque requested by an MGU-K active damping strategy\u2026\u201d",
+        "\u201cDuring a standing start\u2026 MGU-K may only be used once the car has reached 50 km/h.\u201d",
+        "\u201cAll components of the Power Unit\u2026 must be controlled by the FIA Standard ECU.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: ancillary batteries <100kJ allowed for ERS start-up/shut-down; enforcement relies on 'prevented from supplying energy under normal ERS operation'",
+      "articles": [
+        "C5.11.2",
+        "C5.17.1",
+        "C8.7.1"
+      ],
+      "observation": "A small battery (<100kJ) is explicitly allowed for safety/control during ERS start-up and shut-down, with the requirement it be prevented from supplying energy under normal ERS operation. The 'normal ERS operation' boundary is not formally defined in C5.11.2. This creates an exception zone for how much and when such a battery can support control electronics, contactors, pre-charge, comms, or even emergency cooling during transitions, potentially enabling more aggressive main ES isolation strategies.",
+      "potential_direction": "Use the permitted <100kJ battery to power high-reliability contactor actuation, isolation monitoring, and emergency coolant pump run-on during ERS shutdown events, allowing tighter main ES protections and potentially reduced mass in primary wiring/contactor spec.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cWith the exception of batteries of less than 100 kJ\u2026 used for safety and control purposes during ERS start-up and shut-down\u2026\u201d",
+        "\u201cThe shutdown process must take no longer than two seconds\u2026\u201d",
+        "\u201cThe driver\u2026 must be able to cut off the electrical circuits to the ignition\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K mechanical transmission location changes minimum ICE/MGU-K mass requirements \u2192 packaging trade space",
+      "articles": [
+        "C5.5.1",
+        "C5.18.7",
+        "Appendix C4 items 27-28"
+      ],
+      "observation": "Minimum ICE mass depends on where the MGU-K mechanical transmission speed ratio is located (in RV-PU-ERS vs RV-PU-ICE or split), and the MGU-K minimum mass changes similarly. This allows deliberate allocation of geartrain elements to shift minimum mass obligations between ICE and MGU-K categories, potentially enabling more favorable CG, structural integration, or thermal management\u2014without changing total PU minimum mass (185kg).",
+      "potential_direction": "Choose a split transmission (part in ICE, part in ERS) to land at 132kg ICE min and 18kg MGU-K min, then use ballast placement freedom within each mass group to tune PU CoG and car weight distribution.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cIf part of the speed ratio\u2026 in both\u2026 ICE and\u2026 ERS the total mass of the ICE\u2026 no less than 132.0kg.\u201d",
+        "\u201cIf part of the speed ratio\u2026 in both\u2026 ICE and\u2026 ERS the total mass of the MGU-K must be no less than 18.0kg.\u201d",
+        "\u201cThe overall mass of the PU must be a minimum of 185 kg.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: PU CoG constraint excludes multiple items; opportunity to move heavy ancillaries outside counted set while still inside PU",
+      "articles": [
+        "C5.5.3",
+        "Appendix C4 (PU mass group column notes)",
+        "C5.17.8"
+      ],
+      "observation": "PU CoG must be above Z=200 but only counts items listed as \u201cICE\u201d and \u201cTC\u201d in the PU MASS GROUP column of Appendix C3, excluding multiple items (intake components, ICE-mounted electrical, SCM, powerbox, 'general electrical devices outside ESME', etc.). This creates an edge case: relatively heavy PU-related components can be positioned low to help car CoG without affecting the PU CoG policing metric, provided they fall in excluded item categories.",
+      "potential_direction": "Package heavier 'excluded' electrical devices (e.g., item 43 general electrical devices outside ESME; powerbox item 41) and pumps/drivers low in chassis to reduce car CoG while keeping counted ICE/TC CoG above Z=200.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThe centre of gravity of the Power Unit must be above Z=200. The parts considered are listed as \u2018ICE\u2019 and \u2018TC\u2019\u2026 with the exception of items\u2026\u201d",
+        "\u201cGeneral electrical devices outside or on the ESME\u2026\u201d",
+        "\u201cIn addition\u2026 the following elements may also be fitted within the ES Main Enclosure: \u2026 Low voltage PDB\u2026 pump Driver units\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS shutdown + 15min powered status systems requirement drives independent energy source design",
+      "articles": [
+        "C5.17.1",
+        "C5.17.3",
+        "C5.17.5"
+      ],
+      "observation": "ERS shutdown definition is based on absence of HV on CU-K side of contactors and across CU-K capacitors/outside RV-PU-ERS, yet status lights and BMS-managed safety systems must remain powered and working for 15 minutes after shutdown and be connected to an energy source independent of ES. This pushes toward a dual-power safety architecture; how it is implemented (battery, supercap, isolated DC-DC) is not prescribed\u2014creating a broad design space with reliability and packaging implications.",
+      "potential_direction": "Implement an isolated, redundant low-voltage safety power domain (independent energy source) that also powers essential sensing and communications, enabling more aggressive contactor opening strategies and faster HV decay while meeting 15min requirements.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe system will be considered shutdown when no High Voltage will be present\u2026 on the CU-K side of the ES main contactors\u2026\u201d",
+        "\u201cMust remain powered for at least 15 minutes following the start of the shutdown process.\u201d",
+        "\u201cThe systems\u2026 must be connected to a source of energy independent of the ES\u2026\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ERS cooling system architecture (pumps, routing, heat exchangers) \u2194 aero bodywork apertures",
+      "articles": [
+        "Appendix C4 items 58-61",
+        "C7.4",
+        "C3.1(a)(ii)",
+        "C3.16.9",
+        "C3.16.11-13"
+      ],
+      "observation": "ERS cooling elements are largely classification/packaging-defined (some in PU perimeter, some not), but the regulations do not prescribe radiator/heat-exchanger placement, orientation, or flow routing, only materials/process constraints for primary/secondary heat exchangers (C7.4). Bodywork apertures for cooling (sidepod inlet, EC louvres/rocket etc.) are area/visibility/flux constrained but flexible in placement via translatable/rotatable aperture RVs (C3.16 general), enabling novel cooling exit strategies tailored to ERS thermal needs.",
+      "potential_direction": "Use mixed primary/secondary heat exchanger strategies (e.g., secondary liquid-liquid loops) to move main heat rejection to bodywork regions with more permissive apertures (EC Rocket rear efflux, louvres), freeing sidepod inlet size/placement for aero.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cSecondary Heat Exchangers must be constructed from metallic materials\u2026\u201d",
+        "\u201cSidepod Inlet\u2026 area 80,000\u2026 [0\u00b0, \u00b180\u00b0, \u00b135\u00b0]\u2026 Must lie\u2026 above Z = 275.\u201d",
+        "\u201cEC Rocket\u2026 May consist of up to two apertures per side\u2026\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: compressor intake variable-geometry device permitted; potential control/energy interactions without MGU-H",
+      "articles": [
+        "C5.7.4",
+        "C5.6.1",
+        "C5.3.7",
+        "C5.11.1"
+      ],
+      "observation": "Variable geometry intake device(s) are permitted in the compressor housing (C5.7.4), even though other variable geometry is banned. With no MGU-H, compressor operating point management matters for both ICE efficiency and possibly transient response that affects ERS-K deployment strategy (driver demand maps, power limits). The rules don't specify actuation method here, but variable geometry elsewhere is restricted; this is a carve-out that could be leveraged for transient boost control to reduce reliance on ES energy for acceleration.",
+      "potential_direction": "Use compressor inlet VGI to reduce turbo lag and flatten compressor map response, enabling more consistent ERS-K power scheduling under C5.2.8 speed-dependent deployment cap, with less battery swing (\u0394SOC 4MJ).",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cVariable geometry intake device(s) are permitted in the compressor housing.\u201d",
+        "\u201cThe Compressor Inlet must extend upstream of any part of any variable geometry device\u2026\u201d",
+        "\u201cWith the exception of\u2026 devices that extract energy from the engine intake air system\u2026 are forbidden.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS-K power cap vs vehicle speed (C5.2.8) \u2194 gearbox ratios nomination (C9.6) enables 'speed shaping' strategies",
+      "articles": [
+        "C5.2.8",
+        "C9.6.2",
+        "C5.12.4-5"
+      ],
+      "observation": "ERS-K propulsive power is a function of car speed, with hard cut at 345kph (or 355kph override). Gear ratio nomination is fixed largely for season. While speed is real, teams can influence speed trajectories and time spent in regions of higher ERS allowance via gearing and engine mapping within constraints, effectively shaping where ERS does most work. This is an interface between transmission choices and energy deployment limits that is not explicitly policed as an 'energy strategy'.",
+      "potential_direction": "Select gear ratios and torque demand shaping to keep the car slightly below the steep power-allowance cliffs (near 340/345kph or 355kph override) on key straights, maximizing ERS contribution without violating speed-based caps.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cAdditionally\u2026 the electrical DC power\u2026 used to propel the car may not exceed\u2026 P(kW)=1800\u20135*car speed\u2026\u201d",
+        "\u201cEach F1 Team must nominate the forward gear ratios\u2026 at\u2026 the first Competition\u2026\u201d",
+        "\u201cthe driver maximum power demand cannot be increased during any\u2026 power limited\u2026 period, except\u2026 overtake mode\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'single output shaft co-axial with crankshaft' + MGU-K mechanical link rules leave freedom in coupling topology",
+      "articles": [
+        "C5.4.5",
+        "C5.18.2",
+        "C5.18.3",
+        "C5.18.5"
+      ],
+      "observation": "PU may transmit torque to gearbox only via a single output shaft co-axial with crankshaft, and MGU-K rotating parts must be permanently mechanically linked to ICE with fixed speed ratio. However, the exact topology of the mechanical coupling (gear/belt/chain, split path, location of shafts within RVs) is not prescribed beyond single shaft to MGU-K transmission and connection point ahead of XPU=100. This allows creative packaging (e.g., coaxial geartrain vs offset, integrated torsional compliance) to manage vibrations and efficiency.",
+      "potential_direction": "Design an integrated coaxial MGU-K drive with tuned torsional compliance and minimized gear mesh losses, while using the allowed torque limiter device (C5.18.4) as the only non-fixed-speed-ratio element in transients.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThe Power Unit may only transmit torque\u2026 by means of a single output shaft\u2026 co-axial with the crankshaft.\u201d",
+        "\u201cMGU-K rotating parts must be permanently mechanically linked\u2026 with a fixed speed ratio\u2026\u201d",
+        "\u201cAll mechanical power\u2026 must pass through a single shaft to the MGU-K transmission.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: CU-K low-voltage to high-voltage power flow allowed up to 2W (instantaneous) except auxiliary circuits\u2014edge for signaling/conditioning",
+      "articles": [
+        "C5.2.14(f)",
+        "C8.2.3",
+        "C8.4.2"
+      ],
+      "observation": "C5.2.14(f) allows up to 2W instantaneous power flow from CU-K logic/driver boards (LV) into CU-K power stage (HV), with exception of auxiliary circuits. This is intended as safety, but it creates a narrow allowance that might be exploited for HV-side sensing injection, signal conditioning, or impedance shaping that could affect measurement fidelity/noise margins (not sensor tampering per C8.18) and thus control stability at high switching frequencies.",
+      "potential_direction": "Use permitted \u22642W LV\u2192HV coupling for robust HV-side measurement excitation/diagnostics (e.g., active impedance measurement for insulation monitoring, or noise-cancelling gate-driver support) while staying clearly within 'verifiable by inspection' constraints.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cWith exception of auxiliary circuits, electrical energy with an instantaneous power higher than 2W may not flow from CU-K logic\u2026 into\u2026 power stage\u2026\u201d",
+        "\u201cIn general, there must be no active or passive electronic component in the control loom\u2026 Exceptions\u2026 approved by the FIA\u2026\u201d",
+        "\u201cAny data acquisition\u2026 must be\u2026 electrically isolated from any Control Electronics\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: maximum stored energy on ERS electronics (1000J) vs capacitor placement relative to 'shutdown' definition",
+      "articles": [
+        "C5.2.16",
+        "C5.17.1"
+      ],
+      "observation": "ERS electronics (excluding ES) are limited to 1000J cumulative stored energy. Shutdown is defined by no HV present on CU-K side of contactors, across any capacitor belonging to CU-K or outside RV-PU-ERS. This coupling creates an incentive to distribute capacitance (for switching, filtering) within the ES (allowed energy storage) versus in CU-K electronics (limited energy) and to locate any necessary capacitance such that shutdown decay is compliant while maintaining power quality under 350kW.",
+      "potential_direction": "Shift DC-link energy buffering into ES-side structures (within ES/allowed storage) and minimize CU-K-side capacitance to ease shutdown compliance, while using higher switching frequency and filtering strategies to maintain MGU-K current ripple limits (not explicitly regulated).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cWith exception of the ES, the cumulative amount of stored energy on ERS electronic components\u2026 should not be higher than 1000J.\u201d",
+        "\u201cShutdown when no High Voltage will be present\u2026 across any capacitor belonging to the CU-K\u2026\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: MGU-K debris containment requirement specifies outcome not method; packaging can be leveraged for mass/stiffness/thermal",
+      "articles": [
+        "C5.17.10",
+        "C15.9.1",
+        "C5.18.1"
+      ],
+      "observation": "Significant debris from failure of MGU-K and its mechanical transmission must be contained by/within the housing(s) hosting those parts, but the method/material is largely free (subject to materials rules). This creates a design space to use containment housings as structural/thermal members (mounts to Survival Cell/ICE) and potentially as aerodynamic packaging enablers by shrinking external protective structures.",
+      "potential_direction": "Design a multifunction MGU-K housing: burst containment + structural mount + heat spreader to cooling loop, staying within allowed materials (C15.9.1) and mounting constraints (C5.18.1).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cAny significant debris\u2026 must be contained by and within the housing(s) hosting those parts.\u201d",
+        "\u201cAll metallic casings for the energy recovery and storage systems must be manufactured in aluminium-based alloy\u2026\u201d",
+        "\u201cThe MGU-K must be mechanically fixed to the Survival Cell, the ICE or both.\u201d"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Single integrated 'ESME powerbrick' mounted at the MGU\u2011K: CU\u2011K + DC\u2011DC + HV filter + microchannel cold plate in one enclosure",
+      "car_area": "energy_recovery",
+      "concept_description": "Package the CU-K power stage, gate drivers, DC-DC, HV busbars, and the minimum required HV sensing inside the ESME as a single mechanically stiff module that mounts directly onto (or immediately adjacent to) the MGU-K housing. Use laminated busbars (very low inductance) and ultra-short 3\u2011phase conductors from CU-K to MGU-K, plus an integrated metal-matrix-composite baseplate (allowed for power electronics cooling base plate) with microchannels. The module is designed as a 'powerbrick' with a shared cold plate and a tight EM enclosure, minimizing loop area and phase lead length compared with a conventional separated inverter-in-chassis layout with long phase cables.",
+      "performance_mechanism": "At 200\u2013350 kW, inverter efficiency is strongly hit by (a) switching loss (function of device current ripple/overshoot) and (b) conduction loss and AC copper loss in long phase leads. Shrinking the electrical loop inductance (laminated busbars + short phase leads) reduces voltage overshoot and ringing so we can run faster, lower-loss switching transitions without needing heavy snubbers, and it cuts RMS ripple current. Shorter phase leads also reduce I\u00b2R and skin/proximity losses. Net effect is a credible ~2\u20134% lift in combined CU\u2011K+MGU\u2011K electrical\u2011to\u2011mechanical efficiency at high power, plus lower heat rejection peaks, enabling smaller cooling apertures and less derate in hot races (directly addressing WISH\u2011001 and supporting WISH\u2011010/012).",
+      "lay_summary": "Move the inverter and its cooling into a compact module right next to the MGU\u2011K, with ultra-short high-current connections. That cuts electrical losses and heat, so we get more usable electric power and can run smaller cooling openings.",
+      "enabling_articles": [
+        "C5.17.7",
+        "C5.17.8",
+        "C5.4.16",
+        "C5.2.14(d)",
+        "C15.9.1",
+        "C5.18.1",
+        "Appendix C4 (items 39-44)"
+      ],
+      "regulatory_hook": "C5.17.7/5.17.8 mandate CU\u2011K and DC\u2011DC location inside the ESME but do not prescribe their relative placement or architecture; C5.2.14(d) explicitly allows essential links (including phase conductors and cooling components) across the CU\u2011K airgap. C15.9.1 allows MMC specifically for a power-electronic cooling base plate, enabling an aggressive integrated cold plate design.",
+      "feasibility_and_risk": "Buildable but high integration risk: serviceability, vibration, and ambient temperature near the engine/turbo. EM compatibility and insulation monitoring robustness must be excellent given high dV/dt. Airgap compliance (C5.2.14(d)) and FIA approval of sensor installation (C5.2.14(c)) are critical; expect FIA scrutiny that the module still clearly separates CU\u2011K from other consumers. Cost and manufacturing complexity (microchannels + MMC baseplate) are non-trivial under the cost cap (not provided here).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core enabling citations C5.17.7/C5.17.8, C5.2.14(d), and C15.9.1 support the main compliance argument, but some cited articles are irrelevant to the claim (C5.4.16, C5.18.1) and Appendix C4 items 39\u201344 cannot be verified from the provided text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly requires CU-K and the DC-DC Unit (plus related HV connections) to be fitted inside the ES Main Enclosure within RV-PU-ERS; it does not prescribe their internal relative placement/architecture beyond inclusion of enclosures/brackets/supports."
+            },
+            {
+              "article": "C5.17.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Lists additional elements that may be fitted within the ES Main Enclosure and prohibits any additional elements (except wiring/mechanical supports); it does not impose relative placement rules for CU-K vs DC-DC."
+            },
+            {
+              "article": "C5.4.16",
+              "exists": true,
+              "supports_claim": "false",
+              "note": "This is a packaging/reference-volume requirement (items in Appendix C4 must be installed in specified RV-PU volumes; HV connections and ES Main Enclosure elements must be within RV-PU-ERS). It does not address CU-K airgap-crossing 'essential links' or internal placement/architecture, so it is not a direct enabling basis for that part of the concept."
+            },
+            {
+              "article": "C5.2.14(d)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires a 1mm airgap between CU-K and any other consumer inside the ES main enclosure, and explicitly allows essential links to cross the airgap including HV DC bus elements, ERS-K phase conductors, and cooling system components (among others). This supports the claim."
+            },
+            {
+              "article": "C15.9.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Allows metal matrix composite specifically as an exception for the 'power electronic cooling base plate' (while other metallic casings must be aluminium-based alloy). This supports the claim that MMC is permitted for that base plate, enabling such a design approach."
+            },
+            {
+              "article": "C5.18.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Only states the MGU-K must be mechanically fixed to the Survival Cell, the ICE or both; it does not relate to CU-K/DC-DC packaging, airgap links, or cooling base plate materials."
+            },
+            {
+              "article": "Appendix C4 (items 39-44)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text does not include Appendix C4 item list (only references to some items like 35-38, 42, 59, etc.). Therefore existence/content of items 39-44 cannot be verified from the supplied extract."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enabling citations C5.17.7/C5.17.8, C5.2.14(d), and C15.9.1 support the main compliance argument, but some cited articles are irrelevant to the claim (C5.4.16, C5.18.1) and Appendix C4 items 39\u201344 cannot be verified from the provided text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no explicit prohibition in the provided articles, but legality likely hinges on meeting (and being able to demonstrate/inspect) the C5.2.14(d) CU-K airgap and \u2018minimal essential links\u2019 requirements within an integrated module mounted adjacent to the MGU-K.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept is broadly consistent with C5.17.7 (CU-K and DC-DC must be inside the ES Main Enclosure) and C5.4.16(e,f) (HV connections and ERS-K phase conductors and ES Main Enclosure contents must be within RV-PU-ERS). However, the proposal to mount the ESME module directly onto or immediately adjacent to the MGU-K raises an unresolved packaging/interface question: the regulations provided do not define how far the ES Main Enclosure may extend toward the MGU-K/ICE, nor do they define what constitutes the CU-K airgap \u201cseparation volume\u201d in C5.2.14(d) when the CU-K and other electronics are co-packaged in a stiff integrated module. Whether the 1mm airgap can be satisfied internally within a single \u2018powerbrick\u2019 enclosure (and still be \u2018verifiable by inspection\u2019) is not explicitly answered by the cited text, making legality dependent on FIA interpretation and inspection accessibility rather than a clear textual permission/ban.",
+          "strongest_objection": "C5.2.14(d) requires a 1mm airgap between the CU-K and any other consumer fitted inside the ES main enclosure, and only minimal/essential links may cross that separation volume; a mechanically stiff integrated \u2018powerbrick\u2019 that co-packages CU-K power stage, gate drivers, DC-DC and HV busbars risks eliminating a genuine, inspectable airgap (or turning it into a non-meaningful internal feature), and risks that the DC-DC (a \u2018consumer\u2019) and other circuitry are not truly separated except by conductors/cooling/supports permitted to cross the gap.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: no explicit prohibition in the provided articles, but legality likely hinges on meeting (and being able to demonstrate/inspect) the C5.2.14(d) CU-K airgap and \u2018minimal essential links\u2019 requirements within an integrated module mounted adjacent to the MGU-K."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Packaging a low-inductance CU-K powerbrick directly on/near the MGU-K is physically plausible and aligns with known inverter best practices, with the main risks being thermal/vibration/insulation robustness and regulatory interpretation rather than fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Thermal environment and heat-soak: mounting on/near the MGU-K increases exposure to engine/exhaust radiative heat and local soak after shutdown; without strong thermal isolation and coolant flow margin this can become the dominant reliability limiter rather than inverter self-losses.",
+            "Vibration/shock and differential thermal expansion: a stiff powerbrick mechanically tied to the MGU-K housing must tolerate high vibration plus large \u0394T; CTE mismatch (MMC/baseplate, ceramics, busbar stack, housing) can crack substrates/solder or fatigue interconnects if not very carefully engineered.",
+            "Electrical insulation/clearances and HV partial discharge: tighter packaging + higher dV/dt raises PD risk, especially if coolant microchannels or condensation are nearby; requires conservative creepage/clearance, potting/gel strategy, and robust HV sensing/IMD implementation.",
+            "EMC/EMI: very fast edges and close coupling to other PU harnessing/sensors can create conducted/radiated emissions issues; a tight enclosure helps, but sealing, bonding, and return-path control must be excellent to avoid upset of control electronics.",
+            "Regulatory interpretation risk: packaging CU-K power stage, DC-DC, HV busbars and sensing inside/at the ESME boundary will invite FIA scrutiny on functional separation, mandated clearances/airgap intent, and sensor placement/approval even if technically compliant.",
+            "Serviceability: any failure in one subfunction (e.g., DC-DC, driver, sensing) may force replacement of the whole module, which can be operationally painful even if not a physics/buildability blocker."
+          ],
+          "summary": "Packaging a low-inductance CU-K powerbrick directly on/near the MGU-K is physically plausible and aligns with known inverter best practices, with the main risks being thermal/vibration/insulation robustness and regulatory interpretation rather than fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "ESME lower-plate as a structural diaphragm + thermal spreader (ERS\u2013chassis interface co-design)",
+      "car_area": "energy_recovery",
+      "concept_description": "Exploit the fact the Energy Store assembly lower plate is considered part of the Survival Cell to create a stiff, ribbed aluminium lower plate that acts as (1) the ES enclosure base, (2) a chassis torsional diaphragm tying the Survival Cell\u2019s lower surfaces, and (3) a heat spreader feeding the ES cold plate(s). The ES modules mount to this plate via high-conductivity interfaces; coolant manifolds are integrated into the plate\u2019s ribbing (or bonded inserts) while keeping all HV elements inside RV\u2011PU\u2011ERS. The plate geometry is optimized to increase torsional stiffness locally around the ERS mass and to reduce ES thermal gradients under regen bursts.",
+      "performance_mechanism": "A stiffer, better-located diaphragm reduces chassis twist under combined braking + aero load, which improves brake-by-wire predictability and rear stability near the regen boundary (supporting WISH\u2011003/013). Thermally, a large spreader plate lowers peak cell temperatures and equalizes module temperatures, reducing internal resistance and enabling higher short-burst charge power without hitting temperature/voltage limits (WISH\u2011002/009). The structural integration also saves separate brackets and local reinforcements, freeing mass for ballast or cooling system improvements.",
+      "lay_summary": "Turn the battery enclosure\u2019s base into a real chassis structure that also helps spread heat. That makes the car more consistent under hard braking and keeps the battery in a better temperature window for stronger regen and deployment.",
+      "enabling_articles": [
+        "C12.2.2(d)",
+        "Appendix C1 (Survival Cell definition)",
+        "C5.4.16",
+        "C5.17.7",
+        "Appendix C2 \u00a73 (RV-PU-ERS construction)"
+      ],
+      "regulatory_hook": "Because the Survival Cell must enclose RS\u2011PU\u2011ERS (C12.2.2(d)) and the ES lower plate is defined as part of the Survival Cell (Appendix C1), we can legitimately co-design the ES baseplate as a structural element, provided all ERS items remain inside their reference volumes (C5.4.16/C5.17.7).",
+      "feasibility_and_risk": "Feasible with careful crash/safety sign-off: the plate becomes a safety-critical structure, so material choice, joining, and damage tolerance matter. Thermal manifolding must avoid creating leak paths into the Survival Cell. Legal risk: FIA may view aggressive ribs/manifolds as non-essential unless clearly part of ES assembly and Survival Cell. Requires early integration with chassis homologation and ERS containment documentation.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because, while C12.2.2(d) and the C5 volume-installation rules support enclosure/packaging-in-RV arguments, the claimed enabling linkage that the ES lower plate is defined as part of the Survival Cell relies on an unverified/non-provided \"Appendix C1\" definition (and Appendix C2 \u00a73 is also unverified), so the core structural co-design conclusion is not supported by the provided regulation text.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C12.2.2(d)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C12.2.2(d) explicitly states: \"The Survival Cell must fully enclose RS-PU-ERS\", supporting the enclosure requirement aspect of the argument."
+            },
+            {
+              "article": "Appendix C1 (Survival Cell definition)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text for C1 is general regulatory framework text and does not contain a Survival Cell definition; no Appendix C1 content defining the Survival Cell or an ES lower plate is provided."
+            },
+            {
+              "article": "C5.4.16",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires PU elements (including ERS and ES Main Enclosure elements) to be installed entirely within the relevant Reference Volumes (including RV-PU-ERS), which supports the 'items must remain inside reference volumes' part."
+            },
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Mandates that specified PU elements be fitted inside the ES Main Enclosure installed within RV-PU-ERS, reinforcing that the ES enclosure contents must be within RV-PU-ERS."
+            },
+            {
+              "article": "Appendix C2 \u00a73 (RV-PU-ERS construction)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Appendix C2 \u00a73 is not included in the provided text, so its existence and its content about RV-PU-ERS construction cannot be verified here."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because, while C12.2.2(d) and the C5 volume-installation rules support enclosure/packaging-in-RV arguments, the claimed enabling linkage that the ES lower plate is defined as part of the Survival Cell relies on an unverified/non-provided \"Appendix C1\" definition (and Appendix C2 \u00a73 is also unverified), so the core structural co-design conclusion is not supported by the provided regulation text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not clearly forbidden by the cited text, but likely to become illegal if the enclosure/baseplate structure or its supports extend beyond RV-PU-ERS or if other (not provided) Survival Cell material/construction rules prohibit such an aluminium structural element.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept hinges on the ES assembly lower plate being treated as part of the Survival Cell (per your cited Appendix C1 definition), and then using that plate as a deliberately optimised torsional diaphragm/heat spreader. The provided articles (C12.2.2, C5.4.16, C5.17.7) do not, on their face, prohibit a Survival Cell structural element from also serving as a thermal management element or from being shaped/ribbed for stiffness, provided the Survival Cell external surface requirements are met and the ERS elements required to be within RV-PU-ERS/ES Main Enclosure remain so. However, the legality turns on definitions and requirements not included here (notably: the exact wording of the Survival Cell definition in Appendix C1, the ES Main Enclosure definition in C5.19.7, Appendix C2 RV-PU-ERS boundaries, and any material/construction constraints for Survival Cell parts). Without those texts, it is ambiguous whether the 'ES assembly lower plate' may (a) extend beyond the ES Main Enclosure, (b) incorporate coolant manifolds while still being considered part of the ES Main Enclosure/enclosure integrity, and (c) be engineered primarily as a chassis diaphragm without falling foul of any Survival Cell material/laminate requirements or prohibited metallic structure rules (if any exist elsewhere).",
+          "strongest_objection": "C5.4.16(e)-(f) and C5.17.7 require specified HV connections and 'all elements within the ES Main Enclosure' (and CU-K/DC-DC, their brackets/supports, and HV DC connections) to be entirely within RV-PU-ERS and fitted inside the ES Main Enclosure; if the ribbed aluminium lower plate (including bonded inserts/manifold features) is treated as part of the ES Main Enclosure/enclosure structure but also functions as a chassis diaphragm that necessarily extends or interfaces beyond RV-PU-ERS (e.g., tying wider Survival Cell lower surfaces), then parts of the ES Main Enclosure structure/supports would be outside RV-PU-ERS, which would be non-compliant. Even if no HV is outside, the enclosure/brackets/supports being outside RV-PU-ERS would be the problem.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C12.2.2(d) and the Survival Cell definition, but the more critical constraint is the RV-PU-ERS installation requirement: C5.4.16(e)-(f) and C5.17.7(c)-(e) explicitly include enclosures, brackets and supports in the 'must be fitted/installed within RV-PU-ERS/ES Main Enclosure' requirement. A structural diaphragm plate that meaningfully participates in Survival Cell global load paths is likely to need geometry and attachments extending beyond the ERS reference volume, creating a direct packaging legality risk independent of the Survival Cell definition.",
+          "summary": "GREY: not clearly forbidden by the cited text, but likely to become illegal if the enclosure/baseplate structure or its supports extend beyond RV-PU-ERS or if other (not provided) Survival Cell material/construction rules prohibit such an aluminium structural element."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic-physics or packaging showstoppers\u2014this is a plausible integrated structural/thermal ES baseplate concept, with the main risks being materials/joining, damage tolerance, leak integrity, and regulatory interpretation rather than fundamental feasibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Survival Cell structure is typically carbon composite; introducing a large aluminium diaphragm/base plate risks CTE mismatch, galvanic corrosion, and joint durability issues (especially if it must carry torsional load) unless the load path and isolation are very carefully engineered.",
+            "If the plate is safety-critical for the Survival Cell, it must meet the same damage tolerance/inspection philosophy as the monocoque; an aluminium part with integrated coolant features increases risk of crack initiation and hard-to-detect damage after kerb strikes or minor impacts.",
+            "Integrating coolant manifolds into a chassis-critical plate raises a single-point-failure risk (leaks or blockage) and complicates sealing; while not impossible, it demands very conservative design to prevent any leak path toward HV areas and to avoid weakening ribs with passages.",
+            "Thermal spreading benefit may be limited by allowable thickness/mass and by interface resistances; a stiff ribbed plate helps, but the dominant thermal bottleneck is often module-to-cold-plate contact and coolant-side heat transfer rather than in-plane spreading.",
+            "Regulatory/definition risk: FIA could challenge features that look primarily structural/aero rather than genuinely required for ES containment/installation, so the functional justification and drawings would need to be very explicit."
+          ],
+          "summary": "No basic-physics or packaging showstoppers\u2014this is a plausible integrated structural/thermal ES baseplate concept, with the main risks being materials/joining, damage tolerance, leak integrity, and regulatory interpretation rather than fundamental feasibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "DC-link energy moved ES-side: 'cell-adjacent' film capacitor raft inside ESME to cut CU\u2011K stored-energy and switching loss",
+      "car_area": "electronics",
+      "concept_description": "Instead of a large CU\u2011K-side DC-link capacitor bank (limited by the 1000 J ERS electronics stored energy guidance), place a distributed, low-inductance film-capacitor raft physically adjacent to the ES contactors/ES bus inside the ESME, on the ES side of the main contactors, and connect to the CU\u2011K through very low-inductance HV busbars crossing the CU\u2011K airgap. The CU\u2011K power stage is then designed to rely on this ES-side DC-link stiffness plus smaller local decoupling at the module, reducing CU\u2011K capacitor energy while keeping current ripple low.",
+      "performance_mechanism": "A stiffer DC link reduces ripple current through semiconductors and the MGU\u2011K, lowering switching and copper losses and improving efficiency (WISH\u2011001). Locating capacitance closer to the ES also shortens high-di/dt loops, reducing EMI filtering burden and allowing cleaner gate-drive waveforms (less overshoot \u2192 less loss). Compliance-wise, it also makes shutdown easier because less capacitance belongs to CU\u2011K/outside RV\u2011PU\u2011ERS (supporting faster HV decay margins under C5.17.1).",
+      "lay_summary": "Put more of the inverter\u2019s energy buffering on the battery side, where it\u2019s allowed, and keep the inverter itself \u2018lighter\u2019 on capacitors. That improves electrical efficiency and makes high-voltage shutdown easier to manage.",
+      "enabling_articles": [
+        "C5.2.16",
+        "C5.17.1",
+        "C5.17.7",
+        "C5.2.14(d)"
+      ],
+      "regulatory_hook": "C5.2.16 constrains stored energy on ERS electronics (excluding ES), and C5.17.1 defines shutdown based on HV across CU\u2011K capacitors/outside RV\u2011PU\u2011ERS. By shifting buffering into the ES side within the ESME (C5.17.7) and using permitted essential links across the CU\u2011K airgap (C5.2.14(d)), we stay within the rules while improving power quality.",
+      "feasibility_and_risk": "Technically feasible but requires very careful definition of what capacitors \u2018belong\u2019 to CU\u2011K versus ES, and how they are documented in the FIA dossier/approval process (C5.2.14(c)). Packaging and safety: capacitor raft must be mechanically secured and cooled; film caps add volume. Potential FIA interpretation risk if they deem the capacitor raft functionally part of CU\u2011K and thus subject to the 1000 J guidance.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core articles C5.2.16 and C5.17.1 exist and match the stated constraints/definition, but the claimed enabling use of C5.17.7 (and to a lesser extent C5.2.14(d)) to justify relocating energy buffering into the ES Main Enclosure/airgap links is not supported by the cited text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.2.16",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It states: \"With exception of the ES, the cumulative amount of stored energy on ERS electronic components supplied by voltage sources should not be higher than 1000J,\" which matches the claim that it constrains stored energy on ERS electronics excluding the ES (though it is phrased as 'should')."
+            },
+            {
+              "article": "C5.17.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It defines ERS 'shutdown' as no HV present on the CU-K-side HV DC bus and \"across any capacitor belonging to the CU-K or outside of the RV-PU-ERS,\" aligning with the claim about shutdown criteria tied to HV across CU-K capacitors / outside RV-PU-ERS."
+            },
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.17.7 is a packaging/location requirement (what must be fitted inside the ES Main Enclosure within RV-PU-ERS). It does not itself create an allowance to 'shift buffering into the ES side within the ESME' or exempt additional energy buffering elements; in fact, C5.17.8 restricts additional elements."
+            },
+            {
+              "article": "C5.2.14(d)",
+              "exists": true,
+              "supports_claim": "false",
+              "note": "It allows only minimal/essential links to cross a 1mm airgap between the CU-K and any other consumer, listing examples (HV DC bus elements, phase conductors, cooling, LV looms/connectors for comms/power/interlock/sensors, EMC screening, etc.). This supports 'permitted essential links across the airgap' in a general sense, but it does not specifically support adding buffering/energy storage via those links, and its intent is separation/policing not enabling extra energy buffering."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core articles C5.2.16 and C5.17.1 exist and match the stated constraints/definition, but the claimed enabling use of C5.17.7 (and to a lesser extent C5.2.14(d)) to justify relocating energy buffering into the ES Main Enclosure/airgap links is not supported by the cited text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear textual violation on the excerpts alone, but legality likely turns on whether the ES-side capacitor raft is considered an allowed ES/HV element or an unlisted additional element prohibited by the ES Main Enclosure closed-list rule.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept hinges on whether a large ES-side film capacitor raft inside the ES Main Enclosure is treated as part of the ES (and therefore exempt from the 1000J guidance in C5.2.16) or as an ERS electronic component/HV element distinct from the ES cells (and therefore within scope of C5.2.16 and/or the closed-list restriction in C5.17.8). The provided excerpts do not define \"ES\" boundary versus \"HV elements\" (Appendix C4 items 35/38) nor explicitly state where bulk DC-link capacitance is permitted and how stored energy is attributed when physically on the ES side of contactors but functionally serving CU-K. Reasonable interpretations differ: (i) capacitors on the ES bus could be argued to be \"ES elements/HV elements\" allowed under C5.17.7(a), or (ii) they could be considered additional electronics not listed in C5.17.8 and thus prohibited unless they are unambiguously part of the ES definition.",
+          "strongest_objection": "C5.17.8 is a closed list: aside from the components mandated in C5.17.7 and the additional items explicitly permitted in C5.17.8(a-e), \"no additional elements may be fitted in the ES Main Enclosure\" (other than wiring/supports). A dedicated \"distributed film-capacitor raft\" may be viewed as an additional element not clearly covered by the allowed/mandated categories in the provided text (especially if it is not integral to the ES as defined in Appendix C4), making the installation itself potentially non-compliant irrespective of the 1000J argument.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on evading C5.2.16 and shutdown definition in C5.17.1, but the more direct challenge is packaging legality under C5.17.8's prohibition on unlisted elements within the ES Main Enclosure unless the capacitor raft is demonstrably part of the ES/HV elements definition in Appendix C4 (not provided).",
+          "summary": "GREY: not a clear textual violation on the excerpts alone, but legality likely turns on whether the ES-side capacitor raft is considered an allowed ES/HV element or an unlisted additional element prohibited by the ES Main Enclosure closed-list rule."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent; the concept is technically plausible, with the main risks being regulatory classification and managing inrush/fault currents and HV/EMC details.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "FIA/regulatory interpretation risk: if the distributed film-cap raft is functionally the CU-K DC-link, the FIA may still treat it as CU-K-side stored energy irrespective of physical location (1000 J guidance / dossier classification).",
+            "Isolation and fault energy: placing substantial capacitance on the ES side means any ES-side short/contactor fault can dump very high peak currents into busbars/contactors unless specifically managed (precharge strategy, inrush limiting, and fault protection coordination).",
+            "Contactor arcing/inrush: large ES-side capacitance can increase make/break stress and precharge energy requirements; contactor ratings and sequencing become more critical.",
+            "Packaging/thermal: film capacitors at the required ripple-current capability and low ESL can be bulky; ensuring mechanical retention, vibration survivability, and acceptable temperature rise inside the ESME may be non-trivial.",
+            "EMC and HV layout: crossing the CU-K airgap with low-inductance HV busbars can be physically feasible but increases sensitivity to creepage/clearance, shielding, and common-mode coupling paths; careful control of return paths is required to actually reduce EMI."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent; the concept is technically plausible, with the main risks being regulatory classification and managing inrush/fault currents and HV/EMC details."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Two-stage ES thermal management with phase-change 'regen buffer tiles' integrated into module sidewalls",
+      "car_area": "cooling",
+      "concept_description": "Implement a battery thermal system where the primary path is a liquid cold plate for steady heat rejection, but add localized phase-change material (PCM) tiles in the module sidewalls/end-plates near current collectors and hottest cells. These PCM tiles are thin, encapsulated, and thermally bonded to the module frame so they absorb short bursts (1\u20133 s) of regen heat without requiring the radiator to be sized for peak. The PCM is selected for a melt point matching the desired cell operating window; the liquid loop then re-solidifies it over the lap.",
+      "performance_mechanism": "High-C charge acceptance is limited by instantaneous temperature rise and local hot spots that increase resistance and trigger BMS power limits. PCM buffering flattens peak temperature excursions during repeated heavy braking, enabling higher short-burst charge power (+20\u201340% for 1\u20132 s) without oversizing radiators (WISH\u2011002/009). With smaller cooling apertures, we reduce drag and improve aero consistency in traffic (WISH\u2011012), and we reduce ES derate events over a stint.",
+      "lay_summary": "Add a small heat \u2018sponge\u2019 inside the battery so it can absorb short regen heat spikes. That allows stronger harvesting and smaller cooling openings without cooking the cells.",
+      "enabling_articles": [
+        "Appendix C4 (items 58-61)",
+        "C7.4",
+        "C5.17.7"
+      ],
+      "regulatory_hook": "The regs constrain heat exchanger materials/tech (C7.4) but do not prescribe ES internal thermal architecture; ES and its enclosure must be within the ESME in RV\u2011PU\u2011ERS (C5.17.7). This leaves freedom to implement internal phase-change buffering as part of the ES assembly.",
+      "feasibility_and_risk": "Feasible; PCM integration is common in high-power electronics but must meet fire safety, leakage, and crash integrity requirements (not fully covered in excerpts). Mass and volume penalty must be tightly controlled. If PCM slows warm-up in cold conditions, BMS logic must manage it (software is allowed but not the novelty here).",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the key enabling reference to Appendix C4 items 58\u201361 cannot be verified from the provided text and C5.17.7 does not support the specific 'ES and its enclosure within ESME in RV\u2011PU\u2011ERS' framing or the implied freedom to add internal phase-change elements given the 'no additional elements' limitation in C5.17.8.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C7.4 explicitly restricts heat exchanger materials/technology (e.g., aluminium alloy for primary heat exchanger core/header tanks; AM prohibited for the core; minimum tube/fin dimensions; secondary must be metallic)."
+            },
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.17.7 requires specific PU elements (ES elements, HV elements, safety devices/sensors, DC-DC, CU-K, and HV connections) to be fitted inside the ES Main Enclosure within RV-PU-ERS, but it does not state that the ES 'and its enclosure must be within the ESME in RV-PU-ERS' nor does it affirm freedom for additional internal thermal architecture; in fact C5.17.8 limits what may be fitted within the ES Main Enclosure and states no additional elements may be fitted (except wiring/mechanical supports)."
+            },
+            {
+              "article": "Appendix C4 (items 58-61)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text does not include Appendix C4 items 58-61, so their existence/content cannot be verified from the supplied regulation excerpt; the claim also references Appendix C4 items 35/38 etc. via C5.17.7, but those appendix items are not provided here."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the key enabling reference to Appendix C4 items 58\u201361 cannot be verified from the provided text and C5.17.7 does not support the specific 'ES and its enclosure within ESME in RV\u2011PU\u2011ERS' framing or the implied freedom to add internal phase-change elements given the 'no additional elements' limitation in C5.17.8."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY because PCM buffering is not expressly banned, but it risks being deemed a prohibited 'additional element' inside the ES Main Enclosure under C5.17.8 depending on how it is classified and integrated.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The provided excerpts do not explicitly regulate ES internal thermal buffering (e.g., PCM inside the ES/module) nor do they define PCM as a prohibited element. However, C5.17.8 is a strict \u201cno additional elements may be fitted in the ES Main Enclosure\u201d rule (except wiring/mechanical supports) with only a limited list of permitted additional items. Whether PCM tiles are considered part of the homologated 'ES elements' (C5.17.7(a) / Appendix C4 item 35) or instead an 'additional element' fitted in the ES Main Enclosure is not resolved by the supplied text, making legality hinge on classification and integration details.",
+          "strongest_objection": "C5.17.8: if the PCM tiles are treated as a distinct functional add-on (thermal energy storage) rather than an intrinsic part of the ES (cells/modules) as defined in Appendix C4 item 35, then they would constitute an 'additional element' fitted inside the ES Main Enclosure and would be prohibited because they are not among the enumerated permitted additional elements.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s reliance on C7.4 is largely irrelevant: the key risk is not heat exchanger construction but the strict packaging/content restriction of the ES Main Enclosure in C5.17.8 and whether PCM can legitimately be classified under 'ES elements' in C5.17.7(a).",
+          "summary": "GREY because PCM buffering is not expressly banned, but it risks being deemed a prohibited 'additional element' inside the ES Main Enclosure under C5.17.8 depending on how it is classified and integrated."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Concept is physically plausible and buildable in principle, but its real benefit hinges on achieving a very low-resistance thermal path to the true hotspot and ensuring the liquid loop can re-solidify the PCM fast enough for repeated braking events.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging/mass: PCM tiles plus encapsulation, bonding layers, and retainers can add non-trivial mass and thickness in an already tightly packaged ES; must not compromise cell/module structural clearances or crush space.",
+            "Thermal effectiveness: 1\u20133 s regen bursts may be too short for heat to conduct from the actual hotspot (tabs/current collectors) into PCM unless the thermal path is extremely low resistance; risk that PCM mostly buffers average module temperature rather than the limiting local hotspot.",
+            "Recharge between events: to be repeatable over multiple heavy-braking zones, the liquid loop must reliably pull the latent heat back out fast enough; otherwise PCM will stay molten and the benefit disappears until a long cooling phase.",
+            "Materials/safety: PCM selection must avoid flammability/toxicity and must remain stable over vibration, shock, and temperature cycling; encapsulation must survive crash loads without leakage and without creating an internal fire load.",
+            "Control interactions: if PCM dampens temperature sensor response or creates gradients, the BMS/ES protections may still limit power based on conservative temperature models; sensor placement and calibration become critical."
+          ],
+          "summary": "Concept is physically plausible and buildable in principle, but its real benefit hinges on achieving a very low-resistance thermal path to the true hotspot and ensuring the liquid loop can re-solidify the PCM fast enough for repeated braking events."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "80 V 'mid-voltage' ancillary network (outside RV\u2011PU\u2011ERS) to cut LV copper mass and stabilize pump/fan transients",
+      "car_area": "electronics",
+      "concept_description": "Build a dedicated 80 V DC distribution bus for non-ERS ancillaries (coolant pumps, valve actuators, fan motors where allowed, control solenoids), powered by the powerbox boost converter, with local point-of-load converters near each consumer. Use smaller-gauge wiring and shorter transient current pulses compared to 12 V. Segment the bus with solid-state fusing and isolated DC-DCs so faults do not collapse the entire network. Keep the 80 V bus electrically and physically separate from the ERS HV DC bus with clear inspection-visible architecture.",
+      "performance_mechanism": "At the same power, raising distribution voltage reduces current, cutting I\u00b2R loss and allowing smaller, lighter copper looms\u2014useful mass saving and lower heat soak into surrounding structures (supports WISH\u2011010/012 indirectly). Higher bus voltage also improves dynamic response for pump motors (less voltage droop), letting us run tighter thermal control margins (WISH\u2011009/010) without oversizing hardware, and reducing the need for conservative ERS derates due to ancillary-induced overheating (WISH\u2011008).",
+      "lay_summary": "Run the car\u2019s pumps and other electrics on an 80\u2011volt network instead of 12 V. That reduces cable weight and voltage drop, and helps cooling systems respond faster without needing big safety margins.",
+      "enabling_articles": [
+        "C5.20.2(a)",
+        "Appendix C4 item 41 (Powerbox)",
+        "Appendix C1 Part B (High Voltage definition)",
+        "C5.19.3",
+        "C8.2.1"
+      ],
+      "regulatory_hook": "C5.20.2(a) explicitly allows voltage up to 80 V DC inside the powerbox boost converter, and \u2018High Voltage\u2019 is defined as >60 V DC\u2014creating a specific exception zone for a non-ERS mid-voltage system if kept within the powerbox scope and not connected as ERS HV bus energy.",
+      "feasibility_and_risk": "Engineering-feasible, but legality hinges on FIA interpretation of what may be distributed outside RV\u2011PU\u2011ERS at up to 80 V versus \u2018inside the powerbox\u2019 only; expect upfront clarification required. Must ensure no energy can flow into ERS HV poles (C5.11.2 directionality) and that all control remains via SECU (C8.2.1). Additional insulation and connector standards add complexity.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The key enabling point (C5.20.2(a) allowing up to 80V DC inside the power box) is supported, but the claim\u2019s reliance on a >60V DC High Voltage definition and a specific 'Powerbox' definition in cited appendices is not supported by the provided regulation text, and the remaining cited articles do not substantiate the broader exception argument.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.20.2(a)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly states an exception allowing High Voltage inside the power box where the boost converter can generate up to 80V DC."
+            },
+            {
+              "article": "Appendix C4 item 41 (Powerbox)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Not present in the provided text (only main Article C4 is shown and it concerns mass/ballast; no Appendix C4 or item 41 definition of 'Powerbox' is included)."
+            },
+            {
+              "article": "Appendix C1 Part B (High Voltage definition)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided C1 content is regulatory framework text and fuel/additive language; no Appendix C1 Part B definitions (and no 'High Voltage' definition) appear in the provided excerpt."
+            },
+            {
+              "article": "C5.19.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists but does not support the claimed 'exception zone' theory; it only states non-ERS energy storage and supplied components are considered ancillary and subject to Article C5.13.1, adding constraint rather than enabling a mid-voltage non-ERS system."
+            },
+            {
+              "article": "C8.2.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists but is about control via the FIA Standard ECU and approved software/connection methods; it does not address voltage limits, High Voltage definitions, or powerbox exception scope."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling point (C5.20.2(a) allowing up to 80V DC inside the power box) is supported, but the claim\u2019s reliance on a >60V DC High Voltage definition and a specific 'Powerbox' definition in cited appendices is not supported by the provided regulation text, and the remaining cited articles do not substantiate the broader exception argument."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: exporting an 80V ancillary bus outside the power box introduces High Voltage outside the RV-PU-ERS beyond the narrow C5.20.2(a) exception.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.20.2",
+          "violation_explanation": "C5.20.2 states that no High Voltage (>60V DC by the provided definition) is permitted outside the RV-PU-ERS, except (a) High Voltage inside the power box where the boost converter can generate up to 80V DC, and (b) when an off-board charger is connected. The concept proposes an 80V DC distribution bus powering vehicle ancillaries outside the power box; this places High Voltage outside the RV-PU-ERS and outside the explicit exception (which is limited to being inside the power box), therefore it is a clear breach of C5.20.2.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The exception in C5.20.2(a) is explicitly spatial/scope-limited ('inside the power box'); using the boost converter to export ~80V onto a car-wide ancillary bus is effectively extending High Voltage outside the permitted zone, contrary to both the letter (location constraint) and safety intent of the High Voltage containment rule.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: exporting an 80V ancillary bus outside the power box introduces High Voltage outside the RV-PU-ERS beyond the narrow C5.20.2(a) exception."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and electrically plausible for an F1 car with proper HV-style design practices, with the main risk being regulatory interpretation and practical HV/EMC/protection implementation rather than any fundamental engineering impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "80 V is above typical ELV thresholds, so insulation coordination, creepage/clearance, connector selection, shielding and harness routing become non-trivial; arcing risk under load-break events must be managed with proper HV-rated interconnect strategy.",
+            "Point-of-load conversion and segmentation add switching noise sources; EMC/crosstalk into SECU/PU sensors/actuators must be controlled (filtering, grounding philosophy, return-path management).",
+            "Solid-state fusing/isolated DC-DCs must fail-safe; certain fault modes (short-to-chassis, partial shorts, converter shoot-through) can still collapse the bus or create sustained heating unless protection is carefully designed and validated.",
+            "Thermal and packaging: the boost stage plus multiple POL converters may shift heat into tight areas; ensure adequate cooling and that added electronics mass/volume doesn\u2019t erase wiring mass savings.",
+            "Regulatory risk is real: FIA may treat any >60 V distribution as HV architecture subject to additional constraints/inspection, and they may restrict where boosted voltage may exist outside defined power electronics; early clarification is essential.",
+            "Motor/actuator benefit depends on whether loads can accept 80 V directly or require conversion back down; if most consumers remain 12\u201324 V, savings may be smaller than expected."
+          ],
+          "summary": "Physically and electrically plausible for an F1 car with proper HV-style design practices, with the main risk being regulatory interpretation and practical HV/EMC/protection implementation rather than any fundamental engineering impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Fault-tolerant segmented ES: dual subpacks with independent contactors and thermal zones inside one ESME",
+      "car_area": "energy_recovery",
+      "concept_description": "Design the ES as two electrically isolated subpacks inside the same ESME, each with its own contactor pair, fuse, current sensing, and thermal control zone, feeding a common HV DC bus through an approved combining architecture. Under normal conditions both subpacks operate in parallel for low resistance; under a detected module overtemp/imbalance, the BMS can isolate one subpack and continue at reduced peak power without a full-car derate. The HV combining is done with fully documented, inspection-visible buswork inside RV\u2011PU\u2011ERS.",
+      "performance_mechanism": "Internal resistance and thermal weak links force conservative power caps because a single hot module can dictate BMS limits. Segmentation provides graceful degradation: we can run closer to the edge in quali/hot races (WISH\u2011008) and sustain higher regen acceptance because a localized issue doesn\u2019t collapse the whole pack. In normal operation, parallel subpacks reduce effective resistance (WISH\u2011002), improving both harvest and deployment efficiency, and lowering heat generation (supports smaller cooling apertures per WISH\u2011001/009/012).",
+      "lay_summary": "Split the battery into two independent halves that can be isolated if one section gets hot or weak. That lets us run more aggressively without the whole system backing off, and it improves regen and deployment consistency.",
+      "enabling_articles": [
+        "C5.17.7",
+        "C5.20.2",
+        "C5.17.5",
+        "C5.2.14(a)-(c)"
+      ],
+      "regulatory_hook": "The regulations tightly limit total power/energy but do not prescribe internal ES topology beyond requiring a BMS and safety elements inside the ESME (C5.17.7, C5.20.2). As long as all energy flows to/from the ES are measured by the DC sensors and the architecture is FIA-approved (C5.2.14), segmented internal topology is permitted.",
+      "feasibility_and_risk": "Feasible but complex: more contactors, fusing, and interlocks increase mass and packaging. Combining architecture must avoid introducing uncontrolled current paths that complicate DC sensor compliance (C5.2.14(b)). Must ensure BMS safety telemetry to ADR remains robust (C5.17.5). FIA may require extensive documentation/testing for unusual ES architecture.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "While C5.2.14(a)-(c) supports the policing/measurement and FIA-approval aspects, the claim misattributes BMS/safety-in-ESME requirements to C5.20.2 and overstates that C5.17.7/C5.20.2 establish freedom of internal ES topology, so the core enabling citations do not support the claimed permissiveness.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.17.7 is a packaging/installation requirement listing which PU elements (including ES elements, HV safety elements/sensors, DC-DC unit, CU-K, and HV DC connections) must be inside the ES Main Enclosure within the RV-PU-ERS; it does not state that regulations do not prescribe internal ES topology."
+            },
+            {
+              "article": "C5.20.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.20.2 restricts where High Voltage is permitted (generally only within the RV-PU-ERS, with limited exceptions); it does not require a BMS and does not speak to internal ES topology permissiveness."
+            },
+            {
+              "article": "C5.17.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.17.5 mandates safety-status signals to the FIA ADR and requires BMS-managed systems to remain powered for 15 minutes after shutdown from an energy source independent of the ES; it does not support the claim that internal ES segmentation/topology is broadly unconstrained."
+            },
+            {
+              "article": "C5.2.14(a)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.2.14(a) requires two DC sensors and specifies their connection points to measure energy/power flows on the HV DC bus, aligning with the 'measured by DC sensors' part of the claim."
+            },
+            {
+              "article": "C5.2.14(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.2.14(b) explicitly states energy may not flow from/into the ES and CU-K without being directly measured by one of the DC sensors, supporting the measurement/policing aspect of the claim."
+            },
+            {
+              "article": "C5.2.14(c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.2.14(c) requires FIA approval of ERS design and DC sensor installation, supporting the 'architecture is FIA-approved' part of the claim (though it does not itself affirm internal segmentation is permitted)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "While C5.2.14(a)-(c) supports the policing/measurement and FIA-approval aspects, the claim misattributes BMS/safety-in-ESME requirements to C5.20.2 and overstates that C5.17.7/C5.20.2 establish freedom of internal ES topology, so the core enabling citations do not support the claimed permissiveness."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Not a clear textual violation, but legality hinges on FIA interpretation of ES main contactor/shutdown intent and whether partial operation after safety-relevant ES faults satisfies C5.20.3(a).",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles do not explicitly prescribe internal ES topology (single vs segmented packs) provided the required safety devices (BMS, fuse, contactors, IMD/DC sensor arrangement) exist and all energy in/out is measured by the mandated DC sensors. However, the regulations are not explicit on whether an ES may contain multiple independently isolatable HV sources that can selectively remain connected to the HV DC bus after a fault, nor on whether the required 'ES main contactors' (C5.20.5) must be the only isolation point between the ES cells and the HV DC bus. This creates an interpretation risk: your subpack contactors could be viewed either as internal subdivision (potentially acceptable) or as creating multiple 'main' isolation architectures not contemplated by the standard shutdown/safety concept.",
+          "strongest_objection": "C5.20.3(a) requires the BMS to 'trigger power reduction delivered from/to the battery or shutdown the ERS if it considers that the ES is operating unsafely'; deliberately continuing operation after a detected module overtemperature/imbalance (even if isolating one subpack) could be judged contrary to the intent of 'unsafe ES operation' mitigation, especially if the triggering condition is a safety-relevant fault rather than a mere performance imbalance\u2014i.e., FIA may deem that any such detected unsafe condition must result in a full ERS shutdown rather than continued partial operation.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger scrutineering challenge than the ones you cited is the interaction with the definition of ERS 'shutdown' in C5.17.1 and the function of 'ES main contactors' in C5.20.5: the FIA could interpret the system-level requirement as expecting a single pair of main contactors that, when opened, insulates the CU-K from all ES HV parts. If your architecture permits one subpack to remain connected to the HV DC bus while the other is isolated, the FIA may require proof that shutdown behavior, insulation monitoring, and status logic remain unequivocal and that there is no scenario where HV remains present on the CU-K side when a shutdown is commanded (including fault cases and weld/fail modes of one subpack contactor pair).",
+          "summary": "Not a clear textual violation, but legality hinges on FIA interpretation of ES main contactor/shutdown intent and whether partial operation after safety-relevant ES faults satisfies C5.20.3(a)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and architecturally plausible with careful HV combining, sensing compliance, and fault/equalization current control; no clear physics or packaging impossibility is inherent in the concept.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Parallel subpacks inside a single ESME need very careful pre-charge/contactor sequencing; otherwise equalization/inrush currents between subpacks during connect/disconnect can be extreme and can weld contactors or trip fuses.",
+            "Current sensing and compliance: if the rules require measurement of total ES current/energy on the common HV bus, the combining architecture must not create alternate current paths that bypass the mandated sensor location or make the measurement ambiguous.",
+            "Fault isolation must cover more than overtemp/imbalance: internal short, contactor welded closed, insulation fault, or fuse blow in one subpack can create backfeed paths from the healthy subpack unless blocking/architecture is explicitly designed to prevent it.",
+            "Fusing strategy is non-trivial: you may need both subpack-level and bus-level protection coordinated for high prospective fault current with two sources in parallel.",
+            "Thermal zones inside a single enclosure are plausible, but ensure heat transfer between zones doesn\u2019t negate the benefit (a hot module can still heat-soak the other half if the structure is highly conductive).",
+            "Packaging/mass/volume for duplicate contactors, pre-charge elements, sensing, and insulation monitoring could be significant and may drive ESME envelope compromises, but not a physics blocker.",
+            "BMS/ADR telemetry and safety state logic become more complex; ensure fail-safe behavior (e.g., any critical diagnostic loss leads to safe isolation rather than continuing on a partially monitored pack)."
+          ],
+          "summary": "Physically and architecturally plausible with careful HV combining, sensing compliance, and fault/equalization current control; no clear physics or packaging impossibility is inherent in the concept."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Passive dissipative torque-limiter tuned for regen transients: broaden stable negative-torque bandwidth",
+      "car_area": "transmission",
+      "concept_description": "Use the allowed in-line passive dissipative torque limitation device in the MGU\u2011K mechanical link as a tuned, multi-stage element (e.g., viscous shear + friction ramp) that only engages above the 520 Nm crank-referenced threshold. The device is optimized to clip high-frequency torque spikes during rapid brake-by-wire/regen blending events, effectively acting as a mechanical low-pass filter while remaining a fixed speed ratio device under normal conditions. Pair the mechanical device with a stiffer, shorter MGU\u2011K geartrain layout to reduce wind-up.",
+      "performance_mechanism": "Rapid torque sign changes can excite torsional resonances, forcing conservative regen ramps to avoid rear instability and driveline shock (WISH\u2011003/007/013). By mechanically clipping only the overshoot component above 520 Nm, the control system can request more aggressive negative torque near the grip boundary with less risk of spike-induced lockup or oscillation. This increases achievable regen in short windows without violating steady torque limits (C5.2.11) and improves braking repeatability, translating to later braking and better energy recovery (WISH\u2011002/003/013).",
+      "lay_summary": "Add a passive mechanical \u2018shock absorber\u2019 in the MGU\u2011K drive that only works on torque spikes. That lets us harvest more aggressively under braking while keeping the rear stable and protecting the drivetrain.",
+      "enabling_articles": [
+        "C5.18.4",
+        "C5.2.11",
+        "C5.2.10",
+        "C5.18.2",
+        "C5.18.3"
+      ],
+      "regulatory_hook": "C5.18.4 explicitly permits a passive dissipative torque-limiting device that temporarily changes speed ratio above 520 Nm solely for protection, while torque magnitude remains limited (C5.2.11) and harvest is policed electrically at the CU\u2011K HV bus (C5.2.10). This combination enables a protection-focused mechanical filter that expands the controllable transient envelope.",
+      "feasibility_and_risk": "Mechanically feasible but must be demonstrably passive and protective-only to satisfy FIA intent; calibration must ensure it never \u2018acts\u2019 below 520 Nm crank-referenced. Adds rotational inertia and potential efficiency loss; needs careful durability validation. Any perception it is used for performance rather than protection risks a legality challenge.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited articles all exist and C5.18.4 does explicitly permit the described passive dissipative torque-limiting/ratio-change device for protection, with the rest largely consistent support, but the argument glosses over the apparent 520Nm-vs-500Nm torque-limit tension and somewhat overstates what C5.2.10 alone establishes about policing.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.18.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly allows an in-line, passive, dissipative energy torque limitation device in the ICE\u2013MGU-K mechanical link that temporarily allows the speed ratio to change solely to protect components from dynamic torque overshoots, and it may only act above 520Nm (referred to crankshaft speed)."
+            },
+            {
+              "article": "C5.2.11",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It sets a hard limit on MGU-K mechanical torque magnitude (500Nm referenced to crankshaft speed), supporting the claim that torque magnitude remains limited; however this 500Nm limit sits in tension with a device that 'may only act above 520Nm' unless the 520Nm refers to transient overshoot in the mechanical link rather than commanded MGU-K torque."
+            },
+            {
+              "article": "C5.2.10",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It limits harvested energy per lap and specifies it is measured at the CU-K HV DC Bus, supporting the claim that harvesting is policed electrically at that measurement point (though 'harvest is policed' is broader than the lap-energy cap alone)."
+            },
+            {
+              "article": "C5.18.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It establishes the baseline requirement of a permanent mechanical link with a fixed speed ratio under normal operating conditions, which C5.18.4 then allows to deviate from temporarily for protection."
+            },
+            {
+              "article": "C5.18.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires all mechanical power to/from the MGU-K to pass through a single shaft to the MGU-K transmission, consistent with an in-line device being placed in that single link; it does not itself grant permission for ratio change but is compatible context."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles all exist and C5.18.4 does explicitly permit the described passive dissipative torque-limiting/ratio-change device for protection, with the rest largely consistent support, but the argument glosses over the apparent 520Nm-vs-500Nm torque-limit tension and somewhat overstates what C5.2.10 alone establishes about policing."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the device is permitted in principle by C5.18.4, but using it as a tuned mechanical filter for routine brake/regen transients risks being judged as torque management rather than sole-purpose component protection.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.18.4 permits an in-line, passive, dissipative torque limitation device that temporarily allows speed ratio change only above 520Nm (crank-referenced) for the sole purpose of protecting components from dynamic torque overshoots. The concept\u2019s described function as a tuned multi-stage low-pass filter for brake-by-wire/regen blending transients can be framed as protection, but it also looks like intentional driveline/torque-shaping for control/performance. The regulations do not define objective criteria for 'dynamic torque overshoots', 'sole purpose of protecting', allowable tuning/bandwidth, or how to distinguish protection from torque management, so reasonable interpretations can differ.",
+          "strongest_objection": "The device is being optimized to influence normal transient behavior (clipping high-frequency spikes during commanded blending events) rather than acting only as an exceptional overshoot safeguard; that undermines the 'sole purpose of protecting the components from dynamic torque overshoots' requirement in C5.18.4 and effectively creates a mechanical torque-shaping/traction/braking-blending aid, i.e., a non-fixed ratio behavior being used as a functional control element rather than a last-resort protection feature.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument leans on C5.2.10 (lap energy harvested at the CU-K HV DC bus) and C5.2.11 (500Nm mechanical torque magnitude), but those do not legalize using C5.18.4 as a driveline dynamics tool. A stronger scrutiny line is that any repeated, strategy-dependent engagement during routine regen/brake blending could be treated as not 'under normal operating conditions' (C5.18.2) and not 'temporary' in the intended sense, making the concept vulnerable even if it only engages above 520Nm.",
+          "summary": "GREY: the device is permitted in principle by C5.18.4, but using it as a tuned mechanical filter for routine brake/regen transients risks being judged as torque management rather than sole-purpose component protection."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics/packaging impossibility: a passive, thresholded dissipative limiter to clip torsional spikes is buildable in principle, with the main risks being threshold stability, thermal/durability, and regulatory interpretation.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Hard to guarantee a purely passive device with a sharp, repeatable engagement threshold at an equivalent of 520 Nm crank-referenced across temperature, wear, and manufacturing tolerances; drift could cause unintended slip/dissipation below the threshold.",
+            "Energy to be dissipated during clipped transients can be very high in short bursts; packaging and thermal rejection (and avoiding local overheating, glazing, or viscosity breakdown) may be the dominant practical constraint.",
+            "Multi-stage viscous + friction behavior risks hysteresis and unpredictable phase/latency effects that could add its own torsional excitation or complicate brake/regen blending calibration.",
+            "Added rotating inertia and compliance in the MGU-K drive could reduce response and efficiency; may offset some control benefits depending on sizing.",
+            "Legality risk: if it demonstrably alters delivered torque waveform for performance (not just protective limiting) or behaves like a torque-shaping device rather than a safety limiter, it may be challenged even if mechanically passive."
+          ],
+          "summary": "No obvious physics/packaging impossibility: a passive, thresholded dissipative limiter to clip torsional spikes is buildable in principle, with the main risks being threshold stability, thermal/durability, and regulatory interpretation."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Coaxial, ultra-short MGU\u2011K drive with integrated torsional damper inside containment housing",
+      "car_area": "energy_recovery",
+      "concept_description": "Adopt a coaxial coupling topology where the MGU\u2011K sits concentrically around a short gear element on the crank axis (or immediately adjacent with minimal offset), minimizing the length of the single shaft mandated to carry all MGU\u2011K mechanical power. Integrate a tuned torsional damper (elastomer/metal spring pack) and bearing support into the MGU\u2011K containment housing, which is designed as a stiff aluminium structure with embedded cooling jackets. The goal is a very stiff mechanical path with controlled damping without long, compliant shafts.",
+      "performance_mechanism": "Shortening the mechanical path reduces torsional compliance and gear mesh losses, improving deployment efficiency and regen controllability (WISH\u2011001/007). Controlled damping reduces oscillations during BBW + regen blending, allowing closer-to-limit regen without rear \u2018surge\u2019 (WISH\u2011003/013). The multifunction containment housing also improves thermal management of the MGU\u2011K, reducing copper loss rise with temperature and preventing derates in traffic (WISH\u2011001/010).",
+      "lay_summary": "Rearrange the MGU\u2011K drive so it\u2019s mechanically compact and stiff, with damping built into its housing. That improves efficiency and makes braking/regen transitions smoother and more predictable.",
+      "enabling_articles": [
+        "C5.4.5",
+        "C5.18.2",
+        "C5.18.3",
+        "C5.18.5",
+        "C5.17.10",
+        "C15.9.1",
+        "C5.18.1"
+      ],
+      "regulatory_hook": "The regs require a single output shaft coaxial with the crank (C5.4.5) and a fixed speed ratio permanent link to the ICE (C5.18.2/3), but they do not prescribe the exact geartrain topology or packaging beyond the single-shaft requirement. Debris containment is outcome-based (C5.17.10), allowing the housing to be engineered as a structural/thermal member in aluminium alloy (C15.9.1).",
+      "feasibility_and_risk": "Feasible but packaging around crank axis is tight; may compete with engine accessory placement and crash structures. Containment housing must meet burst requirements and homologation documentation needs. NVH tuning is non-trivial; wrong damper tuning can amplify resonance. Manufacturing complexity moderate-high.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core enabling citations (C5.4.5, C5.18.2, C5.18.3, C5.17.10, C15.9.1) exist and broadly support the argument, but C5.18.5 is cited as if it supports topology/packaging freedom when it only sets an RPM limit.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.4.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly requires the PU to transmit torque to the gearbox via a single output shaft co-axial with the crankshaft; supports the 'single coaxial output shaft' part."
+            },
+            {
+              "article": "C5.18.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States all MGU-K rotating parts must be permanently mechanically linked to the ICE with a fixed speed ratio to the crankshaft under normal operating conditions; supports the 'fixed speed ratio permanent link' part."
+            },
+            {
+              "article": "C5.18.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires all mechanical power to/from MGU-K to pass through a single shaft to the MGU-K transmission (and sets connection location constraint); consistent with 'single-shaft' architecture for the MGU-K power path."
+            },
+            {
+              "article": "C5.18.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Only limits relative rotational speed between any two parts of the MGU-K to 60,000rpm; it does not address geartrain topology/packaging freedom or shaft/coaxial requirements."
+            },
+            {
+              "article": "C5.17.10",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Outcome-based requirement that significant debris from failures of MGU-K and its mechanical transmission be contained within the hosting housing(s), supported by compliance documentation; supports the 'debris containment is outcome-based' point."
+            },
+            {
+              "article": "C15.9.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires metallic casings for energy recovery/storage systems to be aluminium-based alloy; this supports use of aluminium alloy casings, but does not itself 'allow' structural/thermal member use beyond material specification."
+            },
+            {
+              "article": "C5.18.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires the MGU-K to be mechanically fixed to the Survival Cell, the ICE, or both; consistent with packaging/mounting constraints but not a geartrain-topology prescription."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enabling citations (C5.4.5, C5.18.2, C5.18.3, C5.17.10, C15.9.1) exist and broadly support the argument, but C5.18.5 is cited as if it supports topology/packaging freedom when it only sets an RPM limit."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: a coaxial, short single-shaft MGU-K link is not expressly prohibited, but the \u2018single shaft\u2019 interpretation and potential structural load-path/inertia-variable damper concerns could render it illegal depending on detailed execution.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept can satisfy C5.18.2/C5.18.3 (permanent fixed-ratio mechanical link; all MGU-K power through a single shaft to the MGU-K transmission; drive axis parallel to crank) depending on detailed implementation, but the proposed very stiff/structural MGU-K housing and integrated bearing support creates ambiguity with respect to (i) what is considered part of the MGU-K/ERS housing versus an additional structural load path between Survival Cell/ICE/Gearbox (C5.4.17 intent), and (ii) whether the coaxial \u2018around the crank axis\u2019 packaging inadvertently introduces more than one mechanical power path (e.g., via splines/couplers or parallel torque routes through the housing) contrary to the \u2018single shaft\u2019 intent of C5.18.3. The written articles provided do not explicitly forbid coaxial ring-motor packaging or integrating a torsional damper/bearing support into the ERS casing, but legality hinges on definitions and on demonstrating that only one torque-transmitting shaft exists and that any structural coupling is incidental.",
+          "strongest_objection": "C5.18.3 \u2018all mechanical power to and from the MGU-K must pass through a single shaft to the MGU-K transmission\u2019 could be interpreted (spirit and likely FIA interpretation) to prohibit architectures where torque can be reacted/transmitted via an annular rotor/stator/housing arrangement that functionally creates multiple torque-transfer interfaces or an effective \u2018torque tube\u2019/dual-path support; if the coaxial coupling uses multiple concentric members (e.g., inner quill plus outer sleeve, or housing reacting torque in a way that bypasses the defined shaft), it may be deemed more than a single-shaft power path even if kinematically equivalent.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger, non-geometry objection is C5.18.8: integrating a tuned torsional damper must not constitute a system whose effect is to vary inertia; many tuned dampers (especially centrifugal/pendulum-type or speed-dependent devices) can be argued to change effective inertia with speed/phase. Even if the proposal intends an elastomer/metal spring pack (fixed properties), FIA would scrutinize it under C5.18.8 and C5.18.4 (only permitted device to temporarily allow ratio change above 520 Nm).",
+          "summary": "GREY: a coaxial, short single-shaft MGU-K link is not expressly prohibited, but the \u2018single shaft\u2019 interpretation and potential structural load-path/inertia-variable damper concerns could render it illegal depending on detailed execution."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or rules-based impossibility is apparent; it is a plausible topology with significant packaging, rotor containment, bearing/rotordynamics, and damper/thermal integration risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging on/near the crank axis is extremely constrained (front-end crash structure, ICE ancillaries, oil pump/scavenge, timing drive), so feasibility is highly layout-dependent.",
+            "A coaxial MGU-K around a crank-adjacent gear element drives high rotor OD and bearing DN values; bearing type, lubrication strategy, and rotor dynamics (critical speeds/modes) become key risks.",
+            "Containment/burst requirements for a high-speed rotor may push against a stiff aluminium housing concept; likely needs local high-strength metallic reinforcement and careful fragment-retention design.",
+            "Embedding cooling jackets in a highly stressed housing increases leak and fatigue risk; thermal gradients may distort airgap alignment if not managed.",
+            "Torsional damper integration is plausible but tuning must avoid exciting crank/geartrain modes; elastomer durability at local temperatures and oil exposure is a common pitfall.",
+            "Gear mesh loss reduction from shaft shortening may be marginal versus overall driveline losses; benefits may come more from improved control/NVH than pure efficiency."
+          ],
+          "summary": "No fundamental physics or rules-based impossibility is apparent; it is a plausible topology with significant packaging, rotor containment, bearing/rotordynamics, and damper/thermal integration risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Gear-ratio 'speed shaping' to stay in the ERS power-allowed band on key straights",
+      "car_area": "transmission",
+      "concept_description": "Select the season-nominated forward ratios and final drive with the explicit goal of avoiding spending time above ~340 kph where ERS propulsive power allowance collapses sharply, while still meeting top-speed needs via low-drag Straight-Line Mode. Combine with an MGU\u2011K/inverter designed for high efficiency at the resulting common operating points (e.g., frequent 280\u2013335 kph deployment band). This is a physical ratio choice and driveline setup philosophy, not just a map.",
+      "performance_mechanism": "Because ERS propulsive power is capped by vehicle speed (C5.2.8), time spent above the steep cutoff region reduces how much of the lap can benefit from electric power. Ratios that keep the car slightly below the cutoff in DRS-like Straight-Line Mode can increase the integrated ERS contribution to acceleration and reduce reliance on ICE-only operation at the end of straights. That improves lap time particularly on tracks with long straights and improves energy budget flexibility (supports WISH\u2011005 and makes WISH\u2011001/002 more valuable).",
+      "lay_summary": "Pick gear ratios so the car spends more time in the speed range where electric power is still allowed, instead of sitting in the \u2018no-ERS\u2019 zone at the very top end. That can make acceleration down long straights better over a whole lap.",
+      "enabling_articles": [
+        "C5.2.8",
+        "C9.6.2",
+        "C5.12.4-5"
+      ],
+      "regulatory_hook": "ERS propulsive power is explicitly a function of car speed (C5.2.8), while gear ratios are nominated with limited in-season changes (C9.6.2). The rules don\u2019t restrict optimizing ratios around the speed-based ERS cap\u2014so long as driver-demand limits are respected (C5.12.4-5).",
+      "feasibility_and_risk": "Highly feasible (pure transmission design choice), but it is track-mix sensitive: too-short ratios can increase shifts/traction issues and may hurt fuel consumption or thermal load. Sporting/PU driveability constraints and any additional FIA directives on override modes could affect realized benefit (not included here).",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and the cited provisions support the concept\u2019s compliance argument that ERS-K propulsive power is speed-capped, gear ratios are nominated with limited changes, and any ratio optimization must still respect the driver maximum power demand constraints.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.2.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly defines a maximum ERS-K propulsive electrical DC power limit as a piecewise function of car speed (including an Override Mode function and zero above the stated speeds)."
+            },
+            {
+              "article": "C9.6.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires teams to nominate forward gear ratios before the first competition and limits in-season changes (during 2026, may be changed once), supporting the statement about nominated ratios with limited changes."
+            },
+            {
+              "article": "C5.12.4-5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Imposes constraints on how driver maximum power demand may be reduced/increased during full-throttle power-limited pending/limited periods (with exceptions), consistent with the claim that optimization must respect driver-demand limits."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and the cited provisions support the concept\u2019s compliance argument that ERS-K propulsive power is speed-capped, gear ratios are nominated with limited changes, and any ratio optimization must still respect the driver maximum power demand constraints."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "PASS: selecting nominated gear ratios and optimizing MGU-K efficiency to favor operation below the C5.2.8 speed-based ERS power collapse is not prohibited by the cited regulations, provided all ERS power/torque/energy and driver-demand rules are still respected.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "If the gearing choice (in combination with control strategies) is used to create an artificial, repeatable pattern of rapid power cut/reapplication at the ~340\u2013345kph threshold that effectively circumvents the intent of C5.2.8 (e.g., oscillating around the threshold to maintain higher average ERS propulsive power than would naturally occur at true sustained top speed), the FIA could treat this as a circumvention/\u2018spirit\u2019 issue\u2014however, on the facts stated (ratio nomination and efficiency optimization only), there is no specific prohibition in the cited articles.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept focuses on C5.2.8/C9.6.2/C5.12.4-5 but does not address other potential constraints that could become the real limiter depending on implementation: (i) MGU-K torque cap C5.2.11 at the chosen operating points, (ii) ES state-of-charge swing limit C5.2.9 and per-lap harvest cap C5.2.10 which may prevent sustaining the desired deployment profile, and (iii) any additional Sporting/technical control and mode restrictions referenced by B7.2.1/Appendix (not provided) that may constrain \u201cStraight-Line Mode\u201d use and power demand shaping.",
+          "summary": "PASS: selecting nominated gear ratios and optimizing MGU-K efficiency to favor operation below the C5.2.8 speed-based ERS power collapse is not prohibited by the cited regulations, provided all ERS power/torque/energy and driver-demand rules are still respected."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Selecting fixed gear ratios/final drive to bias operation away from the ERS speed-limited region is physically plausible and buildable, with the main risks being track sensitivity and potentially modest net benefit rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The ERS speed-linked propulsive-power limit is largely a regulatory/control constraint rather than a hard physics cliff; teams may already optimize ratios/drag for where the limit bites, so the incremental gain could be small.",
+            "Single season-homologated ratio set means any \u201csit just below the cutoff\u201d gearing choice will be track/altitude/tow/DRS sensitive; you may end up either hitting the limit anyway or leaving top speed on the table at some venues.",
+            "Shorter overall gearing to avoid high-speed operation can increase shift count, traction transients, and may move the ICE/MGU-K into less favorable efficiency/thermal regions in lower gears.",
+            "Top-speed requirements are dominated by drag and available power; if aero/drag-reduction mode does not achieve the assumed low-drag state reliably, gearing alone cannot guarantee avoiding high-speed regions.",
+            "MGU-K/inverter \u2018common operating point\u2019 optimization is plausible but constrained by packaging, cooling, and the need to cover wide torque/speed ranges; benefits may trade off against peak-power capability or transient response."
+          ],
+          "summary": "Selecting fixed gear ratios/final drive to bias operation away from the ERS speed-limited region is physically plausible and buildable, with the main risks being track sensitivity and potentially modest net benefit rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Compressor inlet variable-geometry (VGI) for transient boost control to reduce ES torque-fill demand",
+      "car_area": "powertrain",
+      "concept_description": "Implement a fast-actuated variable geometry intake device in the compressor housing to manage compressor surge margin and spool behavior during throttle transients (no MGU\u2011H). Use it to temporarily increase compressor inlet restriction/angle to raise compressor work and stabilize operation at low flow, then open to maximize efficiency as flow builds. The device is physically in the compressor inlet per the allowance, with a robust actuator and position feedback integrated into the turbo assembly.",
+      "performance_mechanism": "Without MGU\u2011H, corner-exit response relies on wastegate/airpath/ignition tricks and/or ES energy via MGU\u2011K torque fill (WISH\u2011004). VGI can improve turbo transient response and avoid surge, delivering earlier boost for the same exhaust energy, reducing the magnitude and duration of electric torque fill needed. That preserves ES energy for where it yields more lap time (WISH\u2011005) and reduces rear tire thermal spikes from abrupt torque steps (WISH\u2011014).",
+      "lay_summary": "Use a permitted variable-geometry device at the compressor inlet to help the turbo respond faster without an MGU\u2011H. That means less battery energy is needed to \u2018fill\u2019 torque on corner exit, improving driveability and energy use over the lap.",
+      "enabling_articles": [
+        "C5.7.4",
+        "C5.6.1",
+        "C5.3.7",
+        "C5.11.1"
+      ],
+      "regulatory_hook": "C5.7.4 explicitly permits variable geometry intake device(s) in the compressor housing even though other variable geometry is generally restricted. Using it purely to manage compressor operating point and transients fits within the turbocharger definition constraints (C5.3.7).",
+      "feasibility_and_risk": "Feasible but demanding: high-temperature, high-speed environment, actuator durability, and failure-safe behavior are critical. Control will be via SECU (C8.2.1 in the mapping) and must avoid any interpretation as an energy-extraction device from intake air (C5.3.7). Requires careful aerodynamic design to avoid hurting peak efficiency.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.7.4 clearly enables variable-geometry intake device(s) in the compressor housing, but the other cited articles do not substantiate the broader claim about how that variable geometry may be used or that it is justified by the cited turbocharger-definition/ancillaries constraints.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.7.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly states: \"Variable geometry intake device(s) are permitted in the compressor housing,\" which directly supports the concept's key permission."
+            },
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article regulates the location/number/visibility of bodywork intake inlets; it does not address variable geometry in the compressor housing or provide an enabling basis for it."
+            },
+            {
+              "article": "C5.3.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It requires the Compressor Inlet to extend upstream of any variable geometry device permitted by C5.7; this is a packaging/definition constraint around the permitted variable geometry, not a constraint defining allowable use \"purely to manage compressor operating point and transients\" nor a general turbocharger-definition permission."
+            },
+            {
+              "article": "C5.11.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This governs how ancillaries may be driven and prohibits ancillaries from propelling the car; it is not relevant to permitting variable-geometry compressor intake devices."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.7.4 clearly enables variable-geometry intake device(s) in the compressor housing, but the other cited articles do not substantiate the broader claim about how that variable geometry may be used or that it is justified by the cited turbocharger-definition/ancillaries constraints."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: variable geometry at the compressor inlet is expressly permitted, but using a fast-actuated restrictive device to intentionally add loss/\u2018raise compressor work\u2019 risks being interpreted as a prohibited energy-extraction/extra throttling function beyond the intended scope of C5.7.4.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.7.4 plainly allows \u201cvariable geometry intake device(s)\u201d in the compressor housing, and C5.3.7 defines the inlet boundary relative to such devices, which strongly suggests the rules anticipated movable inlet hardware. However, the regulations provided do not define what constitutes an allowable \u201cintake device\u201d (e.g., IGV, throttling flap, movable sleeve) nor place limits on actuation speed, control objective, or whether it may be used as a transient flow-control element that effectively behaves like an additional throttle upstream of the compressor. That leaves a reasonable interpretive dispute: permitted inlet variable geometry vs. a prohibited energy-extracting/flow-controlling device beyond what was intended.",
+          "strongest_objection": "Even if located in the compressor housing, a fast-actuated restriction/angle device that deliberately raises compressor work during transients can be argued to be a \u201cdevice that extract[s] energy from the engine intake air system\u201d between the C5.6.1 inlets and the combustion chamber (C5.3.1(1)), because it is intentionally imposing pressure loss and converting flow energy into heat/turbulence as an active control strategy rather than merely constituting passive geometry; the counterargument is that any restriction\u2019s losses are \u201cfluid friction losses,\u201d which are excepted, but the intent-driven, actively controlled nature makes this contestable.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: variable geometry at the compressor inlet is expressly permitted, but using a fast-actuated restrictive device to intentionally add loss/\u2018raise compressor work\u2019 risks being interpreted as a prohibited energy-extraction/extra throttling function beyond the intended scope of C5.7.4."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and buildable as a variable-geometry compressor-inlet pre-whirl/restriction device, but it won\u2019t violate physics only if expectations are framed as surge-margin/operability and transient smoothness rather than creating extra turbo power from the same exhaust energy.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The proposed mechanism (adding inlet restriction/altering incidence) cannot create extra turbine/compressor shaft power; at best it trades operating point/surge margin against efficiency/flow, so the claim of 'earlier boost for the same exhaust energy' may be overstated and could even worsen transient boost if it increases compressor work faster than turbine power can rise.",
+            "Fast actuation hardware in/near the compressor inlet must survive high vibration and high rotational-speed environment with minimal added inlet losses; packaging a robust actuator and linkage without unacceptable blockage, mass, or reliability risk is non-trivial (but not impossible).",
+            "Failure modes must be fail-safe: any stuck-closed or partially closed position could cause severe restriction, heating, and power loss; debris/FOD tolerance and blade-out containment considerations around an inlet device need careful design.",
+            "Control integration is plausible, but calibration complexity is high: avoiding surge while not inducing excessive compressor outlet temperature (knock margin) or oscillatory control during transients will be challenging.",
+            "Regulatory risk is more about interpretation than physics: ensure it is clearly a variable geometry inlet (not a powered flow/energy device) and that actuation/control complies with the permitted movable devices/SECU constraints."
+          ],
+          "summary": "Physically plausible and buildable as a variable-geometry compressor-inlet pre-whirl/restriction device, but it won\u2019t violate physics only if expectations are framed as surge-margin/operability and transient smoothness rather than creating extra turbo power from the same exhaust energy."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "15-minute independent safety power domain upgraded into a 'micro-UPS' for ERS cooling run-on and contactor reliability",
+      "car_area": "electronics",
+      "concept_description": "Design the independent post-shutdown energy source (required to power BMS-managed safety systems) as a robust micro-UPS: a small battery/supercap module with isolated DC-DCs that can also power (a) insulation monitoring diagnostics, (b) contactor actuation/pre-charge logic, and (c) a small, dedicated coolant pump run-on for the CU\u2011K/ES cold plate during shutdown and post-stop heat soak. This micro-UPS is physically separate from the ES (and excluded from PU CoG count per C5.5.3 exceptions list item 44), mounted low for car CoG benefits.",
+      "performance_mechanism": "The direct lap-time gain is from enabling tighter thermal margins: if we can guarantee controlled cooldown/run-on during shutdown and pit stops, we can run the ES and power electronics closer to limits on-track with less fear of post-run heat soak damage, reducing conservative derates (WISH\u2011008/010). It also improves operational robustness\u2014fewer failures/forced lift-and-coast due to thermal stress and more consistent peak deployment availability across a season.",
+      "lay_summary": "Build a small independent power pack that keeps key safety electronics alive after shutdown and can also run a small cooling pump during heat soak. That improves reliability and lets us run the main ERS system closer to its limits without backing off.",
+      "enabling_articles": [
+        "C5.17.5",
+        "C5.17.3",
+        "C5.17.1",
+        "C5.5.3",
+        "C5.11.2"
+      ],
+      "regulatory_hook": "C5.17.5 requires BMS-managed safety systems to remain powered 15 minutes after shutdown from a source independent of the ES, but does not prescribe the architecture. C5.5.3 explicitly excludes the independent energy source (item 44) from PU CoG policing, allowing flexible (low) placement without affecting the measured PU CoG constraint.",
+      "feasibility_and_risk": "Feasible; essentially an aerospace-style redundant power domain. Must be clearly prevented from supplying energy to ERS HV poles during normal operation (C5.11.2) and must not blur into prohibited ancillary-to-ERS energy flow. Adds some mass and complexity; cooling pump run-on must not violate any parc ferm\u00e9 or operational limits (sporting regs not provided).",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "PASS because the core enabling citations (C5.17.5 for independent post-shutdown safety power and C5.5.3 for excluding item 44 from PU CoG calculation) exist and substantively support the concept, with other cited articles being supportive context or not essential.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.17.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires BMS-managed safety-status signal-providing systems to remain powered and working for 15 minutes after shutdown start and to be connected to an energy source independent of the ES; it does not prescribe the detailed architecture beyond independence/resilience requirements."
+            },
+            {
+              "article": "C5.17.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Confirms 15-minute post-shutdown powering requirement for ERS status lights and explicitly assigns power to the FIA ADR internal battery once ERS is shutdown, consistent context for the 15-minute safety-power concept."
+            },
+            {
+              "article": "C5.17.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Defines what constitutes ERS shutdown and required shutdown means/timing; it does not address the independent energy source requirement or 15-minute powering of BMS-managed safety systems."
+            },
+            {
+              "article": "C5.5.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "PU CoG above Z=200 is determined from a listed set of parts with explicit exceptions including item 44 'source of energy independent of the ES', so that independent energy source is excluded from PU CoG policing as claimed."
+            },
+            {
+              "article": "C5.11.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Allows small (<100 kJ) safety/control batteries for ERS start-up/shut-down operations, provided they are prevented from supplying energy under normal ERS operation; consistent with the concept of an independent safety energy source used around shutdown."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "PASS because the core enabling citations (C5.17.5 for independent post-shutdown safety power and C5.5.3 for excluding item 44 from PU CoG calculation) exist and substantively support the concept, with other cited articles being supportive context or not essential."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Not clearly illegal on the text provided, but it sits in a grey area because extending the independent safety power source to run pumps and broader ERS logic may be viewed as exceeding the narrow safety/start-up/shut-down intent constrained by C5.11.2 and the purpose of C5.17.5.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.17.5 mandates an energy source independent of the ES to keep BMS-managed safety-status signal providers powered for 15 minutes post-shutdown, but it does not define the permitted scope of loads that may also be supplied by that independent source (beyond those systems). Using the same source to run contactor actuation/pre-charge logic and a coolant pump run-on is not explicitly prohibited in the provided text, but it risks being interpreted as an ancillary energy store with functions extending beyond 'safety-status signalling' and 'ERS start-up/shut-down operations' (C5.11.2). Additionally, the concept relies on Appendix C3 item 44 classification and C5.5.3 exclusions to justify low mounting, but the regulations provided do not explicitly state where the independent source may be mounted, nor whether it is considered within the PU perimeter for CoG policing versus general car ballast/placement constraints. This creates a genuine interpretation grey area rather than a clear permission.",
+          "strongest_objection": "C5.11.2 tightly controls non-ES energy sources: only batteries <100 kJ used for safety/control during ERS start-up and shut-down are excepted, and they must be prevented from supplying energy under normal ERS operation; using the independent source to power a coolant pump run-on (thermal management) and broader ERS logic could be argued to exceed 'safety and control purposes during ERS start-up and shut-down operations' and effectively introduce an ancillary energy store that supports PU operation (even if only after shutdown), which could be deemed contrary to the intent of both C5.11.2 and C5.17.5 (which is about maintaining safety-status reporting, not enabling additional post-stop functions).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C5.17.5 and the C5.5.3 CoG exclusion, but does not address the key constraint in C5.11.2: the independent source must be prevented from supplying energy under normal ERS operation and (unless it is strictly within the <100 kJ 'safety/control during start-up/shut-down' exception) must not be capable of feeding energy toward any DC pole of the HV DC bus. The proposed architecture (DC-DCs, contactor actuation/pre-charge logic) increases the risk that, in some states or faults, energy could flow toward the HV bus or that the source could provide operational advantage, making C5.11.2 compliance the central scrutiny point.",
+          "summary": "Not clearly illegal on the text provided, but it sits in a grey area because extending the independent safety power source to run pumps and broader ERS logic may be viewed as exceeding the narrow safety/start-up/shut-down intent constrained by C5.11.2 and the purpose of C5.17.5."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and electrically plausible as a separate low-voltage safety UPS with pump run-on, provided it is unmistakably prevented (by design and compliance evidence) from acting as an additional ERS energy source or enabling prohibited HV/ERS operation.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory classification risk: if the micro-UPS can in any mode contribute energy that affects ERS/HV availability or cooling capability beyond what\u2019s allowed, it could be judged an illicit secondary energy source for the ERS rather than a safety-supply (you\u2019ll need hard architectural separation and clear, auditable fail-safes).",
+            "Isolation/segregation must be unambiguous: isolated DC-DCs, wiring, connectors, and grounding need to ensure there is no galvanic path or control path that could inadvertently energize HV, hold contactors closed, or sustain pre-charge beyond permitted logic states.",
+            "Thermal/packaging practicality: a pump capable of meaningful CU-K/ES cold-plate run-on adds volume, plumbing, and failure modes; ensure it can physically fit in the survival cell packaging envelope and that its heat rejection path during shutdown isn\u2019t circular (pumping heat into a radiator/fan system that\u2019s also unpowered).",
+            "Safety and reliability: the micro-UPS itself becomes a safety-critical item (fire containment, crash robustness, water ingress, isolation monitoring interactions); failure modes must not compromise the mandated post-shutdown safety functions.",
+            "Rules interpretation on CoG/weight accounting: even if excluded from a specific CoG definition, it is still mass on the car and will affect minimum weight and ballast strategy; also ensure the cited exception is actually applicable to this hardware category and not a misread list item."
+          ],
+          "summary": "Physically and electrically plausible as a separate low-voltage safety UPS with pump run-on, provided it is unmistakably prevented (by design and compliance evidence) from acting as an additional ERS energy source or enabling prohibited HV/ERS operation."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "PU CoG 'excluded items' packaging: move heavy electrical ancillaries low without tripping PU CoG metric",
+      "car_area": "energy_recovery",
+      "concept_description": "Deliberately concentrate heavier, PU-related but PU-CoG-excluded items\u2014such as the powerbox (item 41), general electrical devices outside ESME (item 43), and the independent energy source (item 44)\u2014as low and central as possible (e.g., keel-side within chassis volume), while keeping the counted ICE/TC mass CoG above Z=200. This is a full packaging plan: short LV harness runs to the ESME and to pumps/actuators, and local shielding/thermal isolation to protect electronics from floor heat.",
+      "performance_mechanism": "Lower car CoG improves tire load distribution in transient maneuvers and reduces required roll stiffness for a given platform control, which helps traction and braking stability\u2014especially when pushing regen close to the limit (WISH\u2011003/013/014). It also supports tighter sidepod/cooling packaging because the electronics are no longer competing for high-sidepod volume (WISH\u2011012). The key is that we gain these benefits without violating the PU CoG policing constraint because these items are excluded from the PU CoG calculation.",
+      "lay_summary": "Place certain heavy electrical boxes as low as possible to lower the car\u2019s centre of gravity, while keeping the measured engine/turbo CoG within the rule. That improves handling and helps free up volume for tighter cooling and bodywork packaging.",
+      "enabling_articles": [
+        "C5.5.3",
+        "Appendix C4 (PU mass group column notes)",
+        "C5.17.8"
+      ],
+      "regulatory_hook": "C5.5.3 defines the PU CoG calculation and explicitly excludes items including the powerbox (41), general electrical devices outside ESME (43), and the independent energy source (44). That creates legal packaging freedom to place these masses low to benefit vehicle dynamics without affecting the regulated PU CoG metric.",
+      "feasibility_and_risk": "Packaging-feasible but must manage ground clearance, crash protection, water ingestion, and thermal soak. Harness and connector reliability near the floor is a concern. The FIA could scrutinize classification of components as \u2018excluded\u2019; must align with Appendix C4 definitions and homologation dossiers.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.5.3 exists and directly supports the claimed CoG-metric exclusions (41/43/44), but the Appendix C4 citation is not verifiable from the provided text and C5.17.8 does not support the CoG-exclusion/packaging-freedom argument.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.5.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly defines the PU CoG constraint (CoG above Z=200) and specifies the parts considered via the Appendix list, with explicit exceptions including item 41 (Powerbox), 43 (General electrical devices outside of the ESME), and 44 (source of energy independent of the ES), matching the claim\u2019s exclusion list and implying those items are not counted in the PU CoG metric."
+            },
+            {
+              "article": "Appendix C4 (PU mass group column notes)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Appendix C4 text (and any 'PU MASS GROUP column notes') was not provided; the claim also refers to 'PU MASS GROUP column of Appendix C3' per C5.5.3, not Appendix C4. As presented, this citation cannot be verified and appears mis-referenced."
+            },
+            {
+              "article": "C5.17.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article governs what may be fitted within the ES Main Enclosure (lists allowed LV items and PU-function electrical devices per item 42) and does not address PU CoG calculation exclusions or create packaging freedom for items 41/43/44 to be placed low without affecting the PU CoG metric."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.5.3 exists and directly supports the claimed CoG-metric exclusions (41/43/44), but the Appendix C4 citation is not verifiable from the provided text and C5.17.8 does not support the CoG-exclusion/packaging-freedom argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Excluded items can be used to lower the car CoG without affecting the regulated PU CoG metric, but legality hinges on Appendix C4/perimeter and any location mandates for those components, which are not fully established in the provided text.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.5.3 clearly excludes items 41, 43 and 44 from the PU CoG calculation, so using them to influence the regulated PU CoG metric is not, by itself, prohibited. However, whether those items may be freely re-packaged \u201ckeel-side within chassis volume\u201d depends on other packaging/location definitions not included here (notably the Appendix C4 table defining the homologated PU perimeter per C5.5.7, and any requirements that certain PU elements be within RV-PU-ERS / ES Main Enclosure or other prescribed volumes). Without those boundary/location rules, the concept is neither clearly legal nor clearly illegal from the cited text alone.",
+          "strongest_objection": "Even though items 41/43/44 are excluded from the PU CoG calculation, their physical location may still be constrained by (i) the homologated PU perimeter definition in C5.5.7/Appendix C4, (ii) any requirement that certain electrical/ERS-related hardware be located within the ERS Reference Volume or the ES Main Enclosure (C5.17.7\u2013C5.17.8), and/or (iii) classification: if a \u201cgeneral electrical device\u201d or \u201cindependent energy source\u201d is judged to be required for the PU/ERS safety functions that must remain powered for 15 minutes (C5.17.3\u2013C5.17.5), it may need to be integrated/located in a prescribed way rather than treated as a freely placeable mass.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument treats C5.5.3 exclusion as granting broad packaging freedom, but it overlooks that C5.5.7 ties conformity checks (including C5.5.3) to the homologated PU perimeter in Appendix C4. If the proposed relocation moves these items outside the homologated PU perimeter (or redefines them as non-PU car parts), it could trigger a classification/perimeter non-conformity rather than a simple CoG loophole.",
+          "summary": "Excluded items can be used to lower the car CoG without affecting the regulated PU CoG metric, but legality hinges on Appendix C4/perimeter and any location mandates for those components, which are not fully established in the provided text."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and packaging-wise the concept is plausible and can lower overall car CoG, with the main non-fatal risks being FIA component-scope interpretation plus thermal/ingress/crashworthiness and reliability challenges from very low mounting.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: FIA may reclassify or include some of these items in PU CoG/PU mass scope if they are functionally integral to PU operation or mounted as part of the PU assembly; needs watertight Appendix C4 interpretation and clear homologation documentation.",
+            "Crashworthiness/legality: placing heavy electrical hardware very low/keel-side must not compromise survival cell integrity, front/rear impact structures, plank/skid legality, or FIA-required clearances and fastening methods (no weakening of chassis laminate in critical zones).",
+            "Thermal environment: electronics near the floor/diffuser region can see high radiative and conductive soak plus hot air recirculation at low speed; shielding/insulation must avoid trapping heat and must meet component temperature limits over a full race and in parc ferm\u00e9 conditions.",
+            "Ingress/contamination: low mounting increases exposure to water pickup, debris, and track rubber; sealing, venting strategy (pressure equalization), and connector selection become critical for reliability.",
+            "EMC and HV/LV segregation: concentrating multiple electrical devices centrally/low can create EMC coupling and grounding issues; ensure compliant separation, shielding, and serviceability while keeping harness runs short.",
+            "Mass distribution trade: lowering non-CoG-policed items still affects total car CoG and may shift front/rear distribution and polar moment; could be beneficial but must be validated against aero platform targets and mechanical balance.",
+            "Serviceability and parc ferm\u00e9: access to low-central components for fault finding and replacement may be poor, increasing operational risk."
+          ],
+          "summary": "Physically and packaging-wise the concept is plausible and can lower overall car CoG, with the main non-fatal risks being FIA component-scope interpretation plus thermal/ingress/crashworthiness and reliability challenges from very low mounting."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Split-location MGU\u2011K transmission to exploit minimum mass allocation: use mandated mass as 'useful mass' for stiffness and damping",
+      "car_area": "energy_recovery",
+      "concept_description": "Choose a split MGU\u2011K mechanical transmission location (part in RV\u2011PU\u2011ICE and part in RV\u2011PU\u2011ERS) intentionally to land on the 132 kg ICE min and 18 kg MGU\u2011K min category, then engineer the required minimum mass into functionally beneficial features: thicker-walled gear carrier for stiffness, integrated damper inertia, and structural mounting lugs that close load paths to the Survival Cell. Rather than carrying the minimum mass as dead ballast, it becomes \u2018productive\u2019 mass that improves torsional behavior and thermal stability.",
+      "performance_mechanism": "The mass minima are unavoidable; using them to increase stiffness and damping reduces torsional oscillation and improves regen/deployment smoothness (WISH\u2011007/003), while improved mechanical efficiency and reduced vibration-induced losses support WISH\u2011001. The split architecture can also help packaging: shifting parts between RVs can free local space for shorter phase leads/cooling routing (supports IDEA\u2011001/008 synergies).",
+      "lay_summary": "Since the rules force minimum masses for the engine and MGU\u2011K depending on where the drive gears sit, we can choose the split that lets us turn that required mass into a stiffer, better-damped drive. That improves drivability under regen and slightly improves efficiency.",
+      "enabling_articles": [
+        "C5.5.1",
+        "C5.18.7",
+        "Appendix C4 items 27-28"
+      ],
+      "regulatory_hook": "C5.5.1 and C5.18.7 tie minimum ICE and MGU\u2011K masses to where the MGU\u2011K mechanical transmission speed ratio is located. The regulations do not dictate how that minimum mass must be realized, enabling a design that uses required mass to improve stiffness/damping rather than as inert ballast.",
+      "feasibility_and_risk": "Feasible but requires very careful mass accounting and clear delineation of which components belong to which reference volume and mass group for compliance. Added structural mass may hurt total car mass if not offset elsewhere. Any architecture change impacts homologation and may have knock-on effects on serviceability.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.5.1 and C5.18.7 do support the core claim about minimum ICE/MGU-K masses varying with MGU-K transmission speed-ratio location and do not specify that the mass must be inert ballast, but the citation to Appendix C4 items 27\u201328 cannot be verified from the provided regulation text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.5.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly ties minimum ICE mass (130/132/134 kg) to where the MGU-K mechanical transmission speed ratio is located (RV-PU-ERS vs RV-PU-ICE vs split). It does not prescribe how mass must be implemented beyond being within the defined ICE 'PU Mass group' perimeter."
+            },
+            {
+              "article": "C5.18.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly ties minimum MGU-K 'PU Mass group' mass (16/18/20 kg) to where the MGU-K mechanical transmission speed ratio is located. Also specifies allocation of certain sensor/shaft masses for compliance assessment, but does not dictate materialization of the minimum mass as ballast vs functional structure."
+            },
+            {
+              "article": "Appendix C4 items 27-28",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Not verifiable from the provided text: Appendix C4 items 27-28 are referenced but the actual Appendix C4 item list is not included here. The articles provided mention item 27 (definition of MGU-K Mechanical Transmission) and refer to Appendix C4 items generally, but items 27-28 themselves are not shown, so existence/content cannot be confirmed from the supplied excerpt."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.5.1 and C5.18.7 do support the core claim about minimum ICE/MGU-K masses varying with MGU-K transmission speed-ratio location and do not specify that the mass must be inert ballast, but the citation to Appendix C4 items 27\u201328 cannot be verified from the provided regulation text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: choosing the split-transmission option to trigger the 132 kg/18 kg minimums is allowed, but whether the extra 'productive' mass can be counted as ICE/MGU-K elements depends on perimeter/item-definition and structural-function interpretations not resolved by the provided text.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.5.1 and C5.18.7 clearly permit choosing the min ICE/MGU-K mass thresholds by locating the MGU-K mechanical transmission speed ratio in RV-PU-ICE, RV-PU-ERS, or split across both. However, the concept then proposes using that minimum mass as 'functionally beneficial' stiffness/damping/structural features. The provided excerpts do not include any general prohibition on PU mass having secondary functions (unlike C4.3.2e which explicitly restricts *driver ballast* to 'perform no additional function'). Whether thickened carriers, integrated inertia/damper features, and structural mounting lugs are still legitimately within the defined PU mass-group items/perimeter (Appendix C3/C4 and C5.5.7) and whether they constitute prohibited chassis structure is not determinable from the quoted text alone. Thus legality hinges on definitions of items 27\u201328 and the RV-PU boundaries/perimeter allocations in Appendix C4/C3 that are referenced but not fully provided.",
+          "strongest_objection": "The most credible objection is that the proposed 'structural mounting lugs that close load paths to the Survival Cell' and any 'integrated damper inertia' could be judged as functions or structures outside the intended scope of the MGU-K mechanical transmission/PU mass-group items, i.e., an attempt to embed chassis structural/damping devices into PU items to satisfy minimum masses; if those features extend beyond the homologated PU perimeter (C5.5.7/Appendix C4) or are reclassified as car/chassis components rather than PU items, the mass accounting used to hit 132 kg ICE and 18 kg MGU-K minimums could be rejected and the car could fail C5.5.1/C5.18.7 on inspection.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument overlooks that meeting the min ICE/MGU-K masses is not sufficient by itself: the added mass must remain within the correct PU mass-group item definitions and within the homologated PU perimeter (C5.5.7 and the Appendix C4 perimeter table). If the 'productive mass' is effectively a chassis mount/structural reinforcement or damping device beyond what items 27\u201328 allow, the FIA could reallocate it outside the ICE/MGU-K mass groups, invalidating the claimed minimum-mass compliance.",
+          "summary": "GREY: choosing the split-transmission option to trigger the 132 kg/18 kg minimums is allowed, but whether the extra 'productive' mass can be counted as ICE/MGU-K elements depends on perimeter/item-definition and structural-function interpretations not resolved by the provided text."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or buildability dealbreaker\u2014turning unavoidable minimum mass into stiffness/inertia/structure is plausible\u2014but the main risk is whether FIA will accept the proposed RV/mass-group delineation and any survival-cell load-path implications.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory classification risk: deliberately splitting the MGU\u2011K mechanical transmission across reference volumes/mass groups may be rejected by FIA if it\u2019s deemed a single functional assembly, and the min-mass accounting may not be accepted if the split is viewed as artificial.",
+            "Structural integration must still respect survival cell rules: adding mounting lugs/load paths into the Survival Cell area is tightly constrained; you can\u2019t introduce prohibited load paths or require modifications to the homologated survival cell structure.",
+            "Torsional/damping benefit is plausible but not guaranteed: adding inertia and stiffness can shift resonances into problematic bands; it needs full torsional/vibration modelling across ICE-K-geartrain and operating modes (regen/deploy, clutch events, misfires).",
+            "Thermal/efficiency trade: thicker carriers and added mass can improve stability but may raise thermal soak and bearing/gear losses if it drives tighter packaging or reduced oil/coolant flow area.",
+            "Packaging/serviceability/homologation knock-ons: split architecture can complicate assembly, sealing, alignment, and servicing, and any change to PU architecture can have significant homologation and reliability implications."
+          ],
+          "summary": "No basic physics or buildability dealbreaker\u2014turning unavoidable minimum mass into stiffness/inertia/structure is plausible\u2014but the main risk is whether FIA will accept the proposed RV/mass-group delineation and any survival-cell load-path implications."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-014",
+      "headline": "Non-ERS micro-storage on LV buses (\u2264300 kJ) for actuator/pump peak shaving without touching ERS accounting",
+      "car_area": "electronics",
+      "concept_description": "Add distributed supercapacitor modules on the low-voltage (or 80 V mid-voltage if IDEA\u2011005) ancillary buses near high transient loads (coolant pumps, BBW hydraulic pump if applicable, aero actuators). These buffers are charged slowly from the same bus and supply peak currents locally during regen-heavy phases and during rapid mode transitions. The design is explicitly non-ERS: electrically isolated from the ERS HV DC bus, with hard one-way guarantees that prevent any energy flow toward ERS poles.",
+      "performance_mechanism": "Peak-shaving reduces alternator-equivalent electrical loads and voltage droop during critical moments, improving actuator response and keeping pump speeds stable, which tightens thermal control and brake-by-wire consistency (supports WISH\u2011003/009/010/013). It also reduces the need to oversize wiring and converters for peak currents, saving mass and reducing heat. Importantly, it helps maintain stable auxiliary power while the main ES is at high charge/discharge rates, improving overall system reliability near limits (WISH\u2011008).",
+      "lay_summary": "Use small supercaps around the car to supply short bursts of power to pumps and actuators. That keeps voltages stable and lets systems respond faster without oversizing the whole electrical network.",
+      "enabling_articles": [
+        "C5.2.18",
+        "C5.19.3",
+        "C8.4.2(d)",
+        "C5.11.2"
+      ],
+      "regulatory_hook": "C5.2.18\u2019s non-ERS stored energy limit is qualitative ('should' not exceed 300 kJ) and C5.19.3 classifies non-ERS storage as an ancillary rather than banning it. As long as the buffers are isolated and cannot feed energy toward ERS HV DC bus poles (C5.11.2) and remain separate from control electronics power per C8.4.2(d), this architecture is permitted.",
+      "feasibility_and_risk": "Feasible; supercaps are mature. Key risk is regulatory interpretation/enforcement of the 'should not be higher than 300kJ' wording and how FIA measures or audits distributed storage. Must ensure isolation is absolute and verifiable, and that these supplies never power Control Electronics/actuators in a way that violates C8.4.2(d) separation rules.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core Power Unit articles (C5.2.18, C5.19.3, C5.11.2) broadly support the isolation/ancillary framing, but the reliance on C8.4.2(d) as a key enabling/isolation condition for the energy-buffer architecture is not supported by the cited text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.2.18",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It uses non-mandatory wording ('should not be higher than 300kJ'), so the claim that the 300kJ non-ERS stored energy limit is qualitative is supported (though it is still an expressed regulatory expectation, not an explicit permission)."
+            },
+            {
+              "article": "C5.19.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly states any non-ERS energy storage and components supplied by it are considered an ancillary (and subject to C5.13.1), which supports the claim that such storage is classified as ancillary rather than explicitly banned by this article."
+            },
+            {
+              "article": "C5.11.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It prohibits electrical energy flowing from any ancillary toward any DC pole of the ERS HV DC bus (except <100kJ start-up/shut-down batteries that must be prevented from supplying energy under normal ERS operation). This supports the argument that isolation from the ERS HV DC bus is required if the storage is treated as an ancillary."
+            },
+            {
+              "article": "C8.4.2(d)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C8.4.2(d) is about additional team data acquisition/telemetry systems being isolated from Control Electronics, allowing separate power supplies provided they are not used to power Control Electronics, control sensors, or actuators. It does not directly support the claim that the proposed energy buffers must be 'separate from control electronics power' in general, nor does it create a permission framework for non-ERS energy buffers."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core Power Unit articles (C5.2.18, C5.19.3, C5.11.2) broadly support the isolation/ancillary framing, but the reliance on C8.4.2(d) as a key enabling/isolation condition for the energy-buffer architecture is not supported by the cited text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: isolation from the ERS HV DC bus can satisfy C5.11.2, but C5.2.18\u2019s non-ERS stored/recovered energy limitations are ambiguous in scope and could be interpreted to prohibit the intended buffering function at meaningful energy levels.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept can be compliant if (i) the supercapacitors are not on, or electrically connected to, the ERS High Voltage DC bus and (ii) they do not enable prohibited energy recovery; however C5.2.18 introduces qualitative and partially undefined limits for non-ERS stored/recovered energy (\u201cshould not be higher than 300kJ\u201d and \u201cno more than 20kJ can be recovered per lap at a rate greater than 2kW\u201d) without clearly defining what constitutes 'recovered per lap' outside ERS, what boundary defines 'in the Power Unit' for distributed buffers on ancillary buses, and whether bus-to-bus buffering counts as 'recovery'. Because reasonable interpretations differ, legality depends on FIA interpretation and the precise electrical architecture/packaging.",
+          "strongest_objection": "C5.2.18 can be read as creating an enforceable functional prohibition on significant non-ERS energy storage/recovery: distributed supercaps intentionally 'charging slowly' and then delivering peak power is explicitly an energy recovery/storage system, and if their total stored energy exceeds ~300kJ (or their charging implies >20kJ/lap recovered at >2kW from some source), the car would be operating outside the intended ERS-only energy storage/recovery framework\u2014even if not connected to the ERS HV bus.",
+          "missed_objection": true,
+          "missed_objection_detail": "The self-justification leans on C5.11.2 isolation from the ERS HV DC bus poles, but it does not address the second sentence of C5.2.18 ('no more than 20kJ can be recovered per lap at a rate greater than 2kW') which can capture exactly the proposed 'charged slowly / discharged quickly' buffering behaviour as non-ERS energy recovery and may be policed irrespective of ERS electrical isolation.",
+          "summary": "GREY: isolation from the ERS HV DC bus can satisfy C5.11.2, but C5.2.18\u2019s non-ERS stored/recovered energy limitations are ambiguous in scope and could be interpreted to prohibit the intended buffering function at meaningful energy levels."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible here and local supercap buffering is a plausible engineering approach, with the main risks being FIA regulatory interpretation and proving hard electrical isolation plus practical packaging/thermal/EMC execution.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: distributed electrical energy storage may be interpreted as additional energy storage beyond what is permitted, and FIA may audit total stored energy across the car (including non-HV buses) rather than per-module; must be demonstrably compliant with any kJ limits and separation rules.",
+            "Isolation/one-way guarantee: ensuring no credible fault path (wiring short, DC/DC failure, sensor ground fault, contactor weld) can couple the buffer into the ERS/HV system or be construed as contributing to propulsion; requires robust physical/electrical segregation and fail-safe architecture.",
+            "Supercap mass/volume and packaging: meaningful peak-shaving can require substantial capacitance; packaging near loads in a crashworthy, serviceable way with proper mounting, venting, and IP protection is non-trivial.",
+            "Thermal and lifetime: high ripple currents can heat supercaps and nearby electronics; requires thermal management and validation for vibration/aging to avoid ESR rise and performance drift.",
+            "EMI/EMC and bus stability: fast transient currents and low ESR can create ringing/inrush and upset sensitive ECUs/sensors unless carefully damped and controlled."
+          ],
+          "summary": "Nothing is physically impossible here and local supercap buffering is a plausible engineering approach, with the main risks being FIA regulatory interpretation and proving hard electrical isolation plus practical packaging/thermal/EMC execution."
+        }
+      }
+    }
+  ]
+}

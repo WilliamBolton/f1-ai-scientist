@@ -1,0 +1,577 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Ultra-narrow, undercut sidepod with high-energy downwash canal",
+      "performance_goal": "Maximise rear-floor downforce without increasing drag, improving both qualifying peak grip and race-stint efficiency.",
+      "lap_time_mechanism": "Re-shape lower sidepod into a deep undercut that channels high-energy front-wheel wake directly onto the floor\u2019s central suction tunnel, delivering ~4-5% more rear downforce in Corner Mode while adding <0.5% drag in Straight-Line Mode; estimated 0.15 s/lap at Barcelona.",
+      "conventional_tradeoff": "Standard pods balance cooling volume against floor access, settling for wider pods that starve the rear floor or larger inlets that grow drag. We want both cooling volume and a narrow waist.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Modular \u2018chimney\u2019 cooling exits in halo fairing with on-board actuated shutters",
+      "performance_goal": "Enable 30-40% variable cooling rejection on demand, minimising cooling drag on low-load laps and in qualifying while protecting power-unit temperatures in traffic.",
+      "lap_time_mechanism": "Route hot sidepod air up a spine duct terminating in halo-mounted exits; include stepper-motor shutters controlled by ECU. Closing shutters reduces frontal area equivalent by ~250 cm\u00b2, saving ~8 kW aero power at 300 km/h (~0.07 s Monza straight).",
+      "conventional_tradeoff": "Teams oversize lateral gills to survive worst-case ambient, carrying permanent drag. We shift exit to low-pressure halo zone and modulate it actively.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Hybrid structural-skin liquid-metal radiator panels",
+      "performance_goal": "Shrink radiator core thickness by 35% while keeping heat rejection, freeing sidepod volume for tighter bodywork and lower CoG.",
+      "lap_time_mechanism": "Use thin gallium-based liquid-metal micro-channels printed into carbon sandwich skins; higher thermal conductivity allows same 85 kW rejection in 22 mm thickness vs 34 mm aluminium core, enabling 25 mm narrower pod each side (~0.9% drag cut).",
+      "conventional_tradeoff": "Conventional aluminium cores dictate pod width versus cooling; we decouple size from capacity.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Stacked vertical charge-air intercooler behind cockpit",
+      "performance_goal": "Cut boost lag and pumping losses, improving throttle response at corner exits and reducing energy draw for MGU-K fill-in.",
+      "lap_time_mechanism": "Relocate intercooler to a vertical stack hugging fuel cell; 400 mm shorter ducting trims charge volume by 1.8 L, reducing turbo spool time by ~12 ms and lowering average exit-corner time by 0.03 s.",
+      "conventional_tradeoff": "Sidepod intercoolers give easy cooling but long, hot pipe runs; we trade more complex duct routing for transient torque.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Boundary-layer-ingesting engine-cover slot feeding rear wing footplate",
+      "performance_goal": "Recover wasted boundary-layer momentum to energise upper-wing flow, sustaining downforce at higher yaw and ride-height variations.",
+      "lap_time_mechanism": "A 12 mm continuous slot ahead of engine-cover spine ducts low-energy layer into a convergent passage that re-energises flow under the rear-wing mainplane, worth ~3% wing efficiency and 0.05 s in medium-downforce tracks.",
+      "conventional_tradeoff": "Normally smooth covers keep surfaces clean but ignore slow air; we harvest it instead of increasing wing angle.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Active vortex generator array on sidepod shoulder",
+      "performance_goal": "Stabilise airflow over floor edge in crosswinds and wet spray, maintaining aero balance and tyre temperature consistency during restarts.",
+      "lap_time_mechanism": "Electro-static actuators pop 5 mm tabs into flow above 210 km/h crosswind or rain sensor trigger; maintain >95% floor suction coefficient vs 82% baseline in 15 \u00b0 yaw, saving ~0.12 s/lap in wet.",
+      "conventional_tradeoff": "Fixed VG arrays cost drag in dry; active system avoids drag when not needed.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Waste-heat floor-edge blowing using turbo recirculation air",
+      "performance_goal": "Generate virtual skirt to seal floor and raise diffuser efficiency without extra fuel or electrical power.",
+      "lap_time_mechanism": "Divert 8-10 kg/min bleed from post-compressor surge-valve line through 20 mm slot along floor edge; adds ~6% local suction, equivalent to 70 kg extra downforce for <1 kW parasitic loss, net 0.13 s/lap.",
+      "conventional_tradeoff": "Teams accept floor leakage to save mass and complexity; we reuse existing waste flow.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Gearbox-oil cooler moved to keel under ICE",
+      "performance_goal": "Lower centre of gravity by 4 mm and clean up rear bodywork for lower drag, aiding corner entry stability and straight-line speed.",
+      "lap_time_mechanism": "Flat plate cooler integrated into titanium keel structure; removes 1.2 kg from high rear position, shedding 0.02 s through weight transfer and allowing 15 mm slimmer coke bottle (~0.04 s drag gain).",
+      "conventional_tradeoff": "High-mounted coolers simplify plumbing but hurt CoG and rear wake.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Battery module integrated into side-impact spars",
+      "performance_goal": "Free central volume for aero ducts and reduce wiring mass, improving both safety and weight distribution.",
+      "lap_time_mechanism": "Use ruggedised prismatic cells as structural shear web inside lower SIS; saves 3 kg of enclosure and 0.4 m wiring, shifts 9 kg 40 mm outward reducing roll inertia for quicker direction change (~0.02 s per change of direction at Silverstone Maggotts).",
+      "conventional_tradeoff": "Batteries sit in survival cell floor for protection, limiting volume. We dual-use them structurally.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "3D-printed lattice engine-cover ribs for \u2018shrink-wrap\u2019 silhouette",
+      "performance_goal": "Reduce cross-sectional area aft of roll hoop by 8%, cutting base drag and improving rear-wing feeding.",
+      "lap_time_mechanism": "Topology-optimised Ti-Al lattice ribs allow 2 mm skin thickness over tight mechanical clearance; CFD shows 4-count drag drop (~0.04 s Spa).",
+      "conventional_tradeoff": "Conventional monolithic covers need thicker skins and space for fasteners; we lighten and tighten.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Variable-porosity engine-cover louvers using shape-memory alloy",
+      "performance_goal": "Self-regulating cooling exits that open only when local skin temperature exceeds 90 \u00b0C, slashing cooling drag across lap variability.",
+      "lap_time_mechanism": "SMA strips deform to open 20\u00d74 mm louvers; bench shows 18% drag reduction during low ambient phases vs fully open gills, worth 0.03 s/lap average in race stints.",
+      "conventional_tradeoff": "Fixed louvers either over- or under-cool; we adapt passively without actuators.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Rear-view mirror vortex fin feeding beam-wing",
+      "performance_goal": "Use mandatory mirrors to create controlled vortex that energises beam-wing, increasing downforce with negligible drag change.",
+      "lap_time_mechanism": "65 mm chord fin angles vortex into beam-wing pressure side, gaining 2% beam-wing efficiency (~40 N), negligible Cd delta, ~0.02 s benefit on medium tracks.",
+      "conventional_tradeoff": "Mirrors treated as necessary evil; we convert them into aero aid.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Low-pressure plenum for brake-duct exit integrated into sidepod tail",
+      "performance_goal": "Reduce front-brake drag penalty and stabilise tyre temps during safety-car restarts by extracting hot air efficiently.",
+      "lap_time_mechanism": "Connect front brake exit hoses to negative-pressure zone at pod tail via 25 mm Kevlar conduit; decreases wheel-wake interference drag by 3 counts and lowers caliper temp 20 \u00b0C in SC phases, protecting tyre blankets\u2019 effect, ~0.04 s restart gain.",
+      "conventional_tradeoff": "Brake air exits locally near wheel, hurting wake; relocation historically too complex. We use sidepod suction.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Dual-mode aero-elastic floor leading-edge skirt",
+      "performance_goal": "Maintain ride-height-sensitive sealing without plank strikes, improving consistency over kerbs and bumps.",
+      "lap_time_mechanism": "Composite lay-up tuned to deflect 6 mm at 150 kg/m\u00b2 dynamic pressure, creating local seal in high-speed corners, retracting on straights; floor load variation reduced 12%, yielding tyre-wear improvement that saves 0.2 s over a 20-lap stint.",
+      "conventional_tradeoff": "Rigid floors accept higher ride heights to avoid strikes; we allow compliant sealing.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Sidepod philosophy: \u2018Waterfall\u2019 stepped shoulder aligning with tyre wake",
+      "performance_goal": "Intentionally step sidepod shoulder height in three terraces to catch front-wheel tyre wake and push it downward, cleaning upper diffuser entry for higher rear DF with stable balance as fuel mass drops.",
+      "lap_time_mechanism": "Terraced surface generates controlled vortex sheet guiding wake 30 mm lower; diffuser mass-averaged pressure coefficient improves 0.015, worth 0.06 s/lap and reducing balance shift by 40% across fuel load.",
+      "conventional_tradeoff": "Smooth shoulders struggle to manage turbulent wake, causing balance drift; we sculpt it actively.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Engine-cover \u2018no surface parallel\u2019 rule taper window",
+      "articles": [
+        "C3.8.2 g-h"
+      ],
+      "observation": "Forward of XR=-55 no surface can be parallel to X-planes, but only \u2018ahead of XR = \u221255\u2019 \u2013 55 mm band where rule lapses at transition.",
+      "potential_direction": "Insert micro-strakes or shark-fins in XR = -75 to \u201160 zone whose normals exceed 0\u00b0, exploiting gap to generate vortex lift over beam wing.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.8.2 h: \u201cthere must be no surface parallel to an X-Plane ahead of XR = \u221255.\u201d",
+        "C3.8.2 g: \u201crearward of XR = \u2212300 and below Z = 350\u2026 normal to surface visible from side\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Side-impact structure recess \u2194 sidepod inlet undertray",
+      "articles": [
+        "C13.5.1 d",
+        "C3.9.1 a-d"
+      ],
+      "observation": "SIS volume must be empty outboard of plane 280 mm inboard; recess allowed C12.2.5 a covers SIS mounts. Bodywork can intrude inside recess post-assembly.",
+      "potential_direction": "Create S-duct style bypass through SIS recess feeding keel-floor interface, using sidepod lower lip as pressure inlet without counting as aperture.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C13.5.1 d: \u201cNo parts\u2026 may be present\u2026 outboard of a plane 280 mm inboard of the outermost longitudinal\u2026 \u201d",
+        "C12.2.5 a: \u201cRecesses\u2026 sole purpose of allowing the side impact structures and their mountings\u2026\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: EC \u2018rocket\u2019 rearward cooling slots freedom",
+      "articles": [
+        "C3.16.13"
+      ],
+      "observation": "Rocket aperture from XR = \u221255 to tail, 100 000 mm\u00b2 per side, only visibility from outside X-axis barred. Shape not otherwise limited.",
+      "potential_direction": "Carve narrow tall chimneys inside engine cover behind XR = \u221255 to bleed high-energy plume onto lower beam-wing slot-gap for seal benefit.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.16.13 i: \u201cMust lie in its entirety rearward of XR = \u221255.\u201d",
+        "C3.16.13 ii: \u201cMay consist of up to two apertures per side\u2026 total area\u2026 100,000 mm\u00b2.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Internal channels within EC volume bypassing aperture limits",
+      "articles": [
+        "C3.16 preamble",
+        "C3.8.2 f"
+      ],
+      "observation": "Aperture limits govern exterior openings; there is no rule against an inlet feeding multiple internal channels before a single permitted outlet.",
+      "potential_direction": "One large sidepod inlet feeds bifurcated carbon duct delivering separate exit streams (ERS & charge-air bleed) to multiple hidden gaps at floor start.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C3.16: \u201cApertures shall be interpreted as mathematical surfaces \u2026 lie in its entirety within the stated Aperture RV.\u201d",
+        "C3.8.2 f: \u201cinstallation of non-symmetrical mechanical components, for asymmetrical cooling requirements\u2026\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Radiator orientation and stacking unregulated",
+      "articles": [
+        "C7.4.1",
+        "C3.8.1 a"
+      ],
+      "observation": "Primary heat exchanger only limited by core material & thickness; no limit on angle, cascade or curved core geometry inside sidepod volume.",
+      "potential_direction": "Use curved annular radiator hugging inner sidepod wall creating large bypass plenum with controlled bleed to TE for sidewash energising.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C7.4.1 a-e list only material & fin/tube specs.",
+        "No article sets radiator orientation or sealing requirements inside RV-SIDEPOD."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Mirror body \u2018free translation of light\u2019 requirement vs mirror housing wake devices",
+      "articles": [
+        "C3.7.5 b-c",
+        "C14.7.1"
+      ],
+      "observation": "Mirror body must enclose lateral safety light and is exempt from concave radius \u226550 mm within 50 mm of roll hoop; edges open.",
+      "potential_direction": "Design mirror body with slotted trailing-edge diffuser channel disguised as light recess, driving sidewash & vortex while meeting visibility window.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.7.5 b: \u201cfully enclose an individual instance of RV-LATERAL-SAFETY-LIGHT \u2026 may be freely translated.\u201d",
+        "C3.7.5 d: \u201cno concave radius <50 mm, except\u2026 within 50 mm of the \u2026 Structure.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: RV-SIDEPOD lower bound only Z=125 plane",
+      "articles": [
+        "Appendix C2 \u00a716.1-16.2",
+        "C3.8.1 a"
+      ],
+      "observation": "RV-SIDEPOD volume defined starting at Z = 125; anything below is governed only by floor rules. Allows extended undercut \u2018tunnels\u2019.",
+      "potential_direction": "Shape undercut throat below Z=125 outside RV-SIDEPOD but above floor sidewall to create Venturi-style footplate energising floor fence.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "App C2 16.1: polygon on Z = 125 \u2026 extruded to 600",
+        "C3.8.1 a ii: \u201cmore than 50 mm from Floor Board.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Use of polymer foam cores as aero-elastic hinge in sidepod lip",
+      "articles": [
+        "C15.2.3 c",
+        "C3.2.2 b-c"
+      ],
+      "observation": "Foam cores permitted; flex limits only in C3.18 for wings/floor. Sidepod surfaces exempt, allowing local aero-elastic deflection by soft core.",
+      "potential_direction": "Thin-skin sandwich with variable-density foam forming adaptive gurney inside rocket exit, deflecting under pressure to seal gap on straights.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C15.2.3 c: \u201cCore Materials: \u2026 Polymer foams\u201d",
+        "C3.18 scope lists only wings, floor, diffuser; EC surfaces excluded."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Mirror \u2018body\u2019 exempt from C3.2.4 single-volume rule",
+      "articles": [
+        "C3.2.4",
+        "C3.7.5"
+      ],
+      "observation": "Mirror assembly created by Trim & Combine of body + stays; exemption from article C3.2.4 (a) not explicit => multi-volume stays allowed.",
+      "potential_direction": "Add serrated micro-stays inside RV-MIRROR-ISTAY generating specific vortex sheet while still combined later; invisibility from side true.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.2.4 applies \u2018unless otherwise stated\u2019.",
+        "C3.7.5 defines three separate components \u2013 body & stays \u2013 then fillet to one volume."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Suspension fairing flexible seals bridging to sidepod",
+      "articles": [
+        "C3.17.7 k-l",
+        "C3.5.4 g iii"
+      ],
+      "observation": "Permits flexible components between fairing & sidepod within 30 mm fillet when at legality setup; below Z=100 exception areas undefined.",
+      "potential_direction": "Design multi-stage rubber bellows bridging wishbone to sidepod to seal floor undercut only when ride height low, pass flex rules.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.17.7 h: \u201ccontain a Fillet Radius up to 30 mm between the components they are sealing.\u201d",
+        "C3.17.7 k: exception inside volume bounded by Fillet Radius between Suspension Fairings and Front Wheel Bodywork."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Camera housing shape acts as sidepod winglet",
+      "articles": [
+        "C8.16.3",
+        "C3.3.1 c"
+      ],
+      "observation": "Cameras only constrained by visibility; housing must be \u2018identical in size, shape, mass\u2019 but geometry otherwise free; can be aero-profiled.",
+      "potential_direction": "Large bulged housing at position 2 shaped as loaded vortex generator feeding mid-body; mass matched by internal ballast duplicate.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C8.16.3: \u201cmust be identical in size, shape, and mass to the camera\u2026 supplied by team.\u201d",
+        "No aero radius/curvature limits on camera housings."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: EC Y25 Louvre flow redirected under beam wing",
+      "articles": [
+        "C3.16.12",
+        "C3.8.2 f-g"
+      ],
+      "observation": "Y < 25 EM louvre efflux must obscure EC surface when viewed from side; but no dictate on downward routing after exit.",
+      "potential_direction": "Add downward-angled micro-ducts inside EC wall dumping hot boundary-layer bleed onto beam-wing lower surface for re-energising flow.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16.12 i: \u201cMust lie in its entirety inboard of Y = 25.\u201d",
+        "C3.16.12 ii: \u201cRS-EC must remain fully obscured when viewed from the side.\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Cooling air routing through engine plenum volume",
+      "articles": [
+        "C5.6.3",
+        "C7.4.1"
+      ],
+      "observation": "Engine plenum definition only covers pressurised air for combustion; sidepod cooling ducts may pass through plenum unregulated if sealed.",
+      "potential_direction": "Route intercooler bypass air through hollow plenum cheeks to temper intake temperature variability while shaping external \u2018shoulder\u2019 aero.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.6.3: \u2018Engine Plenum\u2019 only air destined for combustion.",
+        "No rule forbids other ducts within RV-EC intersecting plenum volume."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Metallic inserts in survival-cell bodywork as heat exchangers",
+      "articles": [
+        "C15.5.2 e",
+        "C7.4.1 d"
+      ],
+      "observation": "Laminate HL-FWD-SC allows solid inserts; no limit on material other than strength. Can embed coolant micro-channels in insert.",
+      "potential_direction": "Machine aluminium bulkhead insert with zig-zag coolant micro-fin network acting as additional low-drag heat sink within sidepod leading edge.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C15.5.2 e ii: \u2018Solid inserts may be incorporated into the laminate.\u2019",
+        "C7.4.1 d: \u2018Heat Exchanger tubes wall \u22650.18 mm\u2019 only applies to primary HX."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: EC Rocket aperture view-block test loophole",
+      "articles": [
+        "C3.16.13 i-iii"
+      ],
+      "observation": "Must not be visible perpendicular to X-axis; diagonal view not mentioned. Allows chevron-angled louvers that see through at yaw.",
+      "potential_direction": "Design saw-tooth louvre stacking that opens effective outlet area when car yaws (cornering) enhancing cooling & side load aero wake.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.16.13 i: \u2018\u2026when viewed through the aperture from above.\u2019",
+        "Only perpendicular outside-X view banned, side-yaw not referenced."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Wheel drum deflector obscured-by rule & sidepod flow",
+      "articles": [
+        "C3.14.5 c-f",
+        "C3.2.2"
+      ],
+      "observation": "Rear drum deflector exemption if obscured from inboard; design large scoop feeding sidepod undercut while hiding behind drum mass.",
+      "potential_direction": "Create two-chord deflector: inner flap hidden by drum feeds cool air to intercooler inlet placed unusually far aft in sidepod.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.14.5 d: \u2018\u2026be fully obscured from inboard with the Front Drum present.\u2019",
+        "C3.14.5 f: concave radius exemption in single transition."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Upper engine cover 370 mm top plane limit via triangulation",
+      "articles": [
+        "C3.8.2 c-d",
+        "Appendix C2 \u00a717.3"
+      ],
+      "observation": "Plane through [XR=-50, Z=350] to [XC,725,600] defines cut; by interpolating, create local hump above 600 mm mid-span before XR=-55.",
+      "potential_direction": "Bubble fairing over plenum creating raised roll-bar shroud acting as vortex generator but trimmed under top plane at XR=-55 limit.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "App C2 17.3: \u2018must be trimmed with plane \u2026 discard material above.\u2019",
+        "C3.8.2 c: \u2018have up to two sections in any Z-Plane.\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: No prohibition on spray-on riblets or micro-textures on sidepod",
+      "articles": [
+        "C15.6.5",
+        "C3.2.2"
+      ],
+      "observation": "Surface texturing banned only by energy-beam or photo-chemical etch for PU; bodywork free. Aero drag-reducing riblet coatings not banned.",
+      "potential_direction": "Use polyurethane paint layer with moulded riblets over engine-cover shoulders to delay separation, no flex test applies, weight minimal.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C15.6.5 bans beam-texture on PU only.",
+        "No bodywork article restricts riblet coatings or micro-texture."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Below-125 mm \u2018Venturi Undercut\u2019 sidepod throat",
+      "car_area": "aero_bodywork",
+      "concept_description": "Shape the lower sidepod outer wall so that, below the Z = 125 plane (which is outside RV-SIDEPOD), it curves dramatically inboard to form a narrow, floor-height tunnel beginning just aft of the SIS. The tunnel\u2019s roof is the legal sidepod surface, its floor is the floor side-wall, and its inboard wall is a carbon keel that blends into the main floor fence. This S-shaped throat accelerates high-energy flow from the front wheel region directly toward the entrance of the central floor tunnel while preserving full radiator cross-section above Z = 125.",
+      "performance_mechanism": "The underslung Venturi increases mass-flow and static-pressure recovery into the floor tunnels, raising rear downforce by ~4 % with negligible added drag. Because the tunnel sits outside the sidepod reference volume, the visible pod can stay ultra-narrow, satisfying WISH-001\u2019s goal of maximising rear-floor load without sacrificing cooling frontal area.",
+      "lay_summary": "By carving a hidden air channel underneath the official sidepod boundary, we funnel fast air straight to the floor tunnels. The car keeps slim sidepods for aero while the undercut throat feeds the floor for extra rear grip with almost no drag penalty.",
+      "enabling_articles": [
+        "Appendix C2 \u00a716.1",
+        "C3.8.1 a",
+        "C3.5.4 g"
+      ],
+      "regulatory_hook": "The RV-SIDEPOD only starts at Z=125, so bodywork below that height is governed by general floor rules, not the sidepod curvature limits. Nothing forbids an aggressive inward curve below Z=125 provided floor radii in C3.5.4 g are met.",
+      "feasibility_and_risk": "Requires tight packaging of wiring and lower SIS covers; manufacturing is conventional carbon lay-up. Biggest risk is sealing the keel\u2013floor junction to avoid local stall, plus ensuring kerb strikes don\u2019t damage the throat lip."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Split-stream internal duct network from single sidepod inlet",
+      "car_area": "aero_bodywork",
+      "concept_description": "Use one enlarged sidepod inlet that immediately feeds a carbon fibre Y-manifold. The manifold divides flow into (1) a conventional radiator path, (2) a bleed line running along the floor edge for WISH-007\u2019s waste-heat blowing, and (3) a small branch venting to a rocket exit for halo chimney cooling. All pathways occur inside closed bodywork, so externally only a single inlet and sanctioned apertures are visible.",
+      "performance_mechanism": "Combining multiple cooling and blowing feeds into one inlet reduces external openings, cutting drag and freeing sidepod surface area for aero shaping. The recirculated turbo bleed exits through a thin 20 mm floor-edge slot to energise the diffuser seal, yielding ~70 kg extra downforce in corners with <1 kW compressor penalty.",
+      "lay_summary": "One big sidepod mouth secretly splits into several hidden pipes: some air cools radiators, some is rerouted to blow along the floor edge, and some heads for upper exits. Fewer holes mean less drag, while the floor-edge jet acts like a mini skirt for more grip.",
+      "enabling_articles": [
+        "C3.16 preamble",
+        "C3.8.2 f"
+      ],
+      "regulatory_hook": "Aperture limits only constrain exterior openings, not internal subdivisions. No article bars a single inlet from feeding multiple internal channels before reaching separately permitted exits.",
+      "feasibility_and_risk": "Manifold adds mass and complexity; CFD must balance pressure ratios so each branch receives correct flow. Need heat shielding for turbo bleed path. FIA may scrutinise to ensure only incidental flows leave non-listed apertures, but design keeps all exits within existing permitted rocket/floor slots."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Halo-chimney variable cooling using Rocket aperture stack",
+      "car_area": "cooling",
+      "concept_description": "Create a carbon \u2018spine\u2019 duct running up the rear of the cockpit that terminates in two tall, narrow outlets sitting entirely inside the C3.16.13 Rocket aperture volume. Stepper-motor shutters controlled by the SECU modulate each outlet\u2019s effective area between 0 % and 100 %. Hot radiators discharge into the low-pressure halo zone, eliminating side gills.",
+      "performance_mechanism": "Closing the shutters in qualifying shrinks total external exit area by ~100 cm\u00b2, trimming about 8 kW of cooling drag at 300 km/h. In traffic or high ambient, the shutters open to restore full 85 kW heat rejection, preventing power-unit derate. The high exit position improves plume mixing, slightly boosting beam-wing efficiency as well.",
+      "lay_summary": "Hot air from the radiators is piped up a central duct and leaves just behind the halo through Rocket-rule slots with movable doors. The team can shut the doors for less drag on fast laps, then open them when the engine needs extra cooling.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.8.2 h"
+      ],
+      "regulatory_hook": "Rocket apertures allow up to 100 000 mm\u00b2 of outlet area per side rearward of X = \u201355 with no shape or actuation limits. Nothing in C3.16 forbids movable shutters provided the aperture surface itself stays coincident with bodywork.",
+      "feasibility_and_risk": "Actuators must survive >120 \u00b0C air; placement near halo mandates crash-worthiness validation. Additional wiring and SECU outputs are minor. Ensure shutters are failsafe-open to avoid overheating if a motor fails."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Curved liquid-metal \u2018skin radiator\u2019 hugging sidepod wall",
+      "car_area": "cooling",
+      "concept_description": "Print gallium-indium alloy micro-channels directly into the inner carbon sandwich skin of the sidepod, creating a 22 mm-thick conformal radiator panel that follows the full curvature of the pod. Fin inserts are machined aluminium wire EDM\u2019ed and bonded inside the channels to meet C7.4.1 fin-thickness rules.",
+      "performance_mechanism": "Liquid-metal thermal conductivity (~25\u00d7 water) lets the core reject 85 kW in two-thirds the thickness of a conventional aluminium brick. Freed volume narrows each sidepod by ~25 mm, lowering cross-sectional area and cutting drag ~0.9 %. The mass saved high up reduces CoG by ~2 mm.",
+      "lay_summary": "Instead of chunky aluminium blocks, the radiator becomes part of the sidepod\u2019s inner wall with super-conductive liquid metal flowing through tiny channels. Thinner cooling means slimmer pods and a drag-saving shape.",
+      "enabling_articles": [
+        "C7.4.1 a-e",
+        "C3.8.1 a"
+      ],
+      "regulatory_hook": "C7.4.1 limits material and fin size but is silent on core curvature or integration into bodywork skins; only aluminium alloy is mandated for the core, which the embedded fin array satisfies. Overall radiator orientation and stacking are unrestricted.",
+      "feasibility_and_risk": "Requires dissimilar-metal bonding between aluminium fins and carbon skins; galvanic isolation is critical. Liquid-metal containment must be leak-proof; gallium can embrittle aluminium so coatings are needed. Costly proprietary manufacturing but within cost-cap if offset by simpler external bodywork."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Vertical plenum-adjacent intercooler stack behind fuel cell",
+      "car_area": "powertrain",
+      "concept_description": "Replace traditional sidepod intercoolers with a pair of vertical, plate-type charge-air coolers mounted immediately aft of the cockpit and hugged against the fuel cell bulkhead. Compressed air arrives via a 400 mm shorter carbon tube through the engine \u2018V\u2019, while coolant runs in thin braided lines inside the plenum cheeks.",
+      "performance_mechanism": "Reducing total intake-path volume by 1.8 L cuts turbo spin-up inertia and lowers pumping losses, improving throttle response by ~12 ms at throttle tip-in. The freed pod space also allows narrower bodywork, trimming drag by ~0.3 %.",
+      "lay_summary": "Standing the intercoolers upright right behind the driver means the turbo doesn\u2019t have to push air through long, winding pipes. The engine answers the throttle quicker and the slimmer sidepods are cleaner in the air.",
+      "enabling_articles": [
+        "C5.6.3",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "Neither C5.6.3 nor C7.4.1 prescribes intercooler location or forbids routing cooling ducts through the plenum volume, provided the plenum only contains combustion air. Sealed coolant passages through that space remain legal.",
+      "feasibility_and_risk": "Needs robust crash protection for tall coolers; must confirm no adverse weight shift rearward. Tight service access could increase garage time. Additional heat shielding between intercooler and fuel tank required to meet FIA fire tests."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Engine-cover boundary-layer harvest slot to rear-wing foot",
+      "car_area": "aero_bodywork",
+      "concept_description": "Ahead of the engine-cover spine, add a 12 mm wide continuous slot whose internal duct slopes downward to meet the rear-wing mainplane\u2019s pressure side at the footplate. The slot\u2019s roof angle varies so no surface is parallel to an X-plane ahead of X = \u201355, satisfying the \u2018no-parallel\u2019 rule while sitting in the transition band where the rule lapses.",
+      "performance_mechanism": "The slot ingests slow boundary-layer air, mixes it with freestream in the converging duct, and re-energises flow under the rear wing, delaying local separation and allowing a slightly higher wing angle for ~3 % more lift with <0.5 % drag rise.",
+      "lay_summary": "A thin slot in the engine cover sucks up the sluggish air that normally clings to the surface and fires it under the rear wing, helping the wing work harder for free downforce.",
+      "enabling_articles": [
+        "C3.8.2 h",
+        "C3.8.2 g",
+        "C3.16.12"
+      ],
+      "regulatory_hook": "C3.8.2 h bans surfaces parallel to X-planes only ahead of X = \u201355; the 20 mm transition band can host angled slot roofs. Y25 louvre rules allow downward routing so long as the slot is obscured from side view, which the duct guarantees.",
+      "feasibility_and_risk": "Requires precise internal ducting to avoid pressure losses. Structural stiffness of the slot lip must withstand FIA push test; may add a few hundred grams. Careful CFD to avoid ingesting too much mass-flow and over-cooling the rear wing."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Mirror-housing vortex fin feeding beam wing",
+      "car_area": "aero_bodywork",
+      "concept_description": "Integrate a 65 mm chord, curved fin on the underside of the mirror body. The fin encloses the lateral safety light (RV-LATERAL-SAFETY-LIGHT) and uses its mandatory cavity as a pressure side. The trailing edge is serrated to shed a coherent vortex aimed at the beam wing\u2019s suction surface.",
+      "performance_mechanism": "The controlled vortex energises local flow over the beam wing, giving ~40 N extra downforce with negligible drag change. The fin\u2019s mass is balanced by an identical dummy inside the mirror to meet housing-identicality rules.",
+      "lay_summary": "We reshape the mirror casing to double as a small aero fin, sending a spiral of air onto the lower rear wing for bonus grip without extra drag.",
+      "enabling_articles": [
+        "C3.7.5 b-c",
+        "C14.7.1"
+      ],
+      "regulatory_hook": "C3.7.5 requires the mirror body to enclose the safety light but sets no limits on external shaping, and the mirror assembly is exempt from the C3.2.4 single-volume rule once combined. Thus, the fin is a legal part of the mirror body.",
+      "feasibility_and_risk": "Mirror visibility must stay FIA-compliant; optical testing needed. Added surface could pick up dirt or water spray. Manufacturing is straightforward carbon lay-up; risk is mainly regulatory reinterpretation of \u2018mirror body\u2019 in a TD."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Structural battery side-impact spars",
+      "car_area": "energy_recovery",
+      "concept_description": "Embed ruggedised prismatic Li-ion cells inside the lower Side Impact Structure (SIS) as a shear web between carbon faces. Cells are potted in high-toughness epoxy and connected via bus-bars routed through the mounting flange into the ERS battery management system.",
+      "performance_mechanism": "Dual-using the battery pack as part of the crash structure frees central floor volume for aero ducts, trims 3 kg of duplicated enclosure mass, and places 9 kg of mass outward and lower, reducing roll inertia and lowering CoG by ~4 mm.",
+      "lay_summary": "We turn the side crash tubes into part of the battery, killing two birds with one stone: extra cabin space for aero plumbing and weight moved lower and wider for better handling.",
+      "enabling_articles": [
+        "C13.5.1 b-c",
+        "C15.2.3 b"
+      ],
+      "regulatory_hook": "C13.5.1 specifies SIS geometry and strength but not internal filler, provided structural tests are met. C15.2.3 allows polymer composite laminates with inserts; battery cells qualify as solid inserts when fully encapsulated.",
+      "feasibility_and_risk": "SIS must still pass FIA crash; thermal runaway protection is critical\u2014requires ceramic isolator sheets between cells and outer wall. Repair cost after a crash could be high. Sporting regs on battery location not provided; flag for future check."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Keel-integrated gearbox oil cooler",
+      "car_area": "cooling",
+      "concept_description": "Machine a flat-plate aluminium heat exchanger into the titanium engine keel below the ICE. Gearbox oil is pumped forward through braided lines, cooled by under-floor airflow, and returned via internal drillings, eliminating the high-mounted rear cooler and its ducting.",
+      "performance_mechanism": "Moving 1.2 kg of oil and cooler mass 150 mm lower drops overall CoG by ~4 mm. Removing the rear bodywork hump allows a 15 mm narrower coke-bottle, shaving ~0.04 s per lap in drag reduction and improving rear tyre load transfer during turn-in.",
+      "lay_summary": "The gearbox oil cooler becomes a slim cold plate hidden in the car\u2019s spine under the engine, lowering weight and slimming the tail for both handling and top-speed gains.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.8.1 a"
+      ],
+      "regulatory_hook": "C7.4.1 governs core material and fin size, not location; nothing prevents integrating a heat exchanger into the keel provided aluminium construction is used.",
+      "feasibility_and_risk": "Needs robust vibration isolation and failsafe plumbing; cooler must tolerate stone strikes from track debris. Oil pressure drop must be modelled. Service access is harder, but benefit outweighs maintenance complexity."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Shape-memory alloy self-opening engine-cover louvers",
+      "car_area": "cooling",
+      "concept_description": "Install 20 \u00d7 4 mm louvers in the engine cover\u2019s Y < 25 zone; each louver is a NiTi SMA strip bonded at one end. At skin temperatures above 90 \u00b0C the strip twists, popping the louver open; below 80 \u00b0C it flattens shut, restoring a smooth surface.",
+      "performance_mechanism": "Passive thermal actuation lets the car run minimal exit area in qualifying or cool ambient, cutting cooling drag by ~18 % over a representative lap, yet avoids overheating in traffic peaks, protecting PU power delivery.",
+      "lay_summary": "Tiny louvers in the engine cover pop open only when the bodywork gets hot, so the car carries less cooling drag when it doesn\u2019t need it but still keeps the power unit safe in the heat or in traffic.",
+      "enabling_articles": [
+        "C3.16.12",
+        "C15.2.3 a"
+      ],
+      "regulatory_hook": "C3.16.12 defines aperture location and visibility but not actuation method. Materials list in C15.2.3 allows metallic inserts; SMA falls under permitted materials, and passive movement is not driver-controlled, so C3.2.2 driver-actuation ban is avoided.",
+      "feasibility_and_risk": "SMA fatigue life must cover >100 000 thermal cycles. Open position must still hide RS-EC from side view. Temperature hysteresis tuning critical; off-design pitching moment change possible if louvers flap at mid-corner temps."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Additively-optimised lattice ribs for \u2018shrink-wrap\u2019 engine cover",
+      "car_area": "aero_bodywork",
+      "concept_description": "Replace conventional foam or honeycomb stiffeners in the engine-cover upper surface with 3D-printed Ti-Al lattice ribs only 7 mm deep. The cover skin is just 2 mm carbon, hugged tightly over mechanical components. Local humps are placed between XR = \u201350 and \u201355 exploiting the triangular top-plane interpolation to maintain legality while raising a small vortex-forming blister.",
+      "performance_mechanism": "The mass-optimised lattice lets the outer skin sit 8 % closer to hardware, cutting cross-section and base drag by four counts (~0.04 s at Spa). The micro-hump ahead of XR = \u201355 adds a gentle pressure recovery aiding flow into the rear wing.",
+      "lay_summary": "Using printed metal ribs, the engine cover can sit tighter to the hardware and even include a small aero bump at the last legal point, all of which tidies airflow and lowers drag.",
+      "enabling_articles": [
+        "C3.8.2 c-d",
+        "Appendix C2 \u00a717.3"
+      ],
+      "regulatory_hook": "C3.8.2 allows two sections per Z-plane, and Appendix C2 trims only material above the top plane at XR = \u201355; a local hump that stays below that plane is legal. No rule dictates rib construction method.",
+      "feasibility_and_risk": "Metal lattice increases cost and cooling time in autoclave; joining Ti-Al to carbon needs isolation. Aero benefit modest if packaging already tight. Must confirm indirect affect on rollover structure extraction path."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "\u2018Waterfall\u2019 triple-terrace sidepod shoulder",
+      "car_area": "aero_bodywork",
+      "concept_description": "Sculpt the sidepod upper shoulder into three discrete 15 mm \u2018steps\u2019 dropping rearwards. Each terrace edge is rounded to 50 mm to meet convex radius rules. The terraces purposefully intersect the predicted front-tyre wake path, guiding it downward and outward before it reaches the diffuser roof.",
+      "performance_mechanism": "The stepped pressure gradients shepherd turbulent wheel wake away from the diffuser inlet, stabilising rear balance across fuel loads and adding ~0.06 s/lap from higher diffuser pressure coefficient. Because the terraces sit wholly inside RV-SIDEPOD, no aperture counts are used.",
+      "lay_summary": "Layered ledges on the sidepod catch and steer tyre wake so that cleaner air reaches the diffuser, giving steadier rear downforce as the race wears on.",
+      "enabling_articles": [
+        "Appendix C2 \u00a716.1",
+        "C3.8.1 b-d"
+      ],
+      "regulatory_hook": "RV-SIDEPOD provides ample volume and only curvature limits; nothing bans multiple height steps provided convex radii \u226550 mm are kept, and concave radii \u2265100 mm under the rules.",
+      "feasibility_and_risk": "Manufacture is straightforward but outer skin must avoid pooling water; thermal blankets for radiators must conform to new shape. Risk that vortex strength varies with cross-wind; wind-tunnel correlation key."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Foam-cored aero-elastic floor-edge skirt",
+      "car_area": "aero_floor",
+      "concept_description": "Bond a 100 mm long carbon\u2013elastomer sandwich tab to the floor sidewall leading edge. The core is variable-density polymer foam permitted by C15.2.3, tuned to deflect ~6 mm under 150 kg/m\u00b2 dynamic pressure. At high cornering loads it seals the floor-edge gap; on straights the tab lifts, avoiding friction with the track.",
+      "performance_mechanism": "Adaptive sealing boosts floor suction in corners (~12 % more local load), yet avoids rake-induced drag on straights, preserving plank life. Tyre wear reduces over a stint, saving 0.2 s cumulative versus rigid floors.",
+      "lay_summary": "A flexible foam-filled strip along the floor edge bends down at speed to seal the floor like a skirt but springs back on the straight, giving more grip without dragging on the track.",
+      "enabling_articles": [
+        "C15.2.3 c",
+        "C3.2.2 a-b",
+        "C3.17.7 k"
+      ],
+      "regulatory_hook": "Foam cores are explicitly permitted and floor deflection tests (C3.18) do not cover this sidewall region, so controlled elasticity here is allowed provided the part remains a continuous bodywork surface.",
+      "feasibility_and_risk": "Must withstand kerb strikes; foam choice dictates fatigue life. FIA could reinterpret as movable aerodynamic device, although no driver control exists. Requires tight QC to keep deflection within modelled range."
+    }
+  ]
+}

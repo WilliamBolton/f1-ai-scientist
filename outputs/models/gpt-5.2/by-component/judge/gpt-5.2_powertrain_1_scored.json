@@ -1,0 +1,1404 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: ERS energy policing architecture \u2194 allowance for \u201cauxiliary\u201d HV bus circuits",
+      "articles": [
+        "C5.2.14(a)-(h)",
+        "C5.2.17",
+        "C5.2.18",
+        "Appendix C1 (PART B: ERS Auxiliary Circuit definition)"
+      ],
+      "observation": "ERS policing relies on two DC sensors placed at specific poles and a prohibition on unmeasured ES/CU-K energy flow. But the rule set also explicitly allows \u201cauxiliary circuits\u201d and permits up to 50W drawn by BMS directly from ES cells on the ES-sensor side. This creates a design space to embed small-but-useful power paths, precharge/conditioning networks, or sensing/conditioning that may influence effective bus behavior while remaining categorized as auxiliary, especially during transients and while stationary.",
+      "potential_direction": "Architect \u2018auxiliary circuits\u2019 (precharge, measurement, balancing, HV sensing and discharge paths) to shape bus voltage/current transients and CU-K operating envelope while staying under auxiliary definitions and the 50W BMS limit; leverage that DC-sensor topology measures specific poles, not every internal node.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cElectrical energy may not flow from or into the ES and CU-K without being directly measured by one of the two DC sensors.\u201d",
+        "\u201cWith exception of auxiliary circuits, electrical energy with an instantaneous power higher than 2W may not flow from CU-K logic\u2026into the CU-K power stage.\u201d",
+        "\u201c\u2026instantaneous electrical power\u2026of auxiliary circuits\u2026drawn by the BMS directly from the ES cells must not exceed 50W in total.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: non\u2011ERS energy storage definition \u2194 ambiguity in \u2018ancillary\u2019 vs performance-relevant buffering",
+      "articles": [
+        "C5.2.18",
+        "C5.19.3",
+        "C5.11.2",
+        "Appendix C1 (Ancillary definition)"
+      ],
+      "observation": "Non-ERS stored energy is capped (300kJ; recovery \u226420kJ/lap >2kW) but is not tightly defined in terms of what \u2018counts\u2019 as stored energy across subsystems (thermal, pneumatic, hydraulic, mechanical compliance). C5.19.3 labels non\u2011ERS electrical storage/components as \u2018ancillary\u2019 and ties it to control/ancillary rules, but the technical line between incidental energy buffers and purposeful performance buffers is largely interpretive.",
+      "potential_direction": "Exploit the boundary between \u2018non\u2011ERS energy stores\u2019 and permitted ancillaries (e.g., ultra-capacitive filtering within approved boxes, pneumatic/hydraulic accumulators justified for reliability) while ensuring any \u2018recovered per lap\u2019 pathway is arguable as incidental/inevitable rather than engineered harvesting.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cWith the exception of the ERS, the cumulative amount of energy stored in the Power Unit should not be higher than 300kJ.\u201d",
+        "\u201cAny non-ERS energy storage and components supplied by it will be considered an ancillary\u2026\u201d",
+        "\u201c\u2026electrical energy may not flow from any ancillary in the direction of any DC pole of the ERS High Voltage DC bus.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: \u2018all and only air entering compressor inlet must enter combustion chambers\u2019 \u2194 permitted leakage/cooling-duct leakage carve-outs",
+      "articles": [
+        "C5.1.11",
+        "C5.6.1",
+        "C5.8.1"
+      ],
+      "observation": "Multiple \u2018all and only\u2019 mass-balance statements are each softened by exceptions for \u201cleakage through joints\u201d and (for intake) \u201ccooling ducts in the engine intake air system\u201d. These carve-outs can be used to create controlled, repeatable bleed/recirc behaviors argued as \u2018leakage\u2019 or \u2018cooling duct leakage\u2019, potentially enabling pressure management, surge margin control, or interaction with variable geometry intake devices without calling it an active device.",
+      "potential_direction": "Design \u2018joint leakage\u2019 and \u201ccooling duct leakage\u201d pathways as engineered micro-bleeds for compressor stability/response (and possibly to influence throttle/plenum dynamics) while staying within the letter of leakage allowances and avoiding classification as a separate flow device.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cWith the exception of leakage through joints\u2026all and only the air entering the Compressor Inlet must enter the Combustion Chambers.\u201d",
+        "\u201cWith the exception of incidental leakage through joints or cooling ducts\u2026all air entering the engine must enter\u2026through a maximum of two inlets\u2026\u201d",
+        "\u201cWith the exception of incidental leakage through joints\u2026all and only the fluids entering the Compressor Inlet and Fuel Injectors must exit from the Engine Exhaust System.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: variable geometry intake device permitted \u2194 compressor inlet definition and policing locations",
+      "articles": [
+        "C5.7.4",
+        "C5.3.7",
+        "C5.3.2",
+        "Appendix C1 (Compressor Inlet/Outlet definitions)"
+      ],
+      "observation": "Variable geometry intake devices are permitted in the compressor housing, and the compressor inlet must extend upstream of any variable geometry device. Meanwhile, boost pressure policing occurs downstream of charge-air cooling at FIA-approved locations. This combination permits significant upstream flow conditioning inside the compressor housing, potentially providing quasi-multi-map compressor behavior without violating the VGT/VNT ban (which is on exhaust side).",
+      "potential_direction": "Develop compressor-housing variable geometry (pre-swirl/IGV-like) upstream of the compressor wheel to tailor compressor map, transient response, and surge margin; ensure the \u2018Compressor Inlet\u2019 duct definition remains satisfied and FIA pressure sensor locations remain downstream per rule.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cVariable geometry intake device(s) are permitted in the compressor housing.\u201d",
+        "\u201cThe Compressor Inlet must extend upstream of any part of any variable geometry device\u2026\u201d",
+        "\u201cEngine intake air pressure must be less than 4.8 barA\u2026measured\u2026downstream of the charge air cooling system.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: engine intake inlets visibility requirement \u2194 removal of secondary roll structure & attachments during assessment",
+      "articles": [
+        "C5.6.1",
+        "C12.4.2"
+      ],
+      "observation": "Intake inlets must be visible from the front without the driver seated and with the secondary roll structure and any parts attached to it removed. That assessment condition creates a carve-out: features that would be \u2018not visible\u2019 with halo/fairings installed may be permissible as long as the inlet is visible with those removed, which can be used to shape the final installed flowfield and shielding around the inlets.",
+      "potential_direction": "Use secondary roll structure-attached fairings/bodywork to sculpt inlet approach flow and reduce spillage/drag, while remaining compliant because visibility is assessed with the secondary roll structure and attachments removed.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cany such inlets must be visible\u2026when viewed from the front\u2026with the secondary roll structure and any parts attached to it removed\u201d",
+        "\u201cThe Secondary Roll Structure\u2026must be\u2026supplied by an FIA designated manufacturer.\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: charge-air cooling architecture is largely unconstrained (beyond latent-heat ban and intake inlet constraints)",
+      "articles": [
+        "C5.22.2",
+        "C5.3.2",
+        "C5.6.1",
+        "Appendix C4 (items 55-57, 60)"
+      ],
+      "observation": "The regs constrain what cannot be done (no latent heat vaporisation except fuel for combustion; intake pressure cap; max two bodywork inlets on single X plane) but do not prescribe intercooler type (air-air vs liquid-air), count of cores, placement/orientation, duct topology, or split-radiator networks, beyond component classification and primary heat exchanger construction constraints. This is a large packaging/design space.",
+      "potential_direction": "Radical split charge-cooler architecture (multiple cores, distributed cold-side plumbing, novel plenum/aftercooler integration) to reduce pressure drop and improve transient response, while respecting inlets and pressure measurement constraints.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cThe cooling systems\u2026including that of the air destined for combustion, must not intentionally make use of the latent heat of vaporisation\u2026\u201d",
+        "\u201cEngine intake air pressure must be less than 4.8 barA at all times.\u201d",
+        "\u201call air entering the engine must enter the bodywork through a maximum of two inlets\u2026located on a single X plane\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Engine Plenum definition by projected surface area thresholds (per bank / per cylinder)",
+      "articles": [
+        "C5.6.4",
+        "Appendix C1 (Engine Plenum definition)"
+      ],
+      "observation": "Engine Plenum is defined by a geometric criterion: any ICE intake component forming a volume whose surface area measured perpendicular to the geometrical air path exceeds thresholds becomes \u2018Engine Plenum\u2019. This is sensitive to interpretation of \u2018geometrical path\u2019, segmentation into multiple volumes, and the exact area computation. It invites designs that intentionally subdivide volumes (or change the \u2018path\u2019) to avoid plenum classification (if classification triggers other compliance or homologation sensitivity).",
+      "potential_direction": "Use multi-volume, non-intuitive flow paths (e.g., distributed runners/collector labyrinths) to keep each \u2018volume\u2019 below plenum area thresholds, potentially enabling different acoustic/pressure dynamics while claiming \u2018not plenum\u2019 per definition.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cAny component\u2026forming a volume whose surface area\u2026perpendicular to the geometrical path\u2026is at least 10000mm\u00b2 per bank or 3400mm\u00b2 per cylinder\u2026shall be defined as Engine Plenum.\u201d",
+        "\u201cEngine Plenum\u2026Pipes\u2026conveying air from the compressor to the engine are not part of the Engine Plenum.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Fuel Flow Meter \u2018wholly within tank\u2019 \u2194 permitted rigid pipes/manifolds up to FFM inlet and around outlet",
+      "articles": [
+        "C5.9.3",
+        "C6.6.3",
+        "C6.6.4",
+        "C6.5.3"
+      ],
+      "observation": "FFM must be wholly within the fuel tank and all fuel delivered must pass through it; but the layout allows rigid pipes/manifolds up to FFM inlet and certain rigid parts at the outlet (supporting sensors/filter). This architecture leaves scope for temperature/pressure conditioning, pulsation damping, and local volumes immediately adjacent to the metering section, while remaining formally compliant.",
+      "potential_direction": "Exploit the allowed rigid-manifold regions around FFM (inlet approach conditioning, outlet sensor support) to stabilize metering signal and/or reduce pressure oscillations at injectors without being an explicit \u2018storage/recycle\u2019 device.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cAll cars must be fitted with a Fuel Flow Meter, wholly within the fuel tank.\u201d",
+        "\u201cRigid pipes and manifolds\u2026may be used instead of flexible\u2026up to the inlet of the Fuel Flow Meter.\u201d",
+        "\u201cAny device\u2026to store and recycle fuel after the measurement point is prohibited.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: fuel pressure constancy policing only near max flow (90% threshold) \u2194 strategic sub-circuit behavior elsewhere",
+      "articles": [
+        "C5.9.5"
+      ],
+      "observation": "The rule requiring constant fuel pressures in each sub-circuit is explicitly conditioned on fuel flow rate being above 90% of maximum fuel flow. That creates an operational window (below 90%) where aggressive pressure modulation/dynamics may be allowed, enabling transient rail strategies for injection behavior, tip-in, and potentially combustion stability without contravening the specific constancy clause.",
+      "potential_direction": "Implement rail/HP system control strategies with deliberate pressure dynamics below the 90% flow threshold (e.g., during part-load/harvest phases) to shape injector behavior and combustion, while locking pressures once approaching high-flow regions.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cWhen fuel flow rate is above 90%\u2026fuel pressures must remain constant in each sub-circuit.\u201d",
+        "\u201cAny device\u2026to increase the flow rate or to store and recycle fuel after the measurement point is prohibited.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: 0.25L fuel allowed outside survival cell \u2018necessary for normal running\u2019 \u2194 interpretation of \u2018necessary\u2019 and functional segmentation",
+      "articles": [
+        "C5.9.6",
+        "C6.1.2"
+      ],
+      "observation": "Up to 0.25L of fuel may be kept outside the Survival Cell, limited to what is necessary for normal running. This invites interpretive arguments about what volumes are \u2018necessary\u2019 (HP rail, damper volumes, filters, line volumes) and how to account for distributed line volume. While small, 0.25L can still meaningfully affect transient fuel supply and pressure stability.",
+      "potential_direction": "Maximize distributed but \u2018necessary\u2019 out-of-cell fuel volume (rail/damper/filter/lines) to improve transient injection pressure stability; document necessity via cavitation/pressure ripple analysis to defend classification.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cA maximum of 0.25 litres of fuel may be kept outside the Survival Cell, but only that which is necessary for the normal running of the engine.\u201d",
+        "\u201call fuel on board the car must be stored within\u2026Ahead of XPU=0\u2026Rearward of RS\u2212FWD\u2212FUEL\u2212LIMIT\u2026Inboard of Y=450.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: collector pressurisation allowed \u2194 \u2018cannot change fuel composition\u2019 burden of proof and policing practicality",
+      "articles": [
+        "C6.6.6",
+        "C16.5 (fuel testing by GC)",
+        "C5.9.3"
+      ],
+      "observation": "Collector pressure may be increased using air pressure or hydraulic piston for cavitation avoidance, with a requirement to demonstrate any fluid used cannot change fuel composition. Meanwhile conformity checks focus on GC fingerprinting and density. There is potential in the interface between pressurisation medium selection/material compatibility and what counts as \u2018changing composition\u2019 under the FIA\u2019s sampling regime.",
+      "potential_direction": "Use pressurisation media/material systems optimized for minimal but performance-relevant dissolved gas management (e.g., controlling fuel aeration/degassing) while staying defensible as \u2018no composition change\u2019 and within GC/density compliance.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe pressure of the fuel inside the collector may be increased\u2026by\u2026air pressure\u2026or\u2026hydraulic oil or air pressure acting on a piston.\u201d",
+        "\u201cIt must be demonstrated\u2026that any fluid used\u2026cannot be used to change the composition of the fuel.\u201d",
+        "\u201cFuel samples\u2026checked\u2026using a gas chromatographic technique\u2026Samples which differ\u2026consistent with evaporative loss\u2026will be considered to conform.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: fuel \u2018advanced sustainable\u2019 compliance \u2194 impurity allowance and \u2018certified compounds/streams\u2019 boundary",
+      "articles": [
+        "C16.1.2",
+        "C16.3.4",
+        "C16.4.1(c)"
+      ],
+      "observation": "Fuel must comprise solely AS components/streams plus limited non-sustainable additive/denaturant package (\u22641% m/m), plus a separate 1% max m/m allowance for low-level impurities outside defined classes. The boundary between \u2018impurity\u2019 and intentionally blended performance component can become evidentiary: if a component is hard to classify, it may be argued as impurity within 1%.",
+      "potential_direction": "Develop blending and supply-chain controls that allow trace quantities of beneficial species to reside within the explicit 1% impurity allowance while maintaining certified AS provenance and passing GC delta limits; ensure defensibility as unavoidable trace content.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201c\u2026fuels comprising solely AS components\u2026certified compounds and refinery streams and fuel additives\u2026\u201d",
+        "\u201cthe sum of components lying outside\u2026definitions are limited to 1% max m/m of the total fuel.\u201d",
+        "\u201cAn additive package from non-sustainable sources\u2026may be used\u2026no more than 1.0% m/m of the blended fuel.\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: exhaust tailpipe external bodywork constraint \u2194 internal exhaust system freedom up to tailpipe interface",
+      "articles": [
+        "C5.8.2",
+        "C3.9.2",
+        "C5.8.3",
+        "C15.8.7"
+      ],
+      "observation": "Tailpipe exit geometry is heavily constrained (single tailpipe last 150mm/370mm rules; diameter; location), but upstream exhaust system freedom is comparatively broad subject to materials and wall thickness, plus limited AM zones. This allows extensive pulse tuning, manifold geometry, wastegate routing, and turbine housing integration as performance levers while still meeting tailpipe constraints.",
+      "potential_direction": "Aggressively tune exhaust primary/secondary lengths and merge geometry (within AM permitted zones) for turbine efficiency and exhaust acoustic/pressure-wave control, while packaging to deliver compliant single tailpipe final section and wastegate connection downstream of turbine.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cAll turbine exit and all Wastegate exhaust fluids must pass through the Exhaust Tailpipe defined in Article C3.9.2.\u201d",
+        "\u201cExhaust Tailpipe\u2026over its last 370mm, have a circular internal cross-section\u2026between 90mm and 130mm.\u201d",
+        "\u201cwall thickness\u2026from\u2026Cylinder Head\u2026to the turbine and Wastegate must be a minimum of 1.0mm.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: wastegate and pop-off routing \u2194 aero/thermal interaction near tail and rear wing with minimal explicit thermal/aero constraints",
+      "articles": [
+        "C5.1.14",
+        "C5.1.15",
+        "C5.8.2",
+        "C3.9.2",
+        "C3.9.1"
+      ],
+      "observation": "Wastegate flow must pass through a tailpipe connected to exhaust tailpipe downstream of turbine; pop-off must return upstream of compressor. Tailpipe external geometry is constrained but there\u2019s still design freedom in bracket orientation (RV-TAILPIPE-BRACKET can be freely oriented) and in how hot plumbing is packaged under Tail bodywork. This can be used for thermal management (rear tyre, beam wing environment) and potentially for small aero interactions via allowed bodywork shaping, provided tailpipe exit remains compliant.",
+      "potential_direction": "Exploit permitted tailpipe bracket freedom and tail bodywork packaging to position/support hot components to condition local thermal field and wake structure (without changing tailpipe exit rules), while maintaining \u2018unobstructed internally\u2019 requirement.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cAll Wastegate exit fluids must pass through a Wastegate tailpipe\u2026connected to the Exhaust Tailpipe, downstream of the turbine wheel.\u201d",
+        "\u201cAll turbine exit and all Wastegate exhaust fluids must pass through the Exhaust Tailpipe\u2026\u201d",
+        "\u201cRV-TAILPIPE-BRACKET may have a free orientation in space but must intersect both Exhaust Tailpipe and Tail.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: exhaust wall-thickness policing by mass vs CAD (97% rule) \u2194 opportunities in manufacturing tolerances and internal features",
+      "articles": [
+        "C5.8.3"
+      ],
+      "observation": "Exhaust wall thickness minimum (1.0mm) is \u201cverified by design\u201d and additionally a mass check: measured component mass must be \u226597% of mass calculated from homologated CAD. This creates an edge case: internal features (e.g., local thickening/thinning, ribs, bosses) could be arranged to satisfy mass and nominal thickness verification while pushing local thermal inertia, acoustic damping, or durability tradeoffs in performance-relevant regions.",
+      "potential_direction": "Use CAD/mass-correlation strategy to allow localized thinning in aerodynamically/thermally beneficial regions compensated by thickening/mass elsewhere, staying above 97% mass and meeting the \u2018verified by design\u2019 thickness definition.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cwall thickness\u2026must be a minimum of 1.0mm and will be verified by design.\u201d",
+        "\u201cThe measured component mass must not be less than 97% of the mass calculated from the homologated CAD model.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: PU breather venting to atmosphere \u2194 bodywork packaging limits (tail volumes) and potential aero/drag management",
+      "articles": [
+        "C5.1.10",
+        "C3.9.1",
+        "C3.9.2"
+      ],
+      "observation": "All PU breather fluids may only vent to atmosphere through a single orifice located behind XR=0, inboard of Y=100 and below Z=400. This is a tight geometric box but does not prescribe orientation, nozzle design, local shielding, or whether breather discharge interacts with other outflows. In combination with Tail/Tailpipe packaging, there may be a small aero/drag/soiling management lever.",
+      "potential_direction": "Design the single breather orifice geometry (within allowed location) to minimize drag/soiling and exploit local low-pressure regions; integrate with tail packaging while avoiding any interpretation as an \u2018aerodynamic device\u2019.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cbreather fluids may only vent to atmosphere and must pass through a single orifice\u2026behind XR=0, inboard of Y=100 and below Z=400.\u201d",
+        "\u201cTail\u2026must\u2026lie\u2026within RV-TAIL.\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: oil system architecture (single oil tank) still leaves wide routing/heat-exchanger freedom",
+      "articles": [
+        "C5.22.3",
+        "C5.22.6",
+        "C7.1",
+        "C7.4",
+        "Appendix C4 (items 55-56, 45-47)"
+      ],
+      "observation": "Rules mandate a single oil tank and restrict other storage as non-permitted unless incidental, but do not prescribe scavenge stage counts, separator design (allowed in Appendix C4 item 2 and item 47 breathers/catch tanks), line routing (outside cockpit), or how oil heat exchangers are packaged (primary vs secondary, placement). This supports unconventional oil-air separation and thermal management architectures subject to safety and \u2018incidental accumulation\u2019 arguments.",
+      "potential_direction": "Develop high-performance oil de-aeration/separation and thermal architecture using allowed separators and \u2018catch tanks\u2019/breather systems while ensuring any extra oil volumes are defensible as incidental (not an auxiliary tank) and respecting location constraints.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cAll cars must be fitted with a single Oil Tank.\u201d",
+        "\u201cThe use of an Auxiliary Oil Tank\u2026is not permitted. Accumulation of oil in other volumes\u2026may be deemed acceptable only if incidental.\u201d",
+        "\u201cAll oil storage tanks must be situated between XF=0 and XDIF=150\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: oil storage location constraints \u2194 PU reference volumes and chassis packaging (XF/XDIF bands)",
+      "articles": [
+        "C7.1",
+        "C7.2",
+        "C5.4.16",
+        "Appendix C2 (RV-PU volumes), Appendix C4 (oil tank item 45; breathers item 47)"
+      ],
+      "observation": "Chassis-level oil tank location limits (XF=0 to XDIF=150; within survival cell lateral extremities; no other oil-containing parts behind XDIF=150 or outboard Y=750) interact with PU installation reference volumes. This can force creative partitioning of what counts as \u2018containing lubricating oil\u2019 vs \u2018ERS fluid/coolant\u2019, and pushes integrated oil functions into permitted volumes/components (ICE, TC, MGUK, transmission) under C5.22.3.",
+      "potential_direction": "Reclassify borderline fluid circuits (where technically defensible) as ERS fluid/coolant rather than \u2018lubricating oil\u2019, and concentrate unavoidable oil volume within explicitly permitted components (ICE/TC/MGUK) to unlock packaging and CoG benefits.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cAll oil storage tanks must be situated between XF=0 and XDIF=150\u2026\u201d",
+        "\u201cNo other part of the car containing lubricating oil may be situated behind XDIF = 150 or outboard of Y=750.\u201d",
+        "\u201cOil\u2026may only be contained by the Oil Tank and associated lines\u2026ICE\u2026Turbocharger, MGUK and MGUK transmission.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: fuel/engine-oil conformity by GC/FTIR acceptance bands \u2194 engineered volatility/aging profiles within acceptance",
+      "articles": [
+        "C16.5.3-16.5.4",
+        "C16.10.3",
+        "C16.2 (distillation specs)"
+      ],
+      "observation": "Fuel conformity allows deviations consistent with evaporative loss; GC normalized peak area tolerances (12% relative; 0.10% absolute below 0.8%) create a measurable envelope. Oil conformity allows deviations consistent with fuel dilution/aging/contamination and mixed oils up to 10%. These acceptance bands create an exploitable compliance margin: design fuel volatility distribution and oil additive/aging signatures to remain within permitted deviation while optimizing combustion/thermal behavior.",
+      "potential_direction": "Tune fuel distillation curve and component distribution to be robust to evaporative shifts and still remain within GC peak tolerance, enabling more aggressive trackside handling/temperature windows; similarly tune oil\u2019s FTIR signature robustness to dilution/aging while maintaining performance.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cSamples which differ\u2026consistent with evaporative loss, will be considered to conform.\u201d",
+        "\u201cVariations\u2026greater than 12%\u2026or\u2026greater than 0.10% for compounds present\u2026below 0.8%, will be deemed not to comply.\u201d",
+        "\u201cSamples which differ\u2026consistent with fuel dilution\u2026oil ageing\u2026will be considered to conform.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: \u201csingle ICE mode\u201d policing \u2194 allowed protections/torque demand shaping and partial-load EF limits",
+      "articles": [
+        "C5.23",
+        "C5.12.1-5.12.7",
+        "C5.2.5"
+      ],
+      "observation": "Single ICE mode is required per competitive lap (except FP), with policing defined in an external document. Meanwhile there are multiple permitted torque demand constraints, protections, and a partial-load fuel energy flow limit curve that depends on \u201cengine power\u201d (including negative power region definition). The interaction can permit substantial within-mode control sophistication as long as it\u2019s argued as the same \u2018mode\u2019, enabling multi-behavior calibration hidden within protections and torque demand compliance.",
+      "potential_direction": "Embed \u2018multi-map\u2019 behavior within a single declared mode using protection logic, torque demand shaping, and the partial-load EF ceiling; aim for distinct braking/traction phases without tripping \u2018mode\u2019 policing triggers.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe Power Unit must be operated in a single ICE mode during each competitive lap\u2026\u201d",
+        "\u201cAt any given engine speed the driver torque demand map must be monotonically increasing\u2026\u201d",
+        "\u201cAt partial load, the fuel energy flow must not exceed the limit curve defined below\u2026\u201d"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Compressor-housing variable-geometry pre-swirl (IGV ring) for 2-map turbo behaviour",
+      "car_area": "powertrain",
+      "concept_description": "Integrate a variable-geometry intake device inside the compressor housing: an annular ring of pivoting inlet guide vanes (or a sliding helical pre-swirl sleeve) located immediately upstream of the compressor wheel inducer, but still within the compressor housing casting. The device is mechanically actuated (e.g., by a small rotary actuator on the housing driving a cam ring) and changes inlet swirl angle and effective inducer incidence. The rest of the intake remains a single inlet, single compressor stage; the pressure measurement remains downstream of charge cooling at the FIA-approved points.",
+      "performance_mechanism": "Pre-swirl/IGV control shifts the compressor map in real time: at low mass flow it increases stability margin (delays surge) and lets us run a larger compressor/turbine without tip-in stall, then at high flow it returns to near-zero swirl for peak efficiency. That directly attacks WISH-001/WISH-013: faster boost rise (less time wastegating/avoiding surge), better transient torque consistency, and less need to oversize the intercooler for knock margin because compressor outlet temps can be reduced by operating in better-efficiency islands. Expect meaningful reduction in 10\u201390% manifold pressure rise time (order 20\u201340% depending on baseline) and reduced torque dip after short lifts.",
+      "lay_summary": "Put adjustable guide vanes inside the compressor inlet so the turbo behaves like it has two different compressor maps. You get big-turbo top-end flow, but with small-turbo stability and response off the corners.",
+      "enabling_articles": [
+        "C5.7.4",
+        "C5.3.7",
+        "C5.3.2",
+        "Appendix C1 (Compressor Inlet/Outlet definitions)"
+      ],
+      "regulatory_hook": "Variable geometry intake device(s) are explicitly permitted in the compressor housing (C5.7.4), while the turbo is still a single-stage compressor/turbine set with fixed inertia rotating group (C5.3.7). Intake pressure policing is downstream of charge cooling (C5.3.2), so upstream flow conditioning inside the compressor housing is not separately constrained beyond meeting the inlet/outlet definitions.",
+      "feasibility_and_risk": "Buildable but hard: high-temperature, high-speed aero-mechanics with tight tip clearances and durability under vibration. Actuation and position sensing must be robust and demonstrably part of the compressor housing (risk of FIA interpretation if it looks like an external throttle). Calibration complexity is high; also ensure it does not constitute an energy-extraction device in the intake path beyond allowed fluid friction/heat transfer (C5.3.7).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core permission for variable-geometry intake devices in the compressor housing is correctly supported by C5.7.4 and pressure measurement location by C5.3.2, but the turbo single-stage/fixed-inertia support is mis-cited (it is C5.3.1, not C5.3.7) and the cited Appendix C1 does not contain the inlet/outlet definitions as claimed.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.7.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly states: \"Variable geometry intake device(s) are permitted in the compressor housing,\" which supports the permission claim."
+            },
+            {
+              "article": "C5.3.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided text for single-stage/single-inlet/single-sided turbocharger and fixed inertia rotating parts is in C5.3.1, not C5.3.7. C5.3.7 instead states the compressor inlet must extend upstream of any variable geometry device permitted by C5.7."
+            },
+            {
+              "article": "C5.3.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the policing-location claim: intake pressure (<4.8 barA) is measured by FIA devices located downstream of the charge air cooling system."
+            },
+            {
+              "article": "Appendix C1 (Compressor Inlet/Outlet definitions)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided Appendix/section labeled C1 is general regulatory framework text and does not contain compressor inlet/outlet definitions; the claim cites the wrong appendix/section for these definitions based on the excerpt."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core permission for variable-geometry intake devices in the compressor housing is correctly supported by C5.7.4 and pressure measurement location by C5.3.2, but the turbo single-stage/fixed-inertia support is mis-cited (it is C5.3.1, not C5.3.7) and the cited Appendix C1 does not contain the inlet/outlet definitions as claimed."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: broadly supported by C5.7.4, but the extent to which an actively actuated pre-swirl/IGV system is still an allowed 'variable geometry intake device' (vs. an implicit variable-geometry compressor concept) is not unambiguously settled by the cited text.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.7.4 states variable geometry intake device(s) are permitted in the compressor housing, which on its face covers inlet guide vanes / pre-swirl sleeves upstream of the wheel; however the regulations excerpt provided do not define the technical limits of such devices (e.g., whether they may be actively actuated during operation, what constitutes an 'intake device' vs. an additional compressor stage, and whether any non-rotating flow-conditioning element immediately upstream of the inducer is considered part of the 'Compressor Inlet' volume for other purposes). Additionally, C5.3.7 defines the Compressor Inlet as extending upstream of any part of any variable geometry device permitted by C5.7, but does not by itself confirm that any and all such variable geometry devices are allowed to be actively controlled or to create significant pre-swirl; reasonable engineers could disagree on whether a vane ring that materially changes incidence is still merely 'intake' geometry or effectively a variable compressor system.",
+          "strongest_objection": "Even if C5.7.4 permits variable geometry intake devices in the compressor housing, an actively actuated inlet guide vane ring or helical pre-swirl sleeve could be argued to be more than an 'intake device' and instead a variable-geometry compressor system (i.e., functionally altering compressor work/operating line), potentially conflicting with the intent/constraints of C5.3.1 (sole single-stage compressor, all air through the single exducer of these blades) and with the requirement that all rotating parts have fixed inertia (risk of the device being deemed part of the turbocharger\u2019s functional compression system rather than a passive housing feature). The FIA could also object that such a device constitutes a performance-affecting system not adequately policed/defined, invoking C1.6 to treat it as a new technology subject to disallowance.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument leans on C5.3.2 (pressure measurement downstream of charge cooling) as if it relaxes upstream constraints; it does not. A stronger potential objection is under C5.3.1(1): while guide vanes do not obviously 'extract energy', a pre-swirl device can be argued to deliberately change the energy state/total pressure losses of the intake flow beyond 'incidental' friction losses, and if any mechanism uses intake pressure forces to do useful work (e.g., self-actuation, or producing non-incidental losses to achieve a control benefit) the FIA could scrutinize it under the 'devices that extract energy... are forbidden' principle.",
+          "summary": "GREY: broadly supported by C5.7.4, but the extent to which an actively actuated pre-swirl/IGV system is still an allowed 'variable geometry intake device' (vs. an implicit variable-geometry compressor concept) is not unambiguously settled by the cited text."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "From a physics and packaging standpoint variable pre-swirl/IGV hardware upstream of the compressor inducer is feasible, with the main risks being durability/control complexity and (more importantly) potential regulatory/interpretation issues rather than a fundamental engineering impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Actuation/sensing in the compressor housing is plausible but must survive very high vibration, temperature, and pressure pulsation; any mechanism shedding debris would be catastrophic to the compressor wheel.",
+            "Clearance control and durability of vanes/sleeve near the inducer are tight: rub, erosion, or foreign-object damage risk is high, especially with any compressor surge events.",
+            "Potential control interaction with MGU-H and wastegate: fast IGV motion could create unstable boost control loops or excite surge/rotating stall if calibration is off.",
+            "Regulatory interpretation risk: could be viewed as a variable-geometry compressor or airflow control device; even if physically inside the housing, it may attract scrutiny similar to VGT/VGC-type prohibitions or be argued as a movable aerodynamic device influencing power unit performance.",
+            "Packaging: fitting a robust actuator/cam ring within the compressor cover without increasing diameter/length may be difficult but not physically impossible."
+          ],
+          "summary": "From a physics and packaging standpoint variable pre-swirl/IGV hardware upstream of the compressor inducer is feasible, with the main risks being durability/control complexity and (more importantly) potential regulatory/interpretation issues rather than a fundamental engineering impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Engineered micro-bleed in intake joints/cooling-duct leakage for passive anti-surge and tip-in response",
+      "car_area": "powertrain",
+      "concept_description": "Design a controlled, repeatable leakage path that qualifies as either (i) leakage through joints or (ii) leakage via cooling ducts in the intake air system: e.g., a labyrinth-sealed compressor outlet-to-inlet recirculation micro-channel embedded in a flange joint, or a calibrated bleed from plenum/charge duct into an intake cooling jacket volume that returns upstream of the compressor. Use passive check-valve behaviour via reed petals or pressure-biased diaphragm integrated into a joint interface (no separate active valve), opening only under high pressure ratio/low flow conditions.",
+      "performance_mechanism": "A small, passive recirc/bleed stabilizes the compressor during rapid throttle closures and reapplications, reducing surge events and allowing more aggressive throttle and wastegate schedules without oscillation. That improves WISH-001 and WISH-003 by keeping turbo speed higher through short lifts without requiring hot, fuel-heavy anti-lag; it also improves transient lambda stability (less airflow oscillation) which helps WISH-009 drivability. Even a few percent of recirc flow during the worst transients can significantly reduce compressor speed decay and prevent surge-induced torque dips.",
+      "lay_summary": "Use a tiny, self-acting bleed path built into intake joints so the compressor doesn\u2019t surge during quick lifts and reapplications. It keeps boost more stable without needing to dump fuel for anti-lag.",
+      "enabling_articles": [
+        "C5.1.11",
+        "C5.6.1",
+        "C5.8.1"
+      ],
+      "regulatory_hook": "The \u2018all and only\u2019 air mass-balance statements are explicitly softened by exceptions for leakage through joints, and for intake also \u2018cooling ducts in the engine intake air system\u2019 (C5.1.11, C5.6.1). A calibrated micro-bleed integrated into joints/duct leakage can be argued as permitted leakage rather than a separate flow device, provided it remains within the intake system scope and doesn\u2019t add substances (C5.6.2).",
+      "feasibility_and_risk": "Primary risk is FIA interpretation: if leakage is too deliberate/large, it may be viewed as an additional device that extracts/redirects energy/flow rather than \u2018incidental leakage\u2019. Needs careful sizing, documentation, and likely pre-approval discussion. Also risk of contaminant ingestion if the leak vents to atmosphere; best implemented as internal recirc. Must avoid any mechanism that looks like an active control valve.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "All cited articles exist, and C5.1.11/C5.6.1 support the stated leakage exceptions, but C5.8.1 does not substantively enable the claim\u2019s intake-side permissibility argument, making the overall support only partial.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.1.11",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text explicitly softens the 'all and only' mass-balance rule with an exception for leakage through joints (into or out of the system), supporting the claim about a leakage exception."
+            },
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text explicitly includes an exception for incidental leakage through joints or cooling ducts in the engine intake air system (into or out), matching the claim about softened intake mass-balance via joints and cooling ducts."
+            },
+            {
+              "article": "C5.8.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about exhaust mass-balance (fluids entering compressor inlet and fuel injectors must exit via exhaust, except leakage/breather fluids) and does not support the claim's intake-side argument about treating a micro-bleed as permitted leakage or about intake system scope."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, and C5.1.11/C5.6.1 support the stated leakage exceptions, but C5.8.1 does not substantively enable the claim\u2019s intake-side permissibility argument, making the overall support only partial."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the proposed calibrated recirculation/bleed is not \"incidental leakage\" and would defeat the C5.1.11 mass-balance requirement by creating an intentional controlled bypass path.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.1.11 (and consequentially C5.6.1 by intent)",
+          "violation_explanation": "C5.1.11 only permits an exception for \"leakage through joints\"; it does not permit an intentionally designed, calibrated recirculation/bleed path that transfers a non-incidental mass flow from compressor outlet/plenum back to upstream of the compressor. Such a path means not \"all and only the air entering the Compressor Inlet\" enters the combustion chambers (because a deliberate portion is routed from downstream back upstream and can pass the compressor inlet more than once and/or bypass combustion on a given pass). The proposal\u2019s use of a reed/diaphragm check-valve behavior integrated into a joint is, in substance, an additional flow-control device creating a purposeful secondary flow path, not incidental joint leakage, and therefore falls outside the stated exception.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The regulations\u2019 repeated use of the qualifier \"incidental leakage\" (C5.6.1 and C5.8.1) and the absence of any allowance for deliberate, calibrated leakage/recirculation in C5.1.11 make this concept a prohibited circumvention: it is functionally a bypass/recirculation valve (a controlled flow device) disguised as a joint/duct leak, and would be treated as a system intentionally designed so the mass-balance exceptions swallow the rule.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger, simpler objection than the intake-inlet wording is that C5.6.2 forbids exhaust gas recirculation and any non-fuel substance addition; while you claim only air is recirculated, any implementation that draws from a plenum/charge duct risks carrying oil mist/PCV vapours or other contaminants and could be argued as introducing substances into air destined for combustion. Even if not ultimately proven in every build, this risk makes the concept highly vulnerable under compliance-by-design scrutiny.",
+          "summary": "FAIL because the proposed calibrated recirculation/bleed is not \"incidental leakage\" and would defeat the C5.1.11 mass-balance requirement by creating an intentional controlled bypass path."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and buildable as a passive internal recirc/bleed for surge mitigation, with the main non-physics risk being regulatory interpretation and the main engineering risks being durability, fouling, and consistent calibration.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "FIA legality risk: if the leakage path/check-valve function is clearly intentional and materially affects compressor operation, it may be treated as a prohibited additional device rather than incidental leakage through joints/ducting.",
+            "Packaging/manufacturability: integrating a repeatable micro-channel and compliant reed/diaphragm into a flange/joint without compromising sealing, clamp load distribution, and durability under vibration/thermal cycling is non-trivial.",
+            "Reliability: small calibrated passages are susceptible to fouling (oil mist/coke/particulates) and reed/diaphragm elements can fatigue; any drift changes behavior and could create unpredictable transients.",
+            "Thermal/structural: any recirc path from hot compressor outlet back to inlet raises inlet temperature and can heat-soak nearby components; the joint interface must tolerate local thermal gradients without warping or loss of seal.",
+            "Control interactions: passive opening thresholds can couple to pressure oscillations, potentially creating new resonance/limit-cycle behavior if the cracking pressure and flow capacity aren\u2019t carefully tuned."
+          ],
+          "summary": "Physically plausible and buildable as a passive internal recirc/bleed for surge mitigation, with the main non-physics risk being regulatory interpretation and the main engineering risks being durability, fouling, and consistent calibration."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Labyrinth multi-volume \u2018non-plenum\u2019 intake to shrink effective plenum and sharpen transient torque",
+      "car_area": "powertrain",
+      "concept_description": "Replace the conventional single large plenum with a distributed collector made of multiple small-volume chambers and runner-side \u2018mini-collectors\u2019 arranged in a labyrinth flow path, intentionally keeping each discrete volume\u2019s projected surface area below the Engine Plenum threshold. Use a short, small central feed pipe from charge cooler to a pair of bank feed rails, then six near-runner chambers with tuned orifices that provide acoustic damping and cylinder-to-cylinder decoupling without a big shared volume.",
+      "performance_mechanism": "A smaller effective manifold volume increases the rate of manifold pressure change for a given compressor flow step, improving WISH-001 transient torque response (less \u2018filling time\u2019). The multi-volume/orifice layout can also improve cylinder distribution at lean operation and during rapid lambda shifts, supporting WISH-002/WISH-009 stability. Additionally, acoustic tuning of the distributed volumes can be used to broaden low-mid rpm volumetric efficiency without a large plenum that slows tip-in.",
+      "lay_summary": "Break the intake into several small chambers instead of one big plenum so boost pressure responds faster when the driver hits the throttle. It also helps keep each cylinder\u2019s mixture more consistent when running lean or switching modes.",
+      "enabling_articles": [
+        "C5.6.4",
+        "Appendix C1 (Engine Plenum definition)",
+        "C5.6.3"
+      ],
+      "regulatory_hook": "Engine Plenum is defined by a geometric projected-area threshold per bank/per cylinder (C5.6.4), which creates a design space for subdividing volumes and controlling the \u2018geometrical path\u2019 so that no single component qualifies as plenum by definition. As long as there is still only one throttle element in the path to any cylinder (C5.6.3), the manifold architecture is largely unconstrained.",
+      "feasibility_and_risk": "Feasible with high-end composite/aluminium fabrication, but packaging and serviceability are challenging. Risk: FIA may aggregate adjacent volumes as one \u2018component\u2019 if they consider it functionally a plenum; must be defensible in CAD and physical segmentation. Also needs intensive cylinder-to-cylinder calibration work; poor design can worsen pulsations and surge coupling.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core plenum definition is correctly supported by C5.6.4 and the single-throttle constraint is supported by C5.6.3, but the citation to Appendix C1 as containing an Engine Plenum definition is not supported by the provided C1 text, making the overall citation set only partially accurate.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.6.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It does define Engine Plenum by a projected-area-like criterion: any component forming a volume with surface area measured perpendicular to the geometrical path meeting the stated thresholds is defined as Engine Plenum; this broadly supports the claim that a geometric threshold triggers the plenum definition (though the text says 'surface area measured perpendicular...' rather than explicitly 'projected area')."
+            },
+            {
+              "article": "Appendix C1 (Engine Plenum definition)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided 'C1' text is general regulatory framework/interpretation content and contains no Engine Plenum definition; therefore the citation to Appendix C1 as the source of an Engine Plenum definition is not supported by the provided text."
+            },
+            {
+              "article": "C5.6.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires no more than one throttle element (butterfly/rotating barrel) in the geometrical air path from compressor outlet to any cylinder, which supports the claim's 'one throttle element in the path to any cylinder' point."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core plenum definition is correctly supported by C5.6.4 and the single-throttle constraint is supported by C5.6.3, but the citation to Appendix C1 as containing an Engine Plenum definition is not supported by the provided C1 text, making the overall citation set only partially accurate."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear textual violation of C5.6.3/C5.6.4 as quoted, but the definition of Engine Plenum is likely to be interpreted to capture functionally shared, interconnected multi-chamber collectors, creating significant legality risk.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.6.4 defines an Engine Plenum by a projected-area threshold measured perpendicular to the geometrical path of the air directed to any cylinder, but it is ambiguous how to treat an intentionally subdivided labyrinth/collector where (a) multiple chambers are hydraulically/acoustically coupled and effectively behave as a single shared volume and (b) the 'geometrical path' may not be uniquely defined through branching/merging galleries; depending on interpretation, the FIA could aggregate connected volumes or select the worst-case local cross-section such that one or more components are deemed to form a volume meeting the plenum definition.",
+          "strongest_objection": "The concept appears designed to circumvent the intent of C5.6.4 by functionally recreating a shared plenum using multiple interconnected chambers; the FIA could reasonably interpret any connected set of chambers/galleries that provides a common pressure reservoir to more than one cylinder as a single 'component ... forming a volume' (or as multiple components each forming such a volume in at least one cylinder's geometrical path), and measure projected area on the effective collector volume/cross-section rather than on each subdivided sub-chamber individually.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on keeping each discrete chamber below the threshold, but does not address the likely FIA position that (i) connected chambers may be considered collectively for the purpose of 'forming a volume' and/or (ii) for each cylinder there exists at least one measurement plane perpendicular to its geometrical path through the collector where the projected area meets/exceeds the threshold, making one or more parts of the collector an Engine Plenum under C5.6.4 even if individual sub-volumes are small.",
+          "summary": "GREY: not a clear textual violation of C5.6.3/C5.6.4 as quoted, but the definition of Engine Plenum is likely to be interpreted to capture functionally shared, interconnected multi-chamber collectors, creating significant legality risk."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and based on real intake/Helmholtz/orifice principles, but the main risk is regulatory reclassification as a single plenum plus the usual pressure-loss/surge/calibration sensitivities of highly segmented intake volumes.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Rule risk: FIA may deem the segmented volumes functionally a single plenum/collector (especially if connected by short passages with low restriction), so legality hinges on the exact wording of the current power unit/air intake definitions and how \"projected surface area\" is measured/aggregated.",
+            "Pulsation/charging dynamics: orifice-based decoupling can increase pumping losses, create local pressure drop under high flow, and potentially worsen compressor stability (surge margin) if the upstream volume becomes too small and the system gets overly reactive.",
+            "Cylinder-to-cylinder control: the added resonators/orifices can introduce phase-dependent distribution errors and transient AFR scatter if not carefully matched; calibration sensitivity will be high.",
+            "Packaging/thermal/structural: multiple chambers, joints, and seals near the engine increase leak risk and heat soak into the charge air unless insulated; composites must handle temperature and vibration, and aluminium versions add mass/CG and thermal conduction.",
+            "Failure modes: small chambers and orifices raise blockage/contamination sensitivity (oil mist deposits) and increase the consequence of a single leak or crack (localized leaning)."
+          ],
+          "summary": "Physically buildable and based on real intake/Helmholtz/orifice principles, but the main risk is regulatory reclassification as a single plenum plus the usual pressure-loss/surge/calibration sensitivities of highly segmented intake volumes."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Distributed, high-mounted split charge-air cooling (multi-core + short cold-side) to enable slim sidepods",
+      "car_area": "cooling",
+      "concept_description": "Adopt a radical charge-air cooling architecture: two or three smaller charge-air cooler cores placed high and central (e.g., one in the roll-hoop/upper sidepod shoulder region, one inboard above the gearbox line), plumbed in parallel on the cold side with a very short outlet run to the intake collectors. Use a \u2018pressure-led\u2019 duct system: a single mandated intake inlet plane feeds an internal plenum that splits into multiple cooler ducts, then recombines into a controlled engine-cover exit. Keep it air-to-air (or liquid-to-air with a secondary loop) without any latent heat tricks.",
+      "performance_mechanism": "Shorter, straighter cold-side plumbing reduces system volume and pressure drop, improving boost response (WISH-001) and compressor operating margin (WISH-006). Multiple cores in parallel can reduce \u0394P for the same heat rejection, supporting higher knock margin and lean/advanced spark operation (WISH-002) while enabling smaller external inlets and a narrower coke-bottle body (WISH-012). Net: more consistent power in traffic/hot races and less aero penalty for cooling.",
+      "lay_summary": "Split the intercooler into several smaller cores placed where the airflow and packaging are best, then keep the plumbing short. You get colder charge air with less pressure loss, and the sidepods can be tighter.",
+      "enabling_articles": [
+        "C5.22.2",
+        "C5.3.2",
+        "C5.6.1",
+        "C7.4",
+        "Appendix C4 (items 55-57, 60)"
+      ],
+      "regulatory_hook": "The rules limit what you can\u2019t do (no latent-heat vaporisation in cooling, intake pressure cap, max two bodywork inlets on a single X plane) but largely do not prescribe intercooler type, number of cores, or placement/orientation (C5.22.2, C5.6.1). Heat exchanger construction constraints are manageable (C7.4). This is a BROAD_FREEDOM packaging space.",
+      "feasibility_and_risk": "High feasibility but integration-heavy: duct sealing, crash structure packaging, and thermal soak management are major. Multiple cores add joints/leak risk and may be weight-negative unless carefully optimized. Must ensure the two intake inlets rule is satisfied (C5.6.1) and that the FIA intake pressure sensors see representative pressure downstream of the charge cooling system (C5.3.2).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core enabling citations (C5.22.2, C5.3.2, C5.6.1, C7.4) exist and broadly align with the stated constraints while not prescribing intercooler configuration, but the Appendix C4 item citation does not exist in the provided text, preventing a full PASS.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.22.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text explicitly forbids intentionally using latent heat of vaporisation in PU cooling (including charge air cooling), which matches the concept\u2019s 'no latent-heat vaporisation in cooling' constraint and implies conventional intercooling is allowed."
+            },
+            {
+              "article": "C5.3.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Sets an engine intake air pressure cap (less than 4.8 barA) and specifies measurement downstream of the charge air cooling system, supporting the 'intake pressure cap' point and recognizing a charge air cooling system without prescribing its type/placement."
+            },
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Limits all air entering the engine to pass through bodywork via a maximum of two inlets on a single X plane in a defined X/Z region, supporting the 'max two bodywork inlets on a single X plane' constraint; it does not address intercooler core count/type/orientation directly."
+            },
+            {
+              "article": "C7.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Imposes material/manufacturing and minimum thickness/area constraints for primary and secondary heat exchangers; consistent with the claim that construction constraints exist and are potentially manageable, but it does not itself grant packaging freedom."
+            },
+            {
+              "article": "Appendix C4 (items 55-57, 60)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Provided text includes Article C4 (mass-related) but no 'Appendix C4' and no items 55-57 or 60; this citation cannot be verified from the supplied regulation text and appears incorrect/mismatched."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enabling citations (C5.22.2, C5.3.2, C5.6.1, C7.4) exist and broadly align with the stated constraints while not prescribing intercooler configuration, but the Appendix C4 item citation does not exist in the provided text, preventing a full PASS."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: multiple high/central charge-cooler cores are not explicitly banned, but the ducting may be judged to create extra engine-intake inlets (or a non-incidental bypass) contrary to C5.6.1 depending on how openings and mixed-purpose plenums are classified.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "On the provided extracts, the concept is not expressly prohibited: C5.22.2 only bans latent-heat/vaporisation tricks; C5.3.2 recognises (but does not limit) a \u2018charge air cooling system\u2019 upstream of the FIA pressure measurement; and C7.4 constrains construction/technology of heat exchangers rather than count/placement. However, legality hinges on whether the proposed \u2018single mandated intake inlet plane\u2019 and any additional bodywork apertures needed to feed/exit multiple high-mounted coolers are classified as engine-intake inlets under C5.6.1, and whether any additional openings (even if described as cooling/exit) are interpreted as additional inlets for air destined for combustion. The excerpts do not define how to classify mixed-purpose ducts/plenums or leakage allowances beyond \u201cincidental leakage\u201d, so reasonable interpretations could differ.",
+          "strongest_objection": "C5.6.1: in practice, multiple distributed cooler feeds/exits high in the car often require additional external openings; if any such opening supplies air that becomes \u2018air entering the engine\u2019 (even indirectly via an internal plenum/ducting), it would be an additional engine intake inlet beyond the maximum of two on a single X-plane (and must be fully front-visible with roll-hoop parts removed). The FIA could also view deliberate use of \u2018cooling ducts\u2019 as an intentional bypass around the two-inlet limitation rather than \u2018incidental leakage\u2019.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument leans on \u201crules don\u2019t prescribe intercooler number/placement\u201d, but under C5.6.1 the real risk is not the number of cores\u2014it\u2019s whether the required additional apertures for cooler airflow (or a recombined engine-cover exit) are deemed additional inlets/outlets of the engine intake air system rather than purely bodywork cooling openings. That inlet-classification/visibility/X-plane constraint is the more decisive legality choke point than C7.4 manufacturability or C5.22.2.",
+          "summary": "GREY: multiple high/central charge-cooler cores are not explicitly banned, but the ducting may be judged to create extra engine-intake inlets (or a non-incidental bypass) contrary to C5.6.1 depending on how openings and mixed-purpose plenums are classified."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing here violates basic physics or obvious F1 packaging limits; it\u2019s a plausible integration concept with main risks in flow distribution, thermal soak, sealing/reliability, and rule-interpretation details rather than any clear dealbreaker.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging high/central charge-coolers is plausible but very tight: structural clearances around the roll-hoop/engine cover, engine/ERS ancillaries, and rear crash structure can quickly make the ducting non-viable without compromising stiffness or serviceability.",
+            "Parallel cores require robust flow balancing (manifold design) to prevent one core taking most massflow, causing uneven outlet temperatures/pressures and potentially compressor surge/instability under transients.",
+            "Thermal soak risk is significant if cores are placed near hot zones (turbo, exhaust, MGU-H/C, gearbox): without strong heat shielding and purge airflow management you can lose much of the benefit in traffic/hot races.",
+            "Duct sealing and joint count are real reliability risks (boost leaks) and can offset any theoretical pressure-drop gain if not executed perfectly.",
+            "Aerodynamic interaction: using a single inlet plane feeding an internal plenum and recombining to a controlled engine-cover exit is workable, but the internal pressure field can become highly sensitive to yaw/ride height and could produce inconsistent cooling at low speed or in traffic.",
+            "Regulatory sensitivity: you must ensure compliance with bodywork openings/positioning definitions and that any mandated pressure/temperature sensing location remains representative; the concept is feasible but could be tripped by detailed interpretation rather than physics."
+          ],
+          "summary": "Nothing here violates basic physics or obvious F1 packaging limits; it\u2019s a plausible integration concept with main risks in flow distribution, thermal soak, sealing/reliability, and rule-interpretation details rather than any clear dealbreaker."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Split-loop cooling with actively valved flow targeting to hold \u2018best efficiency temps\u2019 in traffic",
+      "car_area": "cooling",
+      "concept_description": "Implement a two-loop cooling architecture: a high-temperature loop tightly coupled to ICE metal temps and oil heat exchangers, and a low-temperature loop dedicated to charge-air cooling and ERS thermal needs. Add mechanically driven pumps where mandated plus electrically driven pumps where allowed (for ESME/MGU-K/PU-CE ancillaries) and incorporate compact, fast-acting waxless thermostatic valves or electrically actuated coolant valves in the non-ICE-mandated circuits. Use a small header tank/approved PRV arrangement per rules and route heat rejection through radiators that can be staged (some cores primarily for peak, some for average).",
+      "performance_mechanism": "Tighter control of component temperatures reduces the need to oversize cooling for worst-case and reduces time spent out of the knock/efficiency sweet spot (WISH-002/WISH-010). Cooler, more stable charge temps improve lean/advanced spark capability without rich excursions, helping turbo durability (WISH-003/WISH-006). With better thermal stability, we can run smaller inlets/exits for much of the race distance, improving straight-line performance and consistency in traffic.",
+      "lay_summary": "Use separate cooling loops for different jobs and control the flows so each component sits at its ideal temperature. That reduces cooling drag and keeps power more consistent when you\u2019re tucked up behind another car.",
+      "enabling_articles": [
+        "C5.22.2",
+        "C5.22.6",
+        "C7.4",
+        "C5.11.3",
+        "C5.11.4"
+      ],
+      "regulatory_hook": "Cooling architecture is not prescribed beyond key prohibitions (no latent heat use) and safety requirements (pressure relief valve limits for header tanks) (C5.22.2, C5.22.6). Ancillary drive rules allow electrically driven ancillaries for ESME/MGU-K/PU-CE (C5.11.4) while ICE/TC pumps above thresholds must be mechanically driven (C5.11.3), pushing a compliant mixed-drive architecture.",
+      "feasibility_and_risk": "Feasible and common in principle, but the \u2018novelty\u2019 is in aggressively zoned control and packaging for 2026. Risks: valve reliability, failure modes (local boiling), and ensuring no interpretation of cooling as latent-heat exploitation. Also depends on Sporting/Cost Cap constraints for additional hardware and development time (not included here).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "All cited articles exist, but the claim mis-cites header tank pressure relief requirements (they are in C5.22.1, not C5.22.6) and understates cooling/heat-exchanger prescriptiveness given C7.4\u2019s explicit restrictions, while the ancillary-drive argument is supported by C5.11.3 and C5.11.4.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.22.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the cited prohibition: PU cooling systems (including charge air cooling) must not intentionally use latent heat of vaporisation (except fuel for normal combustion)."
+            },
+            {
+              "article": "C5.22.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Does not address header tank pressure relief valves; it prohibits auxiliary oil tanks/extra oil storage (beyond the single oil tank in C5.22.3). The pressure relief valve requirement is in C5.22.1, not C5.22.6."
+            },
+            {
+              "article": "C7.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Contradicts the notion that cooling architecture is largely unconstrained: C7.4 imposes specific construction/technology restrictions for (primary/secondary) heat exchangers (materials, no AM core, minimum thickness/areas)."
+            },
+            {
+              "article": "C5.11.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the claim that for ICE and TC, specified pumps (including coolant pumps, and fuel pumps >10 barG) and related items must be mechanically driven from the engine and/or MGU-K with a fixed speed ratio."
+            },
+            {
+              "article": "C5.11.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the claim that for ESME, MGU-K and PU-CE, all ancillaries (including pumps) may be mechanically or electrically driven, enabling a mixed-drive approach when combined with C5.11.3."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, but the claim mis-cites header tank pressure relief requirements (they are in C5.22.1, not C5.22.6) and understates cooling/heat-exchanger prescriptiveness given C7.4\u2019s explicit restrictions, while the ancillary-drive argument is supported by C5.11.3 and C5.11.4."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Two-loop cooling with staged radiators and non-latent-heat operation is not inherently prohibited, but legality hinges on strict C5.11.3 compliance for any charge-air cooling pump and on definitions (Primary HX scope, circuit attribution) that are not fully resolved in the provided extracts.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept is broadly compatible with the cited articles, but key boundaries are undefined in the provided text: (i) what precisely counts as a pump 'for the ICE and the TC' versus 'for the ESME/MGU-K/PU-CE' when circuits are thermally coupled via heat exchangers or shared radiators; (ii) whether staged/valved radiator use and electrically actuated coolant valves could be construed as intentionally using phase change (e.g., local boiling/degassing management) or as a prohibited 'intentional' latent-heat strategy under C5.22.2; and (iii) the detailed definition of 'Primary Heat Exchangers' in C7.4 (not provided) determines whether all radiators in the staged array must meet C7.4.1 manufacturing/material limits.",
+          "strongest_objection": "C5.11.3 is the main risk: any coolant pump that circulates fluid(s) cooling air destined for combustion must be mechanically driven directly from the engine and/or MGU-K with a fixed speed ratio; if the low-temperature loop includes the charge-air cooler and uses any electrically driven pump (even if the loop is also serving ERS), that would be a clear non-compliance, and mixed/shared loops or heat exchangers could make it hard to demonstrate that the electrically driven pump is not functionally part of the charge-air cooling system.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on latent heat and PRV/header tank limits, but the more immediate legality pressure point is C5.11.3: the concept explicitly places charge-air cooling on the low-temperature loop and proposes electrically driven pumps 'where allowed'; unless it is unambiguously demonstrated that every pump moving charge-air-cooling fluid is mechanically driven at fixed ratio, the architecture risks being illegal regardless of the rest of the cooling layout.",
+          "summary": "Two-loop cooling with staged radiators and non-latent-heat operation is not inherently prohibited, but legality hinges on strict C5.11.3 compliance for any charge-air cooling pump and on definitions (Primary HX scope, circuit attribution) that are not fully resolved in the provided extracts."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "A two-loop, tightly controlled cooling system with staged heat rejection is physically feasible and commonly used in principle, with the main risks being regulatory compliance, packaging, and robust control/reliability rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: PU cooling architecture is tightly controlled; ensure any additional pumps/valves/sensors and their control logic are permitted under the PU and chassis regulations (e.g., mechanically driven where mandated, no prohibited variable coolant flow devices in restricted sub-systems).",
+            "Packaging/weight: two-loop plumbing, extra valves, extra heat exchangers and wiring can quickly become a volume/weight/CoG penalty that erodes the aero gain from smaller inlets/exits.",
+            "Reliability/failure modes: aggressive zoning increases risk of local boiling, cavitation, air entrapment and thermal shock; needs robust bleed strategy, NPSH margin, and fail-safe valve positions.",
+            "Thermal transient management: staged radiators and fast-acting valves can create oscillatory control (hunting) and large thermal gradients; requires careful control calibration and sufficient buffer volume without violating rules/intent.",
+            "Inter-loop heat rejection: if the low-temp loop has to reject significant ERS heat under some scenarios, the radiator sizing may still be driven by peak conditions; the benefit depends on realistic duty cycles and ambient extremes.",
+            "Interpretation risk: any attempt to use coolant as an energy store or to create performance-affecting transient heat release could be scrutinized, so the design intent and operating maps need to be clearly \u2018cooling only\u2019."
+          ],
+          "summary": "A two-loop, tightly controlled cooling system with staged heat rejection is physically feasible and commonly used in principle, with the main risks being regulatory compliance, packaging, and robust control/reliability rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "FFM-adjacent inlet/outlet rigid-manifold conditioning to damp fuel pulsations and enable fast lambda switching",
+      "car_area": "powertrain",
+      "concept_description": "Exploit the allowed rigid pipes/manifolds up to the Fuel Flow Meter inlet and at the outlet (for filter/sensor support) to create a compact, tuned \u2018hydraulic low-pass\u2019 section: a rigid helical inlet approach, a small-volume acoustic resonator cavity upstream of the FFM (permitted damper location), and a stiff outlet manifold that reduces pressure wave reflection into the high-pressure pump feed. Add thermal isolation features (air gaps, low-conductivity mounts) to stabilize fuel temperature without intentionally heating/chilling the FFM.",
+      "performance_mechanism": "Cleaner, more stable low-pressure supply reduces cavitation risk at the HP pump and reduces rail pressure oscillations that cause injection quantity errors during rapid mode changes. That directly supports WISH-009 (lean/rich switching without torque error) and helps WISH-002 by enabling stable ultra-lean operation without misfire-inducing mixture swings. Indirectly improves transient response (WISH-001) because torque follows requested lambda/aircharge more accurately during tip-in.",
+      "lay_summary": "Use carefully shaped rigid plumbing around the fuel flow meter to smooth out fuel pressure pulses before they reach the high-pressure system. That makes rapid mixture changes cleaner and keeps torque more consistent for the driver.",
+      "enabling_articles": [
+        "C5.9.3",
+        "C6.6.3",
+        "C6.6.4",
+        "C6.5.3"
+      ],
+      "regulatory_hook": "While the FFM must be wholly within the tank and all fuel must pass through it (C5.9.3), the regs explicitly allow rigid pipes/manifolds up to the FFM inlet and certain rigid parts at the outlet for filter/sensor support (C6.6.3). Within the schematic conformity requirement (C6.6.4), this enables hydraulic conditioning volumes that are not \u2018store and recycle\u2019 devices.",
+      "feasibility_and_risk": "Very feasible. Main risk is crossing the line into a prohibited post-measurement storage/recycle function (C5.9.5) or being judged as intentional temperature conditioning of the FFM (forbidden by C5.9.3). Must demonstrate the volumes are for pulsation damping and sensor support, and that any thermal effects are incidental.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core enabling citations (C5.9.3, C6.6.3, C6.6.4) exist and largely support the stated architectural allowance subject to schematic/approval limits, but C6.5.3 is misused as enabling support, so the overall citation set is only partially accurate.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.9.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text confirms the Fuel Flow Meter must be wholly within the fuel tank and that all fuel delivered to the Power Unit must pass through it, matching the claim\u2019s reliance on this as a core constraint/architecture requirement."
+            },
+            {
+              "article": "C6.6.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text explicitly allows rigid pipes/manifolds up to the FFM inlet and allows rigid pipes/manifolds at the FFM outlet only for connection to the optional filter or to support the pressure/temperature sensor, aligning with the claim."
+            },
+            {
+              "article": "C6.6.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text requires functional conformity to a prescribed schematic and allows additional components subject to FIA approval if necessary for proper system behaviour; this supports the claim only to the extent that any added \u2018conditioning volumes\u2019 would need to be consistent with functional conformity and likely require FIA acceptance."
+            },
+            {
+              "article": "C6.5.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article concerns the ability to take a fuel sample from the collector area and specifies sampling fittings/hoses; it does not enable or address adding hydraulic conditioning volumes or non-storage devices."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enabling citations (C5.9.3, C6.6.3, C6.6.4) exist and largely support the stated architectural allowance subject to schematic/approval limits, but C6.5.3 is misused as enabling support, so the overall citation set is only partially accurate."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: basic rigid pipework is allowed, but adding a tuned resonator/conditioning volume is likely to be treated as an additional damper-like component requiring approval under C6.6.4 and may be refused on functional-conformity/spirit grounds.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C6.6.3 permits rigid pipes/manifolds up to the FFM inlet, but the concept adds a deliberate resonator cavity/\u201chydraulic low-pass\u201d volume upstream whose function goes beyond a straightforward pipe/manifold and overlaps with the regulated notion of a damper (explicitly controlled by C6.6.5 and the schematic-conformity requirement of C6.6.4). The regulations do not precisely define what geometric features/volumes are still a permitted \u2018pipe/manifold\u2019 versus an \u2018additional component\u2019 requiring FIA approval under C6.6.4, nor do they define quantitative limits for a damper-like volume other than location (upstream). That lack of definition makes the legality dependent on FIA interpretation/approval rather than being clearly permitted.",
+          "strongest_objection": "Under C6.6.4 the fuel system must functionally conform to the FIA schematic; a tuned resonator cavity intended to condition pressure waves is, in substance, an additional hydraulic component (damper/accumulator/resonator) rather than mere pipework, and therefore would require FIA Technical Department approval as \u2018necessary for proper behaviour\u2019\u2014and may be rejected as an attempt to influence the FFM measurement environment rather than ensure proper system behaviour.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s reliance on C6.6.3 overlooks that the outlet-side \u2018rigid manifold\u2019 is only permitted at the FFM outlet for connection to the optional filter or to support the pressure/temperature sensor; using that outlet manifold principally to manage wave reflections (rather than for connection/support) risks being considered outside the stated purpose/limitation in C6.6.3, even if it still physically connects those items.",
+          "summary": "GREY: basic rigid pipework is allowed, but adding a tuned resonator/conditioning volume is likely to be treated as an additional damper-like component requiring approval under C6.6.4 and may be refused on functional-conformity/spirit grounds."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and buildable as a pulsation-damping/flow-stabilizing fuel line arrangement, with the main risks being regulation interpretation and ensuring the added plumbing doesn\u2019t increase pressure drop or vibration-fatigue beyond acceptable limits.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: any added upstream cavity/volume near the permitted damper location could be interpreted as a fuel accumulator or a device influencing the measured mass flow dynamics (C5.9.5 intent), even if framed as pulsation damping.",
+            "Packaging/volume limits: added helical line and resonator must still comply with the strict constraints around the FFM installation and must not create a large trapped volume that could materially affect transient fuel delivery behavior.",
+            "NPSH/cavitation trade: a long/helical rigid approach increases pressure drop; if not sized correctly it can worsen NPSH at the HP pump rather than improve it, especially at high flow/high temperature/low tank head conditions.",
+            "Structural/fatigue: rigid helical sections can be vibration-sensitive; without proper supports/isolation you risk high-cycle fatigue cracking and leakage.",
+            "Thermal/isolation claim: air gaps/low-conductivity mounts are plausible, but you must ensure they don\u2019t look like intentional temperature conditioning of the FFM and don\u2019t compromise mechanical stiffness or sensor sealing."
+          ],
+          "summary": "Physically plausible and buildable as a pulsation-damping/flow-stabilizing fuel line arrangement, with the main risks being regulation interpretation and ensuring the added plumbing doesn\u2019t increase pressure drop or vibration-fatigue beyond acceptable limits."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Below-90% fuel-flow dynamic rail pressure architecture for clean transients (with hard lock above 90%)",
+      "car_area": "powertrain",
+      "concept_description": "Design the fuel system with two mechanically distinct pressure-control behaviours: (1) a high-bandwidth rail pressure modulation capability for part-load/transient operation using a fast pressure control valve and a small compliant element (within the permitted out-of-cell fuel volume), and (2) an automatic \u2018pressure constancy lock\u2019 strategy as flow approaches 90% of max, using a passive hydraulic latch or a spring-biased regulator state that fixes pressures per sub-circuit. The physical design emphasis is the dual-regime hardware behaviour, not just ECU mapping.",
+      "performance_mechanism": "Below the 90% flow policing threshold, rail pressure dynamics can be used to improve mixture preparation (spray penetration/atomization) and reduce wall wetting during rapid tip-in and mode changes, directly improving WISH-009 drivability and supporting WISH-002 lean stability. Locking pressures near peak flow preserves compliance and avoids performance loss at high load. The result is fewer torque errors during energy strategy phases and better throttle confidence at corner exit.",
+      "lay_summary": "Use hardware that lets fuel pressure move quickly at part throttle to keep injection accurate during fast transients, then automatically holds pressure steady when you\u2019re near maximum fuel flow. That makes mode changes smoother without sacrificing peak power compliance.",
+      "enabling_articles": [
+        "C5.9.5",
+        "C5.9.6"
+      ],
+      "regulatory_hook": "The fuel-pressure constancy requirement is explicitly conditional on fuel flow being above 90% of maximum (C5.9.5), leaving a regulatory window for more dynamic pressure behaviour below that point. Up to 0.25 L of fuel outside the survival cell is permitted if \u2018necessary for normal running\u2019 (C5.9.6), enabling small damper/compliance volumes needed for stable high-bandwidth control.",
+      "feasibility_and_risk": "Feasible but needs careful interpretation: FIA could argue the \u2018purpose/effect\u2019 is to increase flow rate or store/recycle fuel after measurement (also prohibited by C5.9.5). Must ensure no net post-measurement storage/recycle and that pressure modulation is for injector control, not metering manipulation. Hardware complexity and reliability (valve sticking) are risks.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both articles exist; C5.9.5 supports the conditional pressure-constancy point, but C5.9.6 does not specifically support the claim that the allowance enables damper/compliance volumes for high-bandwidth control.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.9.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text explicitly makes the constant-fuel-pressure requirement conditional: only when fuel flow rate is above 90% of the maximum must pressures remain constant in each sub-circuit, which does imply more regulatory latitude below that threshold (though other anti-storage provisions still apply)."
+            },
+            {
+              "article": "C5.9.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does permit up to 0.25 L of fuel outside the Survival Cell, but only fuel 'necessary for the normal running of the engine'; it does not explicitly endorse or enable 'damper/compliance volumes' for control purposes, so that enabling interpretation is not supported by the text as stated."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both articles exist; C5.9.5 supports the conditional pressure-constancy point, but C5.9.6 does not specifically support the claim that the allowance enables damper/compliance volumes for high-bandwidth control."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not an explicit per se breach if pressures are constant above 90%, but the dual-regime hardware risks being deemed a prohibited post-measurement fuel storage/recycling system under C5.9.5 and may not be justifiable as \u2018necessary for normal running\u2019 under C5.9.6.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.9.5 bans any device/system/procedure whose purpose and/or effect is to increase fuel flow rate or to store and recycle fuel after the measurement point, but it does not define what constitutes prohibited \u201cstorage\u201d versus permitted hydraulic compliance/damping needed for normal operation. The proposed passive latch/lock and small compliant volume could be argued as either (a) a legitimate pressure-control/damping feature, or (b) an intentional post-measurement accumulator used to shape instantaneous flow and effectively \u2018recycle\u2019 fuel during transients. Additionally, C5.9.5 requires constant pressures only when flow is above 90% of maximum, but it is silent on whether actively exploiting the below-90% region to create rapid pressure excursions that influence injector delivery is acceptable.",
+          "strongest_objection": "Even if pressure is held constant above 90% max flow, the fast valve + compliance volume constitutes a post-measurement energy/fuel storage device whose effect can be to decouple injector demand from metered flow during transients (accumulate fuel at higher rail pressure, then discharge it), which can increase instantaneous flow to the engine and/or \u2018store and recycle fuel after the measurement point\u2019\u2014exactly what C5.9.5 prohibits by purpose and/or effect.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on the 90% constancy condition and the 0.25 L allowance, but it under-addresses the broader first sentence of C5.9.5: the prohibition is triggered by purpose/effect (increase flow rate or store/recycle after the measurement point) irrespective of the 90% threshold. The 0.25 L in C5.9.6 is also conditional (\u201cnecessary for normal running\u201d), which an explicitly dual-regime, performance-motivated accumulator/latch may struggle to justify.",
+          "summary": "GREY: not an explicit per se breach if pressures are constant above 90%, but the dual-regime hardware risks being deemed a prohibited post-measurement fuel storage/recycling system under C5.9.5 and may not be justifiable as \u2018necessary for normal running\u2019 under C5.9.6."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics or buildability show-stopper\u2014dual-regime rail pressure control is mechanically plausible, with the main risks being regulation interpretation and control/hysteresis/thermal stability rather than impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Risk of being interpreted as post-FMF fuel storage/compliance used to influence measured flow (regulatory, not physics): any added compliant volume must be demonstrably negligible in net mass exchange over the FIA sampling windows and not provide a usable \u2018buffer\u2019.",
+            "A passive hydraulic latch/regulator that \u2018locks\u2019 pressure near high flow could create hysteresis and transient overshoot/undershoot; if it hunts or sticks it can cause lean spikes, misfire, or injector damage under mode changes.",
+            "High-bandwidth rail pressure modulation is limited by rail/fuel acoustic dynamics and injector tolerance; aggressive modulation can excite pressure waves, worsen cylinder-to-cylinder imbalance, and increase injector-to-injector dispersion.",
+            "Thermal management: any small compliant element or valve near the engine will see high soak temperatures; fuel vapor formation/cavitation can destabilize pressure control and cause hot-start or transient delivery issues.",
+            "Packaging/volume: meeting the permitted out-of-cell fuel volume while adding compliance and fast valves is tight; added joints/lines increase leak risk and require robust crash/fire integrity."
+          ],
+          "summary": "No obvious physics or buildability show-stopper\u2014dual-regime rail pressure control is mechanically plausible, with the main risks being regulation interpretation and control/hysteresis/thermal stability rather than impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Collector pressurisation + dissolved-gas management module to prevent cavitation and stabilize injection",
+      "car_area": "powertrain",
+      "concept_description": "Use the permitted collector pressurisation system (air over free surface or piston) combined with a dedicated in-collector degassing geometry: a swirl-pot section with controlled residence time, a gas separation dome, and a one-way vent path back to the tank headspace. Materials and pressurisation medium are selected to minimize fuel composition interaction while enabling repeatable dissolved gas content and bubble suppression at the lift pump/HP pump inlet.",
+      "performance_mechanism": "Reduced entrained gas improves effective bulk modulus of the fuel and suppresses cavitation at pumps, which stabilizes delivered fuel mass per injection during transients. That supports WISH-009 (torque accuracy during switching) and allows more aggressive lean operation without misfire margins (WISH-002), because injection phasing and quantity are more consistent cylinder-to-cylinder. It also reduces temperature rise from cavitation, easing thermal load on fuel system components.",
+      "lay_summary": "Pressurise and de-gas the fuel in the collector so the pumps always see bubble-free fuel. That keeps injection quantity consistent, especially during rapid throttle changes and high-G sections.",
+      "enabling_articles": [
+        "C6.6.6",
+        "C16.5",
+        "C5.9.3"
+      ],
+      "regulatory_hook": "Collector pressurisation is explicitly permitted (C6.6.6) provided it\u2019s approved as necessary for proper system behaviour, with a requirement to demonstrate any fluid used cannot change fuel composition. Fuel conformity policing relies on GC fingerprinting and density checks (C16.5), so a physical dissolved-gas management system can be framed as cavitation avoidance rather than composition alteration.",
+      "feasibility_and_risk": "Feasible; similar concepts exist in other racing. Main risk is regulatory scrutiny around \u2018changing composition\u2019 and how dissolved gases are treated; must be conservative in media choice and demonstrate no measurable composition shift under FIA sampling. Also requires robust venting/PRV integration to avoid tank overpressure constraints (not fully covered in provided excerpts).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core enforcement/testing reliance on GC fingerprinting and density checks is supported by C16.5, but the key enabling claim that collector pressurisation is explicitly permitted in C6.6.6 (and with a fluid non-composition-change demonstration requirement) is not actually stated in the provided C6.6.6 text, and C5.9.3 does not support the enabling argument.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C6.6.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The provided text includes language allowing 'additional parts...deemed...necessary for the proper behaviour of the hydraulic circuit...subject to the approval of the FIA Technical Department' and it explicitly mentions an 'optional collector pressure sensor' and 'fuel cell pressurisation system'; however it does not explicitly state that collector pressurisation is permitted nor does it include the claimed requirement to demonstrate any fluid used cannot change fuel composition."
+            },
+            {
+              "article": "C16.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the policing point: it specifies density checks (C16.5.2) and gas chromatography conformity testing vs the approved fuel (C16.5.3\u2013C16.5.4), including thresholds for peak deviations and detection of new peaks."
+            },
+            {
+              "article": "C5.9.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article mandates an FIA-specified in-tank Fuel Flow Meter, forbids intentional heating/chilling or devices intended to change its temperature, and requires all fuel to pass through it to injectors; it does not enable collector/pressurisation or dissolved-gas management, and is more a constraint than support for the claimed permission."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enforcement/testing reliance on GC fingerprinting and density checks is supported by C16.5, but the key enabling claim that collector pressurisation is explicitly permitted in C6.6.6 (and with a fluid non-composition-change demonstration requirement) is not actually stated in the provided C6.6.6 text, and C5.9.3 does not support the enabling argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "No explicit article in the provided text clearly forbids a collector-integrated degassing/venting scheme, but it sits in a FIA-approval-dependent grey area under C6.6.6 and risks being judged as non-necessary fuel conditioning or an unapproved influence on fuel flow measurement conditions.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C6.6.6 allows an optional collector pressurisation system and also allows \u201cadditional parts \u2026 deemed \u2026 necessary for the proper behaviour of the hydraulic circuit \u2026 subject to the approval of the FIA Technical Department.\u201d The proposed swirl-pot/degassing dome/one-way vent architecture could be argued to be (i) part of an approved pressurisation/collector stability solution (cavitation and vapour management), or (ii) an unshown additional functional device that goes beyond what is necessary and effectively conditions fuel (removing dissolved/entrained gases) in a way not explicitly contemplated. The regulations provided do not explicitly define or limit \u2018degassing\u2019, \u2018running bleed\u2019, permissible vent routing details, or acceptable fuel conditioning, so the legality hinges on FIA necessity/approval judgement rather than a bright-line textual permission/ban.",
+          "strongest_objection": "The arrangement can be characterised as intentional fuel conditioning/composition manipulation (systematically controlling dissolved/entrained gas content and returning separated gas to headspace) rather than merely ensuring hydraulic stability; under C6.6.6 any unshown extra parts must be \u2018necessary for the proper behaviour\u2019 of the schematic and require FIA approval, and the FIA could reasonably determine that a dedicated degassing geometry and controlled residence-time separator is not necessary and is intended to influence fuel properties/measurement conditions rather than prevent pump cavitation.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s reliance on C16.5 (GC fingerprinting/density policing) is not a permission to alter fuel characteristics; even if GC/density remain compliant, the FIA could object that intentionally altering dissolved-gas content is an impermissible form of fuel \u2018treatment\u2019 or a means to affect fuel system behaviour/flow measurement, and C5.9.3 gives the FIA exclusive control over FFM installation/use\u2014so any system that could change the state of the fuel as it passes the FFM (e.g., two-phase suppression/pressure conditioning upstream) may be rejected as an unapproved influence on the mandated sensor\u2019s operating conditions even absent heating/chilling.",
+          "summary": "No explicit article in the provided text clearly forbids a collector-integrated degassing/venting scheme, but it sits in a FIA-approval-dependent grey area under C6.6.6 and risks being judged as non-necessary fuel conditioning or an unapproved influence on fuel flow measurement conditions."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and commonly used in fluid systems, with main risks being regulation/validation around fuel properties and practical packaging/pressure-management details rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: any mechanism that intentionally alters dissolved gas content could be scrutinized as \u201cchanging fuel characteristics/composition\u201d; you\u2019d need to demonstrate it only removes entrained gas/bubbles and does not measurably change FIA-sampled fuel properties.",
+            "Packaging: an effective swirl-pot/residence-time device plus separation dome can add volume/height that may be hard to package within the collector constraints without compromising collector pick-up during high-G/low fuel states.",
+            "Pressure management: the one-way vent path and PRV integration must guarantee tank/collector differential pressures stay within mandated limits across temperature soak and dynamic events; failure modes (stuck check valve, blocked vent) need benign behavior.",
+            "Flow restriction risk: added internal geometry can increase pressure drop to the lift/HP pump, potentially offsetting cavitation gains if not carefully sized.",
+            "Foaming/reaeration: returning separated gas to headspace can promote foaming or re-entrainment depending on return location and tank slosh dynamics; may require careful routing/diffusion."
+          ],
+          "summary": "Physically plausible and commonly used in fluid systems, with main risks being regulation/validation around fuel properties and practical packaging/pressure-management details rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Ultra-deaerating multi-stage dry-sump with aggressive crankcase vacuum using permitted separators/catch tanks",
+      "car_area": "powertrain",
+      "concept_description": "Develop a dry-sump oil system with more scavenge stages than typical, each targeted to a specific bay (timing chest, valley, turbo bearing drain, gearbox/mguk transmission interface if applicable), feeding a high-efficiency cyclonic separator and a secondary coalescer before the single oil tank. Add a controlled crankcase vacuum system using the allowed breather elements/catch tank volumes (as permitted oil-containing elements) to maintain stable depression and improve ring sealing while minimizing oil aeration during sustained lateral G.",
+      "performance_mechanism": "Lower oil aeration improves bearing film stability and reduces friction variability, enabling tighter friction optimization (WISH-008) and confidence to run more aggressive chassis balance/kerb usage without oil pressure events (WISH-007). Crankcase vacuum reduces windage and pumping losses, contributing small but valuable efficiency gains (kW-scale) and reducing oil temperature rise, which can reduce cooling demand (secondary benefit to WISH-010).",
+      "lay_summary": "Use a more sophisticated dry-sump and oil-air separation system so the oil never foams, even under huge cornering loads. That protects reliability and reduces friction losses for free performance.",
+      "enabling_articles": [
+        "C5.22.3",
+        "C5.22.6",
+        "C7.1",
+        "C7.2"
+      ],
+      "regulatory_hook": "A single oil tank is mandated, but the regs allow oil to be contained by the tank/lines, ICE, oil heat exchangers, turbo, MGUK and MGUK transmission, and specified breather/catch elements, while only prohibiting auxiliary oil tanks and non-incidental accumulation (C5.22.3, C5.22.6). Location constraints (C7.1, C7.2) force clever routing but don\u2019t limit scavenge stage count or separator design.",
+      "feasibility_and_risk": "Feasible but packaging within X/Y limits is tight, and separator effectiveness must hold across oil aging/foaming agents. Legality risk if any catch tank/oil volume is deemed non-incidental \u2018storage\u2019; must keep volumes small and justify function. Also depends on detailed Appendix C4 item 47 definitions not fully included here.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and, as written, support the concept\u2019s core compliance argument about single-tank mandate, permitted oil-containing components, prohibition of auxiliary storage beyond incidental accumulation, and spatial location constraints.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.22.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly mandates a single Oil Tank and explicitly lists where oil may be contained (oil tank/lines, Appendix C4 item 47 elements, ICE, oil radiators/heat exchangers, turbocharger, MGUK and MGUK transmission), matching the claim."
+            },
+            {
+              "article": "C5.22.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Directly prohibits an Auxiliary Oil Tank or other oil storage beyond the single tank, and allows other-volume accumulation only if incidental, aligning with the claim about prohibition of auxiliary tanks and non-incidental accumulation."
+            },
+            {
+              "article": "C7.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Imposes location limits for oil storage tanks (X=0 to X=150 and within survival cell lateral extremities), consistent with the claim that location constraints affect routing/packaging."
+            },
+            {
+              "article": "C7.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Imposes location limits on any other lubricating-oil-containing parts (not behind X=150 and not outboard of Y=750), supporting the claim of routing constraints; it does not address scavenge stage count or separator design."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and, as written, support the concept\u2019s core compliance argument about single-tank mandate, permitted oil-containing components, prohibition of auxiliary storage beyond incidental accumulation, and spatial location constraints."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Multiple scavenge stages are not prohibited, but adding separator/coalescer and using breather/catch volumes for controlled vacuum likely triggers ambiguity around unlisted oil-containing components and non-incidental oil accumulation under C5.22.3/C5.22.6.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept is broadly compatible with having a single oil tank and multiple scavenge stages, but it becomes ambiguous at two points: (1) whether the added cyclonic separator + secondary coalescer (and any associated sump volumes) are \"associated lines\" (permitted) versus additional \"elements\" that can retain oil and therefore become de-facto auxiliary storage prohibited by C5.22.6; and (2) whether using permitted breather/catch elements to intentionally regulate and maintain a stable crankcase depression constitutes prohibited \"oil storage\" (C5.22.6) or an impermissible functional reclassification of a breather system into a controlled vacuum system (spirit/intent), especially if any control strategy/valving creates non-incidental oil accumulation or a tuned reservoir effect.",
+          "strongest_objection": "C5.22.6: the separator/coalescer and any breather/catch tank volumes used as part of a controlled crankcase vacuum system are likely to accumulate a non-trivial, non-incidental quantity of oil by design; that makes them \"other forms of oil storage\" or at least non-incidental accumulation in other volumes (explicitly including catch tanks), which is not permitted.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on scavenge count and routing but underplays that C5.22.3 tightly limits where oil may be contained (Oil Tank/lines + specific listed components/elements). Unless the cyclonic separator/coalescer are demonstrably within the Oil Tank assembly or qualify as \"associated lines\" (not separate components) or as Appendix C4 item 47 elements, they risk being unlisted oil-containing components and therefore non-compliant under the \"may only be contained by\" restriction in C5.22.3, even before the C5.22.6 auxiliary-storage analysis.",
+          "summary": "Multiple scavenge stages are not prohibited, but adding separator/coalescer and using breather/catch volumes for controlled vacuum likely triggers ambiguity around unlisted oil-containing components and non-incidental oil accumulation under C5.22.3/C5.22.6."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and mechanically plausible for an F1 PU and can deliver de-aeration and controlled crankcase depression benefits, with the main risks being packaging, transient separation effectiveness, and tight compliance with oil-storage/breather legality.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging/weight/complexity: additional scavenge stages, lines, and separators add mass, volume, and failure points; may negate some gains if not tightly integrated.",
+            "Oil de-aeration performance sensitivity: cyclones/coalescers can be strongly dependent on flow rate, temperature/viscosity, foam inhibitors, and transient slosh; effectiveness may drop in real racing duty cycles.",
+            "Crankcase vacuum control stability: maintaining a stable depression across rapid throttle/load transients without ingesting oil mist or upsetting scavenging balance is non-trivial; risk of oil carryover and sensor contamination.",
+            "Regulatory interpretation risk: any additional \u2018oil-containing elements\u2019 (catch tanks/breathers/coalescers) must clearly be incidental to ventilation/separation and not construed as prohibited oil storage or an active vacuum pump system; must stay within explicit allowances/volumes and demonstrate primary function.",
+            "Reliability/thermal management: increased scavenge suction can promote localized air ingestion, cavitation, and higher oil temperatures if pump sizing and pickup design are off; separators/coalescers can impose pressure drops and need heating/drain strategies."
+          ],
+          "summary": "Physically and mechanically plausible for an F1 PU and can deliver de-aeration and controlled crankcase depression benefits, with the main risks being packaging, transient separation effectiveness, and tight compliance with oil-storage/breather legality."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Exhaust pulse-utilization manifold with AM 3-into-1 merge tuned for turbine drive at low backpressure",
+      "car_area": "powertrain",
+      "concept_description": "Use the permitted additive-manufactured 3-into-1 element per bank to create an aggressively shaped, pulse-preserving merge collector (true equal-length primaries into a low-loss, pulse-separated merge with anti-reversion features), feeding a compact secondary and turbine inlet transition. Integrate wastegate take-off geometry that minimizes interference and preserves pulse energy to the turbine under transient conditions, while still routing all wastegate flow to the required wastegate tailpipe connection downstream.",
+      "performance_mechanism": "Better pulse utilization increases turbine power for a given exhaust manifold pressure, enabling lower backpressure at the same boost (WISH-014) and better turbo speed control during transients without overheating (WISH-003). Reduced pumping work improves efficiency (WISH-002) and can allow either more electrical deployment headroom or less cooling drag for the same net power. The biggest gains are in the low-to-mid speed range where pulse timing dominates turbine response.",
+      "lay_summary": "Use a highly optimized exhaust merge collector to feed the turbine with cleaner, stronger pressure pulses. That improves response and efficiency without needing high backpressure or extra heat.",
+      "enabling_articles": [
+        "C15.8.7",
+        "C5.8.2",
+        "C5.8.3",
+        "C3.9.2",
+        "C5.1.14"
+      ],
+      "regulatory_hook": "Upstream of the tightly constrained tailpipe exit, the internal exhaust system has broad freedom, with explicit allowance for additive manufacture in key merge/transition areas (C15.8.7) and only minimum wall thickness and routing constraints (C5.8.3, C5.8.2). Wastegate routing requirements are clear but don\u2019t prevent optimized take-offs (C5.1.14).",
+      "feasibility_and_risk": "Feasible but high-temperature durability and manufacturing repeatability are critical; AM surface finish and thermal fatigue must be managed. Must still meet 1.0 mm min wall thickness verified by design and mass correlation (C5.8.3) and ensure packaging to the single tailpipe constraints (C3.9.2).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The key enabling points (additive-manufacture permission, tailpipe constraint, and wastegate downstream-connection requirement) are supported, but the claim of 'broad freedom upstream' being limited only by minimum thickness/routing is overstated given C5.8.2\u2019s mandatory routing through the defined exhaust tailpipe.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C15.8.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the claim that additive manufacture is explicitly permitted, but only in three tightly defined areas with maximum dimensions (so it is not a broad general allowance)."
+            },
+            {
+              "article": "C5.8.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Does not support the claim of 'broad freedom upstream'; it requires all turbine exit and all wastegate exhaust fluids to pass through the Exhaust Tailpipe (a routing/collection constraint)."
+            },
+            {
+              "article": "C5.8.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the minimum wall thickness requirement (>= 1.0mm) and adds a mass/CAD verification constraint; however it does not itself state there are 'only' minimum thickness/routing constraints."
+            },
+            {
+              "article": "C3.9.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the statement that the tailpipe exit is tightly constrained (defined volume, exit location, last-370mm circular constant diameter, unobstructed, etc.)."
+            },
+            {
+              "article": "C5.1.14",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports that wastegate flow must pass through a wastegate tailpipe connected to the Exhaust Tailpipe downstream of the turbine wheel; it does not specify take-off geometry upstream, so it doesn't inherently prevent optimized take-offs."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling points (additive-manufacture permission, tailpipe constraint, and wastegate downstream-connection requirement) are supported, but the claim of 'broad freedom upstream' being limited only by minimum thickness/routing is overstated given C5.8.2\u2019s mandatory routing through the defined exhaust tailpipe."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "The concept is not clearly prohibited by the cited articles if all flow-routing and tailpipe constraints are respected, but it becomes a grey area if the 'pulse separation/anti-reversion' is achieved via internal features that could be deemed obstructions or an attempt to create multiple effective passages near the regulated tailpipe.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept is generally compatible with C15.8.7 (additive manufacture allowed for a single 3-into-1 per bank within a 230mm bounding dimension, and a single secondary-to-TC transition element within 150mm), and with C5.1.14/C5.8.2 provided all wastegate and turbine-exit flow ultimately passes through the Exhaust Tailpipe and the wastegate tailpipe connects downstream of the turbine wheel. However, the proposal implicitly pushes functionality into the merge/collector and wastegate take-off (pulse separation, anti-reversion features, transient energy preservation). The regulations supplied do not define whether internal features (e.g., partitions, steps, anti-reversion lips, flow splitters) inside the additive elements or adjacent piping could be considered an 'obstruction' or non-permitted device, and 'unobstructed internally' in C3.9.2 applies explicitly to the tailpipe over its regulated portion, not clearly to upstream components. Thus legality depends on detailed geometry and whether any feature is judged an obstruction or an attempt to circumvent tailpipe constraints by creating multiple effective flow paths within/into the tailpipe connection region.",
+          "strongest_objection": "If the pulse-preserving/anti-reversion approach relies on internal partitions, valves, reed-type features, or any geometry that creates separate effective passages or partial blockages at/near the regulated tailpipe region (or within the tailpipe itself), it risks contravening C3.9.2(f) (tailpipe must remain unobstructed internally) and/or being viewed as an indirect circumvention of the single, constant-diameter circular tailpipe requirement in C3.9.2(e)/(h); additionally, any wastegate take-off that effectively reintroduces wastegate flow upstream of the turbine wheel would breach C5.1.14.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "The concept is not clearly prohibited by the cited articles if all flow-routing and tailpipe constraints are respected, but it becomes a grey area if the 'pulse separation/anti-reversion' is achieved via internal features that could be deemed obstructions or an attempt to create multiple effective passages near the regulated tailpipe."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "The concept is physically plausible and within the allowed AM 3-into-1 intent, with the main risks being packaging and high-temperature durability/manufacturing quality rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "True equal-length primaries and pulse-separated merges may be packaging-limited in an F1 PU installation; you may need to relax equal-length targets to fit within tight engine/gearbox/bodywork volumes.",
+            "AM surface roughness, internal inclusions/porosity, and thin-wall distortion at 1.0 mm can drive hot-spotting and thermal fatigue/cracking; post-processing (HIP, machining/abrasive flow, coatings) and robust QA will be critical.",
+            "Anti-reversion features and aggressive merge shaping can create local flow separation and high heat flux regions if not carefully CFD/rig validated; risk is reduced durability or worse turbine efficiency than intended.",
+            "Wastegate take-off geometry that preserves pulse energy is plausible, but must avoid inducing strong cross-flow/pressure oscillations that destabilize wastegate control or create acoustic/structural excitation.",
+            "Ensuring the wastegate routing still meets mandatory tailpipe connection constraints without excessive bends/length could erode the intended transient benefits and add thermal load to surrounding structures."
+          ],
+          "summary": "The concept is physically plausible and within the allowed AM 3-into-1 intent, with the main risks being packaging and high-temperature durability/manufacturing quality rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Fuel spec exploitation via distillation/oxygenate blend design for lean knock robustness (within AS + impurity allowances)",
+      "car_area": "powertrain",
+      "concept_description": "Co-develop the combustion system and the permitted AS fuel blend: choose a certified oxygenate/paraffin mix tuned for high latent cooling of the charge via normal combustion/fuel evaporation (not external cooling), fast flame speed, and knock resistance; shape the distillation curve (E70/E100/E150) to maintain good vaporization at low load and avoid end-gas hot spots at high load. Use the allowed additive package (\u22641% m/m) for deposit control and injector cleanliness; manage trace components within the explicit impurity allowance envelope to improve ignition stability with pre-chamber/jet ignition hardware.",
+      "performance_mechanism": "Improved knock margin and burn rate enables leaner operation and/or higher effective compression/advanced CA50 without enrichment, raising BTE (WISH-002) and lowering exhaust temperatures for the same torque (supports WISH-003 turbine durability). This pairs with pre-chamber/jet ignition (WISH-005) by ensuring stable ignition chemistry and minimizing deposits that degrade jet orifice performance. The lap-time gain comes as higher average combined power under fuel/energy constraints and reduced need for cooling drag.",
+      "lay_summary": "Design the fuel blend and the combustion hardware as one system so the engine can run lean and efficient without knock. That keeps power more consistent over a stint and reduces the need to cool and protect the turbo with rich mixtures.",
+      "enabling_articles": [
+        "C16.1.2",
+        "C16.2",
+        "C16.3.4",
+        "C16.4.1(c)",
+        "C16.4.1(c)",
+        "C16.5.3-16.5.4"
+      ],
+      "regulatory_hook": "The fuel regulations define allowable property windows (RON/MON sensitivity, oxygen wt%, distillation points) and an AS-component framework with limited additive and impurity allowances (C16.1.2, C16.2, C16.3.4). Conformity is checked by GC peak tolerances and acceptance of evaporative-loss-consistent shifts (C16.5), leaving room to optimize within the permitted envelope without adding prohibited power-boosting compounds.",
+      "feasibility_and_risk": "Technically feasible but heavily dependent on supplier capability and FIA approval/certification process (C16.4.1). Risk: FIA may scrutinize any \u2018beneficial trace species\u2019 claim; must be defensible as within certified streams/allowed impurity, and stable across batches. Also requires significant combustion development to avoid sensitivity to fuel variability.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core support for the claim comes from C16.2 and C16.5.3 (property windows and GC/evaporative-loss conformity), but the citation set is weakened by an unverified/missing C16.5.4 and mismatch/insufficient text for C16.4.1(c) and C16.3.4 as used in the argument.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C16.1.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and supports the AS-component framework and intent to prohibit specific power-boosting compounds; also includes impurity allowance (components outside definitions limited to 1% m/m)."
+            },
+            {
+              "article": "C16.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and clearly defines fuel property windows including sensitivity (RON-MON), oxygen wt%, and distillation characteristics, consistent with the claim."
+            },
+            {
+              "article": "C16.3.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Only a truncated line is provided ('An additive package from non-sustainable sources...'); with the supplied text, it cannot substantiate the claim about 'limited additive and impurity allowances' (impurity allowance is actually evidenced in C16.1.2, not here)."
+            },
+            {
+              "article": "C16.4.1(c)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists but addresses sustainability compliance/traceability certification and approval process, not GC peak tolerances or evaporative-loss-consistent shifts."
+            },
+            {
+              "article": "C16.5.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and supports conformity checking by gas chromatography versus approved fuel, with allowance for differences consistent with evaporative loss."
+            },
+            {
+              "article": "C16.5.4",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Not provided in the supplied regulation text, so existence and content cannot be verified here."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core support for the claim comes from C16.2 and C16.5.3 (property windows and GC/evaporative-loss conformity), but the citation set is weakened by an unverified/missing C16.5.4 and mismatch/insufficient text for C16.4.1(c) and C16.3.4 as used in the argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Optimising a certified AS petrol blend inside C16.2 property limits is generally allowed, but deliberately using \u2018impurities\u2019 as functional ignition enhancers is a grey area likely to be challenged under the spirit/intent provisions (C16.1.6) and the definition of allowable components (C16.1.2).",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Optimising volatility, oxygenate/paraffin selection, and additive choice within the explicit property windows (C16.2) and component-class framework (C16.1.2 / Appendix C1 Part B) is in principle allowed, but the concept\u2019s explicit intent to use \u201ctrace components within the explicit impurity allowance envelope\u201d to improve ignition stability (effectively functional additives) creates ambiguity: the regulations allow up to 1% m/m of components outside the defined classes as \u201clow-level impurities\u201d (C16.1.2), yet do not clearly define when such components cease to be \u201cimpurities\u201d and become deliberately formulated power/combustion enhancers, which could trigger C16.1.6 (subversion) and/or rejection in approval.",
+          "strongest_objection": "C16.1.2 and C16.1.6 together: deliberately selecting and managing out-of-scope trace components (even if kept under the 1% m/m outside-classes cap) for a combustion/ignition performance effect is hard to characterise as \u201cpresence of low-level impurities\u201d and can be deemed formulation intended to subvert the prohibition on power-boosting chemical compounds; the FIA could require such components to be declared/approved as additives/components rather than tolerated as impurities and may refuse certification/approval if the intent is performance enhancement.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept frames co-development with \u201cpre-chamber/jet ignition hardware\u201d; if that implies introducing fuel-borne species intended to promote pre-chamber ignition (ignition improvers) beyond what is rationally part of an approved additive package, the FIA could object that these are prohibited power-boosting compounds under C16.1.2 (purpose) and/or a C16.4.1 approval issue because the blended fuel must be made exclusively from AS components/streams plus defined C16.3.4 components\u2014unknown \u2018impurity\u2019 chemistry deliberately used for function may not pass the approval/compliance process.",
+          "summary": "Optimising a certified AS petrol blend inside C16.2 property limits is generally allowed, but deliberately using \u2018impurities\u2019 as functional ignition enhancers is a grey area likely to be challenged under the spirit/intent provisions (C16.1.6) and the definition of allowable components (C16.1.2)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "This is a plausible, physically sound co-optimization of fuel chemistry and combustion hardware with clear potential benefits, with the main risk being FIA compliance/homologation and operational robustness rather than an engineering impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: FIA fuel homologation/certification is likely to be the limiting factor\u2014any attempt to exploit impurity allowances or \u201cbeneficial trace species\u201d risks being judged as an undeclared functional additive or outside the approved blend specification, leading to rejection rather than an engineering failure.",
+            "Control/robustness: Tuning distillation curve and oxygenate content can materially change vapor pressure, charge cooling, and combustion phasing sensitivity; batch-to-batch variability and ambient sensitivity could create drivability/knock margin swings that require conservative calibration.",
+            "Hardware interaction: High-oxygenate/fast-burning blends can increase injector tip deposits or pre-chamber/orifice fouling if not perfectly managed; deposit control is plausible within the 1% additive cap but must be proven over race-relevant duty cycles.",
+            "System effects: Higher latent heat and altered volatility can worsen cold-start/low-load stability and cylinder-to-cylinder mixture preparation, potentially increasing misfire risk unless the injection strategy and pre-chamber design are co-optimized.",
+            "Materials/compatibility: Certain oxygenates can challenge elastomers/coatings and fuel-system corrosion margins; not a physics issue but a practical validation item."
+          ],
+          "summary": "This is a plausible, physically sound co-optimization of fuel chemistry and combustion hardware with clear potential benefits, with the main risk being FIA compliance/homologation and operational robustness rather than an engineering impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Tail-integrated controlled cooling exits using intake-inlet visibility carve-out around secondary roll structure",
+      "car_area": "cooling",
+      "concept_description": "Use bodywork/fairings attached to (or closely surrounding) the secondary roll structure mounting region to sculpt the approach flow to the mandated intake inlets and to form a high-pressure recovery pocket feeding upper cooling ducts. Then route cooling exits through a narrow, high-energy engine-cover \u2018chimney\u2019 exit that is geometrically stable and less yaw-sensitive. The key physical change is a roll-structure-adjacent inlet shroud and internal duct split that improves inlet pressure and exit jet coherence without adding extra inlets.",
+      "performance_mechanism": "Higher inlet total pressure improves cooling mass flow for a given inlet area, enabling smaller openings and reducing drag (WISH-010/WISH-011). More stable inlet supply also reduces charge-air temperature excursions in traffic, supporting power consistency (WISH-006) and allowing more aggressive efficiency settings (WISH-002). The coherent exit jet can be aimed to avoid re-ingestion and to improve pressure recovery around the engine cover, reducing sensitivity to following/yaw.",
+      "lay_summary": "Shape the airflow around the roll-hoop area so the engine and intercooler inlets see cleaner, higher-pressure air, then exhaust it through a controlled engine-cover exit. That lets you run smaller openings and lose less lap time to cooling.",
+      "enabling_articles": [
+        "C5.6.1",
+        "C12.4.2"
+      ],
+      "regulatory_hook": "Intake inlet visibility is assessed from the front with the secondary roll structure and any parts attached to it removed (C5.6.1 referencing C12.4.2). That creates a compliance condition under which roll-structure-attached fairings/shrouds can be used to shape the installed flowfield while still meeting the \u2018inlets visible\u2019 requirement under the specified assessment state.",
+      "feasibility_and_risk": "Moderate feasibility; needs tight coordination with the FIA-supplied secondary roll structure geometry and attachment constraints (C12.4.2) and must avoid being judged as creating additional inlets outside the allowed two-inlet plane (C5.6.1). Aero benefit depends on broader bodywork regulations not provided here, so legality/implementation may rely on other articles/TDs.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The enabling article C5.6.1 directly supports the claimed visibility assessment condition (with secondary roll structure and attached parts removed), and C12.4.2 exists and appropriately identifies the referenced structure.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly states that engine intake inlets must be visible in their entirety when viewed from the front with the driver not seated and with the secondary roll structure and any parts attached to it removed, and it cross-references C12.4.2."
+            },
+            {
+              "article": "C12.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines/locates the Secondary Roll Structure (Halo), supporting what is meant by 'secondary roll structure' in the C5.6.1 visibility assessment condition, though it does not add additional visibility rules itself."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling article C5.6.1 directly supports the claimed visibility assessment condition (with secondary roll structure and attached parts removed), and C12.4.2 exists and appropriately identifies the referenced structure."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear text violation on the provided excerpts, but it exploits the removal-based visibility test and could be challenged as an intentional circumvention and/or as creating additional effective intake openings.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.6.1 defines the visibility test condition (front view, no driver, with secondary roll structure and any parts attached to it removed), but it does not explicitly state that parts attached to the secondary roll structure may be used in the installed configuration to influence/shroud the intake flow, nor does it explicitly forbid them. The concept relies on treating the visibility requirement as a purely geometric compliance check under a modified configuration, which may conflict with the intended purpose (ensuring the inlets are genuinely open/visible in the as-raced car). The text is silent on whether roll-structure-attached shrouds that materially alter the approach flow or partially obscure the inlet in the as-installed state are acceptable so long as the inlet is visible after removal.",
+          "strongest_objection": "Spirit/functional interpretation of C5.6.1: the requirement that the inlets 'must be visible in their entirety' is likely intended to ensure the intake openings are not effectively masked or converted into a ducted/hidden inlet by nearby bodywork; using a roll-structure-attached shroud to create a pressure-recovery pocket and condition the inlet flow could be argued to be an intentional circumvention of that visibility intent, even if the specified assessment state removes the offending parts.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger technical objection than the visibility-test loophole is that if the roll-structure-adjacent shroud creates an additional opening/path by which air can enter the engine intake system (e.g., via gaps/joints between the shroud and bodywork that are not merely 'incidental leakage'), it could be deemed to create more than the 'maximum of two inlets' permitted by C5.6.1 or to relocate the effective inlet outside the permitted single X-plane; this hinges on detailed geometry and sealing and is not resolved by the provided articles alone.",
+          "summary": "GREY: not a clear text violation on the provided excerpts, but it exploits the removal-based visibility test and could be challenged as an intentional circumvention and/or as creating additional effective intake openings."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No physics or packaging impossibility is obvious; the concept is broadly plausible, with the main risks being legality around inlet definition and practical packaging/thermal/aero robustness rather than a fundamental dealbreaker.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: any shrouding/duct shaping around the roll structure must not be interpretable as creating an additional inlet or a third opening outside the permitted inlet definition/plane (you\u2019ll need to be very careful about what constitutes the two inlets and where the flow actually enters).",
+            "Packaging/structure: the secondary roll structure mounting region is highly congested (roll structure, airbox/ducting, intercooler/charge-air, ERS and wiring) and bodywork there can become structurally and serviceability sensitive, but not inherently impossible.",
+            "Cooling delta may be modest: pressure recovery gains are real in principle, but the intake already sits in relatively energetic flow and the benefit could be limited by downstream losses (heat exchangers, bends, splitters) rather than inlet total pressure.",
+            "Thermal management: a narrow chimney exit concentrates heat and can raise local skin temperatures and affect nearby components/coatings; feasible but needs careful heat shielding and material selection.",
+            "Aero sensitivity: yaw-robust \u2018chimney\u2019 concepts can work, but maintaining stable separation/attachment and avoiding re-ingestion across a wide range of ride heights/DRS states will be challenging and needs strong correlation."
+          ],
+          "summary": "No physics or packaging impossibility is obvious; the concept is broadly plausible, with the main risks being legality around inlet definition and practical packaging/thermal/aero robustness rather than a fundamental dealbreaker."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Breather-orifice nozzle shaping and oil-mist management to reduce pumping loss and rear-end contamination",
+      "car_area": "powertrain",
+      "concept_description": "Design the single permitted breather vent as a carefully shaped nozzle (multi-hole or Coand\u0103-lipped slot within the allowed single-orifice interpretation) located within the permitted geometric box. Combine with an internal oil-mist separator/coalescer upstream so the breather flow is predominantly gas, enabling lower crankcase pressure (more vacuum) without oil carryover. Add a small shielding pocket in tail packaging so discharge avoids coating hot surfaces and avoids re-ingestion into cooling exits.",
+      "performance_mechanism": "Cleaner breather discharge allows more aggressive crankcase depression, reducing windage and pumping losses (supports WISH-008) while improving oil control under high-G (WISH-007). Reducing oil mist also protects intercooler and cooling duct effectiveness over a race distance (WISH-006/WISH-010) by avoiding fouling, maintaining consistent heat transfer and pressure drop.",
+      "lay_summary": "Make the breather outlet and separator work better so the engine can run with steadier crankcase vacuum without spraying oil mist around the rear of the car. That cuts friction losses and keeps cooling performance consistent.",
+      "enabling_articles": [
+        "C5.1.10",
+        "C5.22.3",
+        "C7.1",
+        "C7.2",
+        "C3.9.1",
+        "C3.9.2"
+      ],
+      "regulatory_hook": "Breather fluids must vent through a single orifice within a defined location box, but orientation and nozzle geometry are not prescribed (C5.1.10). Oil separation hardware is permissible within the allowed oil-containing elements (C5.22.3) provided there is no auxiliary oil storage and location constraints are respected (C7.1, C7.2).",
+      "feasibility_and_risk": "Feasible; separator efficiency and freeze/condensation behavior must be validated. Regulatory risk: FIA interpretation of what constitutes a \u2018single orifice\u2019 if multi-hole designs are used\u2014best kept as a single outlet feature with internal flow conditioning. Must ensure no breather re-entry into PU (explicitly forbidden by C5.1.10).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core power-unit breather and oil containment/location articles cited (C5.1.10, C5.22.3, C7.1, C7.2) exist and generally support the compliance argument, but the additional enabling citations to C3.9.1 and C3.9.2 are not relevant to the stated claim.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.1.10",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires breather fluids to vent to atmosphere through a single orifice and constrains the orifice position (behind X=0, inboard of Y=100, below Z=400); it does not specify orientation or nozzle geometry, so the claim is supported."
+            },
+            {
+              "article": "C5.22.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It limits where 'Oil' may be contained (oil tank and associated lines, specified elements, ICE, oil radiators/heat exchangers, turbocharger, MGUK, MGUK transmission). This supports the idea that oil-handling/separation hardware is only permissible if it does not constitute additional oil containment outside these allowed items."
+            },
+            {
+              "article": "C7.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It constrains the location of oil storage tanks (between X=0 and X=150 and no further outboard than the survival cell extremities), supporting the 'location constraints are respected' portion for storage tanks."
+            },
+            {
+              "article": "C7.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It constrains any other part of the car containing lubricating oil (not behind X=150 or outboard of Y=750), supporting the broader system location constraint."
+            },
+            {
+              "article": "C3.9.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about 'Tail' bodywork volume/sectioning rules and does not address breather venting or oil separation/storage permissibility."
+            },
+            {
+              "article": "C3.9.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about exhaust tailpipe geometry/position/orientation and does not address breather venting or oil separation/storage permissibility."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core power-unit breather and oil containment/location articles cited (C5.1.10, C5.22.3, C7.1, C7.2) exist and generally support the compliance argument, but the additional enabling citations to C3.9.1 and C3.9.2 are not relevant to the stated claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the \u2018single orifice\u2019 nozzle shaping is interpretation-dependent, and the oil-mist separator is vulnerable under C5.22.3 as an unlisted oil-containing element, but neither is a slam-dunk breach from the provided text alone.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.1.10 mandates that breather fluids \u201cmust pass through a single orifice\u201d within a positional box, but does not define whether \u201csingle orifice\u201d means one continuous opening in the final external surface or allows multiple holes/slots that are fed by one internal passage/nozzle assembly; using a multi-hole nozzle or Coand\u0103-lipped slot is therefore an interpretation question rather than a clear compliance or non-compliance from the provided text. Additionally, an upstream separator/coalescer inevitably accumulates oil droplets/film in a component that is not explicitly listed in C5.22.3; whether transiently captured oil in a breather separator counts as \u2018oil being contained\u2019 by an unlisted element is not explicitly resolved by the cited articles.",
+          "strongest_objection": "The separator/coalescer is likely to be deemed an additional oil-containing element not permitted by C5.22.3 (oil may only be contained by the Oil Tank and the enumerated components/lines); even if intended to be \u2018mostly gas\u2019, in operation it will collect and hold separated oil (however small), making it an unlisted oil-containing device and therefore illegal unless it can be convincingly classified as part of permitted associated lines/elements or integrated within a permitted component.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s own compliance argument focuses on \u2018no auxiliary oil storage\u2019 and location constraints (C7.1/C7.2), but the more direct risk is C5.22.3\u2019s closed list of where oil may be contained: any coalescer that traps oil, even temporarily, can be attacked as an impermissible oil-containing element regardless of where it is located.",
+          "summary": "GREY: the \u2018single orifice\u2019 nozzle shaping is interpretation-dependent, and the oil-mist separator is vulnerable under C5.22.3 as an unlisted oil-containing element, but neither is a slam-dunk breach from the provided text alone."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and consistent with common oil separation practice, with the main risks being FIA \u2018single orifice\u2019 interpretation and ensuring separator/nozzle do not introduce blockage, excessive pressure drop, or oil re-ingestion/deposition.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory interpretation risk: a multi-hole outlet may be judged as multiple orifices; safest is a clearly single outlet with internal conditioning/plenum upstream.",
+            "Achievable crankcase depression is limited by blow-by flow, ring seal, and breather sizing; too much restriction can drive oil leakage past seals or worsen ring flutter rather than increase net vacuum.",
+            "Separator/coalescer adds pressure drop and can saturate; needs robust drain-back strategy and validation under sustained high-G and transient slosh to avoid ingesting liquid oil or foaming.",
+            "Condensation/icing risk in the separator/nozzle in cool, humid conditions; potential blockage would be a reliability hazard and could over-pressurize the crankcase.",
+            "Exhausting into a tail pocket must not create re-ingestion into cooling exits/airbox or deposit oil on hot surfaces; packaging and local flowfield sensitivity could make this track- and yaw-dependent."
+          ],
+          "summary": "Physically plausible and consistent with common oil separation practice, with the main risks being FIA \u2018single orifice\u2019 interpretation and ensuring separator/nozzle do not introduce blockage, excessive pressure drop, or oil re-ingestion/deposition."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-014",
+      "headline": "Non-ERS ancillary micro-buffer for HV bus transient smoothing to extend MGU-K torque fill windows (interface concept)",
+      "car_area": "energy_recovery",
+      "concept_description": "Within permitted non-ERS \u2018ancillary\u2019 energy storage allowances, integrate a very small, high-power-density DC-link stabilizer (e.g., film capacitor bank or tiny ultracap module) inside an approved enclosure and electrically isolated from the ERS HV DC bus poles by design (no energy flow toward any DC pole). Use it on the low-voltage/auxiliary side of CU-K power electronics to supply gate drive, contactor actuation, and transient power for auxiliary circuits so the main HV bus sees cleaner transients and reduced voltage droop during rapid MGU-K torque steps.",
+      "performance_mechanism": "Cleaner bus dynamics reduces torque ripple and enables faster, more precise MGU-K torque shaping for corner exits and restarts (WISH-004/WISH-015). It also indirectly supports WISH-001 by allowing more aggressive K-fill during turbo spool without provoking voltage sag limits that would otherwise force conservative ramp rates. The gain is small per event but cumulative in drivability and reduced rear slip energy.",
+      "lay_summary": "Add a tiny electrical buffer that smooths power-electronics transients so the MGU-K can respond more cleanly when you ask for sudden torque. That helps traction and makes turbo-lag filling more consistent.",
+      "enabling_articles": [
+        "C5.2.18",
+        "C5.19.3",
+        "C5.11.2",
+        "Appendix C1 (Ancillary definition)"
+      ],
+      "regulatory_hook": "Non-ERS energy storage is allowed up to stated limits and is treated as an ancillary (C5.19.3), but ancillaries must not feed energy toward any DC pole of the ERS HV bus (C5.11.2). Placing a micro-buffer on the auxiliary/control side (not delivering energy into the HV bus) uses the freedom without violating the explicit direction-of-flow prohibition.",
+      "feasibility_and_risk": "Technically straightforward, but legality hinges on strict electrical topology and FIA interpretation of \u2018in the direction of any DC pole\u2019 and what nodes count as part of the HV bus. Must be guaranteed by design and verifiable by inspection (C5.11.2). Also ensure total stored energy remains within the non-ERS cap (not fully excerpted here) and that no pathway can be construed as propelling the car.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core enabling points are supported by C5.19.3 and C5.11.2 (and C5.2.18 supports limited non-ERS energy storage), but the cited 'Appendix C1 (Ancillary definition)' does not exist in the provided text, making the overall citation set only partially verified.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.2.18",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and does allow non-ERS stored energy up to 300kJ (and limits recovery >2kW/20kJ per lap), which can be read as permitting limited non-ERS energy storage; however it does not itself classify it as an ancillary or address HV bus direction-of-flow."
+            },
+            {
+              "article": "C5.19.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly states non-ERS energy storage and components supplied by it are considered an ancillary (and are subject to another article, C5.13.1, not provided here). This supports the 'treated as an ancillary' part."
+            },
+            {
+              "article": "C5.11.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly prohibits electrical energy flowing from any ancillary toward any DC pole of the ERS HV DC bus (with a narrow <100kJ safety/control battery exception prevented from supplying under normal operation). This supports the direction-of-flow prohibition described."
+            },
+            {
+              "article": "Appendix C1 (Ancillary definition)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided 'C1' text is the Technical Regulations framework/introduction and does not contain an 'Ancillary' definition; no Appendix C1 ancillary definition is shown here, so this citation is not substantiated by the provided regulation text."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enabling points are supported by C5.19.3 and C5.11.2 (and C5.2.18 supports limited non-ERS energy storage), but the cited 'Appendix C1 (Ancillary definition)' does not exist in the provided text, making the overall citation set only partially verified."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear textual breach on the facts stated, but it is vulnerable to being reclassified as ERS power-path energy storage or an impermissible CU-K function aimed at improving ERS power delivery.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept depends on treating a high-power DC-link buffer located on the CU-K low-voltage/auxiliary side as permissible 'non-ERS energy storage' under C5.2.18 and as an 'ancillary' under C5.19.3, while also asserting it cannot supply energy toward any ERS HV DC pole per C5.11.2. The regulations provided do not explicitly define where the boundary lies between (a) permitted LV auxiliary energy storage for control/safety/auxiliaries and (b) prohibited energy storage that functionally supports ERS power conversion. In particular, C5.2.14(f) limits energy flow from CU-K logic/driver boards into the CU-K power stage (>2W) with an exception for 'auxiliary circuits', but it is not clear from the excerpt whether a capacitor bank intended to improve HV-bus transient performance remains an 'auxiliary circuit' or becomes part of the power conversion function of the CU-K, which C5.2.14(g) tightly constrains.",
+          "strongest_objection": "Even if electrically isolated from the HV poles, a 'DC-link stabilizer' intended to reduce HV-bus droop during rapid MGU-K torque steps is, in substance, energy storage supporting the CU-K power stage and ERS-K power conversion; that risks being treated as part of the ERS power path and/or as energy flowing (indirectly via the power stage) toward the ERS HV bus poles, contrary to the spirit and potentially the verifiability requirements of C5.11.2 and the functional exclusivity constraint on the CU-K in C5.2.14(g).",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger compliance risk than the direction-of-flow argument is C5.2.14(g): the CU-K must exclusively perform power conversion between its DC poles and the MGU-K output plus limited listed functions. Adding a dedicated high-power buffer specifically to condition ERS transients can be argued to be an extension of the power conversion system (i.e., not merely an 'auxiliary circuit'), and therefore outside the permitted CU-K scope\u2014even if it never directly connects to the HV poles.",
+          "summary": "GREY: not a clear textual breach on the facts stated, but it is vulnerable to being reclassified as ERS power-path energy storage or an impermissible CU-K function aimed at improving ERS power delivery."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and practically plausible as LV-side decoupling/ride-through storage, with the main risk being regulatory interpretation and ensuring no credible electrical path (including faults) to the HV DC poles.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Topology clarity: in practice the CU-K low-voltage rails are normally derived from (and capacitively/inductively coupled to) the HV DC link via DC/DC stages and EMI suppression; you must ensure the added storage is not electrically (or by plausible FIA interpretation, functionally) part of the HV link or providing any net energy that can reach an HV pole under any failure mode.",
+            "Failure modes: insulation breakdown, DC/DC fault, or wiring/connector damage could create an unintended path to an HV pole; you\u2019ll need hard physical segregation, fusing/current limiting, and demonstrated single-fault tolerance so it can\u2019t be construed as ERS energy storage or a propulsion energy source.",
+            "Thermal/ripple rating: if the capacitor bank is expected to supply meaningful transient current for gate drive/actuation, verify RMS ripple current, ESR/ESL, and local heat rejection; small parts can overheat quickly if used as a \u2018power buffer\u2019 rather than just a decoupler.",
+            "EMC/controls interaction: added capacitance on control/aux rails can change transient response of gate-drive supplies and contactor actuation timing; ensure it cannot create unsafe latched states or masking of HV undervoltage diagnostics.",
+            "Inspection/verifiability: FIA may ask for schematic evidence and physical access to confirm node definitions and that no energy can flow toward any HV DC pole; design for straightforward scrutineering."
+          ],
+          "summary": "Physically and practically plausible as LV-side decoupling/ride-through storage, with the main risk being regulatory interpretation and ensuring no credible electrical path (including faults) to the HV DC poles."
+        }
+      }
+    }
+  ]
+}

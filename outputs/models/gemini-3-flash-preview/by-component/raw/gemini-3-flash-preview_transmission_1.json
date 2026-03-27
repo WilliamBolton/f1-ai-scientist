@@ -1,0 +1,525 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "MGU-K Virtual Torque Filling during Gear Synchronisation",
+      "performance_goal": "Eliminate the longitudinal acceleration 'dip' during upshifts to maintain aerodynamic platform stability.",
+      "lap_time_mechanism": "By using the 350kW MGU-K to apply a precise counter-torque pulse during the 30-50ms shift window, we maintain a constant acceleration curve. This prevents the car from 'pitching' forward during shifts, keeping the floor's center of pressure stable. Estimated gain: 0.05s per lap and significantly improved tyre life due to reduced longitudinal scrub.",
+      "conventional_tradeoff": "Current seamless-shift boxes minimize but don't eliminate torque interrupt. Traditional designs accept a brief loss of drive and a resulting pitch oscillation that disrupts underfloor downforce.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Predictive Electronic Differential Mapping Linked to Active Aero State",
+      "performance_goal": "Optimise corner exit traction by instantly adjusting locking torque based on the active wing position.",
+      "lap_time_mechanism": "As the active aero switches from high-downforce to low-drag mode, the vertical load on the rear tyres changes instantly. An electronic differential that pre-emptively adjusts its locking percentage in sync with the wing actuator prevents the momentary wheelspin that occurs during the aero-transition. This allows for earlier throttle application and better deployment of the increased 350kW electrical power.",
+      "conventional_tradeoff": "Standard differentials react to slip or throttle position. This system breaks the lag between aerodynamic load change and mechanical grip availability.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Ultra-Low-Loss Ceramic Drivetrain with Active Oil Scavenging",
+      "performance_goal": "Minimize parasitic mechanical losses to maximize MGU-K energy recovery to the battery.",
+      "lap_time_mechanism": "In 2026, every joule recovered by the MGU-K is vital since there is no MGU-H. By using silicon nitride bearings and a variable-pressure dry-sump system that pulls oil away from rotating gears at high RPM, we reduce 'windage' and 'churning' losses. This increases energy recovery efficiency by ~3%, allowing for longer ERS deployment on straights.",
+      "conventional_tradeoff": "High oil volume is usually needed for cooling, but it creates drag. This system uses high-velocity, low-volume jet lubrication to maintain cooling while minimizing the drag of the oil itself.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Structural Carbon-Fiber Gearbox Case with Integrated Suspension Pickups",
+      "performance_goal": "Extreme rear-end stiffness to maintain rear-toe stability under high MGU-K braking loads.",
+      "lap_time_mechanism": "The 2026 MGU-K generates massive regenerative braking torque. A ultra-stiff carbon-composite casing prevents the rear suspension geometry from 'flexing' under these loads. Maintaining perfect toe-alignment during 350kW harvesting improves braking stability and allows for a more aggressive corner entry line.",
+      "conventional_tradeoff": "Metallic (Titanium/Magnesium) casings are easier to manufacture but flex more. This carbon solution trades production complexity for absolute geometric discipline of the contact patch.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Dual-Stage 'Overdrive' Eighth Gear for Low-Drag Aero Mode",
+      "performance_goal": "Maximize top speed efficiency when active aero is in 'Straight-Line Mode'.",
+      "lap_time_mechanism": "With the 2026 car switching to a low-drag configuration on straights, the RPM-to-speed requirement shifts drastically. An eighth gear ratio optimized specifically for the low-drag coefficient (Cx) ensures the ICE remains in its peak BSFC (Brake Specific Fuel Consumption) window while the MGU-K provides the top-end boost. This prevents 'clipping' where the engine hits the limiter before the end of the straight.",
+      "conventional_tradeoff": "Fixed gear ratios usually compromise between acceleration and top speed. This optimizes for the unique dual-state aero maps of 2026.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "High-Speed MGU-K Planetary Reduction Gear Integrated into Transaxle",
+      "performance_goal": "Reduce the mass and volume of the ERS system by allowing the MGU-K to spin at much higher RPM.",
+      "lap_time_mechanism": "By integrating a 4:1 planetary reduction gear directly into the gearbox input, we can use a smaller, lighter, higher-RPM MGU-K. The weight saved (approx. 5kg) is relocated to the bottom of the chassis for a lower center of gravity (CoG), improving change-of-direction speed in chicanes.",
+      "conventional_tradeoff": "Higher RPM motors usually generate more heat and require complex gearing. We trade gearbox complexity for a significantly better car polar moment of inertia.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Variable-Torque Clutch Engagement for 'Perfect' Standing Starts",
+      "performance_goal": "Minimize wheelspin during the 0-100km/h phase by modulating 500Nm of MGU-K torque.",
+      "lap_time_mechanism": "The 2026 torque levels are massive. A high-frequency hydraulic clutch actuator that interacts with the MGU-K's electrical frequency allows for a 'micro-slip' control strategy. This ensures the tyres stay at 10-12% slip ratio (the peak friction coefficient) throughout the launch, gaining 2-3 meters by Turn 1.",
+      "conventional_tradeoff": "Driver-controlled clutches are limited by human reaction time. This automates the marriage of mechanical and electrical torque for maximum bite.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Longitudinal Gearbox Offset for Enhanced Diffuser Volume",
+      "performance_goal": "Move the internal gear clusters forward to create a 'waisted' rear-end profile.",
+      "lap_time_mechanism": "By using a long-input-shaft configuration, we shift the bulk of the gearbox forward, closer to the engine. This vacates the space above the rear diffuser, allowing for a much more aggressive 'coke-bottle' pull-in. This increases the mass-flow of air over the diffuser, generating more 'free' downforce without drag penalty.",
+      "conventional_tradeoff": "A longer shaft introduces torsional vibration risks. We trade NVH (Noise, Vibration, Harshness) management for a superior aerodynamic floor profile.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Direct-Drive MGU-K to Final Drive (Bypassing Gearbox Ratios)",
+      "performance_goal": "Reduce drivetrain power loss during energy recovery in braking zones.",
+      "lap_time_mechanism": "Connecting the MGU-K directly to the final drive/differential rather than through the gearbox mainshaft removes multiple gear meshes. Every mesh is ~1% energy loss. In a heavy braking zone, this recovers an extra 7-10kW of power that would have been lost as heat, resulting in a higher State of Charge (SoC) for the following straight.",
+      "conventional_tradeoff": "This makes the MGU-K torque delivery independent of the gear selected, requiring complex software to manage the 'feel' for the driver during downshifts.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Hydraulic Interconnected Gearbox-Suspension Damping",
+      "performance_goal": "Use the gearbox casing as a high-pressure reservoir for an interconnected suspension system.",
+      "lap_time_mechanism": "Integrating the heave damper directly into the gearbox housing reduces the number of components and increases system rigidity. Linking the rear dampers through a common valve block in the gearbox allows for 'anti-squat' control during 350kW MGU-K deployment, keeping the aero-platform flat under massive acceleration.",
+      "conventional_tradeoff": "Separate systems are easier to service. We trade serviceability for a tighter package and better pitch control.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Cryogenic Gearbox Cooling Loop Integrated with Fuel System",
+      "performance_goal": "Use the 100% sustainable fuel as a heat sink for the transmission oil.",
+      "lap_time_mechanism": "The sustainable fuels for 2026 have specific thermal properties. By running a heat exchanger between the gearbox oil and the fuel line, we can shed gearbox heat into the fuel (which is then burned) before it ever reaches the sidepod radiators. This allows us to reduce the size of the external radiators by 10%, lowering drag.",
+      "conventional_tradeoff": "Fuel heating can cause cavitation; we must carefully manage the fuel temperature to remain below the vapor pressure limit while still cooling the oil.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Diffuser-Exit Gearbox Oil Cooler (Low-Pressure Scavenging)",
+      "performance_goal": "Cool the transmission using 'waste' air from the underfloor rather than clean air from the sidepods.",
+      "lap_time_mechanism": "Place the gearbox radiator in the low-pressure wake just above the diffuser exit. The pressure differential 'pulls' air through the core without requiring a dedicated high-drag inlet. This cleans up the upper bodywork flow and improves rear wing efficiency.",
+      "conventional_tradeoff": "The air at the rear of the car is turbulent and hotter than ambient. We trade 'delta-T' (temperature difference) for a massive reduction in cooling-drag coefficient.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Zero-Radiator 'Shrink-Wrapped' Sidepod Packaging",
+      "performance_goal": "Minimize the frontal area of the car for peak straight-line speed.",
+      "lap_time_mechanism": "Move all primary heat exchangers to a central 'V' configuration above the engine, fed by a large airbox intake. This allows the sidepods to be almost entirely deleted or 'shrink-wrapped' to the chassis. This reduces total vehicle drag (Cd) by 15%, which is critical for 2026 where top speed is limited by energy deployment.",
+      "conventional_tradeoff": "This raises the center of gravity (CoG). We trade a slightly worse cornering balance for a dominant straight-line speed advantage.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Electro-Mechanical 'Park' Brake for MGU-K Failure Redundancy",
+      "performance_goal": "Allow for a smaller, lighter rear hydraulic brake system.",
+      "lap_time_mechanism": "Since the MGU-K does most of the rear braking in 2026, we don't need huge rear discs. A small, lightweight transmission brake (integrated into the gearbox) acts as the safety backup. This reduces unsprung mass at the wheels by 4kg, significantly improving tyre contact patch consistency over kerbs.",
+      "conventional_tradeoff": "Relies on the drivetrain integrity for braking safety. We trade traditional redundancy for a massive reduction in unsprung weight.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "In-Chassis High-Pressure Gearbox Actuator Battery",
+      "performance_goal": "Separate transmission hydraulics from engine oil pressure for faster, more consistent shifts.",
+      "lap_time_mechanism": "A dedicated, high-pressure carbon-fiber accumulator for gearbox/clutch hydraulics ensures that shift speed is never compromised by engine RPM or oil temperature. Consistent 25ms shifts across a full race distance prevent 'lazy' shifts during energy harvesting phases, saving ~1s over a race distance.",
+      "conventional_tradeoff": "Adds a small amount of weight and complexity compared to a shared hydraulic system. We trade weight for shift-timing precision and reliability.",
+      "car_area": "transmission",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "NOT_PROHIBITED: MGU-K Torque Limitation Buffer",
+      "articles": [
+        "C5.18.4"
+      ],
+      "observation": "The regulation allows for an 'in-line, passive, dissipative energy torque limitation device' for protection against dynamic overshoots. While 'dissipative' is specified, the regulation does not explicitly prohibit the device from having a non-linear spring rate or a momentary energy storage/return cycle.",
+      "potential_direction": "Integrate a dual-stage torsion spring or a cam-actuated passive buffer that smooths torque delivery near the 520Nm threshold, effectively acting as a passive traction smoothing system during high-torque transients.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated... only act above 520Nm when referred to crankshaft speed."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Incidental load paths \u2194 System routing",
+      "articles": [
+        "C5.4.17",
+        "C9.11"
+      ],
+      "observation": "Both engine-to-chassis and gearbox-to-chassis connections prohibit additional load paths 'unless this is incidental to its principal purpose.' This creates a massive subjective gap for any system that must cross the interface.",
+      "potential_direction": "Design the ERS-K phase conductors (Article C32) or high-pressure hydraulic lines as rigid, structurally reinforced manifolds. Their 'principal purpose' is fluid/energy transfer, but their 'incidental' stiffness can be used to tune the torsional rigidity of the PU-Gearbox-Chassis assembly.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any part which provides additional load path... is prohibited unless this is incidental to its principal purpose."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Clutch Paddle Signal Mapping",
+      "articles": [
+        "C9.2.1(f)",
+        "C9.2.2"
+      ],
+      "observation": "Article C9.2.2 forbids identifying specific points to 'assist the driver to hold a position.' However, C9.2.1(f) explicitly allows a +/- 5% deviation between the physical paddle position and the calculated percentage in the ECU.",
+      "potential_direction": "Exploit the 5% tolerance to create a 'flat' zone in the calculated torque demand near the bite point. A 5% flattening of the curve provides a physical window where paddle movement results in minimal torque change, effectively assisting the driver in holding the bite point without a physical stop.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "paddle percentage... does not deviated by more than \u00b15% from the physical position",
+        "Designs which allow specific points... to be identified by the driver or assist the driver to hold a position are not permitted."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox Component Translation",
+      "articles": [
+        "C9.4"
+      ],
+      "observation": "The homologated gearbox case may be modified through a 'translation, as a group, in X' of the driveline, gear-change, and auxiliary components. This is a sanctioned way to alter the center of gravity and wheelbase after the initial design is set.",
+      "potential_direction": "Design the internal cassette to be highly compact, then use the X-translation freedom to shift the entire rotating mass forward or rearward within a generic outer casing to optimize weight distribution for specific circuit types.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Gearbox Case may be modified provided that the layout... is unchanged, except for a translation, as a group, in X."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: MGU-K Mechanical Transmission Mass Partitioning",
+      "articles": [
+        "C5.18.7"
+      ],
+      "observation": "Mass requirements for the MGU-K PU Mass Group vary significantly depending on whether the transmission is located in RV-PU-ERS (20kg) or RV-PU-ICE (16kg). A split system requires 18kg.",
+      "potential_direction": "Utilize a distributed gear-train where the primary reduction is in the ICE volume (exploiting the lower 16kg floor) and only a minimal auxiliary link resides in the ERS volume, effectively offloading MGU-K assembly weight into the ICE mass allowance.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "If all of the speed ratio... is located in the RV-PU-ERS the total mass of the MGU-K must be no less than 20.0kg.",
+        "If all of the speed ratio... is located in the RV-PU-ICE the total mass of the MGU-K must be no less than 16.0kg."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox Casing \u2194 Suspension Mounting",
+      "articles": [
+        "C9.5",
+        "C10.4.1",
+        "App C6 [3A]"
+      ],
+      "observation": "The Gearbox Case (TRC) is defined as the structure enclosing driveline components and mounting the rear impact structure. Crucially, Appendix C6-3A excludes 'Inboard suspension components' from the TRC Gearbox Case perimeter.",
+      "potential_direction": "For a customer team, this permits the design of a bespoke 'structural shroud' or secondary casing that houses the required TRC internals but provides unique mounting points for rockers (C10.4.1) or optimized aero-profiles, bypassing the TRC geometry freeze.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Gearbox Case: The structure that... mounts the rear impact structure, takes all rear suspension loads",
+        "Excluded Components: RIS, Inboard suspension components, Engine mountings"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driveshaft End Freedom",
+      "articles": [
+        "C9.10"
+      ],
+      "observation": "Driveshaft geometry is strictly regulated as a constant diameter bore 'more than 150mm from the ends.' This leaves the first 150mm at each end (300mm total per shaft) almost entirely unconstrained.",
+      "potential_direction": "Develop extremely large-diameter, thin-walled 'bells' at the inboard and outboard ends. These can act as structural members for the upright or integrated into the differential housing to increase assembly stiffness or provide tuned inertia for torque pulse damping.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The bore, more than 150mm from the ends, must be of constant diameter."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS-K Phase Conductor Volume Distribution",
+      "articles": [
+        "C5.20.8"
+      ],
+      "observation": "If phase conductor interfaces are not present on the MGU-K, the conductors themselves are 'considered to be part of the MGU-K.'",
+      "potential_direction": "Route long, heavy, liquid-cooled busbars low in the chassis and use them as 'functional ballast.' Since they are legally 'part of the MGU-K,' their mass contributes to the MGU-K minimum mass requirement (C5.18.7) while lowering the overall car CoG.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "parts that fulfil the function of the ERS-K Phase Conductors will be considered to be part of the MGU-K."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Clutch Actuation Cooling Shroud",
+      "articles": [
+        "App C6 [3D]"
+      ],
+      "observation": "The 'Clutch actuation system' includes a 'Cooling Shroud' as an included component. The regulation defines its presence but not its form or airflow source.",
+      "potential_direction": "Shape the cooling shroud as a structural duct that bridges the gap between the engine V and the gearbox, providing both thermal management and a secondary load path that qualifies as 'incidental' to its cooling function.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Included Components: Clutch Actuator... Cooling Shroud."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Auxiliary Circuit Leakage",
+      "articles": [
+        "C5.2.14(e)",
+        "C5.2.14(f)"
+      ],
+      "observation": "Article C5.2.14(f) limits instantaneous power flow from logic boards to power stages to 2W. However, the 'ERS auxiliary circuit' (C5.2.14e) is allowed to flow current into the HV DC bus under 'normal operating conditions.'",
+      "potential_direction": "Develop a sophisticated sensor/monitoring network (the auxiliary circuit) that purposefully biases the HV bus voltage or provides low-level power to keep ERS-K capacitors 'primed' just below the high-voltage threshold, reducing the latency of ERS deployment without triggering a 'flow' violation.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "include... a table with maximum and minimum values of the electrical current that can flow from or into the HV DC bus"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat Exchanger Orientation and Ducting",
+      "articles": [
+        "C7.4.1",
+        "C3.16"
+      ],
+      "observation": "The regulations provide strict material and tube-wall limits for primary heat exchangers but are silent on their orientation relative to the chassis or the internal geometry of the ducts leading to them (up to the filter).",
+      "potential_direction": "Mount radiators at extreme angles (beyond the typical sidepod tilt) to create a 'S-duct' style internal flow path within the sidepod volume. Use the 'Primary Heat Exchanger' classification to shield these internal aero-surfaces from LTC bodywork restrictions.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Heat Exchanger Core must not be produced using additive manufacturing.",
+        "inlet or outlet cooling ducts, up to the component they provide cooling for [are bodywork]."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Secondary Heat Exchanger Materials",
+      "articles": [
+        "C7.4.2"
+      ],
+      "observation": "Unlike primary heat exchangers, which are locked to aluminium alloys, secondary heat exchangers only need to be 'constructed from metallic materials.'",
+      "potential_direction": "Use high-density Tungsten or heavy Copper alloys for the secondary heat exchanger casing. Position this unit at the absolute bottom of the RV-SIDEPOD to gain a significant ballast effect that is legally part of a required cooling system.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' Oil Accumulation",
+      "articles": [
+        "C5.22.6"
+      ],
+      "observation": "The regulation bans auxiliary oil tanks but explicitly allows 'accumulation of oil in other volumes (such as catch tanks)' if deemed 'incidental.'",
+      "potential_direction": "Design 'oversized' catch tanks and breather systems (Article C74) with internal baffling that allows them to hold a significant volume of lubricant. This oil is not 'stored' in a tank, but 'accumulated' during high-G maneuvers, effectively providing a secondary reservoir for the main pump under extreme loads.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Accumulation of oil in other volumes (such as catch tanks) may be deemed acceptable only if incidental."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox Internals \u2194 Customer Control",
+      "articles": [
+        "C17.4.4",
+        "App C6 [3G]"
+      ],
+      "observation": "Customer teams must use identical TRC gearbox internals, but Appendix C6-3G excludes 'Servo valves' from the TRC internality. Furthermore, C17.4.4 allows a customer to replace or modify 'sub components.'",
+      "potential_direction": "Develop bespoke high-speed hydraulic servo valves and custom control software. Even with identical gear ratios and dogs, the *rate* and *timing* of engagement can be significantly optimized by the customer team to improve shift performance or minimize driveline oscillations.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Customer Team may however elect to replace or modify sub components of a TRC",
+        "Excluded Components: Servo valves"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Final Drive Axis Positioning",
+      "articles": [
+        "C9.5.1"
+      ],
+      "observation": "The axis of the final drive (XDIF=0) is given a 120mm window in X (XR = -60 to 60) and a 20mm window in Z (Z=260 to 280).",
+      "potential_direction": "Use the 20mm vertical freedom to maximize the angle of the driveshafts (plunging) to either increase mechanical anti-squat or to create a larger 'gap' under the gearbox for diffuser expansion (RV-DIFF).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The axis of the final drive... must be between XR= \u221260 and XR=60, between Z=260 and Z=280"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Hysteresis-Damped Torque Smoothing Hub",
+      "car_area": "transmission",
+      "concept_description": "An in-line torque coupler situated between the MGU-K and the gearbox input, utilizing a high-hysteresis elastomeric element combined with a friction-damped Belleville spring stack. Designed to engage only during torque transients exceeding 520Nm, it acts as a mechanical 'low-pass filter' for the drivetrain.",
+      "performance_mechanism": "During the rapid torque oscillations of 350kW ERS-K deployment and 30ms gear synchronisation, this passive device absorbs the peak energy spikes and releases them during the momentary torque 'dip' of the shift. By smoothing the longitudinal acceleration curve, it prevents the inertial 'pitch-nodding' of the chassis, keeping the floor's center of pressure stable and reducing aerodynamic stall during transitions.",
+      "lay_summary": "This device acts as a mechanical shock absorber for the car's power delivery, smoothing out the jolts during gear changes. This keeps the car's nose level, ensuring the aerodynamics under the car work consistently even when shifting gears at full power.",
+      "enabling_articles": [
+        "C5.18.4"
+      ],
+      "regulatory_hook": "Article C5.18.4 explicitly permits a passive, dissipative energy torque limitation device that acts above 520Nm to protect against dynamic overshoots.",
+      "feasibility_and_risk": "High feasibility. The primary risk is thermal management of the 'dissipative' friction elements, as repeated high-frequency damping generates significant heat within the enclosed hub."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Mass-Optimised Split-Volume MGU-K Reduction",
+      "car_area": "energy_recovery",
+      "concept_description": "A multi-stage planetary reduction gear for the MGU-K where the primary high-speed reduction is housed within the ICE crankcase volume (RV-PU-ICE), while only the final low-speed coupling remains in the ERS volume.",
+      "performance_mechanism": "By moving the majority of the gear-train mass into the ICE volume, the design exploits the 4.0kg lower minimum mass requirement for the MGU-K PU Mass Group (16kg in ICE vs 20kg in ERS). This 'legally saved' 4kg is then redistributed as tungsten ballast at the absolute bottom of the survival cell, lowering the Center of Gravity (CoG) and improving mid-corner rotation.",
+      "lay_summary": "By splitting the motor's gearbox into two parts and hiding the heavier section inside the engine, we can meet strict weight rules while moving 4kg of weight to the very bottom of the car for better handling.",
+      "enabling_articles": [
+        "C5.18.7",
+        "C5.18.7(b)"
+      ],
+      "regulatory_hook": "The regulations define minimum MGU-K mass based on where the speed ratio is located; placing it in the ICE volume (RV-PU-ICE) permits a 16kg minimum instead of 20kg.",
+      "feasibility_and_risk": "Requires complex integration between the PU manufacturer and gearbox designer. Torsional vibrations across the ICE-to-MGU-K interface must be managed to prevent gear fatigue.",
+      "priority": "high"
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Tolerance-Exploiting Clutch 'Ghost' Bite Window",
+      "car_area": "electronics",
+      "concept_description": "A non-linear software mapping for the clutch paddles that utilizes the full +/- 5% deviation allowance. The map creates a 'plateau' or flattened response curve exactly at the calculated bite point of the carbon clutch discs.",
+      "performance_mechanism": "While physical 'stops' are illegal, a 5% flattening of the demand curve means that a significant physical movement of the driver's fingers (approx. 4mm of travel) results in zero change in clutch torque. This creates a virtual 'window' that makes it significantly easier for the driver to hold the peak friction coefficient of 10-12% slip during standing starts, gaining 2-3 meters by Turn 1.",
+      "lay_summary": "We use a legal 5% leeway in the software to create a 'flat spot' in the clutch paddle's feel. This makes it much easier for the driver to find and hold the perfect amount of grip for a rocket-ship start.",
+      "enabling_articles": [
+        "C9.2.1(f)",
+        "C9.2.2"
+      ],
+      "regulatory_hook": "Article C9.2.1(f) permits a +/- 5% deviation between physical paddle position and ECU signal, providing a window to alter the 'feel' without a prohibited physical reference point.",
+      "feasibility_and_risk": "Extremely high feasibility. The risk is the FIA interpreting a perfectly flat 5% zone as a 'virtual' position assistant, though it technically remains within the deviation limit.",
+      "priority": "high"
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Structural ERS Busbar Chassis Bracing",
+      "car_area": "powertrain",
+      "concept_description": "The high-voltage ERS-K phase conductors are designed as rigid, oversized, liquid-cooled copper-and-composite structural beams rather than flexible cables. These connect the MGU-K (on the gearbox) to the Energy Store (under the fuel cell).",
+      "performance_mechanism": "These conductors serve their 'principal purpose' of energy transfer but are engineered to provide a secondary, 'incidental' load path between the gearbox and the survival cell. This significantly increases the torsional stiffness of the rear assembly without adding 'ballast' weight, ensuring that rear suspension geometry remains perfectly disciplined under the 350kW regenerative braking loads of the 2026 MGU-K.",
+      "lay_summary": "We've turned the heavy electrical cables into stiff, structural beams. These beams reinforce the back of the car, keeping the wheels perfectly aligned during heavy braking and cornering.",
+      "enabling_articles": [
+        "C5.4.17",
+        "C9.11",
+        "C5.20.8"
+      ],
+      "regulatory_hook": "Articles C5.4.17 and C9.11 permit additional load paths between the engine/gearbox and chassis if they are 'incidental to the principal purpose' of a component like an ERS conductor.",
+      "feasibility_and_risk": "Medium. Requires careful isolation to prevent high-voltage arcing through the chassis during structural flexing. Must pass FIA scrutiny regarding the 'reasonableness' of the structural connection.",
+      "priority": "high"
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "X-Translated Compact Gearbox Cassette",
+      "car_area": "aero_bodywork",
+      "concept_description": "A ultra-compact internal gear arrangement housed within a structural outer casing. The entire internal rotating group (cassette) is translated 60mm forward (towards the ICE) within the homologated outer volume.",
+      "performance_mechanism": "By shifting the internal mass and bulk forward using the X-translation freedom, we vacate the space at the rear of the gearbox. This allows the rear bodywork to be 'waisted' much earlier, creating a tighter 'coke-bottle' shape that accelerates airflow over the top of the diffuser. This increases the mass flow through the rear aero-complex, generating significant 'free' downforce with no drag penalty.",
+      "lay_summary": "We've moved the heavy internal gears forward inside the car. This opens up space at the back, allowing us to shape the bodywork more aggressively to pull more air over the diffuser for extra grip.",
+      "enabling_articles": [
+        "C9.4"
+      ],
+      "regulatory_hook": "Article C9.4 explicitly permits the Gearbox Case to be modified to allow a translation of the driveline and gear-change components as a group in the X-axis.",
+      "feasibility_and_risk": "Medium. Moving the cassette forward requires a longer, more vibration-prone final drive coupling. Torsional harmonics must be carefully simulated.",
+      "priority": "critical"
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "High-Density Secondary Exchanger Ballast",
+      "car_area": "cooling",
+      "concept_description": "A fuel-to-oil secondary heat exchanger where the casing and internal plates are manufactured from a high-density Tungsten-Nickel-Iron alloy (density ~18.0 g/cm\u00b3), positioned at the lowest permitted point of the RV-SIDEPOD.",
+      "performance_mechanism": "While primary heat exchangers are restricted to aluminium, secondary exchangers are only required to be 'metallic.' By using a material 6.5x denser than aluminium, this 10kg cooling component acts as 'functional ballast.' Locating this weight at the floor level lowers the car's vertical CoG by approx. 1.5mm, a massive gain in a formula where every millimeter of CoG height equals lap time in change-of-direction speed.",
+      "lay_summary": "We're using a super-heavy metal, usually used for weights, to build a cooling part. It cools the oil while sitting at the bottom of the car, acting as a low-slung weight that improves cornering balance.",
+      "enabling_articles": [
+        "C7.4.2"
+      ],
+      "regulatory_hook": "Article C7.4.2 specifies only that secondary heat exchangers must be 'constructed from metallic materials,' with no restriction on density or specific alloy (unlike C7.4.1).",
+      "feasibility_and_risk": "High. Tungsten alloys are difficult to machine, but the simple geometry of a plate-style heat exchanger makes it viable. Costs will be higher, impacting the budget cap.",
+      "priority": "medium"
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Structural Large-Bore Driveshaft Bells",
+      "car_area": "transmission",
+      "concept_description": "Driveshafts designed with the maximum permitted 150mm unconstrained ends. These ends are engineered as large-diameter (120mm+), thin-walled titanium 'bells' that integrate directly into the rear upright and differential bearing carriers.",
+      "performance_mechanism": "By using the unconstrained 150mm zones to create a massive increase in diameter, we exponentially increase the torsional and bending stiffness of the outer drivetrain assembly. This turns the driveshafts into semi-structural members that assist in maintaining rear wheel camber-discipline under the high lateral loads of 2026 cornering speeds, improving tyre contact patch consistency.",
+      "lay_summary": "We've made the ends of the driveshafts much wider and stiffer. These flared ends help support the wheels, keeping them at the perfect angle during fast corners for better grip.",
+      "enabling_articles": [
+        "C9.10"
+      ],
+      "regulatory_hook": "Article C9.10 only mandates a constant bore diameter for the section 'more than 150mm from the ends,' leaving 300mm of the shaft length free for geometric optimization.",
+      "feasibility_and_risk": "Medium. Requires bespoke CV joint designs to accommodate the large diameters. The transition zone between the constant bore and the 'bell' is a high-stress point for fatigue.",
+      "priority": "medium"
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Gearbox-Embedded Heave Reservoir",
+      "car_area": "suspension",
+      "concept_description": "The rear heave damper and its hydraulic reservoir are integrated directly into a cast or 3D-printed titanium cavity within the Gearbox Case (TRC) itself, rather than being bolted-on external components.",
+      "performance_mechanism": "Integrating the suspension hydraulics into the gearbox casting eliminates the flex associated with external mounting brackets and separate fluid lines. This creates a hyper-rigid 'anti-squat' platform that resists the 350kW MGU-K launch torque. By keeping the rear of the car from squatting under acceleration, we maintain the optimal angle of attack for the underfloor tunnels, maximizing 'launch downforce.'",
+      "lay_summary": "We've built the rear suspension parts directly into the gearbox housing. This makes the whole back end more solid, stopping the car from 'squatting' when you accelerate hard and keeping the aero working perfectly.",
+      "enabling_articles": [
+        "C9.5",
+        "C10.4.1",
+        "App C6 [3A]"
+      ],
+      "regulatory_hook": "Appendix C6-3A excludes 'inboard suspension components' from the TRC perimeter, allowing them to be uniquely integrated into the gearbox structure without violating the TRC geometry freeze.",
+      "feasibility_and_risk": "High. Requires advanced manufacturing (DMLS titanium) to create the internal hydraulic galleries. Risk of fluid contamination if the gearbox casing develops micro-cracks.",
+      "priority": "high"
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "S-Duct Primary Radiator Internal Flow-Path",
+      "car_area": "aero_bodywork",
+      "concept_description": "A radical packaging rethink where the primary radiators are mounted at an extreme 70-degree longitudinal tilt, creating an internal 'S-shaped' duct. This duct pulls air from the sidepod inlet and exhausts it through a high-velocity 'chimney' located ahead of the rear wheels.",
+      "performance_mechanism": "This design uses the 'Primary Heat Exchanger' classification to shield these internal aero-surfaces from restrictive Bodywork LTC rules. The high-velocity exhaust from the radiator duct is directed to 'energise' the flow over the top of the diffuser, significantly reducing the pressure in that region and 'pulling' more air through the floor tunnels to increase total downforce.",
+      "lay_summary": "We've tilted the radiators to create a hidden air tunnel inside the car. The hot air blowing out of this tunnel is used to speed up the air at the back of the car, creating more suction and grip from the floor.",
+      "enabling_articles": [
+        "C3.16",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "Article C3.16 permits internal cooling ducts 'up to the component they provide cooling for' to be defined as part of the cooling system rather than regulated bodywork surfaces.",
+      "feasibility_and_risk": "Medium. Extreme radiator tilt can lead to air pockets and uneven cooling (hot spots). Requires a very high-pressure water pump to overcome the vertical head.",
+      "priority": "critical"
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Asynchronous Customer Differential Control",
+      "car_area": "transmission",
+      "concept_description": "For a customer team using a supplier TRC gearbox, we develop bespoke high-speed hydraulic servo valves (excluded from TRC) and custom control algorithms that operate at 1000Hz.",
+      "performance_mechanism": "By controlling the *rate* of differential locking with higher precision than the supplier, we can optimize the transition between the high-downforce and low-drag active aero states. This prevents the momentary inside-wheelspin that occurs when rear load suddenly drops on the straight, ensuring every bit of the 350kW electrical boost is converted to forward motion without TC intervention.",
+      "lay_summary": "Even though we share a gearbox with another team, we've built our own 'brain' and valves for the differential. This lets us tune how the rear wheels lock and unlock much faster, giving us better traction as the car's wings move.",
+      "enabling_articles": [
+        "C17.4.4",
+        "App C6 [3G]"
+      ],
+      "regulatory_hook": "Appendix C6-3G explicitly excludes 'Servo valves' from the TRC internality, and C17.4.4 allows customer teams to replace or modify sub-components.",
+      "feasibility_and_risk": "High. Software and valve development are 'free' from a hardware homologation standpoint but require significant simulation resources.",
+      "priority": "medium"
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Active Gearbox Oil-Scavenge Catch Tanks",
+      "car_area": "transmission",
+      "concept_description": "A gearbox breather system with oversized, internally-baffled catch tanks (5L total volume). A high-speed electric pump 'scavenges' oil from the gear clusters into these tanks during high-RPM straight-line running.",
+      "performance_mechanism": "By temporarily removing oil from the gearbox housing when gear speeds are highest (top gear), we drastically reduce 'windage' and 'churning' losses\u2014the drag created by gears spinning through oil. This recovers approximately 3-5kW of power that would otherwise be lost to heat, providing a higher top speed at the end of long straights.",
+      "lay_summary": "We've added a system that sucks the oil away from the gears when the car is going fast. This stops the gears from being slowed down by the 'syrup' of the oil, giving us a few extra horsepower on the straights.",
+      "enabling_articles": [
+        "C5.22.6"
+      ],
+      "regulatory_hook": "Article C5.22.6 allows for the 'accumulation of oil in other volumes (such as catch tanks)' if it is deemed 'incidental' to the operation of the breather system.",
+      "feasibility_and_risk": "Medium. Risk of gear seizure if the oil is not returned rapidly enough before the next braking zone. Requires precise timing of the scavenging pump.",
+      "priority": "high"
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "High-Lift Final Drive for Diffuser Expansion",
+      "car_area": "aero_floor",
+      "concept_description": "The final drive axis is positioned at the maximum permitted vertical height (Z=280mm), with the secondary (main) shaft positioned at the maximum 110mm separation above it.",
+      "performance_mechanism": "Lifting the entire driveline by the maximum 20mm allowance opens up a significant vertical window in the 'RV-DIFF' volume. This allows for a much more aggressive upward sweep of the diffuser roof, increasing the expansion ratio of the underfloor. This generates a higher pressure differential across the floor, significantly increasing downforce at the rear axle with minimal drag increase.",
+      "lay_summary": "We've raised the entire gearbox and rear axle by about an inch. This creates more 'room' underneath for the air to expand, which sucks the car down to the track much harder.",
+      "enabling_articles": [
+        "C9.5.1"
+      ],
+      "regulatory_hook": "Article C9.5.1 provides a 20mm vertical window (Z=260 to 280) for the final drive axis and a 90mm-110mm range for shaft separation.",
+      "feasibility_and_risk": "High. Raising the driveline raises the car's CoG, which is a negative trade-off. However, the aero gain from a 20mm taller diffuser throat typically outweighs the mechanical CoG penalty.",
+      "priority": "critical"
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Phase Conductor Low-Slung Ballast",
+      "car_area": "energy_recovery",
+      "concept_description": "Routing the ERS-K phase conductors in a circuitous path along the absolute bottom edges of the survival cell, rather than the shortest path to the Energy Store.",
+      "performance_mechanism": "Since phase conductors are legally 'part of the MGU-K' if interfaces are omitted, their significant weight (approx 6-8kg of copper) contributes to the MGU-K minimum mass. By routing them low and wide, we use them as 'functional ballast' to lower the car's CoG and increase its polar moment of inertia, improving stability in high-speed sweeps.",
+      "lay_summary": "We've taken the heavy copper power cables and run them along the very bottom of the car's floor. This uses their weight to help the car stay glued to the track in fast corners.",
+      "enabling_articles": [
+        "C5.20.8",
+        "C5.18.7"
+      ],
+      "regulatory_hook": "Article C5.20.8 states that parts fulfilling the function of phase conductors are considered part of the MGU-K, which has a minimum mass requirement (C5.18.7).",
+      "feasibility_and_risk": "High. The primary risk is increased electrical resistance (impedance) due to longer cable runs, which can lead to energy losses and heat. Must be balanced against the CoG gain.",
+      "priority": "medium"
+    }
+  ]
+}

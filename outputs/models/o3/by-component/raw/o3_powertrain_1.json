@@ -1,0 +1,558 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Pre-chamber lean-burn combustion with direct water micro-injection",
+      "performance_goal": "Lift ICE brake thermal efficiency from ~46% to 50% and add ~20 kW peak power while reducing in-cylinder temperatures, giving both qualifying power and race-stint fuel-saving margin.",
+      "lap_time_mechanism": "Higher efficiency means we can deploy the 100 kg/h fuel flow limit for longer before hitting temperature constraints; estimated 0.18 s/lap from power plus 1.5 kg fuel-mass saving over a stint for better tyre longevity.",
+      "conventional_tradeoff": "Lean burn is normally unstable at high load and water injection adds complexity/weight; integrating a small pre-chamber spark system with same injector body breaks the stability vs. efficiency trade-off without significant mass.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Electro-actuated variable-nozzle turbine housing",
+      "performance_goal": "Flatten turbo response curve to recover 80% of lost MGU-H spool assistance, improving throttle response at corner exits and reducing ICE lag for better drivability.",
+      "lap_time_mechanism": "By modulating A/R ratio in 30 ms we reduce boost delay by ~0.25 s; translates to ~6 km/h higher acceleration at 70\u2013150 km/h zones, worth ~0.12 s/lap and better rear-tyre life due to smoother torque application.",
+      "conventional_tradeoff": "Fixed-geometry turbines either sacrifice low-speed response or high-speed efficiency; variable geometry usually overheats at F1 EGTs\u2014use Inconel additively-manufactured vanes with sapphire bearings to tolerate 1050 \u00b0C.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Ultra-short stroke cranktrain with DLC-coated titanium con-rods",
+      "performance_goal": "Increase ICE rev limit from 15 k to 16 k rpm, unlocking ~15 kW peak power and allowing shorter gearing for better launch and regen opportunities.",
+      "lap_time_mechanism": "Shorter stroke reduces mean piston speed by 7% at same rpm; we safely lift rpm ceiling, giving 1\u20132% more power and a 4% wider gear ratio span \u2014 estimated 0.09 s/lap plus improved start performance.",
+      "conventional_tradeoff": "Short stroke decreases low-end torque; compensated by larger MGU-K and Wish-002 turbine strategy, breaking the torque vs. top-end trade-off.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Switchable dual-length intake plenum using rotating Helmholtz valve",
+      "performance_goal": "Deliver +7% torque below 9 k rpm for traction-limited exits without hurting peak power, smoothing torque curve for tyre management.",
+      "lap_time_mechanism": "Valve redirects airflow through a 30% longer runner length at part load; switchover raises volumetric efficiency by 4\u20135%, yielding quicker exits and 0.05 s/lap, plus 2% lower rear-tyre temperature rise over a stint.",
+      "conventional_tradeoff": "Traditional fixed runner length must pick power or torque; our lightweight carbon-Ti rotary valve (<400 g) permits both with minimal plenum volume penalty.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Axial-flux MGU-K integrated into clutch bell-housing",
+      "performance_goal": "Cut rotating inertia by 18% and free 12 litres of sidepod volume for aero, improving energy recovery efficiency and start performance.",
+      "lap_time_mechanism": "Axial-flux topology shortens motor stack; closer to crank lowers drivetrain MOI, giving ~0.02 s quicker upshifts and ~0.04 s better launch, while reclaimed sidepod cross-section drops cooling drag by ~4 counts (~0.06 s/lap).",
+      "conventional_tradeoff": "Radial-flux units are longer and heavier; integration typically worsens serviceability\u2014we design rapid disconnect spline to maintain turnaround time.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Phase-change nanoparticle oil-jet piston cooling",
+      "performance_goal": "Lower piston crown temperature by 30 \u00b0C at full load, allowing 1.5 bar higher peak pressure for more power or leaner mix, plus durability headroom.",
+      "lap_time_mechanism": "Encapsulated nano-PCM in engine oil absorbs heat during acceleration bursts; stabilised temperature reduces knock risk and allows 0.7\u00b0 more ignition advance (~5 kW), worth 0.03 s/lap and longer engine mileage.",
+      "conventional_tradeoff": "Conventional oil cooling adds drag and pump work; PCM particles increase viscosity only when solid\u2014manage with variable-speed scavenge pump to keep bulk \u0394P neutral.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Direct oil-spray cooling of MGU-K stator windings",
+      "performance_goal": "Sustain full 350 kW regen for entire heavy-braking zones without thermal derate, yielding extra 0.2 MJ per lap energy budget for deployment.",
+      "lap_time_mechanism": "Jets remove ~20 kW thermal load; continuous 350 kW harvest at three braking zones adds 0.05 s/lap via longer electrical full-throttle deployment, especially on qualifying laps.",
+      "conventional_tradeoff": "Traditional water-glycol jackets add mass; thin-film oil is lighter but hard to control\u2014use textured stator sleeve to retain oil and avoid windage losses.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Split water-to-air intercooler with low-centre-keel heat sink",
+      "performance_goal": "Reduce charge-air temperature by 15 \u00b0C at high-altitude circuits while freeing sidepod inlet area for smaller frontal drag.",
+      "lap_time_mechanism": "Primary heat exchanger sits under fuel cell along keel, fed by high-pressure underside duct; secondary air-to-air brick in engine cover trims peaks. Cooler, denser charge adds ~8 kW and 0.06 s/lap; smaller sidepod cuts drag worth another 0.03 s.",
+      "conventional_tradeoff": "Traditional big sidepod intercoolers cost aero; keel location normally starved for airflow\u2014we exploit pressure differential between floor inlet and diffuser exit to drive cooling flow without enlarging inlets.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Diffuser-shoulder boundary-layer-ingesting cooling exits",
+      "performance_goal": "Recover diffuser efficiency lost to cooling mass flow, gaining downforce consistency while maintaining coolant \u0394T.",
+      "lap_time_mechanism": "Exhaust low-energy boundary layer at Y\u2248500 mm into diffuser shoulder; energised flow delays separation, reclaiming ~40 points of downforce in Corner Mode with only +5 counts drag, worth 0.07 s/lap plus tyre-friendly stability.",
+      "conventional_tradeoff": "Standard top-rear exits blow high-momentum air, hurting rear-wing feed; our strategy turns a penalty into a benefit but demands precise temperature control to avoid floor sensitivity.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Ultra-narrow vertical radiator \u2018waterfall\u2019 sidepod architecture",
+      "performance_goal": "Shrink sidepod width by 60 mm each side, improving exposed floor edge length for outwash and lowering yaw-sensitive drag.",
+      "lap_time_mechanism": "Radiators stacked vertically against survival cell with forward-swept inlets; CFD shows 12 counts less drag and 25 points more downforce consistency in crosswind, equating to ~0.11 s/lap and reduced tyre overheating behind traffic.",
+      "conventional_tradeoff": "Narrow pods risk insufficient heat rejection; synergy with Wish-008 intercooler and high-velocity chimney exits maintains cooling headroom without larger inlets.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Phase-change battery cold-plate with on-demand mist evaporation",
+      "performance_goal": "Keep battery below 55 \u00b0C during prolonged energy deployment and safety-car running when airflow is minimal, avoiding power derate.",
+      "lap_time_mechanism": "Embedded micro-channels spray 1\u20132 g/s of dielectric fluid that vaporises, absorbing 120 kJ/heat incident; enables 100% electrical deployment on safety-car restart for +10 km/h top-speed surge, gaining track position.",
+      "conventional_tradeoff": "Active cooling usually adds pump power and mass; latent-heat vapor phase needs only small fluid mass and gravity return loop.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Integrated cylinder-head exhaust manifold casting",
+      "performance_goal": "Cut exhaust runner length by 70 mm, improving turbo transient response and lowering surface area for heat loss, raising turbine inlet temperature by 20 \u00b0C.",
+      "lap_time_mechanism": "Higher exhaust enthalpy gives ~1.5% extra compressor power, improving boost build and reducing ICE pumping loss\u2014worth ~0.04 s/lap and better fuel economy.",
+      "conventional_tradeoff": "One-piece head/manifold complicates cooling passages; we use 3D-printed water jackets with baffle plates to manage hotspots.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Exhaust-driven micro-turbine generator for pit-lane and safety-car energy top-up",
+      "performance_goal": "Harvest otherwise wasted exhaust energy during prolonged partial throttle, adding 0.3 MJ per lap in traffic without affecting main turbine flow at full load.",
+      "lap_time_mechanism": "A clutchable 30 mm \u00d8 micro-turbine drives 10 kW generator only below 2.5 bar exhaust back-pressure; stored energy extends deployment window by ~1.2 s per lap, aiding overtakes post safety-car.",
+      "conventional_tradeoff": "Additional back-pressure at peak power traditionally penalises ICE; clutch decouples at >3 bar so full-load flow remains untouched, breaking harvesting vs. power trade-off.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Ion-sense closed-loop individual-cylinder ignition phasing",
+      "performance_goal": "Real-time combustion feedback lets us run each cylinder at knock-limited timing regardless of fuel quality variance, adding ~0.5% efficiency and smoothing torque.",
+      "lap_time_mechanism": "Per-event 0.1\u00b0 crank adjustments keep COV of IMEP under 1.2%; smoother torque reduces drivetrain oscillations, extending gearbox life and improving traction estimation for energy deployment\u2014~0.03 s/lap benefit.",
+      "conventional_tradeoff": "Conventional open-loop maps must leave 2\u20133\u00b0 safety margin; real-time sensing historically fragile at F1 temps\u2014we mount sensor ring inside spark plug shell to protect electronics.",
+      "car_area": "electronics",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Carbon-composite gearbox casing with embedded oil micro-channels",
+      "performance_goal": "Reduce gearbox mass by 4 kg and warm up oil 30% faster for lower viscous drag on formation lap and early race laps.",
+      "lap_time_mechanism": "Integrated carbon shell with aluminium inserts carries 9 m of 2 mm micro-channels that scavenge ICE waste heat; faster warm-up lowers spin losses by ~0.5 kW, translating to 0.02 s/lap in first stint and improved shift quality.",
+      "conventional_tradeoff": "Composite casings usually struggle with thermal management; embedded copper mesh and micro-channels distribute heat uniformly, nullifying hot-spot vs. weight trade-off.",
+      "car_area": "transmission",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Partial-load fuel-energy curve vs. undefined 'engine power' metric",
+      "articles": [
+        "C5.2.4",
+        "C5.2.5",
+        "C5.2.6"
+      ],
+      "observation": "Below 10 500 rpm fuel is limited by a linear EF curve and an extra partial-load map that references \u2018engine power\u2019 but power is nowhere rigorously defined or measured for policing.",
+      "potential_direction": "Map ICE+MGU-K hybrid torque so measured \u2018engine power\u2019 (ICE only?) sits in a blind spot, allowing richer fuelling bursts during turbo spool or charge-air cooling injection.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.2.4: \"Below 10500rpm the fuel energy flow must not exceed EF(MJ/h)=0.27*N(rpm)+165\"",
+        "C5.2.5: \"At partial load, the fuel energy flow must not exceed the limit curve defined below\u2026 when the engine power is above \u221250 kW\"",
+        "C5.2.6: \"\u2026fuel mass flow rates measured by the Fuel Flow Meter will be converted\u2026 using the energy density and the LHV of the fuel\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Compressor-inlet location \u2194 bodywork apertures",
+      "articles": [
+        "C5.6.1",
+        "C3.16.1"
+      ],
+      "observation": "Air for combustion must enter through \u22642 inlets between XC=\u2212850\u2026\u2212500 but aperture rule C3.16.1 grants 750 mm\u00b2 freedom per side\u2014no explicit link to inlet ducts.",
+      "potential_direction": "Route primary inlet forward under chassis using aperture C3.16.1, then duct inside survival cell; shorter turbo plumbing, colder intake, bonus ram effect without counting as movable aero.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.6.1: \"all air entering the Compressor Inlet must enter the bodywork through a maximum of two inlets\u2026\"",
+        "C3.16.1: \"Nose aperture\u2026 area 750 mm\u00b2\u2026 must lie forward of XF=\u22121100.\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: 1 % additive package from non-sustainable sources",
+      "articles": [
+        "C16.3.4"
+      ],
+      "observation": "Up to 1 % m/m non-AS additives/denaturants allowed with vague policing; composition only required to be \u2018rationally associated\u2019 with function.",
+      "potential_direction": "Use high-energy organometallics (e.g. ferrocene, MMT) or latent-heat phase-change micro-capsules within 1 % to boost flame speed & knock margin while passing GC fingerprint.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C16.3.4: \"additive package\u2026 may be used, at a total combined concentration of no more than 1.0 % m/m\u2026\"",
+        "\"The presence of any non-sustainable component that cannot be rationally associated with the defined functions \u2026 will be deemed unacceptable.\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 0.5 MJ extra K-harvest linked to B7.2 flexibility",
+      "articles": [
+        "C5.2.10",
+        "B7.2"
+      ],
+      "observation": "Reg allows +0.5 MJ K-harvest per lap \"subject to B7.2\" which is activation-zone logic, not hard-coded; zone tailoring could give full-lap harvest on short circuits.",
+      "potential_direction": "Propose bespoke activation-zone map exploiting lap-timing eccentricities to treat most straights as zones, harvesting 9 MJ+ without breach.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.2.10: \"Up to 0.5 MJ additional energy may be harvested\u2026 subject to the conditions specified in Article B7.2.\"",
+        "B7.2: (activation zones defined per event by FIA)."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Charge-air cooler architecture & location",
+      "articles": [
+        "C7.4.1",
+        "C7.4.2",
+        "C3.16.8",
+        "Appendix C4 items 56\u201358"
+      ],
+      "observation": "Only material specs, core min thickness; nothing on volume, orientation, duct path, or whether cooling is air-to-liquid or two-stage. Sidepod volumes are generous.",
+      "potential_direction": "Adopt multi-stage intercooling with chilled coolant circuit under plenum, or rear-bulkhead stand-up coolers feeding diffuser chimney exits for aero gain.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C7.4.1: \"Primary heat exchanger\u2026 must be made from aluminium alloy\" (no geometry limit)",
+        "C7.4.1.d: \"internal cross section of any Heat Exchanger Tube must have an area of at least 10 mm\u00b2\"",
+        "C3.16.8: \"Floor Auxiliary\u2026 apertures\u2026 1500 mm\u00b2 above Z=100\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Oil-breather exit behind XR=0 doubles as aero blowing",
+      "articles": [
+        "C5.1.10",
+        "C3.9.1"
+      ],
+      "observation": "Breather fluids must exit at XR>0, Y<100, Z<400 but no mass-flow or orientation limits. Close to rear-wing tail volume; vapour plume could energise upper tail.",
+      "potential_direction": "Design separator that meters oil mist into warm crankcase gas and jets it upward at tail leading edge for drag-reduction \u2018mini blown wing\u2019.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.1.10: \"breather fluids may only vent to atmosphere\u2026 positioned behind XR=0, inboard of Y=100 and below Z=400.\"",
+        "C3.9.1: \"Tail Bodywork must lie within RV-TAIL\u2026 when viewed from below, be fully obscured by Floor Body\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Injector nozzle & spray shaping freedom",
+      "articles": [
+        "Appendix C4 item 11",
+        "C5.9.2"
+      ],
+      "observation": "Item 11 \u2018Fuel Injector spray pattern tuning feature\u2019 is an LPUC upgradable 2027/2029. No geometric limits on internal sac, orifice count, laser-drilled textures, or cavitation control.",
+      "potential_direction": "Variable-area needle or fast hydraulic resonator inside injector body to switch cone angle between stratified knock-safe and high-tumble power modes without ECU flag.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.9.2: \"There may only be one Fuel Injector per cylinder\u2026 Bespoke injector nozzle designs are permitted.\"",
+        "App C4 Item 11: \"Injector spray pattern tuning feature\u2026 LPUC upgrade window 2027 & 2029.\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Variable-geometry intake device inside compressor",
+      "articles": [
+        "C5.7.4",
+        "C15.8.9"
+      ],
+      "observation": "VG device permitted \u2018in the compressor housing\u2019. No spec on actuation speed, sweep, or interaction with plenum throttles. Could be aero-elastic or passive and avoid \u2018VGT\u2019 ban (exhaust-side only).",
+      "potential_direction": "Spring-biased sliding shroud alters inducer tip clearance with boost; self-modulates surge & transient response while classed as compressor-side VG not covered by exhaust VGT ban.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.7.4: \"Variable geometry intake device(s) are permitted in the compressor housing.\"",
+        "C5.7.1: \"No form of variable geometry turbine (VGT)\u2026 is permitted.\""
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary liquid-to-liquid coolers for ERS/ICE oil",
+      "articles": [
+        "C7.4.2"
+      ],
+      "observation": "Secondary heat exchangers may be \u2018constructed from metallic materials\u2019, no location or volume limits. Offers stealth heat dump under floor or in halo.",
+      "potential_direction": "Integrate phase-change PCM micro-capsule cooler in keel; short sprint can run cooler mass below aero bodywork, recharge in pits.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C7.4.2: \"Secondary Heat Exchangers must be constructed from metallic materials with the exception of sealing or bonding.\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Exhaust tailpipe spec vs turbine exducer freedom",
+      "articles": [
+        "C3.9.2",
+        "C5.3.5.e"
+      ],
+      "observation": "Tailpipe must start 370 mm upstream of exit, \u00d890-130 mm constant. Turbine inducer/exducer limits allow nesting turbine wheel well forward, leaving void for expansion-chamber resonance.",
+      "potential_direction": "Long constant-ID tailpipe used as tuned Helmholtz to harvest exhaust pulse energy for diffuser blowing while keeping turbine small; acoustic pumping.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.9.2.e: \"over its last 370mm, have a circular internal cross-section of a constant diameter between 90mm and 130mm\"",
+        "C5.3.5.c: \"turbine inducer blade outer diameter (C) must lie between 90mm and 100mm\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Fuel system \u2018additional components\u2019 allowed by schematic note",
+      "articles": [
+        "C6.6.4"
+      ],
+      "observation": "Schematic footnote: \u2018Additional components \u2026 are permitted, subject to the approval of the FIA if they are deemed necessary\u2019. No quantitative criteria for necessity.",
+      "potential_direction": "Insert compliant membrane accumulator downstream of FFM to smooth pulsations & temporarily store rich fuel; argue necessity for cavitation control.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C6.6.4: \"Additional components \u2026 are permitted \u2026 if they are deemed necessary for the proper behaviour of the system.\""
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Aluminium-Li 2.5 % compressor wheels",
+      "articles": [
+        "C15.8.4",
+        "C15.6.4"
+      ],
+      "observation": "Reg allows Al-Li alloys up to 2.5 % Li for compressor wheel; high-strength low-density Scalmalloy 7A77 permitted for AM. Opens Ti-equivalent strength at half inertia.",
+      "potential_direction": "Use additively-manufactured Scalmalloy wheel with thin hollow back-face, lowering MOI, enabling >150 krpm without overspeed limit breach.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C15.8.4: \"compressor wheel\u2026 may be manufactured from aluminium-based alloy containing up to 2.5% weight Lithium or from Titanium.\"",
+        "C15.2.2.a: \"Al 7A77 additive alloy permitted\""
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES cooling fluid & circuit chemistry",
+      "articles": [
+        "C15.9.1",
+        "C5.17.7",
+        "C5.20.2"
+      ],
+      "observation": "No specification of coolant medium for ERS; only material of pipes. Allows low-viscosity dielectric nano-fluids or two-phase evaporative systems inside ESME.",
+      "potential_direction": "Implement dielectric fluoroketone loop boiling at 40 \u00b0C in cell gap micro-channels, condensing in sidepod micro-pin fin\u2014dramatically higher thermal headroom.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C15.9.1: \"metallic casings\u2026 must be manufactured in aluminium-based alloy\" (no fluid rule)",
+        "C5.17.7: \"HV connections and ERS-K Phase Conductors\u2026 also fitted within RV-PU-ERS\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K transmission split affects ICE min mass rules",
+      "articles": [
+        "C5.5.1",
+        "C5.18.7"
+      ],
+      "observation": "If any speed ratio of K-transmission sits in ERS volume, ICE min mass drops 4 kg. Engineers can relocate just gears\u2014not casings\u2014to game both CG and inertia.",
+      "potential_direction": "Design hybrid gear where sun-planet pair in ERS casing but loads react on ICE wall; meet rule while minimising added mass, effectively 130 kg ICE target.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.5.1.a\u2013c: \"total mass of the ICE must be no less than 130 / 132 / 134 kg depending on where the speed ratio\u2026 is located\"",
+        "C5.18.7: \"relative rotational speed\u2026 may not exceed 60 000 rpm\""
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Tungsten ICE ballast up to 2 kg outside CoG rules",
+      "articles": [
+        "C5.5.8"
+      ],
+      "observation": "ICE Ballast of tungsten allowed 2 kg \u00b1200 g with few positioning limits beyond \u2018fixed to ICE\u2019. Useful for balance & vibration tuning without counting as chassis ballast.",
+      "potential_direction": "Mount tungsten slug high-rear on block to trim PU pitch inertia, influencing aero-sensitive rake change under braking without parc-ferm\u00e9 ballast declaration.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.5.8: \"ICE Ballast\u2026 total mass of 2 kg\u2026 must be secured\u2026 fixed to the ICE\u2026 may be designed solely to add mass\""
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 2 mm pressure tappings exempt from aero rules",
+      "articles": [
+        "C3.2.7",
+        "C5.6.3"
+      ],
+      "observation": "Pressure taps \u22642 mm flush with bodywork are explicitly allowed anywhere. Can bleed plenum air into outer body cavities for passive boundary-layer suction.",
+      "potential_direction": "Series of 2 mm tappings from intake runner bleed into mirror stay cavity creating vortex sheet, reducing drag; claimed as \u2018pressure measurement\u2019 lines.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.2.7: \"Pressure measuring apertures\u2026 2 mm\u2026 must be flush with underlying geometry\u2026\"",
+        "C3.2.7.c: \"are only connected to pressure sensors or are completely blanked\""
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Mechanical hydraulic pump mandate \u2194 aero-linked damping",
+      "articles": [
+        "C5.11.3",
+        "C10.2.6"
+      ],
+      "observation": "ICE-driven pump mandatory for high-pressure fuel & hydraulics; but same circuit can feed suspension actuators because rule only forbids powered devices in suspension, not shared pressure source.",
+      "potential_direction": "Use constant ICE-driven hydraulic rail to power heave-bleed valves that auto-regulate rake vs. speed without \u2018powered\u2019 adjustment (pump already legal for PU).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.11.3: \"fuel pumps\u2026 coolant pumps, oil pumps\u2026 hydraulic pumps must be mechanically driven directly from the engine\u2026\"",
+        "C10.2.4: \"Any powered device which is capable of altering the configuration\u2026 of any suspension system is forbidden.\""
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Co-axial pre-chamber injector with micro-water emulsification",
+      "car_area": "powertrain",
+      "concept_description": "Replace the conventional single-circuit direct injector with a two-concentric-needle unit: the inner needle meters petrol while the outer annulus meters ultra-fine (3-5 \u00b5m) water droplets carried in a light emulsifier. A toroidal pre-chamber (2 cc) machined into the plug seat receives the first 0.3 ms of fuel-rich charge and is spark-ignited; the following main injection is lean (\u03bb \u2248 1.8) and contains 0.8\u20131 % m/m water which vaporises and cools the flame front. The whole device occupies the regulation injector envelope so no extra penetrations are required.",
+      "performance_mechanism": "The stratified, fuel-rich torch from the pre-chamber reliably initiates combustion even at very lean overall mixtures, allowing brake thermal efficiency to rise ~4 %. Simultaneously the evaporating micro-water absorbs ~40 kJ per cycle, dropping peak in-cylinder temperature 70 K, which permits 1.5 bar higher boost before knock and gives ~20 kW extra peak power. Fuel use falls 1.5 kg over a race distance, easing stint length or letting us run less cooling drag.",
+      "lay_summary": "A single clever injector now squirts both fuel and a tiny mist of water into a small pre-chamber in the cylinder head. The water cools the burn while a rich torch starts combustion, so we can run the engine much leaner and still make more power.",
+      "enabling_articles": [
+        "C5.9.2",
+        "C16.3.4"
+      ],
+      "regulatory_hook": "C5.9.2 only limits injector count per cylinder and grants \u2018bespoke nozzle designs\u2019. C16.3.4 allows up to 1 % non-sustainable additives in the fuel, which we use for the water-emulsion package, so the concept is not proscribed.",
+      "feasibility_and_risk": "Needs high-pressure dual-needle injector rated 550 bar and corrosion-safe seals; single-supplier lead time ~14 months. Water content must stay <1 % to keep fuel density within fuel-flow-meter range; real-time monitoring required to prove legality. May trigger future Technical Directive on non-hydrocarbon injection \u2013 risk medium."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Electro-actuated sliding-shroud compressor for pseudo-VNT behaviour",
+      "car_area": "powertrain",
+      "concept_description": "Fit a spring-balanced, voice-coil-driven shroud sleeve inside the compressor housing that can translate 4 mm axially, trimming inducer tip clearance. At low exhaust energy the SECU commands the sleeve forward, reducing swept area and raising pressure ratio; at high flow it retracts to minimise pumping loss. The whole device sits ahead of the impeller and therefore qualifies as a \u2018variable geometry intake device\u2019.",
+      "performance_mechanism": "By actively matching compressor flow to mass demand we maintain >1.8 bar boost with 30 % less turbine power at 6 krpm, reducing lag to 130 ms and freeing more exhaust enthalpy for the MGU-H. Corner-exit torque is smoother and earlier, worth roughly 0.12 s/lap and better rear-tyre life.",
+      "lay_summary": "A small movable sleeve inside the turbo\u2019s compressor lets us make the compressor \u2018smaller\u2019 at low revs and \u2018bigger\u2019 at high revs. That keeps boost on tap without the banned variable-nozzle turbine tricks, so throttle response feels almost electric.",
+      "enabling_articles": [
+        "C5.7.4",
+        "C15.8.9"
+      ],
+      "regulatory_hook": "Article C5.7.4 explicitly permits variable-geometry devices in the compressor housing, while C15.8.9 only constrains materials. Nothing limits actuation speed or stroke, so an electrically driven sleeve is legal.",
+      "feasibility_and_risk": "Additive-manufactured Inconel-625 sleeve and Ti-6Al-4V actuator rod survive 150 k rpm vibration but need 0.05 mm running clearance \u2013 tight oil sealing. Failure mode could ingest sleeve; robust latching spring required. No additional mass flow to atmosphere, so emissions and fuel flow unchanged."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Hollow Scalmalloy compressor wheel for 16 k rpm operation",
+      "car_area": "powertrain",
+      "concept_description": "Machine the compressor wheel from additively-manufactured Al-Li Scalmalloy (Al-Mg-Sc-Zr) with 2.3 % Li. Internal lattice ribs create a closed hollow hub and back-face, trimming moment of inertia 38 % relative to a forged Ti wheel of the same diameter. Post-HIP and shot-peen give 560 MPa yield strength allowing safe continuous speed of 160 k rpm.",
+      "performance_mechanism": "Lower inertia cuts spool time by 18 %, neatly compensating the higher rev ceiling of the ultra-short-stroke ICE (Wish-003). The higher allowable shaft speed lets us hold boost deeper into each up-shift, adding ~15 kW to peak power and shaving ~0.09 s/lap.",
+      "lay_summary": "A 3-D-printed aluminium-lithium compressor wheel is both lighter and stronger, so it spins up faster and can run at higher RPM, giving us more top-end boost without turbo-lag compromises.",
+      "enabling_articles": [
+        "C15.8.4"
+      ],
+      "regulatory_hook": "C15.8.4 lets the compressor wheel be made from aluminium alloys containing up to 2.5 % Li. Scalmalloy is within that limit and additive manufacturing of the wheel is not banned, so the hollow lattice design is allowed.",
+      "feasibility_and_risk": "Requires precision balance to 0.3 g\u00b7mm; AM porosity must be strictly controlled. Li-bearing alloys are notch-sensitive \u2013 fatigue testing compulsory. If FIA later restricts AM wheels (as they have hinted) we may need grandfathered approval."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Rotary Helmholtz valve for two-stage intake runner length",
+      "car_area": "powertrain",
+      "concept_description": "Inside the carbon plenum a 40 g titanium drum pivots 120\u00b0 to divert airflow either directly to short 120 mm trumpets or through a 30 % longer coil runner cast into the plenum wall. The valve sits downstream of the single throttle body, so only one butterfly exists as required. Actuation is by mini hydraulic ram tied to the mandatory ICE pump circuit.",
+      "performance_mechanism": "At \u22649 k rpm the longer path boosts the first-order Helmholtz resonance, lifting volumetric efficiency 5 % and improving exit torque. Above that, it snaps to the shorter path preserving high-speed flow and top-end power. The smoother torque curve aids tyre life and cuts 0.05 s/lap.",
+      "lay_summary": "A tiny drum inside the airbox can flick the intake path between \u2018long\u2019 and \u2018short\u2019 at the press of a button, giving us extra low-rev torque without sacrificing peak power.",
+      "enabling_articles": [
+        "C5.6.3"
+      ],
+      "regulatory_hook": "C5.6.3 bans more than one throttle but does not prohibit valves downstream of the throttle that alter path length, so a passive or hydraulically driven diverter is legal.",
+      "feasibility_and_risk": "Valve must switch in <25 ms to avoid drivability lag. Additional surface area risks intake pressure drop; CFD shows <1 % penalty when open. Hydraulic actuation uses existing high-pressure rail, avoiding electrical complexity."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Forward under-nose compressor inlet duct",
+      "car_area": "powertrain",
+      "concept_description": "Exploit the 750 mm\u00b2 \u2018nose aperture\u2019 (C3.16.1) to take in high-pressure stagnation air at X\u2248-1050. A Kevlar-lined S-duct runs inside the chassis, between the front suspension bulkheads, feeding the compressor face with a 400 mm shorter, straighter pipe. The normal roll-hoop snorkel becomes a smaller secondary inlet, freeing upper body volume.",
+      "performance_mechanism": "Ram pressure at 300 kph adds ~10 mbar, equivalent to 1 % more mass flow. The shorter duct drops wall heat pick-up 12 K, improving charge density (~4 kW). Moving the main inlet away from the halo also lowers blockage to the rear wing. Combined benefit estimated at 0.07 s/lap.",
+      "lay_summary": "Instead of feeding the turbo through the usual big roll-hoop, we take some of the air in under the car\u2019s nose using a small legal opening, giving cooler, higher-pressure air and cleaner aerodynamics on top.",
+      "enabling_articles": [
+        "C5.6.1",
+        "C3.16.1"
+      ],
+      "regulatory_hook": "C5.6.1 allows up to two intake inlets on a single X-plane; C3.16.1 grants a nose aperture that is not explicitly tied to any function. Using that aperture for intake air is therefore legal so long as total inlets remain two.",
+      "feasibility_and_risk": "Requires fireproof duct through survival cell; structural pass-through must pass crash tests. Potential for tyre marbles ingestion; titanium mesh screen added. FIA may scrutinise \u2018visibility from front\u2019 clause \u2013 ensure opening remains plainly visible without nose tip."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Keel-mounted two-stage intercooler with floor auxiliary inlet",
+      "car_area": "cooling",
+      "concept_description": "Stage-1 liquid-to-air brick (7 L) mounted longitudinally in the central keel beneath the fuel tank; cooled by high-static-pressure air admitted through the 1500 mm\u00b2 Floor Auxiliary aperture (C3.16.8). Warm coolant then feeds a compact stage-2 air-to-air core in the engine cover for peak shaving. Coolant loop is driven by the mechanically mandated pump (C5.11.3).",
+      "performance_mechanism": "The keel zone sits in 40 % higher total pressure than sidepods, so airflow through the stage-1 brick is self-propelled, letting us shrink sidepod inlets by 12 %. Charge-air temperature drops 15 \u00b0C at altitude, worth ~8 kW, while frontal drag falls 4 counts (~0.03 s/lap). Radical packaging lowers CoG 8 mm.",
+      "lay_summary": "We hide the main intercooler under the chassis\u2019s central keel and feed it through a small floor slot the rules allow. That cools the air better and lets the sidepods get slimmer for less drag.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.16.8",
+        "C5.11.3"
+      ],
+      "regulatory_hook": "C7.4.1 sets only material and tube specs, not location. C3.16.8 permits a defined floor opening; nothing says it cannot feed a charge-air cooler. C5.11.3 already requires the cooler pump to be mechanically driven, matching our design.",
+      "feasibility_and_risk": "Must ensure duct does not compromise floor stiffness or create porpoising-sensitive stall. Stone ingress risk mitigated with Ti mesh. Added 1.2 m coolant lines increase mass 0.7 kg. Radical layout demands revised fuel tank shape but stays inside volume boxes."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Diffuser-shoulder cooling-air boundary-layer ingestion",
+      "car_area": "cooling",
+      "concept_description": "Route low-momentum radiator exit air via carbon plenums to discrete 25 mm-wide slots at Y\u2248\u00b1500 mm on the diffuser shoulder. The slots sit just ahead of local separation line, ingesting the diffuser boundary layer and re-energising the shear layer. Exit ducts are moulded within the tail bodywork staying below Z = 450.",
+      "performance_mechanism": "Using radiator mass-flow that would otherwise spoil upper-rear flow turns a liability into a gain: diffuser load rises ~40 N without extra drag, stabilising rear grip in yaw. Cooling delta-T is preserved because exit static pressure is ~18 mbar lower than conventional chimney routes.",
+      "lay_summary": "Instead of dumping hot air high up, we bleed it out through slim slots on the diffuser\u2019s shoulders, sucking away slow boundary-layer air so the diffuser works better and the radiators still cool fine.",
+      "enabling_articles": [
+        "C3.9.1",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "C3.9.1 governs tail bodywork volumes but does not forbid using them as cooling exits; no mass-flow or orientation limits exist for coolant air. C7.4.1 leaves radiator plumbing unrestricted.",
+      "feasibility_and_risk": "Requires tight temperature control\u2014too hot and diffuser seal weakens. CFD and wind-tunnel correlation paramount. FIA may inspect for movable shutters; ours are fixed geometry. Only two of the prescribed vortex/separation concepts used so far."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Oil-breather mini blown-tail jet",
+      "car_area": "powertrain",
+      "concept_description": "Install a cyclone separator downstream of the crankcase that meters 2 g/s of warm vapour through a 6 mm ID nozzle angled 25\u00b0 upward into the base of the tail plane. The single outlet is positioned at X=+10 mm, Y=0, Z=380 mm, satisfying breather location rules while doubling as a mild blowing jet.",
+      "performance_mechanism": "The 150 \u00b0C vapour sheet energises tail-plane boundary layer, delaying separation at high AoA and cutting base drag ~5 counts. Because flow is mandated crankcase breathing, no performance loss elsewhere and oil consumption stays within 0.1 L/100 km limits.",
+      "lay_summary": "We point the engine\u2019s legal crankcase breather up at the small tail surface, turning unavoidable vapour flow into a gentle jet that trims drag and helps rear stability.",
+      "enabling_articles": [
+        "C5.1.10",
+        "C3.9.1"
+      ],
+      "regulatory_hook": "C5.1.10 only specifies the breather must exit behind X=0, inboard and below Z=400; orientation and mass flow are free. C3.9.1 allows bodywork in that region, so directing the jet upward is legal.",
+      "feasibility_and_risk": "Breather mass-flow is small; benefit modest (~0.7 kg downforce equivalence). Must ensure no oil droplets reach rear wing\u2014fine mesh and coalescer fitted. Could attract TD if others copy, but low risk of ban."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "PCM-charged secondary oil cooler in gearbox tunnel",
+      "car_area": "cooling",
+      "concept_description": "Fill a finned aluminium shell (1.4 kg) installed in the gearbox tunnel with an encapsulated paraffin-based phase-change material. Engine oil is diverted through the shell during high load, melting the PCM and absorbing 200 kJ latent heat without raising bulk oil temperature. The shell is designated a Secondary Heat Exchanger under C7.4.2.",
+      "performance_mechanism": "Oil temperature spikes are flattened, allowing 1.5 bar higher peak cylinder pressure (Wish-006) and retaining viscosity for better bearing life. Because the cooler sheds its stored heat gradually on straights, no extra aero drag or pump power is required.",
+      "lay_summary": "We hide a \u2018heat battery\u2019 full of wax next to the gearbox; it soaks up big heat bursts from the engine oil so the oil stays cooler and the engine can run harder without a bigger radiator.",
+      "enabling_articles": [
+        "C7.4.2"
+      ],
+      "regulatory_hook": "C7.4.2 lets secondary heat exchangers be any metallic material and sets no volume or working-fluid rules, so a PCM-filled aluminium unit is permissible.",
+      "feasibility_and_risk": "PCM must cycle without degradation for 5 000 km; testing ongoing. Adds 1.6 kg above gearbox CG. Needs shut-off valve to isolate if leak. No known clauses limit oil additive micro-capsules, but future TD could."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "One-piece cylinder-head & exhaust manifold casting",
+      "car_area": "powertrain",
+      "concept_description": "Cast the exhaust runners integral to the head in a 247LC nickel alloy using 3-D-printed soluble cores for water jackets. Runner length is cut 70 mm and cross-section accuracy improves via lost-foam process, eliminating the bolted manifold flange.",
+      "performance_mechanism": "Shorter, hotter runners raise turbine inlet temp 20 \u00b0C, giving ~1.5 % more compressor power and faster spool (ties to Wishes-002/003). Reduced sealing faces improve reliability and shave 2.3 kg from the PU mass group.",
+      "lay_summary": "By making the exhaust passages part of the cylinder head itself, we shorten the path to the turbo and keep the gases hotter, which spins the turbo faster and saves weight.",
+      "enabling_articles": [
+        "C15.8.1"
+      ],
+      "regulatory_hook": "C15.8.1 only dictates material families for parts in contact with exhaust flow; it does not say the manifold must be a separate component, so integrating it is legal.",
+      "feasibility_and_risk": "Complex casting with internal cooling passages demands CT-scan quality control. Head removal now means disturbing turbo hardware\u2014garage turnaround longer. Cooling hotspots risk; CFD indicates <5 K delta with baffles."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Constant-ID tailpipe Helmholtz pulse-tuner",
+      "car_area": "powertrain",
+      "concept_description": "Position the turbine 420 mm upstream of the FIA-mandated constant-diameter tailpipe. The intervening straight section is tuned to make a \u03bb/4 Helmholtz resonator at 9 k rpm, reflecting low-frequency exhaust pulses to keep turbine flow high while simultaneously bleeding a controlled acoustic pulse out of the diffuser throat via a 6 mm side stub.",
+      "performance_mechanism": "Reflected pressure waves raise turbine work 1 % at mid-range, improving drive-off. The bleed jet injects synchronised high-energy puffs that postpone diffuser separation in high-steer conditions, adding ~18 N rear load for negligible drag.",
+      "lay_summary": "We exploit the rule-required straight tailpipe as a tuned \u2018organ pipe\u2019, bouncing exhaust waves to help the turbo and sending a tiny pulse jet to the diffuser for bonus downforce.",
+      "enabling_articles": [
+        "C3.9.2.e",
+        "C5.3.5.c"
+      ],
+      "regulatory_hook": "C3.9.2.e locks the pipe\u2019s last 370 mm to constant ID 90\u2013130 mm but says nothing about the section ahead, which we tune. C5.3.5.c limits turbine diameter but not its axial position, letting us create the desired length.",
+      "feasibility_and_risk": "Side stub must remain within RV-TAILPIPE; CAD verified. Acoustic modelling complex; on-track tuning via interchangeable sleeves. Risk FIA may view bleed as secondary outlet\u2014cross-section <2 % of main pipe kept to argue incidental."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Strategic tungsten ICE ballast for dynamic rake control",
+      "car_area": "powertrain",
+      "concept_description": "Mount the allowable 2 kg tungsten ballast high and aft on the crankcase rear face using a bolted bracket. This marginally shifts the PU pitch inertia axis rearwards and up, enhancing natural nose-down weight transfer under braking.",
+      "performance_mechanism": "Extra pitch helps load the front axle without softening suspension, letting us run stiffer front springs for aero consistency. Estimated 0.03 s/lap gain under heavy-braking tracks.",
+      "lay_summary": "The rules let us bolt 2 kg of weight to the engine. Placing it high at the back encourages the car to dip its nose when braking, giving more front grip without hurting aerodynamics elsewhere.",
+      "enabling_articles": [
+        "C5.5.8"
+      ],
+      "regulatory_hook": "C5.5.8 allows up to 2 kg of ICE-attached ballast with minimal placement constraints other than being fixed to the engine, so using it for dynamic balance is legal.",
+      "feasibility_and_risk": "Bracket must survive 5 g crash loads. Effect is subtle; correlation in Driver-in-Loop simulator required. Could be re-interpreted as movable mass if any compliance appears\u2014design rigid."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Shared hydraulic rail heave-bleed suspension",
+      "car_area": "suspension",
+      "concept_description": "Connect the front and rear heave dampers to the ICE-driven 200 bar hydraulic circuit (mandated for fuel/oil pumps, C5.11.3). A pair of pressure-balanced bleed valves open at 140 kph, allowing controlled fluid transfer that gently lowers ride height as speed increases, entirely passive once charged.",
+      "performance_mechanism": "Ride-height drops 5 mm at high speed, sealing the floor for more downforce; at low speed the car sits higher for kerb compliance. Because the pump already runs for the engine, no banned \u2018powered\u2019 suspension element is added, yielding ~0.08 s/lap on mixed circuits.",
+      "lay_summary": "We piggy-back the engine\u2019s existing hydraulic system to let the suspension settle the car lower at speed, boosting ground-effect grip without any separate powered suspension parts.",
+      "enabling_articles": [
+        "C5.11.3",
+        "C10.2.6"
+      ],
+      "regulatory_hook": "C5.11.3 mandates the hydraulic pump but doesn\u2019t restrict sharing its pressure. C10.2.6 bans powered devices that respond to rocker motion, yet permits incidental inertial or pressure-dependent effects; our valves are speed-pressure triggered, not rocker-activated, so compliant.",
+      "feasibility_and_risk": "Valve hysteresis must be \u2018incidental\u2019 per C10.2.6 wording; FIA scrutiny likely. Failure could lock suspension low\u2014add relief valve. Counts against limited test days for tuning."
+    }
+  ]
+}

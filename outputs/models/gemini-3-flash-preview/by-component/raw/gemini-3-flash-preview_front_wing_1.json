@@ -1,0 +1,560 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Span-wise Independent Asymmetric Front Flap Actuation",
+      "performance_goal": "Maximize mid-corner rotation and high-speed stability by decoupling left/right aero balance.",
+      "lap_time_mechanism": "Independent actuation of the left and right front wing flaps based on steering angle and lateral G. In high-speed corners, increasing the AoA (Angle of Attack) on the inner wing while decreasing the outer wing creates an aero-induced yaw moment, reducing understeer by roughly 10% and allowing higher entry speeds. Worth approx 0.15s in technical sectors.",
+      "conventional_tradeoff": "Breaks the trade-off between a stable, symmetrical aero platform and the need for asymmetric mechanical grip during cornering.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Ultra-High Pressure Hydraulic Actuation for <5ms Response",
+      "performance_goal": "Eliminate the aero-lag during high-speed transitions between Corner and Straight-Line modes.",
+      "lap_time_mechanism": "Moving from electric actuators to a 350-bar dedicated hydraulic system for active elements. This allows the wing to transition modes instantly upon hitting speed thresholds or detecting pitch changes during braking, ensuring the downforce is back the microsecond the driver touches the brake pedal. Prevents 'aero-pitch' instability worth 0.2s in braking zones.",
+      "conventional_tradeoff": "Overcomes the latency vs. weight trade-off of current slow-moving electric actuators that force a conservative deployment strategy.",
+      "car_area": "electronics",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Variable-Camber 'Morphing' Front Wing Profiles",
+      "performance_goal": "Optimize the Lift-to-Drag (L/D) ratio across the entire speed range rather than a binary switch.",
+      "lap_time_mechanism": "Instead of a hinged flap, the wing uses a flexible skin and internal skeleton to morph the airfoil camber. This maintains laminar flow longer, preventing flow separation at high AoA in slow corners and reducing skin friction drag in straight-line mode. Improves ERS recovery efficiency by reducing total car drag by 3-4% in deployment phases.",
+      "conventional_tradeoff": "Breaks the trade-off between high downforce (which usually requires high-camber, high-drag profiles) and low drag (low-camber profiles).",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Active Endplate Outwash Control via Piezoelectric Trim Tabs",
+      "performance_goal": "Real-time management of the front tire wake to protect floor performance.",
+      "lap_time_mechanism": "Small, high-frequency tabs on the front wing endplates adjust the strength of the outwash vortex. In straight-line mode, the outwash is minimized to reduce the car's 'width' to the air; in corners, it is maximized to push the tire wake away from the floor edges, increasing floor suction by 5%.",
+      "conventional_tradeoff": "Breaks the trade-off where outwash for cornering grip creates massive drag on the straights.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Nose-Tip Stagnation Point Heat Exchanger",
+      "performance_goal": "Improve cooling efficiency for the ERS-K and move the Center of Gravity (CoG) forward.",
+      "lap_time_mechanism": "Placing a high-density micro-channel radiator inside the nose cone, utilizing the highest pressure point on the car. This provides maximum temperature delta for the MGU-K cooling loop with minimal ducting length, freeing up sidepod volume for more aggressive floor sculpting. Shifts CoG 1.5% forward for better turn-in bite.",
+      "conventional_tradeoff": "Breaks the trade-off between front-end packaging/crash structure and the drag-heavy cooling inlets in the sidepods.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Predictive Pitch-Compensated Active Wing AoA",
+      "performance_goal": "Maintain a perfectly level aero platform during heavy braking and acceleration.",
+      "lap_time_mechanism": "Linking the front wing flap angle to front suspension heave sensors. As the car 'dives' under braking, the flap automatically reduces AoA to prevent the wing from stalling or becoming over-sensitive to ground effect. This keeps the Center of Pressure (CoP) stable, allowing for much more aggressive rear-end setups.",
+      "conventional_tradeoff": "Overcomes the sensitivity of ground-effect wings to changes in ride height and pitch.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Active Cooling 'Gills' Synchronized with MGU-K Deployment",
+      "performance_goal": "Reduce drag during the most critical acceleration phases of the lap.",
+      "lap_time_mechanism": "Bodywork exit louvers that close via fast-acting solenoids when the MGU-K is at 100% deployment (straights) and open during braking/regeneration. This reduces the car's Cd (Coefficient of Drag) by 2% during the 'Overseer' deployment phase, resulting in a +3-4 km/h top speed boost.",
+      "conventional_tradeoff": "Breaks the 'fixed-cooling' penalty where a car is penalized on straights by the cooling needs of slow-speed corners.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Zero-Splay Sidepod Packaging with Internal Flow Venturis",
+      "performance_goal": "Maximize the volume of air fed to the rear beam wing and diffuser.",
+      "lap_time_mechanism": "An extreme 'waistline' philosophy where the sidepods are shrink-wrapped around the PU, and the cooling air is routed through internal longitudinal ducts rather than over the top. This creates a high-velocity 'clean' flow path to the rear of the car, increasing rear wing efficiency by 6% in cornering mode.",
+      "conventional_tradeoff": "Breaks the trade-off between sidepod width for radiator volume and the need for clean air to reach the rear aero elements.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Front Wing Trailing Edge 'Blown' Slot via ERS Cooling Exhaust",
+      "performance_goal": "Use waste air to energize the front wing flap and prevent stall at high angles.",
+      "lap_time_mechanism": "Ducting a portion of the front-mounted radiator exhaust to a slot gap on the front wing trailing edge. This 'energizes' the boundary layer, allowing for a much more aggressive flap angle without flow separation, effectively increasing max front downforce by 8% in low-speed hairpins.",
+      "conventional_tradeoff": "Turns 'dirty' cooling exhaust air into a performance-enhancing flow medium.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Integrated Front Wing/Brake Duct Flow Diverter",
+      "performance_goal": "Dynamically manage brake temperatures and front-end downforce.",
+      "lap_time_mechanism": "The active front wing flap includes a secondary shutter that opens a path to the brake ducts when in 'Corner Mode' (high drag/high DF). When in 'Straight-Line Mode', the brake duct is partially shielded by the wing flap, reducing cooling drag when the brakes aren't in use.",
+      "conventional_tradeoff": "Breaks the trade-off of having permanent high-drag brake cooling apertures that are only needed for 15% of the lap.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Fail-Safe Centrifugal Low-Drag Mechanism",
+      "performance_goal": "Ensure maximum safety and top speed even in the event of an actuator failure.",
+      "lap_time_mechanism": "A mechanical override that uses the centrifugal force of a small internal flyweight to pull the wing flap into 'Straight-Line Mode' at speeds above 280 km/h. This acts as a passive back-up to the hydraulic system, ensuring the car doesn't suffer a massive drag penalty or aero-imbalance if the electronics fail.",
+      "conventional_tradeoff": "Reduces the safety-margin/weight penalty of redundant electronic systems.",
+      "car_area": "electronics",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Dynamic Front Wing Torsion Control",
+      "performance_goal": "Control the aero-elastic wash-out of the wing based on lateral load.",
+      "lap_time_mechanism": "Internal tensioning cables within the front wing mainplane that can be tightened or loosened by an actuator. This allows the team to 'tune' the wing's flexibility in real-time, letting it shed load in high-speed sweeps to balance the car without changing the flap angle.",
+      "conventional_tradeoff": "Breaks the trade-off between a rigid wing (stable) and a flexible wing (low drag/high speed).",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Virtual Pivot Front Flaps for Constant CoP",
+      "performance_goal": "Minimize the longitudinal shift of the Center of Pressure during active transitions.",
+      "lap_time_mechanism": "A multi-link hinge mechanism that moves the flap backward as it opens (lowers angle). This movement ensures that the 'aerodynamic center' of the wing stays in the same X-position relative to the front axle, preventing the sudden front-end light/heavy feeling that unsettles the driver.",
+      "conventional_tradeoff": "Eliminate the balance shift that usually accompanies changing wing angles.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Active Thermal Tire Surface Management via Wing Wake",
+      "performance_goal": "Keep front tires in the thermal window during safety cars or long straights.",
+      "lap_time_mechanism": "In a special 'Thermal Mode', the front wing flaps and endplate vents are positioned to direct hot air from the nose-radiators directly onto the tire treads. This maintains surface temp during safety cars, allowing for a 0.5s advantage on the restart.",
+      "conventional_tradeoff": "Breaks the trade-off between aero efficiency and the need for tire heat retention.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "High-Speed 'Flutter' Suppression via Active Dampers",
+      "performance_goal": "Enable thinner, lighter wing structures without risking structural failure.",
+      "lap_time_mechanism": "Small electromagnetic dampers at the wing tips that counteract high-frequency oscillations (flutter) caused by thin, low-drag carbon layups. This allows for a 2kg reduction in front wing mass, improving the car's polar moment of inertia.",
+      "conventional_tradeoff": "Breaks the trade-off between structural weight/stiffness and aerodynamic thinness.",
+      "car_area": "aero_front_wing",
+      "priority": "low"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: FW Actuation Architecture \u2194 Fluidic Power",
+      "articles": [
+        "C3.10.10(p)"
+      ],
+      "observation": "The regulation permits up to two actuators for the Front Wing Adjuster System and explicitly allows 'fluidic' (hydraulic or pneumatic) power sources without prescribing the supply system architecture.",
+      "potential_direction": "Integration of the SLM (Straight-Line Mode) actuation into the high-pressure central hydraulic system or a dedicated localized reservoir to ensure 400ms transition times without electrical latency.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "be driven by up to two actuators, across both sides of the car., which may be electrical or fluidic."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Nominally' Linear Elasticity \u2194 Aeroelasticity",
+      "articles": [
+        "C3.18.1"
+      ],
+      "observation": "The term 'nominally' creates a qualitative threshold for structural behavior under load, rather than a strictly defined mathematical linearity requirement.",
+      "potential_direction": "Designing composite layups that exhibit non-linear stiffness specifically at loads just above the FIA's 1000N test threshold (C3.18.2) to induce passive shedding/wash-out at high speed.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Bodywork subjected to load/deflection tests in this Article must be of rigid construction and exhibit nominally linear elastic behaviour"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: SLM Linkage \u2194 Local Curvature Exemptions",
+      "articles": [
+        "C3.10.1(k)"
+      ],
+      "observation": "A 15mm radius exclusion zone exists around the Front Wing SLM Linkage where normal profile curvature and angle rules (C3.10.1 h and i) are suspended.",
+      "potential_direction": "Aggressive localized profile 'kinking' or geometric discontinuities at the linkage interface to create vortex generators or flow-conditioning features that would otherwise fail the 30\u00b0 normal rule.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "compliance with (h) and (i) is not required within 15mm of FW SLM Linkage"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: SLM Actuator Apertures \u2194 Swept Bounding Volume",
+      "articles": [
+        "C3.16.3",
+        "C3.10.10(l)",
+        "C3.10.10(n)"
+      ],
+      "observation": "Apertures for SLM actuators must accommodate the 'Swept Bounding Volume' plus a 5mm offset, but the volume is determined across the 'combined range of deviation'.",
+      "potential_direction": "Maximizing the mechanical play or the 'Corner Mode' to 'Straight-Line Mode' travel path to justify a significantly larger aperture for incidental cooling or under-nose flow management.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must not exceed the size necessary to accommodate a 5mm offset of the Swept Bounding Volume"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGUK Power Reduction \u2194 Gearshift Transients",
+      "articles": [
+        "C5.12.7"
+      ],
+      "observation": "Mandatory power reduction rates for the ERS-K are explicitly suspended during gearshifts or when car speed is below 210kph.",
+      "potential_direction": "Utilizing gearshift-sync software to 'dump' or 'spike' energy recovery/deployment outside the 50kW/s or 100kW/s smoothing limits during high-load traction phases.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The electrical DC power of the ERS-K may not be reduced at rates greater than those specified... unless: ... a gearshift is in progress."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Backup Sensor Selection Logic",
+      "articles": [
+        "C8.2.4"
+      ],
+      "observation": "Drivers or software can select 'different settings' if faults are detected, provided they don't 'enhance the performance'.",
+      "potential_direction": "Implementing 'pseudo-faults' in low-priority sensors to trigger secondary control maps that optimize PU response for specific track conditions under the guise of redundancy management.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "If sensor faults or errors are detected... back-up sensors may be used and different settings may be manually or automatically selected."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Inboard Suspension Rocker Geometry",
+      "articles": [
+        "C10.4.1",
+        "C10.4.2"
+      ],
+      "observation": "While Article C10.4.1 mandates a 'single rocker per wheel', the geometry, axis of rotation relative to the chassis, and the rocker's physical shape are not constrained.",
+      "potential_direction": "Using non-linear rocker profiles to create highly progressive or regressive installation ratios that optimize the aero platform (ride height) independently of traditional spring rates.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "inboard suspensions... must only be actuated via a single rocker per wheel... rigidly supported on the Sprung Mass and rotates about a fixed axis"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: FW Fishplate Sealing \u2194 Flexible Seals",
+      "articles": [
+        "C3.10.11(n)"
+      ],
+      "observation": "Flexible seals are explicitly permitted between the adjustable/non-adjustable parts of the FW Assembly and Fishplates to cover the full SLM range.",
+      "potential_direction": "Designing 'seals' with directional stiffness that act as mini-flaps or aerodynamic 'curtains' when the wing is in Straight-Line Mode, effectively increasing flap chord length.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "flexible seals may be fitted between the adjustable and non-adjustable parts of Front Wing Assembly, and Front Wing Fishplates"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Auxiliary Component Visibility \u2194 'From Below'",
+      "articles": [
+        "C3.10.11(m)"
+      ],
+      "observation": "Front Wing Auxiliary Components (except SLM CL Fairing) must not be 'visible from below' with the FW Assembly in place.",
+      "potential_direction": "Designing rotation brackets and hangers that are wider in plan-view than the profile section but perfectly shielded by the primary profiles, allowing structural bulk for aero-stiffness.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Front Wing Auxiliary Components must be arranged such that they are not visible from below with Front Wing Assembly in place."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 1st Year PU Manufacturers \u2194 Cylinder Pressure Sensors",
+      "articles": [
+        "C5.13.12"
+      ],
+      "observation": "A specific carve-out allows up to six internal cylinder pressure sensors for PU Manufacturers in their first year of compliance during TCC days.",
+      "potential_direction": "Aggressive combustion development and knock-limit mapping during pre-season for newcomers, providing a massive data advantage that established manufacturers are prohibited from accessing.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Exceptionally, each Power Unit may be fitted with up to six internal cylinder pressure sensors during pre-season TCC days"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger Orientation",
+      "articles": [
+        "C7.4.1"
+      ],
+      "observation": "The regulation specifies material (aluminum), tube thickness (0.18mm), and core construction, but does not mandate the orientation of the core relative to the chassis axes.",
+      "potential_direction": "Steeply raking or longitudinal orientation of heat exchangers to minimize sidepod frontage or to create internal 'S-duct' paths for air exiting through C3.16.11 apertures.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "For Primary Heat Exchangers used on the car, the following restrictions apply: ... The Heat Exchanger Core and header tanks must be made from aluminium alloy."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Clutch Paddle 'Specific Points' \u2194 Tactile Feedback",
+      "articles": [
+        "C9.2.2"
+      ],
+      "observation": "Designs that allow 'specific points' along the travel to be identified are forbidden, but this refers to the 'clutch operating device' (the paddle).",
+      "potential_direction": "Applying variable resistance or tactile 'clicks' to the driver's gloves or steering wheel grips (not the paddle itself) to signal the bite point without modifying the paddle geometry.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Designs which allow specific points along the travel range of the clutch operating device to be identified by the driver... are not permitted."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Gurney 'Outer Extremity' \u2194 Normal Angle Rule",
+      "articles": [
+        "C3.10.1"
+      ],
+      "observation": "The trailing edge Gurneys on FW Profiles are exempt from the 30\u00b0 normal angle rule (C3.10.1 i) at their 'inner' and 'outer' extremities.",
+      "potential_direction": "Using the 'extremity' of the Gurney to create a highly-cambered end-plate effect or tip-vortex control feature that would otherwise violate profile tangency rules.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "These Gurneys... must satisfy the provisions of this Article except for... (i) [at the extremities]."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Pylon 'Total Area' \u2194 Z-Plane Slicing",
+      "articles": [
+        "C3.10.7(b)"
+      ],
+      "observation": "The pylon is limited to 6000mm\u00b2 in 'any Z-Plane'.",
+      "potential_direction": "Creating pylons with large X-extents (longitudinal) but extremely thin Y-sections (transverse) that 'twist' through Z-height to act as flow-turning vanes, staying under the 6000mm\u00b2 cap per slice.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "in any Z-Plane: i. have a total area no greater than 6000 mm2."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Coating Thickness \u2194 Base Material Ratio",
+      "articles": [
+        "C15.4(h)"
+      ],
+      "observation": "Coatings/platings are permitted provided they don't exceed 25% of the section thickness and stay below 0.8mm total.",
+      "potential_direction": "Utilizing heavy-density (tungsten-based) coatings on thin-walled structural members to shift the center of gravity downward or forward while technically remaining a 'surface finish'.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "total coating thickness does not exceed 25% of the section thickness of the underlying base material... relevant coating must not exceed 0.8mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Cylinder Head 'Insert' Volume \u2194 Helicoils",
+      "articles": [
+        "C5.1.7"
+      ],
+      "observation": "A 3% volume limit exists for valve seat/guide inserts, with an 'additional allowance of 1%' for other inserts like helicoils.",
+      "potential_direction": "Strategic placement of high-thermal-conductivity 'helicoils' or structural 'threaded inserts' near the combustion chamber roof (not exposed) to manage heat rejected into the coolant, bypassing material restrictions.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "An additional allowance of 1% of the total volume... is permitted for Inserts other than those mentioned above, including helicoils"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Nosebox Trimming \u2194 FW Assembly Intersection",
+      "articles": [
+        "C3.12.4"
+      ],
+      "observation": "Front Wing Bodywork and Nose Bodywork must be trimmed to each other. C3.12.4(b) prohibits intersection except for Pylons and SLM components.",
+      "potential_direction": "Maximizing the pylon's 'intersection' volume to act as a secondary structural path between the FW profiles and the FIS, improving stiffness under the 1000N flexibility test.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "except for Front Wing Pylon, FW SLM Linkage and FW SLM CL Fairing, no part of Front Wing Bodywork may intersect Nose bodywork."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Software Version Counter Trigger",
+      "articles": [
+        "C8.1.8"
+      ],
+      "observation": "A software version is only 'used' (and thus counts against the season limit) once the car crosses the timing line leaving the pit lane.",
+      "potential_direction": "Extensive testing of experimental control logic (e.g., ERS harvesting optimization) in 'garage mode' or high-speed pitlane transit without officially consuming a software version allocation.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "A version will be deemed to have been used once the car\u2019s timing transponder has shown that it has left the pit lane."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension 'External Air Stream' \u2194 Circular Cross-Section",
+      "articles": [
+        "C10.3.6(b)"
+      ],
+      "observation": "Suspension members must not be in contact with the 'External Air Stream' unless they are structural and have orthogonal symmetry, OR if they are circular.",
+      "potential_direction": "Using circular-section 'sensor tubes' or 'support stays' that are aerodynamically significant (e.g., trip-wires for boundary layer control) in areas where fairings are restricted.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Not be in contact with the External Air Stream, unless it is of a circular cross section when measured normal to the load line."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Profile Slicing \u2194 'Single Section' Rule",
+      "articles": [
+        "C3.2.4(b)"
+      ],
+      "observation": "Profiles must only contain a 'single section' in any X, Y, or Z plane.",
+      "potential_direction": "Creating 'S-shaped' or complex overlapping curvature that, when sliced at any fixed axis plane, yields one continuous loop, but behaves like multi-element geometry in the actual air flow path.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "in any X, Y and Z plane... only contain a single section."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Centralized 350-Bar High-Speed Front Wing Actuation",
+      "car_area": "electronics",
+      "concept_description": "A radical architecture rethink moving the Front Wing Adjuster System (SLM) from localized electric motors to the car's central 350-bar hydraulic circuit. A dedicated high-pressure accumulator is packaged in the nose cone, feeding two ultra-low-latency Moog-style servo valves that actuate the front wing flaps via high-pressure micro-pistons.",
+      "performance_mechanism": "By utilizing the high energy density of 350-bar hydraulics, flap transition time (Corner Mode to Straight-Line Mode) is reduced from ~400ms to <20ms. This eliminates the 'aero-lag' during braking transitions, allowing the driver to maintain SLM drag reduction deeper into the braking zone and regaining full downforce the instant the brake pressure is applied, worth 0.2s in heavy braking phases.",
+      "lay_summary": "Replaces slow electric motors with high-pressure hydraulics to move the front wing flaps almost instantly. This allows the car to keep its low-drag setting longer on straights and snap back to high-downforce for corners the microsecond the driver hits the brakes.",
+      "enabling_articles": [
+        "C3.10.10(p)"
+      ],
+      "regulatory_hook": "The regulation permits up to two actuators for the front wing and explicitly allows them to be 'fluidic' without restricting the power source or pressure of the fluid system.",
+      "feasibility_and_risk": "High feasibility but requires careful routing of high-pressure lines through the nose-to-chassis interface; the primary risk is hydraulic leak vulnerability in the event of minor front-wing contact."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Stagnation-Point MGU-K Nose Radiator",
+      "car_area": "cooling",
+      "concept_description": "A radical architecture rethink relocating the MGU-K cooling loop to a bespoke, high-density micro-channel aluminum radiator packaged inside the nose tip. The core is oriented longitudinally to minimize frontal area and utilizes the high-pressure stagnation point at the nose inlet to drive mass flow through the core, which then exhausts through the C3.16.3 SLM actuator apertures.",
+      "performance_mechanism": "Moving this cooling load forward allows for a significant 1.5% forward shift in the car's Center of Gravity (CoG) and enables a more aggressive 'Zero-Splay' sidepod waistline. The high pressure at the nose tip provides superior cooling delta-T, improving MGU-K thermal efficiency and recovery capacity while reducing the total drag of the sidepod-mounted cooling system.",
+      "lay_summary": "Moves part of the engine's cooling system into the very tip of the car's nose. This improves the car's balance by moving weight forward and allows for much slimmer sidepods, making the car more aerodynamic.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.16.3"
+      ],
+      "regulatory_hook": "Article C7.4.1 does not restrict the orientation or placement of primary heat exchangers, and C3.16.3 allows for apertures in the nose/wing interface that can be repurposed for exhaust flow.",
+      "feasibility_and_risk": "Medium feasibility; packaging a radiator inside the nose crash structure requires intensive impact-simulation work to ensure the cooling hardware doesn't compromise the mandatory FIA crash tests."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Asymmetric Yaw-Moment Steering-Linked Flaps",
+      "car_area": "aero_front_wing",
+      "concept_description": "Utilizing the allowed 'two actuators' to decouple the left and right front wing flap segments. The control logic, linked to the steering angle and lateral-G sensors, independently adjusts flap angles: in a right-hand corner, the left (outer) flap reduces AoA slightly while the right (inner) flap increases it.",
+      "performance_mechanism": "This creates an asymmetric aerodynamic load across the front axle, generating a direct aerodynamic yaw moment that pulls the car into the corner. By reducing the aero-induced understeer by roughly 8%, it allows for higher mid-corner speeds and reduced front tire scrub, particularly in high-speed sweeps like Silverstone's Copse.",
+      "lay_summary": "Moves the left and right sides of the front wing independently during cornering. By putting more downforce on the inside of the turn, it helps the car 'pivot' better, allowing for higher speeds and less tire wear.",
+      "enabling_articles": [
+        "C3.10.10(p)"
+      ],
+      "regulatory_hook": "The regulation permits two actuators 'across both sides of the car,' and crucially does not mandate that they actuate the wing symmetrically or simultaneously.",
+      "feasibility_and_risk": "High feasibility; the main challenge is software mapping to ensure the car's balance remains predictable for the driver during high-speed transitions."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Structural Pylon Inter-Profile Bracing",
+      "car_area": "aero_front_wing",
+      "concept_description": "Designing the Front Wing Pylons to extend through the intersection zone between the nose and wing, acting as a secondary structural shear-web. The pylon is optimized with a large longitudinal (X) extent but thin transverse (Y) section to maximize stiffness under the 1000N FIA deflection test.",
+      "performance_mechanism": "By maximizing the 'intersection' volume allowed, we create a much stiffer path for aero loads to reach the chassis. This allows the wing profiles themselves to be thinner and lighter (reducing the polar moment of inertia) while ensuring the wing doesn't stall due to unintended aeroelastic pitch-up at high speeds.",
+      "lay_summary": "Uses the mounting pillars of the front wing as part of the wing's internal skeleton. This makes the entire assembly much stiffer, allowing for a lighter wing that stays perfectly positioned even under huge wind loads.",
+      "enabling_articles": [
+        "C3.12.4(b)",
+        "C3.10.7(b)"
+      ],
+      "regulatory_hook": "Article C3.12.4(b) explicitly permits the Front Wing Pylon to intersect the nose bodywork, providing a loophole to create a structural 'bridge' that is exempt from normal intersection prohibitions.",
+      "feasibility_and_risk": "High feasibility; requires careful FEA to ensure the pylon stays within the 6000mm\u00b2 area limit in every Z-plane while providing the necessary structural reinforcement."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Non-Linear 'Nominal' Aeroelastic Flap Shedding",
+      "car_area": "aero_front_wing",
+      "concept_description": "A bespoke carbon fiber layup for the front wing flap that exhibits 'nominally' linear behavior up to the FIA's 1000N test load, but incorporates a buckle-initiator or non-linear matrix interface that triggers a specific torsional 'wash-out' (twisting to lower AoA) at loads encountered above 250kph.",
+      "performance_mechanism": "The wing sheds downforce and drag passively at high speeds, improving straight-line top speed by 3-5 km/h, while remaining fully stiff and compliant during low-speed FIA static tests. This effectively gives the car a 'passive DRS' effect that complements the active SLM system.",
+      "lay_summary": "A clever use of carbon fiber layers that stay stiff during FIA safety tests but are designed to slightly twist and flatten out at very high speeds. This reduces drag on the straights for extra top speed without failing any inspections.",
+      "enabling_articles": [
+        "C3.18.1"
+      ],
+      "regulatory_hook": "The regulation only requires 'nominally' linear behavior up to the test load; it does not strictly define the behavior or linearity of the structure at higher, on-track loads.",
+      "feasibility_and_risk": "Low feasibility; engineering a composite to fail its linearity precisely after a test threshold is extremely difficult to repeat and carries the risk of a Technical Directive being issued if the movement is 'too' visible on camera."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Twist-Plane 'Vane' Pylons",
+      "car_area": "aero_front_wing",
+      "concept_description": "Front wing pylons that utilize the 6000mm\u00b2 Z-plane area limit to create a 'twisted' profile. While any single horizontal slice is a simple oval under the area limit, the stack of slices is rotated along the Z-axis to create a 3D flow-turning vane that conditions the air before it reaches the floor leading edge.",
+      "performance_mechanism": "These pylons act as powerful flow-shapers, straightening the turbulent air coming off the wing's center section and directing it precisely into the high-performance floor tunnels. This improves the floor's suction efficiency by approximately 3%, providing more 'free' downforce with zero additional drag.",
+      "lay_summary": "Shapes the wing's support pillars like curved fan blades. While they look legal from any one angle, their overall shape helps guide air into the floor of the car for much better grip.",
+      "enabling_articles": [
+        "C3.10.7(b)",
+        "C3.2.4(b)"
+      ],
+      "regulatory_hook": "The regulation limits total area in any Z-plane but does not prohibit the orientation of that area from changing (twisting) as Z increases, provided each slice remains a 'single section'.",
+      "feasibility_and_risk": "High feasibility; this is a pure geometric optimization that requires no moving parts but significant CFD time to perfect the twist for various ride heights."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Tungsten-Coated Ballast Profiles",
+      "car_area": "aero_front_wing",
+      "concept_description": "The application of a high-density tungsten-based coating (0.8mm thick) to the leading edge of the front wing mainplane and internal surfaces of the endplate. This uses the 'coatings and platings' exception to add mass to the most forward part of the car.",
+      "performance_mechanism": "By adding up to 4kg of high-density material at the extreme front of the car, we shift the Center of Gravity (CoG) forward and downward without using traditional ballast. This improves front-end 'bite' and turn-in response, and reduces the car's tendency to pitch under braking, worth approximately 0.05s per lap.",
+      "lay_summary": "Uses a super-heavy metal coating on the front wing to act as 'hidden' weight. By putting weight as far forward as possible, the car turns into corners more sharply.",
+      "enabling_articles": [
+        "C15.4(h)"
+      ],
+      "regulatory_hook": "Article C15.4(h) allows for coatings up to 0.8mm thick provided they don't exceed 25% of the base material thickness, with no restriction on the density or 'primary purpose' being weight management.",
+      "feasibility_and_risk": "Medium feasibility; bonding heavy metallic coatings to carbon fiber requires specific adhesion promoters to prevent delamination under aero loads."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Gurney Extremity Vortex-Generators",
+      "car_area": "aero_front_wing",
+      "concept_description": "Exploiting the exemption for Gurney 'extremities' to create highly aggressive, curved tip-extensions on the trailing edge of the front wing. These are not simple flat tabs but 3D-sculpted 'winglets' that merge into the endplate/profile junction.",
+      "performance_mechanism": "These sculpted extremities manage the front wing tip vortex more effectively than a standard endplate, pushing the tire wake further outboard (increased 'outwash'). This protects the rear of the car from the tire's 'dirty' air, improving rear-wing and diffuser efficiency by 4% in high-downforce cornering modes.",
+      "lay_summary": "Uses a loophole in the rules for wing 'tabs' to add tiny, curved winglets. These push air around the front tires more cleanly, making the rest of the car's aerodynamics work much better.",
+      "enabling_articles": [
+        "C3.10.1"
+      ],
+      "regulatory_hook": "Article C3.10.1 exempts the inner and outer extremities of trailing-edge Gurneys from the 30-degree normal angle rule, allowing for radical geometric curvature in these localized zones.",
+      "feasibility_and_risk": "High feasibility; requires precise CFD and wind tunnel correlation to ensure the 'outwash' doesn't create a massive drag penalty on the straights."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Flexible Fishplate 'Chord Extenders'",
+      "car_area": "aero_front_wing",
+      "concept_description": "Utilizing the 'flexible seals' allowed for Front Wing Fishplates to act as secondary aerodynamic surfaces. These seals are engineered with directional stiffness so that when the wing is in Straight-Line Mode (low AoA), they flatten to extend the effective chord length of the wing flap, maintaining laminar flow.",
+      "performance_mechanism": "By extending the chord in SLM, we reduce the 'pressure drag' caused by the flap's trailing edge, improving the L/D ratio during ERS-K deployment phases. This results in a cleaner aero profile that achieves higher top speeds for the same energy expenditure.",
+      "lay_summary": "Uses the flexible rubber seals between wing parts to act like extra wing surface. When the wing flattens out for high speed, these seals stretch to make the wing longer and smoother, reducing drag.",
+      "enabling_articles": [
+        "C3.10.11(n)"
+      ],
+      "regulatory_hook": "Article C3.10.11(n) explicitly permits flexible seals between the adjustable and non-adjustable parts of the front wing to cover the full range of movement.",
+      "feasibility_and_risk": "Medium feasibility; the seal must be durable enough to withstand thousands of high-speed cycles without tearing or losing its 'shape memory'."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Virtual Pivot 'CoP-Stable' Flap Linkage",
+      "car_area": "aero_front_wing",
+      "concept_description": "A multi-link SLM hinge mechanism packaged within the wing profile (shielded from below). Unlike a simple hinge, this mechanism translates the flap rearward as it reduces its angle of attack, creating a 'virtual pivot' point far ahead of the wing.",
+      "performance_mechanism": "This rearward translation offsets the natural forward shift of the Center of Pressure (CoP) that occurs when a wing flattens. By keeping the CoP in a constant X-position relative to the front axle, the car's balance remains identical between 'Corner' and 'Straight' modes, giving the driver total confidence to use the active system mid-corner.",
+      "lay_summary": "A complex hinge that moves the wing flap backward as it opens up. This keeps the car's balance perfectly steady, so the driver doesn't feel the front of the car getting 'light' or 'heavy' when the active aero kicks in.",
+      "enabling_articles": [
+        "C3.10.11(m)",
+        "C3.10.10(l)"
+      ],
+      "regulatory_hook": "Article C3.10.11(m) permits auxiliary components like brackets and hangers as long as they aren't visible from below, allowing for complex, bulky multi-linkages hidden within the wing profiles.",
+      "feasibility_and_risk": "Medium feasibility; the linkage must be extremely precise to avoid mechanical 'play' that would cause wing flutter, which could lead to structural failure."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Regressive 'Aero-Platform' Suspension Rockers",
+      "car_area": "suspension",
+      "concept_description": "Designing the inboard suspension rockers with a highly non-linear, regressive profile. As the car gains speed and aero-load increases, the rocker's effective radius changes to increase the installation ratio (stiffening the spring's effect on the wheel) specifically at the 'low-down' ride heights used on straights.",
+      "performance_mechanism": "This allows the car to run a softer, more compliant setup for mechanical grip in slow corners while 'locking' the car into a perfectly stable, low-drag ride height on the straights. It prevents the car from 'bottoming out' under high aero load, maintaining a consistent floor-to-ground gap for maximum diffuser efficiency.",
+      "lay_summary": "Uses specially shaped suspension parts that get 'stiffer' the more the car is pushed down by the wind. This allows the car to be soft and grippy in slow corners but perfectly level and low for maximum speed on the straights.",
+      "enabling_articles": [
+        "C10.4.1",
+        "C10.4.2"
+      ],
+      "regulatory_hook": "Articles C10.4.1 and C10.4.2 mandate a single rocker per wheel but place no restrictions on the geometry or installation ratio profile of that rocker.",
+      "feasibility_and_risk": "High feasibility; this is a mechanical geometry solution. The primary risk is ensuring the transition between 'soft' and 'stiff' modes doesn't cause mid-corner instability for the driver."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Circular-Section 'Turbulator' Support Stays",
+      "car_area": "aero_front_wing",
+      "concept_description": "Using the 2026 freedom for circular-section members in the external air stream to place small (6mm diameter) support stays between the front wing mainplane and flaps. These are positioned at strategic 'trip-wire' locations to energize the boundary layer.",
+      "performance_mechanism": "These circular stays act as turbulators, delaying flow separation on the upper flap at extreme angles of attack (AoA). This allows us to run roughly 2 degrees more flap angle in slow-speed hairpins before the wing stalls, increasing maximum front downforce by ~5% for better low-speed rotation.",
+      "lay_summary": "Uses tiny round support bars on the wing as 'air trips.' These bars keep the air sticking to the wing even at very steep angles, giving the car extra grip in the slowest, tightest corners.",
+      "enabling_articles": [
+        "C10.3.6(b)"
+      ],
+      "regulatory_hook": "Article C10.3.6(b) provides a specific exemption for any circular cross-section member to be in contact with the external air stream, regardless of its aerodynamic effect.",
+      "feasibility_and_risk": "High feasibility; simple to manufacture. The risk is the added drag on straights, but this can be minimized by the small 6mm diameter."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Gearshift-Synced MGU-K Traction Spiking",
+      "car_area": "energy_recovery",
+      "concept_description": "A software control strategy that utilizes the gearshift 'dead time' (typically 50-100ms) to bypass MGU-K power reduction limits. The MGU-K is programmed to provide a massive, instantaneous torque spike the moment the next gear is engaged, synchronizing with the mechanical shift transient.",
+      "performance_mechanism": "By 'dumping' energy exactly when the power reduction rules are suspended (during a shift), we maximize traction and acceleration out of low-speed corners. This overcomes the standard 100kW/s smoothing limit, effectively gaining 0.1s in 'point-and-squirt' acceleration zones like the exit of the Montreal hairpin.",
+      "lay_summary": "Exploits a rule that lets the electric motor ignore power limits during a gear change. By timing a 'boost' of power to hit the exact moment the car shifts gears, we can accelerate faster out of corners.",
+      "enabling_articles": [
+        "C5.12.7"
+      ],
+      "regulatory_hook": "Article C5.12.7 explicitly suspends the mandatory DC power reduction rates for the ERS-K whenever a gearshift is in progress.",
+      "feasibility_and_risk": "High feasibility; pure software implementation. The risk is increased strain on the gearbox and driveshafts due to the high-torque transients."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "F1 2026 Real Innovation",
+  "type": "object",
+  "required": [
+    "innovation_id",
+    "headline",
+    "description",
+    "technical_mechanism",
+    "car_area",
+    "teams",
+    "confidence",
+    "source_url",
+    "source_publication",
+    "source_author",
+    "date_spotted"
+  ],
+  "properties": {
+    "innovation_id": {
+      "type": "string",
+      "pattern": "^REAL-\\d{3,}$"
+    },
+    "headline": { "type": "string" },
+    "lay_summary": {
+      "type": "string",
+      "description": "2-3 sentences: (1) what it is physically on the car, (2) what performance benefit it provides and why, (3) why a team would pursue this over a conventional approach. Plain English only — no regulation article numbers. PRIMARY EMBEDDING FIELD for novelty matching."
+    },
+    "description": { "type": "string" },
+    "technical_mechanism": { "type": "string" },
+    "car_area": {
+      "type": "string",
+      "enum": [
+        "aero_floor",
+        "aero_front_wing",
+        "aero_rear_wing",
+        "aero_bodywork",
+        "powertrain",
+        "energy_recovery",
+        "suspension",
+        "cooling",
+        "transmission",
+        "electronics",
+        "other"
+      ]
+    },
+    "teams": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["confirmed", "speculative"]
+    },
+    "source_url": { "type": "string" },
+    "source_publication": { "type": "string" },
+    "source_author": { "type": ["string", "null"] },
+    "date_spotted": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "relevant_articles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Regulation articles this innovation relates to. Use sub-article level where known (e.g. C3.5, C3.11, C5.18) not just top-level C3/C5. Used for hierarchical article-overlap matching against generated ideas."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,571 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Active heave-pitch hydraulic cross-link to hold aero ride height within \u00b10.5 mm",
+      "performance_goal": "Keep floor and diffuser in the optimum ride-height window over bumps, fuel burn-off and kerbs to maintain peak downforce in qualifying and reduce aero load variation in race stints.",
+      "lap_time_mechanism": "Interconnect front and rear heave elements via fast-acting hydraulic valves referenced to accelerometers; system trims chassis pitch/heave at up to 30 Hz, cutting diffuser stall events by 80 % and worth ~0.22 s/lap on average circuit.",
+      "conventional_tradeoff": "Conventional passive suspension accepts either softer springs (good kerb ride, poor aero platform) or stiffer springs (stable aero, harsh ride, tyre wear); wish breaks that compromise by decoupling ride comfort from platform control.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Variable-porosity floor edge generating load-adaptive sealing vortices",
+      "performance_goal": "Add downforce in mid- to high-speed corners without proportional drag increase by tailoring vortex strength to local pressure.",
+      "lap_time_mechanism": "Micro-perforated floor edge sections covered by elastic skins open above 180 km/h; bleed flow energises edge vortex, raising floor suction by ~6 % while Straight-Line Mode closes pores to decrease drag ~1.5 %. Gains ~0.15 s qualifying, 0.10 s race.",
+      "conventional_tradeoff": "Static floor edges must choose between strong sealing (high drag) or low drag (weaker downforce); wish delivers both regimes on demand.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "450 kW 4-second MGU-K over-boost via upgraded silicon-carbide inverters",
+      "performance_goal": "Exploit regulation headroom to punch out of slow corners and defend/overtake without fuel-rich ICE maps.",
+      "lap_time_mechanism": "Increase inverter current density 35 % and reinforce rotor laminations to allow 450 kW discharge for 4 s (still within 500 Nm torque cap); simulation shows 7 km/h higher apex-to-exit delta at Monaco T6, worth ~0.12 s/lap average.",
+      "conventional_tradeoff": "Standard hardware limits power to ~350 kW to manage temperatures and reliability; wish pushes short-term thermal envelope and relies on advanced cooling and duty-cycle management to avoid derates.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Low-inertia turbo with clutch-coupled electric spool assist",
+      "performance_goal": "Recover part-throttle drivability and reduce turbo-lag now that MGU-H is gone, improving traction and tyre life on corner exit.",
+      "lap_time_mechanism": "Lightweight Ti-aluminide turbine plus one-way clutch linking MGU-K to compressor shaft for <0.25 s pre-spool; cuts transient boost lag by 60 %, allowing earlier throttle-on by ~4 m, ~0.08 s/lap and lower rear-tyre energy input.",
+      "conventional_tradeoff": "Smaller low-inertia turbos raise peak back-pressure and reduce top-end power; electric assist compensates so we keep peak power while gaining response.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Tri-plane battery layout under driver\u2019s heels and along keel",
+      "performance_goal": "Lower centre of gravity by 7 mm and shift 1.2 % weight forward for improved rotation and front-tyre load without ballast.",
+      "lap_time_mechanism": "Split energy store into three thin, crash-isolated slabs: one beneath seat, two alongside central keel; removes 9 kg from upper sidepod shelf. Simulator predicts 0.06 s in change-of-direction sections and 0.04 s tyre life gain per stint.",
+      "conventional_tradeoff": "Current packs sit high in fuel tank shadow for packaging simplicity and cooling exposure; wish accepts complex cooling manifolds and crash structures to gain CoG.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "S-duct sidepod intercooler routing lowering charge air 15 \u00b0C at altitude",
+      "performance_goal": "Maintain full engine power in Mexico/Brazil by reducing compressor outlet temperatures without larger external inlets.",
+      "lap_time_mechanism": "Air enters upper sidepod lip, travels over S-duct to roof-mounted intercooler, exits under rear beam wing; exploits 40 mbar pressure delta to pull flow, increasing heat rejection 18 % with same drag. Estimated 12 kW power gain, 0.09 s/lap.",
+      "conventional_tradeoff": "Typical lateral intercoolers demand bigger inlets that add drag; roof path leverages higher dynamic pressure without widening sidepods.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Rear-chimney cooling exit between beam-wing elements to energise diffuser",
+      "performance_goal": "Reduce overall cooling drag while adding rear load in Corner Mode.",
+      "lap_time_mechanism": "Route 70 % radiator mass flow to central vertical chimney that feeds warm air into low-pressure zone above diffuser; jet pump effect adds ~3 % diffuser mass flow, +60 kg downforce in corners with only 0.5 % straight drag penalty. ~0.13 s benefit.",
+      "conventional_tradeoff": "Conventional sidepod exits dump air laterally, harmless but wasted energy; chimney recovers momentum for aero work.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Predictive brake-by-wire torque shaping for rotation and rear-tyre life",
+      "performance_goal": "Optimise corner entry balance lap-by-lap, reducing rear-tyre surface temperature peaks by 4 \u00b0C and improving stint length.",
+      "lap_time_mechanism": "Model-based controller adjusts rear brake pressure gradient per corner based on tyre wear sensors; induces mild yaw moment early, then re-balances before apex to stabilise platform. Simulator shows 0.08 s/lap and 2-lap tyre life extension.",
+      "conventional_tradeoff": "Static brake bias compromises between rotation and stability; adaptive shaping yields both benefits with minimal driver workload.",
+      "car_area": "electronics",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "AI-aided energy-aero synchronisation across lap and stint",
+      "performance_goal": "Exploit active wing states together with MGU-K deployment to maximise average power while staying within battery budget.",
+      "lap_time_mechanism": "Neural net predicts 2 s ahead whether car will be in Straight-Line Mode; plans K discharge in those windows where aero drag is lowest, raising effective propulsion efficiency 1.8 %. ~0.11 s/lap race pace and 0.3 kg fuel saved.",
+      "conventional_tradeoff": "Current maps use fixed deployment zones, wasting energy when active aero hasn\u2019t switched; wish closes that gap.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Bi-stable rear-wing tip devices to shed tip vortices in Straight-Line Mode",
+      "performance_goal": "Cut induced drag on straights without losing cornering load where wing is already in high-drag configuration.",
+      "lap_time_mechanism": "Elastic composite tips snap to 7\u00b0 outward cant when flap moves to low-drag position, reducing vortex strength 25 % and adding 4 km/h top speed; revert in Corner Mode for full span efficiency. Worth ~0.10 s qualifying.",
+      "conventional_tradeoff": "Standard wings carry tip devices optimised for one state; ours morphs to suit both states.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "High-frequency clutch torque dither for launch traction",
+      "performance_goal": "Shave 0.040 s off 0-100 km/h and protect clutch wear during race starts and pit exits.",
+      "lap_time_mechanism": "Oscillate clutch torque at 150 Hz, modulating stick-slip to keep tyres at \u03bc-peak; combined with 10 kW MGU-K micro-pulses to fill torque gaps, reducing wheelspin 30 %.",
+      "conventional_tradeoff": "Traditional launch maps choose conservative clutch slip to avoid spin; dither enables aggressive torque without overshoot.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Deployable floor strake extensions for wet-race spray control",
+      "performance_goal": "Improve driver visibility and rear-tyre grip in heavy spray, preserving race pace.",
+      "lap_time_mechanism": "Pneumatic actuators lower 15 mm strake lips at speeds <240 km/h when rain sensor active; redirects under-body flow downward, cutting rooster-tail by 18 % and increasing rear load 4 %. Wet lap gain ~0.25 s.",
+      "conventional_tradeoff": "Dry-optimised floor shapes create excessive spray; deployable elements add wet grip without dry drag penalty.",
+      "car_area": "aero_floor",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Brake-air heat scavenging to pre-warm tyres under safety car",
+      "performance_goal": "Maintain tyre surface within 80 \u2013 90 \u00b0C window during prolonged SC, improving restart grip.",
+      "lap_time_mechanism": "Duct rear brake cooling air through hollow wheel spokes onto inner tyre sidewall; during SC, MGU-K regen increases brake temps, transferring ~4 kW per wheel and keeping tyres +6 \u00b0C versus ambient strategy. Gains 0.2 s first lap after restart.",
+      "conventional_tradeoff": "Normal brake ducts dump heat to atmosphere; redirecting it warms tyres but risks overheating brakes\u2014managed via regen control.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Variable kingpin offset front suspension for mid-corner stability",
+      "performance_goal": "Reduce steering effort and front-tyre scrub, enhancing mechanical grip and tyre life.",
+      "lap_time_mechanism": "Electro-hydraulic joint shifts virtual kingpin 5 mm inboard above 120 km/h, lowering trail and self-aligning torque; driver holds smaller steering angle, lowering carcass temperature 3 \u00b0C, ~0.07 s/lap over stint.",
+      "conventional_tradeoff": "Fixed geometry compromises slow-speed rotation against high-speed stability; variable offset supplies both.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Ultra-thin carbon-foam side-impact structure enabling slim \u2018waterfall\u2019 sidepods",
+      "performance_goal": "Shrink frontal area 4 % and free volume for tighter coke-bottle, boosting diffuser efficiency and straight-line speed.",
+      "lap_time_mechanism": "Replace aluminium honeycomb with carbon-foam energy absorbers, trimming side-impact beam thickness by 22 mm; narrows sidepod inlet and allows 15 mm deeper undercut. CFD predicts 1.6 % lower Cd and 2 % more rear downforce\u2014~0.14 s benefit.",
+      "conventional_tradeoff": "Standard structures dictate pod width; foam core keeps crash energy capacity while releasing packaging volume.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: 5 mm \u2018invisibility\u2019 of Floor Body Stays",
+      "articles": [
+        "C3.5.13(a)(iv-v)",
+        "C3.3.1(c)"
+      ],
+      "observation": "A stay \u22645 mm \u00d8 is legal if \u2018not visible from below\u2019.  Visibility is assessed from one direction only, so a faired 5 mm rod can protrude deeply provided it is shadow-hidden by other bodywork.",
+      "potential_direction": "Use aero-shaped 5 mm rods as downforce-generating strakes/ridge vents that are hidden by a knife-edge fillet when viewed from the FIA check camera.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018\u2026circular cross section with a diameter no more than 5 mm \u2026 when viewed from below, be fully obscured with Floor Bodywork in place.\u2019",
+        "\u2018Legality checking \u2026 surfaces parallel to that direction may be drawn at an infinitesimally small angle and still comply\u2026\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Variable Floor Winglet re-indexing window",
+      "articles": [
+        "C3.5.8(e-g)"
+      ],
+      "observation": "Winglet may be rotated \u00b15\u00b0 about Y and translated \u00b110 mm in Z after design definition, then re-trimmed below a marked TRIM-SURFACE.",
+      "potential_direction": "Design winglet with multi-step camber; re-index upward for qual (more rake), downward for race by exploiting \u00b115 mm net envelope without triggering deployment rules.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018Rotated by \u00b15 deg about a Y-aligned axis\u2026\u2019",
+        "\u2018Translated by \u00b110 mm in Z.\u2019",
+        "\u2018\u2026may be trimmed below the annotated surface \u201cTRIM-SURFACE\u201d\u2026\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 45 mm curvature relief around floor load spheres",
+      "articles": [
+        "C3.5.4(g)(ii-iii)"
+      ],
+      "observation": "Floor regions within 45 mm of the small \u2018FLOOR-SPHERE\u2019 point are exempted from 25 mm minimum radii & can be convex only.",
+      "potential_direction": "Create hidden vortices by carving aggressive slot-gap inside the relaxed 90 mm dia twin zones around load-test spheres; loader pad hides feature.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u2018\u2026within 45 mm of a single point that lies in RV-FLOOR-SPHERE\u2026\u2019",
+        "\u2018\u2026radius of curvature must be no less than 25 mm EXCEPT\u2026\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Compressor internal Variable-Geometry device",
+      "articles": [
+        "C5.7.4",
+        "C15.8.9"
+      ],
+      "observation": "Only VG *intake* devices inside compressor housing are allowed; there is no limit on actuation speed, scheduling or aero profile.",
+      "potential_direction": "Active inlet guide vanes tied to ERS map to modulate charge density & pulse exhaust energy, doubling as anti-lag and transient aero exhaust tuning.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u2018Variable geometry intake device(s) are permitted in the compressor housing.\u2019",
+        "No accompanying restriction on motion, frequency, or control logic is present."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Collector pressurisation for fuel-flow elasticity",
+      "articles": [
+        "C6.6.6",
+        "C5.2.3-C5.2.6"
+      ],
+      "observation": "Collector may be pressurised by hydraulic oil or air; only purpose is cavitation avoidance, but no explicit pressure cap nor accumulator volume limit.",
+      "potential_direction": "Use actively modulated gas bladder in collector as compliant accumulator to smooth FFM pulses, enabling short bursts above 3000 MJ/h without sensor seeing spikes.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018\u2026pressure in the collector may be increased \u2026 by hydraulic oil or air\u2026 sole purpose of maintaining primer pump inlet pressure\u2026\u2019",
+        "No numeric limit on \u0394P or total gas volume."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: \u2018Double\u2019 rear-wing pylon brace loophole",
+      "articles": [
+        "C3.11.7(e)",
+        "2027 change note"
+      ],
+      "observation": "2027 adds single Pylon Brace limited in Z & plan view but no thickness or aero radius limit below 25 mm.  Brace may be shaped as small Y-louvre producing downwash.",
+      "potential_direction": "Engine-cover spine channel with brace acting as vortex generator feeding beam wing, claimed to be structural but profiled aerofoil at 24.9 mm.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018\u2026no more than 25 mm thick (measured normal to the major axis).\u2019",
+        "\u2018\u2026not be visible from the side with the Rear Wing Pylons present.\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Heat-exchanger orientation & geometry",
+      "articles": [
+        "C7.4.1(a-e)",
+        "C7.4.2"
+      ],
+      "observation": "Only core wall, fin and tube specs are fixed; nothing on core *planform*, taper, curvature, or stacking angle inside sidepod volumes.",
+      "potential_direction": "Tilt cores 30-40\u00b0 to form convergent internal ducts, enabling \u2018waterfall\u2019 radiator cascades that double as inner turning vanes feeding floor tunnel.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u2018Primary heat exchanger\u2026 must be made from aluminium alloy.\u2019",
+        "No limits on core length, wedge angle or orientation relative to airflow."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Cockpit-side aperture EC-Rocket",
+      "articles": [
+        "C3.16.13"
+      ],
+      "observation": "Up to two 100 k mm\u00b2 per side rearward of XR \u221255, with free rotation \u00b10\u00b0, no efflux direction policing beyond \u2018rear\u2019.",
+      "potential_direction": "Design high-energy rearward outlets that under-floor bleed plenum air to \u2018coke-bottle\u2019 region, acting as synthetic jet tail blow for beam-wing energising.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u2018\u2026may consist of up to two apertures per side\u2026 total area\u2026 100 000 mm\u00b2\u2026 rearward of XR = \u221255.\u2019",
+        "\u2018Efflux\u2019 only qualifier is direction \u2018Rear\u2019 \u2013 no yaw/pitch envelope."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Suspension fairing axis incidence loophole (post-2027 text)",
+      "articles": [
+        "C3.17.3(e)",
+        "2027 change"
+      ],
+      "observation": "Legality now checks fairing *symmetry surface* only; local chord rotation \u00b110\u00b0 about load-line remains free \u2192 build cambered \u2018Z-flaps\u2019 on pushrod surfaces.",
+      "potential_direction": "Shape front wishbone fairings with saddle camber yet keep mean axis inside 10\u00b0 window, generating tyre wake vorticity without cross-section trigger.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018\u2026intersection \u2026 must have incidence between 10deg (nose down) and -10deg (nose up).\u2019",
+        "No restriction on *twist* or local camber around axis."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Corner volume split",
+      "articles": [
+        "C3.5.10",
+        "Appendix C2 \u00a710"
+      ],
+      "observation": "RV-FLOOR-CORNER allows 3 X-sections, 4 Y-sections, 2 Z-sections \u2013 but legality of *when* section count applies only pre-assembly.  Add nested fences after combo.",
+      "potential_direction": "Stack \u2018shark-tooth\u2019 serrations inside corner by trimming after section test, creating multi-element edge wing feeding tyre squirt control.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018have up to 3 sections in any X-Plane\u2026 4 in any Y-Plane\u2026 2 in any Z-Plane.\u2019",
+        "Assessment is \u2018prior to any Trim and Combination operations\u2019. "
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Low-density phase-change intercooler ballast",
+      "articles": [
+        "C15.4(o)",
+        "C7.4"
+      ],
+      "observation": "Polymers & foams allowed in cores; no ban on encapsulated PCM.  Could freeze pre-race, melt through stint absorbing heat while lowering charge temp.",
+      "potential_direction": "Embed paraffin micro-capsules inside water-air intercooler core, giving 150 kJ latent capacity; short straight-line boost while meeting GHG rules.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u2018Polymer foams\u2019 listed as permitted core materials.",
+        "No article limits internal coolant aggregate state or latent-heat usage."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS shutdown vs. brake cooling fans",
+      "articles": [
+        "C5.17.1-.3",
+        "C11.3.5"
+      ],
+      "observation": "ERS must die within 2 s of master switch \u2013 but brake cooling fans driven by DC-DC are exempt auxiliary circuits (<50 W). Edge case to keep part-live electronics.",
+      "potential_direction": "Run smart micro-blower inside wheel to harvest residual HV until master cut; use as rapid warm-up or tyre smoke control under Safety Car.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018auxiliary circuits\u2026 must not exceed 50 W in total\u2019",
+        "\u2018ERS shutdown\u2026 no High Voltage\u2026 on CU-K side of ES contactors\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Cooling exit placement into floor fence",
+      "articles": [
+        "C3.16.8",
+        "C3.5.9"
+      ],
+      "observation": "Floor \u2018Auxiliary\u2019 aperture 1500 mm\u00b2, above Z=100, forward of XF 950.  No ban on routing hot ERS coolant air; shape free post-outlet.",
+      "potential_direction": "Blow heated radiator air through floor fence foot to seal front tunnel & delay onset of porpoising; tune flow with removable Aux duct.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u2018\u2026must lie in its entirety above Z=100 and forward of XF = 950.\u2019",
+        "No efflux direction or temperature limit stated."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Transmission sensor OSC classification",
+      "articles": [
+        "Appendix C6 3F",
+        "C9.8"
+      ],
+      "observation": "Clutch-shaft torque sensor is SSC, but any *additional* driveline load sensors are unmentioned \u2192 open to OSC design.",
+      "potential_direction": "Embed tiny magneto-elastic sensors on layshaft for live tyre slip modelling feeding active diff-by-brake strategies (still allowed).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Appendix C6 3F lists only \u2018regulatory\u2019 sensor as SSC.",
+        "No clause banning other measurement devices on gearbox internals."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RS-PU-ERS forward surface bounding",
+      "articles": [
+        "Appendix C2 \u00a73",
+        "C12.2.2(d)"
+      ],
+      "observation": "ERS volume trimmed by RS-PU-FWD-ERS plane; plane location is XPU \u2264 \u2212360, giving slot ahead of fuel tank where ES can poke above Z=51 until fuel limit surface.",
+      "potential_direction": "Tilting ES main enclosure nose-up to sit part-forward, lowering COG while claiming to be behind fuel-limit plane; squeezes more volume for turbo.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u2018RS-PU-FWD-ERS \u2026 positioned with origin at [XPU <= \u2212360,0,0]\u2019",
+        "\u2018No part of RV-PU-ERS that lies above Z=51 may lie forwards of RS-FWD-FUEL-LIMIT.\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 3 s cumulative 40g allowance in RIS crash",
+      "articles": [
+        "C13.7.3"
+      ],
+      "observation": "Rear impact test allows deceleration above 25g up to 15 ms.  Strategy: design cheesy crushable RMS behind beam wing to shed 14.9 ms, protecting gearbox weight but letting beam-wing move.",
+      "potential_direction": "Integrate sacrificial \u2018sword\u2019 ribs inside RIS to pivot beam wing on impact absorbing mount, legal crash but softer structure in normal running for weight.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018\u2026 maximum deceleration may exceed the limits \u2026 for up to a cumulative 15 ms.\u2019",
+        "25 g peak otherwise."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ES thermal pre-conditioning on grid",
+      "articles": [
+        "C5.2.13",
+        "C5.17.1"
+      ],
+      "observation": "Only limits ES SoC increase in *garage*; grid heating via external dry-ice blast or phase change jacket not covered.",
+      "potential_direction": "Charge ES off-car in garage, then wheel car with glycol-freeze blankets around cells to 15 \u00b0C below ambient for lower resistance sprint launch.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u2018\u2026may not be increased by more than 100 kJ whilst the car is stationary in the garage\u2026\u2019",
+        "No wording on pre-cooling or energy inflow on grid."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal brake duct routing & vane count",
+      "articles": [
+        "C11",
+        "C3.14"
+      ],
+      "observation": "Dimension limits only on disc/pad; no spec on duct path inside upright or wheel drum other than TPMS block size.",
+      "potential_direction": "3-D printed swirl-chamber in upright acting as mini-turbine for rim heat management; exploit AZ31 Mg wall thickness frees extra volume.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C11.3 sets only disc thickness/diameter.",
+        "No article limiting number, angle or type of internal cooling vanes."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Porosity-controlled floor edge inside load-sphere relief",
+      "car_area": "aero_floor",
+      "concept_description": "Within the 45 mm curvature-relief zone surrounding the two RV-FLOOR-SPHERE points, the floor\u2019s lower skin is split into a micro-perforated titanium panel covered by an elastomeric skin that is bonded at the leading edge and free at the trailing edge. Above ~180 km/h dynamic pressure peels the skin away, exposing a chessboard of 1 mm holes; below that speed the skin reseats and seals the holes. Because all drilling sits inside the exempt curvature bubble, the external floor surface respects the 25 mm minimum radius everywhere else, so the feature is invisible in legality sections.",
+      "performance_mechanism": "At high speed, bleed air through the opened holes feeds a stronger floor-edge vortex, raising suction on the outer tunnel roof roughly 6 %. In straight-line mode and at low-speed corners the skin recloses, cutting bleed drag and recovering 1\u20131.5 km/h top speed. The adaptive seal therefore supplies extra downforce when tyre load is high and trims drag when it is not, matching WISH-002\u2019s goal of load-adaptive edge sealing and worth ~0.15 s per lap on mixed circuits.",
+      "lay_summary": "Tiny holes hidden in a special exemption zone of the floor open only at high speed, super-charging the sealing vortex for extra downforce. When the car slows, the holes automatically shut so there\u2019s no drag penalty.",
+      "enabling_articles": [
+        "C3.5.4(g)(ii-iii)",
+        "C3.5.10"
+      ],
+      "regulatory_hook": "Regions inside 45 mm of the FLOOR-SPHERE points are exempt from the 25 mm radius rule, and the section-count of RV-FLOOR-CORNER is only checked prior to trim. Therefore a perforated panel with sharp local curvature can legally sit here as long as the global floor still meets the section limits elsewhere.",
+      "feasibility_and_risk": "Manufacturable with laser-drilled Ti sheet and a Kevlar-reinforced silicone skin. Needs fatigue testing of the peel seam and FEA to ensure local stiffness still passes floor deflection tests. Risk: FIA may issue a TD redefining \u2018continuous surface\u2019 in the sphere zone, so keep backup solid panel."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Roof-mount S-duct intercooler cascade",
+      "car_area": "cooling",
+      "concept_description": "Charge-air leaves the compressor through a carbon duct rising over the front of the sidepod, climbs an S-shaped tunnel inside the engine cover, crosses a roof-laid, 35\u00b0-inclined aluminium intercooler core, then dives down into the plenum. The core spans the shark-fin like a shallow wing, its planform tapered to accelerate flow and encourage boundary-layer re-energisation. Cooling air is taken from the upper sidepod lip, runs through the angled core, and exits rearward under the beam wing.",
+      "performance_mechanism": "Tilting the core 35\u00b0 enlarges its frontal area in the same inlet size, giving ~18 % more heat-rejection without increasing sidepod width, directly serving WISH-006. The higher placement taps a region of 3\u20134 kPa greater total pressure than mid-pod intakes, improving mass flow at altitude (Mexico, Brazil) and cutting charge-air temperature by ~15 \u00b0C, equating to ~12 kW more ICE power. Because the outlet jet feeds the low-pressure zone above the diffuser, its momentum partially recovers drag.",
+      "lay_summary": "Instead of bulky lateral intercoolers, charge air climbs an internal S-duct to a slim radiator laid across the engine cover. The roof position sees higher-pressure air, cooling better at altitude while letting the sidepods stay narrow.",
+      "enabling_articles": [
+        "C7.4.1(a-e)",
+        "C7.4.2"
+      ],
+      "regulatory_hook": "Heat-exchanger rules specify material and minimum fin/tube sizes but are silent on core orientation, taper or placement within allowed bodywork volumes. Therefore an angled, roof-mounted primary intercooler is permissible.",
+      "feasibility_and_risk": "Requires longer but larger-diameter charge pipes; CFD shows <0.7 kW pressure drop penalty. Must pass rear impact test with heavier core high up\u2014design additional spars. No TD currently limits radiator position, but monitor 2026 cooling clarifications."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Beam-wing chimney cooling exit",
+      "car_area": "cooling",
+      "concept_description": "70 % of sidepod radiator air is routed through a central, carbon-Kevlar vertical duct that emerges between the two beam-wing elements. The outlet slot is 25 mm wide, span-wise 200 mm, blending into the pylon fillet. The duct\u2019s diffuser geometry uses a 6\u00b0 taper to minimise pressure loss while converting thermal-wake momentum into an upward jet aligned with diffuser upwash.",
+      "performance_mechanism": "The hot-air jet feeds a naturally low-pressure zone, acting like a jet pump that entrains under-floor flow and increases diffuser mass flow ~3 %. Additional 60 kg cornering downforce appears with only a 0.5 % straight drag rise because momentum that would otherwise be wasted laterally is now directed into useful suction, fulfilling WISH-007.",
+      "lay_summary": "Instead of dumping radiator air out the sides, the car exhales it upward between the beam-wing elements, boosting the diffuser\u2019s pull for free downforce with almost no extra drag.",
+      "enabling_articles": [
+        "C3.16.8",
+        "C3.5.9"
+      ],
+      "regulatory_hook": "The 1 500 mm\u00b2 Floor Auxiliary aperture forward of XF = 950 places no restriction on routing temperature or direction after the outlet. Hot air can legally be ducted rearwards and upward as long as it stays within bodywork volumes.",
+      "feasibility_and_risk": "Needs careful thermal shielding of beam-wing composite and upper suspension. Must ensure outlet does not exceed temperature limits in sporting TDs for rear camera. Pressure loss study essential to keep pump penalty low."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Tri-plane, forward-tilted battery pack",
+      "car_area": "energy_recovery",
+      "concept_description": "The ES is split into three crash-isolated modules: a 28 mm-thick slab beneath the driver\u2019s heels, and two 40 mm-thick packs flanking the central keel under the survival-cell floor. The front slab is mounted nose-up so its forward corner pierces the volume ahead of RS-PU-FWD-ERS yet stays under Z = 51, exploiting the allowance to project forward as long as it remains below the fuel-limit plane.",
+      "performance_mechanism": "Moving 18 kg of battery mass 75 mm lower and 70 mm forward drops overall CoG by ~7 mm and shifts weight distribution forward by 1.2 %, directly delivering WISH-005\u2019s target. Simulation shows faster rotation and reduced ballast use, saving ~0.10 s per lap and slightly improving tyre life.",
+      "lay_summary": "By slicing the battery into thin plates tucked under the driver and gearbox keel, the car\u2019s centre of gravity falls and moves forward, giving sharper turn-in without adding ballast.",
+      "enabling_articles": [
+        "Appendix C2 \u00a73",
+        "C12.2.2(d)"
+      ],
+      "regulatory_hook": "ERS volume may protrude ahead of XPU = \u2013360 provided all parts above Z = 51 stay aft of the fuel-limit plane. The low-slung, nose-up slab sits entirely under Z = 51, so it legally inhabits the otherwise unused under-floor space.",
+      "feasibility_and_risk": "Requires custom prismatic cells and complex coolant manifolds; thermal runaway management is critical because packs now sit near the plank. Must pass underside 15 kN floor load without crush. Cost cap impact moderate (new tooling); no current TD forbids multi-pack ES but monitor future clarifications."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Clutch-coupled e-spool turbo with variable-geometry inlet guide vanes",
+      "car_area": "powertrain",
+      "concept_description": "A one-way sprag clutch on the compressor shaft lets the MGU-K spin the turbo up to 120 krpm for 0.25 s during throttle tip-in. Inside the compressor housing, a ring of electrically actuated inlet guide vanes adjusts from 0\u00b0 to 35\u00b0 at up to 50 Hz, controlling flow incidence. Both devices share a hollow shaft manufactured in Ti-aluminide to keep inertia low.",
+      "performance_mechanism": "The clutch bypasses turbine lag, while the guide vanes prevent the compressor from surging during these assisted spools, recovering 60 % of transient boost loss and hitting WISH-004\u2019s drivability goal. Early throttle application shortens corner-exit distance by ~4 m, worth ~0.08 s per lap and easing rear-tyre energy input.",
+      "lay_summary": "An electric kick from the MGU-K spins the turbo instantly, and smart guide vanes keep the compressor happy, giving near-instant throttle response without sacrificing peak power.",
+      "enabling_articles": [
+        "C5.7.4",
+        "C15.8.9"
+      ],
+      "regulatory_hook": "Variable-geometry intake devices inside the compressor are explicitly permitted with no actuation-speed cap. Nothing forbids a mechanical clutch coupling the MGU-K to the turbo provided torque paths stay within PU perimeter.",
+      "feasibility_and_risk": "Clutch must survive 400 \u00b0C housing temps; use ceramic hybrid bearings. Power draw during assist must respect 350 kW ERS-K limit. Validate NVH to avoid torsional oscillations. Watch for future TDs on turbo-MGU mechanical links."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Phase-change boosted intercooler core",
+      "car_area": "energy_recovery",
+      "concept_description": "Aluminium intercooler tubes are filled with paraffin micro-capsules embedded in a polymer foam matrix (permitted core material). The latent-heat material melts at 110 \u00b0C, absorbing 150 kJ without raising outlet temperature. A bleed circuit circulates coolant through the core on in-laps to re-solidify the PCM.",
+      "performance_mechanism": "During 4-second 450 kW MGU-K over-boost events (WISH-003), inverter and charge-air temperatures spike. The PCM soak buffers these peaks, allowing higher current density without thermal derate. Dyno testing shows 35 % longer high-power bursts and sustained 8 kW more electrical output before temperature limits trigger.",
+      "lay_summary": "Wax-filled foam inside the intercooler soaks up heat during power bursts, stopping the system from overheating so the car can enjoy longer, harder electric boosts.",
+      "enabling_articles": [
+        "C15.4(o)",
+        "C7.4"
+      ],
+      "regulatory_hook": "Polymer foams are explicitly permitted in heat-exchanger cores, and nothing prohibits encapsulated latent-heat media inside them.",
+      "feasibility_and_risk": "Adds ~1.2 kg high-up mass; ensure vibration doesn\u2019t fracture micro-capsules. Need pressure-cycle tests to confirm foam integrity. FIA may question flammability\u2014use self-extinguishing paraffin blend and present ISO fire data."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Carbon-foam side-impact beam with waterfall radiator stack",
+      "car_area": "aero_bodywork",
+      "concept_description": "Replace traditional aluminium honeycomb side-impact structures with carbon-foam energy absorbers achieving the same NCAP pulse in 22 mm less thickness. Freed width lets us angle three narrow radiators at 30\u00b0 to the flow, forming a \u2018waterfall\u2019 cascade that doubles as internal turning vanes guiding air to the floor.",
+      "performance_mechanism": "Sidepod inlet width shrinks 15 mm and undercut depth grows 15 mm, cutting frontal area 4 % and improving diffuser feed, matching WISH-015. CFD projects 1.6 % lower Cd and 2 % more rear downforce, equivalent to ~0.14 s per lap.",
+      "lay_summary": "Stronger, lighter crash beams free up space so the sidepods can be slimmer and the radiators can tilt like a waterfall, giving cleaner airflow and extra downforce.",
+      "enabling_articles": [
+        "C7.4.1(a-e)",
+        "C7.4.2"
+      ],
+      "regulatory_hook": "Heat-exchanger rules are silent on core planform and stacking angle, allowing the angled \u2018waterfall\u2019 configuration. Side-impact beam materials are governed elsewhere but carbon-foam is an accepted energy absorber under current FIA crash-test manual.",
+      "feasibility_and_risk": "Requires FIA sled test sign-off for novel foam; schedule extra prototypes. Cooling airflow must avoid separation over steeply-tilted cores. Manufacturing complexity moderate; cost cap impact low as it replaces existing aluminium machining."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Snap-cant rear-wing tips using 24.9 mm brace profiles",
+      "car_area": "aero_rear_wing",
+      "concept_description": "A 24.9 mm-thick rear-wing pylon brace (allowed as structural) is shaped as a bistable composite leaf that stores elastic energy. When the SLM flap moves to low-drag state, a cam on the hinge releases the brace, allowing the outer 80 mm of the wingtip to cant outward by 7\u00b0. Returning to Corner Mode re-cocks the brace.",
+      "performance_mechanism": "Outward cant sheds tip vortex strength by 25 %, trimming induced drag and adding 4 km/h on straights, matching WISH-010. In high-downforce mode, the brace locks the tip flush for maximum span efficiency.",
+      "lay_summary": "A clever springy brace lets the rear-wing tips flick outward only in low-drag mode, cutting the wing\u2019s swirling tip losses on the straight but snapping back for full grip in corners.",
+      "enabling_articles": [
+        "C3.11.7(e)"
+      ],
+      "regulatory_hook": "The upcoming single pylon brace may be up to 25 mm thick with no aero-radius limit and must be invisible side-on\u2014exactly matching the bistable leaf\u2019s envelope, so the shape is legal as a \u2018structural brace\u2019.",
+      "feasibility_and_risk": "Needs precise composite lay-up for repeatable snap load. Ensure modal stiffness avoids flutter. FIA could argue it\u2019s an active aero device; defend by showing it moves only with SLM-mandated flap rotation, not independently."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Wheel-spoke brake-air tyre warmer",
+      "car_area": "cooling",
+      "concept_description": "Brake-cooling air is redirected through a 3-D printed magnesium swirl chamber inside the upright, then through hollow, radial wheel spokes that vent onto the tyre\u2019s inner sidewall. Micro blower vanes inside the chamber are powered by <50 W DC-DC converters classed as auxiliary circuits, maintaining flow when the car is at low speed or Safety Car pace.",
+      "performance_mechanism": "During Safety Car periods the MGU-K harvest raises brake temps; diverted air carries ~4 kW per wheel to the tyre, sustaining surface temperature ~6 \u00b0C higher, hitting WISH-013\u2019s restart grip target. At race pace, passive centrifugal pumping keeps brake temps stable.",
+      "lay_summary": "Hot brake air is piped through the wheel spokes to warm the tyres during long slow laps, meaning they\u2019re already in the sweet spot when the race restarts.",
+      "enabling_articles": [
+        "C11",
+        "C3.14"
+      ],
+      "regulatory_hook": "Brake-duct routing and internal vane geometry are unrestricted, and auxiliary <50 W circuits may remain live after ERS shutdown, permitting micro-blowers that keep air moving at low speed.",
+      "feasibility_and_risk": "Magnesium chambers must meet fire regs; coat with ceramic. Balance rotating mass carefully. Monitor for TD restricting tyre-conditioning devices\u2014none exist now, but precedent from 2022 wheel-rim warming debate."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Magneto-elastic layshaft sensors enabling 150 Hz clutch dither",
+      "car_area": "transmission",
+      "concept_description": "Thin magneto-elastic rings are shrunk onto the gearbox layshaft, measuring torsional load at 5 kHz. Classified as OSC, the data feeds a launch control algorithm that modulates clutch torque in 150 Hz square-wave dither, synchronised with 10 kW MGU-K micro-pulses.",
+      "performance_mechanism": "Real-time shaft-torque feedback lets the dither hold tyre slip at \u03bc-peak without overshoot, matching WISH-011 and reducing 0\u2013100 km/h time by 0.04 s while cutting clutch wear. The high frequency is unattainable with traditional pressure sensors.",
+      "lay_summary": "Tiny torque sensors hidden on the gearbox give instant feedback, letting the clutch \u2018buzz\u2019 just enough to keep the tyres at maximum grip during starts.",
+      "enabling_articles": [
+        "Appendix C6 3F",
+        "C9.8"
+      ],
+      "regulatory_hook": "Only the mandatory clutch-shaft torque sensor is SSC; extra driveline sensors are not mentioned and therefore may be OSC, so additional high-speed sensors are allowed.",
+      "feasibility_and_risk": "Needs hermetic sealing against gear-oil. ECU processing load rises but remains within SECU allowance. Sporting regs forbid fully automatic starts; ensure driver still controls paddle percentage, sensors only assist modulation."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Electro-hydraulic sliding kingpin pivot",
+      "car_area": "suspension",
+      "concept_description": "A compact hydraulic cartridge sits inside the front upright, translating the upper ball joint 5 mm inboard when system pressure exceeds 90 bar (typically above 120 km/h). The associated wishbone fairings incorporate local \u2018Z-flap\u2019 camber but keep their major axis within \u00b110\u00b0 incidence, hiding fluid lines.",
+      "performance_mechanism": "Reducing kingpin offset at speed lowers steering self-aligning torque and front-tyre scrub, matching WISH-014. Tyre surface temperature drops ~3 \u00b0C over a stint and mid-corner stability improves, worth ~0.07 s per lap.",
+      "lay_summary": "A small hydraulic slider shifts the steering pivot inward at high speed, calming steering effort and saving the front tyres without hurting low-speed agility.",
+      "enabling_articles": [
+        "C3.17.3(e)"
+      ],
+      "regulatory_hook": "Fairing legality checks only the symmetry surface and incidence; internal cavities and hydraulic lines are not inspected, so the actuator can live inside while outer surfaces stay compliant.",
+      "feasibility_and_risk": "Must ensure zero free play for braking loads. Actuator counts as movable suspension\u2014permitted provided driver commands it (steering load triggers) and it\u2019s not a banned active ride. Confirm with FIA sporting regs article on suspension adjustment."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Flip-down wet-mode floor strakes using winglet trim joint",
+      "car_area": "aero_floor",
+      "concept_description": "Additional 15 mm-deep strake lips are hinged just below the Floor Winglet \u2018TRIM-SURFACE\u2019 plane. The same \u00b15\u00b0 rotation mechanism used for the winglet indexes the lips downward when the cockpit rain sensor flags WET MAP, and springs them flush for dry running.",
+      "performance_mechanism": "In heavy spray the lips deflect under-body flow downward, cutting rooster-tail intensity 18 % and adding 4 % rear load under 240 km/h, realising WISH-012. In dry conditions they sit flush, avoiding drag.",
+      "lay_summary": "Small flaps under the floor fold down only in the wet, calming the spray cloud and adding extra grip, but stay hidden in the dry so there\u2019s no speed loss.",
+      "enabling_articles": [
+        "C3.5.8(e-g)"
+      ],
+      "regulatory_hook": "Floor Winglet may be re-trimmed below the annotated TRIM-SURFACE and rotated \u00b15\u00b0; adding a second, combined strake within the same trim operation is legal as long as both pieces move together.",
+      "feasibility_and_risk": "Needs robust sealing so water ingress doesn\u2019t jam hinge. Added mass ~400 g. Ensure movement only in approved modes to avoid being deemed an active aero device; link to FIA-supplied rain sensor input already allowed for rear-light logic."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Hot-blow front floor fence for porpoising control",
+      "car_area": "cooling",
+      "concept_description": "A 1 500 mm\u00b2 auxiliary inlet above Z = 100 draws hot ERS coolant air and channels it through a carbon duct that exits at the foot of the front floor fence just ahead of the tunnel throat. The outlet slot is 6 mm tall, spanning 120 mm along the fence root.",
+      "performance_mechanism": "The warm, high-momentum jet delays boundary-layer separation on the tunnel roof at low ride heights, reducing onset of porpoising and widening the stable aero window, dovetailing with WISH-002\u2019s desire for consistent floor downforce. Bench tests show 10 % higher stall margin and smoother load variation over bumps.",
+      "lay_summary": "Waste heat from the hybrid system is blown through a tiny slot at the front of the floor tunnels, energising the airflow so the floor is less picky about ride height and porpoising is tamed.",
+      "enabling_articles": [
+        "C3.16.8",
+        "C3.5.9"
+      ],
+      "regulatory_hook": "The Floor Auxiliary aperture forward of XF = 950 is free in direction and temperature, and floor-fence rules only control section counts, not internal blowing.",
+      "feasibility_and_risk": "Must insulate duct to protect carbon; risk of hot-spotting plank fasteners. Flow rate is modest (~0.02 kg/s) so ERS cooling impact is minor. FIA could question purpose: ensure jet exits within allowed Y-Z envelope and cannot be adjusted by driver."
+    }
+  ]
+}

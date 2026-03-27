@@ -1,0 +1,536 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Phase-change material (PCM) transient heat sinks for MGU-K/Battery",
+      "performance_goal": "Reduce overall vehicle form drag by permanently downsizing the primary heat exchangers while surviving peak 350kW electrical thermal loads.",
+      "lap_time_mechanism": "The 350kW MGU-K creates massive, brief thermal spikes during heavy regen and deployment. By using wax-based PCM jackets around the power electronics and battery, we can absorb this transient thermal shock as latent heat of fusion, then slowly reject it to the cooling circuit down the straight. This allows us to size the radiators for the *average* lap thermal load rather than the *peak* load, reducing sidepod inlet area by ~15% and cutting drag for a ~0.15s/lap gain.",
+      "conventional_tradeoff": "Conventional thermal architectures size radiators for peak transient heat rejection, accepting a permanent aerodynamic drag penalty for 100% of the lap to survive 10% of the lap.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Centre-line saddle-mounted Charge Air Cooler (CAC)",
+      "performance_goal": "Maximise clean airflow over the top of the sidepods to the rear wing by entirely removing the CAC from the sidepod structure.",
+      "lap_time_mechanism": "Relocate the single-turbo intercooler from the sidepods to a saddle configuration over the gearbox, fed directly by a bifurcated roll-hoop intake. The cooling exit air is routed directly into the low-pressure zone behind the beam wing. This severely undercuts the sidepod frontal area, accelerating flow to the rear diffuser and beam wing. The pressure differential across the beam wing essentially sucks air through the CAC, increasing cooling mass-flow at low speeds.",
+      "conventional_tradeoff": "Packaging heat exchangers in the sidepods lowers the centre of gravity (CoG) but destroys aerodynamic efficiency. This trades a minor CoG penalty for a massive downforce and drag-reduction gain.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Longitudinal 'Tear-Drop' sidepod and radiator packaging",
+      "performance_goal": "Maximise the exposed floor edge area to generate maximum underbody downforce by radically narrowing the forward sidepod section.",
+      "lap_time_mechanism": "Instead of wide, transverse radiators at the front of the sidepod, we package the primary water/oil heat exchangers longitudinally along the sides of the ICE and transmission. This creates a 'tear-drop' planform where the front of the chassis is exceptionally narrow, exposing the maximum allowable floor edge volume (RV-FLOOR) to clean, high-energy air. The increase in lateral floor expansion generates ~5% more underbody downforce.",
+      "conventional_tradeoff": "Longitudinal rear radiators suffer from poor cooling mass-flow and engine heat soak. We accept complex internal ducting and heat shielding to unlock the fundamental aerodynamic superiority of a bare floor edge.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Slip-angle predictive energy deployment algorithm",
+      "performance_goal": "Prevent rear tyre surface overheating during traction phases by perfectly modulating the 350kW MGU-K delivery.",
+      "lap_time_mechanism": "The massive jump to 350kW electrical power will instantly spike rear tyre surface temperatures if wheelspin occurs. By feeding live lateral/longitudinal slip-angle estimations (derived from suspension load cells and IMUs) into the ECU, we micro-modulate the MGU-K torque output at 1000Hz. This keeps the tyre exactly at the peak of its friction circle, reducing thermal degradation over a stint and yielding up to 0.4s/lap in race pace by lap 15.",
+      "conventional_tradeoff": "Standard maps deliver a fixed torque curve based on pedal position, relying on the driver to manage traction. This breaks the trade-off between aggressive off-corner acceleration and rear tyre preservation.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Asymmetric rear wing active aero deployment",
+      "performance_goal": "Induce a favourable yaw moment in high-speed sweepers while simultaneously shedding drag.",
+      "lap_time_mechanism": "Instead of switching the entire rear wing to Straight-Line Mode simultaneously, we trigger the active aero mechanism on the *inside* flap split-second earlier than the outside during sweeping corners (or only actuate the inside flap if allowed). Shedding drag on the inside induces a yawing moment that points the car into the apex, completely neutralizing high-speed understeer while boosting straight-line terminal velocity.",
+      "conventional_tradeoff": "Symmetrical aero load provides stability but forces the driver to overcome understeer with steering lock, scrubbing speed. This trades a symmetrical aero platform for active, aerodynamic torque vectoring.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Brake-pressure linked hydropneumatic heave control",
+      "performance_goal": "Maintain a perfectly flat aerodynamic platform during heavy braking without requiring inherently stiff suspension springs.",
+      "lap_time_mechanism": "A hydropneumatic heave damper that dynamically alters its stiffness and target ride height based on line pressure from the brake-by-wire system. As the driver hits the brakes, the system instantly increases front heave stiffness to prevent pitch, keeping the front wing in its optimal 5mm ride height window. Upon brake release, it softens, allowing mechanical compliance for kerb striking on corner apex. Worth ~0.2s/lap in braking stability.",
+      "conventional_tradeoff": "Aero-platform stability usually requires ultra-stiff mechanical springing, which ruins low-speed mechanical grip and kerb riding. This breaks the aero vs. mechanical grip compromise.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Aero-elastic expanding floor edge winglets",
+      "performance_goal": "Shed high-speed drag dynamically without sacrificing low-speed floor sealing.",
+      "lap_time_mechanism": "Carbon layups on the floor edge winglets engineered with specific anisotropic aero-elastic properties. At low speeds (high yaw, low dynamic pressure), they remain aggressively angled to generate vortices that seal the floor. At 280km/h+, the dynamic pressure bends them downwards, physically restricting the outwash and stalling the floor edges, shedding downforce and drag for straight-line speed. Synergy with active aero.",
+      "conventional_tradeoff": "Floor geometries that seal well in slow corners inherently create massive drag on straights. We use passive material deformation to achieve a dual-state aerodynamic floor.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Differential-biased MGU-K regenerative braking (Pseudo Torque Vectoring)",
+      "performance_goal": "Improve corner entry rotation and preserve front tyres by using rear-axle regen to steer the car.",
+      "lap_time_mechanism": "During the 350kW regenerative braking phase, the brake-by-wire system biases the MGU-K harvesting resistance asymmetrically across the rear axle via an actively controlled open differential. Applying more braking torque to the inside rear wheel yaws the car into the corner without requiring excessive steering angle, saving front tyre graining and allowing later braking. Crucial for race pace.",
+      "conventional_tradeoff": "Heavy rear electrical harvesting typically creates rear axle instability and locking. By vectoring that resistance, we turn a stability liability into a handling advantage.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Active aero transient delay for aero-braking",
+      "performance_goal": "Shift aero balance aggressively rearward at the exact moment of initial brake application to maximise stopping power.",
+      "lap_time_mechanism": "When dropping from Straight-Line Mode (low drag) to Corner Mode (high downforce) at the end of a straight, the ECU commands the front wing to deploy 0.2 seconds *slower* than the rear wing. For that 200-millisecond window, the car has maximum rear downforce and minimum front downforce, pinning the rear axle to the ground exactly as weight transfers forward, preventing rear locking and allowing a 5-metre later braking point.",
+      "conventional_tradeoff": "Simultaneous deployment of front and rear active aero shifts the aerodynamic balance forward as speed bleeds off, destabilising the rear precisely when it is mechanically lightest.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "MGU-K torque-infill seamless shifting",
+      "performance_goal": "Eliminate longitudinal tyre slip caused by gearbox torque interruption, drastically improving wet weather traction.",
+      "lap_time_mechanism": "Using the 500Nm MGU-K to perfectly fill the microsecond torque gaps during upshifts. The ICE cuts ignition to unload the dogs, but the MGU-K spikes its output simultaneously to keep the torque delivered to the rear wheels absolutely flat. This prevents the micro-shocks that break traction in wet conditions or during high-lateral-G corner exits, saving tyre surface temperature and improving launch consistency.",
+      "conventional_tradeoff": "Even the fastest seamless shift gearboxes transmit a shock through the drivetrain that unsettles the tyre contact patch. We trade MGU-K battery energy for perfect mechanical smoothness.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Thermal-expansion slots in front wing endplates",
+      "performance_goal": "Increase outwash to clear front tyre wake specifically when the car is cornering/braking, shedding the drag on straights.",
+      "lap_time_mechanism": "Using bimetallic or thermally responsive carbon structures in the front wing endplate. Under heavy braking, the 1000\u00b0C radiant heat from the carbon brakes flows forward/outward. This heat triggers the endplate slots to physically warp open, generating massive outwash exactly when front downforce is needed. On the straight, the brakes cool, the slots close, and the wing reverts to a low-drag profile.",
+      "conventional_tradeoff": "Fixed front wing outwash features generate drag permanently. We trade manufacturing complexity for a passive, heat-actuated variable geometry system.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Exhaust-energised central diffuser expansion ramp",
+      "performance_goal": "Recover low-speed downforce lost from the MGU-H removal by using ICE exhaust mass-flow to drive the floor.",
+      "lap_time_mechanism": "Route the single tailpipe exit sharply downwards, terminating just above the central 'boat tail' of the diffuser. The high-velocity, high-temperature exhaust gas energises the boundary layer of the diffuser expansion ramp, acting as an aerodynamic pump. This artificially increases the mass-flow rate under the floor at low vehicle speeds (where exhaust flow is high but dynamic pressure is low).",
+      "conventional_tradeoff": "Blowing the diffuser creates exhaust backpressure, slightly reducing ICE peak power. We trade 5-10hp of ICE top-end for a massive increase in low-speed cornering grip.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Ultra-low inertia ICE flywheel with MGU-K launch mapping",
+      "performance_goal": "Achieve perfect, repeatable race starts by relying entirely on electrical torque control off the line.",
+      "lap_time_mechanism": "Reduce the ICE flywheel mass to the absolute bare minimum, making the engine highly responsive but prone to stalling. We compensate by using the MGU-K to electrically govern the ICE idle and launch phase. Off the line, the clutch is dumped instantly (reducing thermal wear), and the MGU-K dictates the exact acceleration profile to the rear wheels for the first 30 metres. Guarantees a perfect launch every time.",
+      "conventional_tradeoff": "A heavy flywheel provides idle stability and smooth clutch engagement but slows engine acceleration. We trade mechanical inertia for ultra-precise electrical torque management.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Centrifugally actuated brake drum blanking",
+      "performance_goal": "Keep tyres in their optimal thermal window during safety car periods without overheating them at racing speeds.",
+      "lap_time_mechanism": "Internal carbon shrouds within the brake ducts that are held closed by light springs. At safety car speeds (low RPM), the shrouds stay closed, dumping 100% of brake heat into the wheel rim to heat the tyre carcass. At racing speeds (high RPM), centrifugal force overcomes the springs, opening the shrouds and venting the brake heat outward to the atmosphere, protecting the tyre from thermal degradation.",
+      "conventional_tradeoff": "Brake duct sizing is a compromise: big enough to cool at race pace, but over-cools the tyres behind a safety car. We trade unsprung mass for a dynamic thermal management system.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Lean-burn turbulent jet ignition pre-chamber for 100% sustainable fuel",
+      "performance_goal": "Exploit the specific vaporisation properties of 2026 sustainable fuels to run aggressively lean, saving fuel weight.",
+      "lap_time_mechanism": "Design a bespoke pre-chamber ignition system that vaporises the new 100% sustainable fuel at an ultra-lean air/fuel ratio during part-throttle. This massively improves Brake Specific Fuel Consumption (BSFC). Because the 2026 rules limit energy flow rather than strictly mass flow, better efficiency allows us to under-fuel the car by ~4kg at the start of the race. 4kg equals roughly 0.12s/lap for the entire first stint.",
+      "conventional_tradeoff": "Running ultra-lean risks combustion knock and thermal damage to the piston crown. We trade safe combustion margins for a compounding weight-saving advantage over a race distance.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "EXCEPTION_ZONE: Dampers \u2194 Gas Spring Anti-Cavitation",
+      "articles": [
+        "C10.4.3.b"
+      ],
+      "observation": "Gas springs within dampers are explicitly permitted for anti-cavitation, with a non-zero spring rate limit defined per node.",
+      "potential_direction": "Exploit the 10N/mm allowance across all four corners to create up to 40N/mm of passive, fully legal gas-spring heave resistance, supplementing main springs for aero platform control without violating ride height rules.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "A gas spring as part of the functionality of a damper element, for the purposes of anti-cavitation, is acceptable",
+        "as long as the spring rate, as measured between the nodes does not exceed 10N/mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension Kinematics \u2194 Ride Height",
+      "articles": [
+        "C10.2.6.b",
+        "C2.1.2.g"
+      ],
+      "observation": "Kinematic ride height variation is strictly limited to 2mm, but only within a specific \u00b112\u00b0 steering sweep window.",
+      "potential_direction": "Design front suspension hardpoints to rapidly drop ride height (inducing heave or roll) specifically when steering angle exceeds 12\u00b0, aiding low-speed corner rotation while remaining legal within the tested \u00b112\u00b0 window.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "variation of ride height caused by the suspension geometry\u2019s kinematics must not exceed 2mm over the range of \u00b112\u00b0",
+        "measured between the principal axis of rotation of the front wheel and an X-plane."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: PU Breather \u2194 Rear Aero Structures",
+      "articles": [
+        "C5.1.10"
+      ],
+      "observation": "The engine breather must vent to the atmosphere through a specifically bounded coordinate box located immediately ahead of the rear aerodynamic surfaces.",
+      "potential_direction": "Route the hot, high-velocity PU breather exhaust purposefully into the rear wing or beam wing upwash structures to passively energise local aerodynamic flow, mimicking a localized blown-diffuser effect.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All Power Unit breather fluids may only vent to atmosphere and must pass through a single orifice",
+        "positioned behind XR=0, inboard of Y=100 and below Z=400."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger \u2194 Packaging Architecture",
+      "articles": [
+        "C7.4.1",
+        "C3.1.1",
+        "C3.13.4"
+      ],
+      "observation": "The regulations strictly define radiator material (Aluminium) and tube dimensions, but deliberately leave their physical location, orientation, and ducting path entirely unconstrained.",
+      "potential_direction": "Relocate primary heat exchangers longitudinally alongside the ICE or high within the engine cover, entirely hollowing out the sidepod undercut to maximise floor edge flow volume.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Primary heat exchangers, as defined in Article C7.4.1 (b)... are Bodywork",
+        "which must not be visible when viewed from the outside of the car, at any angle perpendicular to the X-axis."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Bodywork Apertures \u2194 Internal Aero Bypasses",
+      "articles": [
+        "C3.16.11",
+        "C3.16.13",
+        "C3.1.1"
+      ],
+      "observation": "Massive reference volumes are permitted for cooling louvres and the 'EC Rocket' exit, but the rules do not mandate that the air passing through them must have actually cooled a component.",
+      "potential_direction": "Create internal aerodynamic bypass ducts that capture clean, high-pressure air from front inlets and route it straight to the EC Rocket exits to blow the rear wing, bypassing the radiators entirely.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "RS-BW-APERTURE must be fully obscured when viewed through the aperture from above.",
+        "Must lie in its entirety rearward of XR = \u221255."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Brake Caliper \u2194 Unsprung Mass Optimization",
+      "articles": [
+        "C11.2.3",
+        "C11.2.4"
+      ],
+      "observation": "Brake caliper design is constrained by materials and piston counts, but caliper 'clocking' (rotational position on the upright) is remarkably absent from the constraints.",
+      "potential_direction": "Mount the heavy brake calipers at the absolute lowest point (6 o'clock position) on the upright to aggressively lower the unsprung centre of gravity, overcoming traditional 3/9 o'clock bleeding constraints via novel internal porting.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "No more than three attachments may be used to secure each brake calliper to the car.",
+        "Each wheel must be equipped with one calliper."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Fuel Collector Piston \u2194 Chassis Dynamics",
+      "articles": [
+        "C6.6.6",
+        "C4.3.1"
+      ],
+      "observation": "The fuel collector allows internal pressurisation via a hydraulically or pneumatically driven piston, creating a heavy, moving fluid mass within the survival cell.",
+      "potential_direction": "Design the collector pressurisation piston and its hydraulic control circuit to function secondarily as a tuned mass damper (TMD), using the fuel mass to stabilize the chassis over kerb strikes.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The pressure of the fuel inside the collector may be increased... by the lift pumps and/or either",
+        "hydraulic oil or air pressure acting on a piston."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: BBW Control \u2194 Phase Manipulation",
+      "articles": [
+        "C11.6",
+        "C11.1.4"
+      ],
+      "observation": "Rear BBW pressure cannot exceed 1.2x the driver-generated master cylinder pressure, but the phase/timing relationship of pressure delivery relative to pedal stroke is not linearly constrained.",
+      "potential_direction": "Program the BBW control electronics to dynamically delay or artificially ramp the rear brake pressure (within the 1.2x limit boundary) to induce transient passive rear-steer or stabilize the aerodynamic platform on corner entry.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The pressure in the rear braking circuit may be provided by a powered control system",
+        "It does not exceed 1.2 times the pressure concurrently generated by the driver at the rear master cylinder."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS Start-up Battery \u2194 LV System Power",
+      "articles": [
+        "C5.11.2",
+        "C5.17.6"
+      ],
+      "observation": "A 100kJ battery is permitted for safety during ERS start-up. While prohibited from feeding the HV DC bus, it is not explicitly restricted from powering Low Voltage ancillaries.",
+      "potential_direction": "Route the 100kJ start-up battery to momentarily power high-draw LV ancillaries (like hydraulic pumps or actuators) during peak acceleration phases, reducing alternator parasitic drag on the ICE.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "With the exception of batteries of less than 100 kJ total capacity used for safety and control purposes during ERS start-up",
+        "electrical energy may not flow from any ancillary in the direction of any DC pole of the ERS"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Active Aero \u2194 Transient States",
+      "articles": [
+        "C3.10.10.n",
+        "C3.10.10.o"
+      ],
+      "observation": "Active front wing transition time is generous (400ms). The aerodynamic behaviour of the wing during the intermediate angles between Corner Mode and Straight-Line Mode is unpoliced.",
+      "potential_direction": "Profile the actuator speed mapping so the FW flap spends the maximum allowed 400ms at a specific intermediate angle that deliberately induces a beneficial aerodynamic stall across the mainplane during early acceleration.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have a maximum transition time between the two fixed positions that does not exceed 400ms.",
+        "Except for... during the transition between Corner Mode and Straight-Line Mode, FW Primary Flap... can only have the two positions"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Bib \u2194 Aerodynamic Sealing",
+      "articles": [
+        "C3.19.4",
+        "C3.2.2"
+      ],
+      "observation": "General bodywork must be completely rigid, but the Floor Bib explicitly permits compliant materials or thin laminates to survive ground strikes.",
+      "potential_direction": "Exploit the 'compliant material' allowance to design a bib lip that intentionally deflects downward under aerodynamic stagnation pressure at high speeds to actively seal the front floor gap.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Floor Bodywork or geometry... may incorporate isolated sections of either compliant material or thin laminate",
+        "to accommodate the motion... resulting from contact between the plank assembly and the ground."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Fuel Additives \u2194 Charge Cooling",
+      "articles": [
+        "C16.3.4",
+        "C16.3.3"
+      ],
+      "observation": "Fuel additives from non-sustainable sources are permitted up to 1.0% by mass, provided they serve a 'rationally associated' additive function.",
+      "potential_direction": "Formulate the 1.0% non-sustainable additive package entirely from exceptionally high latent-heat oxygenates (permitted monoalcohols) to aggressively sub-cool the intake charge, boosting volumetric efficiency under the guise of anti-knock functionality.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "An additive package from non-sustainable sources... may be used, at a total combined concentration of no more than 1.0% m/m",
+        "The only oxygenates permitted are paraffinic monoalcohols and paraffinic monoethers"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Chassis Recesses \u2194 Boundary Layer Routing",
+      "articles": [
+        "C12.2.5.e",
+        "C12.2.5.f"
+      ],
+      "observation": "Massive recesses (75,000mm\u00b2 per side, 1.5mm deep) are permitted in the survival cell specifically for 'mounting team specified Bodywork'.",
+      "potential_direction": "Link multiple 1.5mm deep chassis recesses continuously along the tub to create an uninterrupted boundary-layer bleed channel, nominally satisfying the rule by capping it with an ultra-thin, flush-mounted carbon 'bodywork' foil.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Recesses of maximum area 75 000mm2 per side and of maximum depth 1.5mm, within the volume RV-CH-FRONT-MIN",
+        "for the sole purpose of mounting team specified Bodywork components."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driveshaft Fairings \u2194 Dynamic Aero",
+      "articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "observation": "Driveshaft fairings are allowed a normal incidence deviation of 15 degrees and a twist variation of \u00b15 degrees during suspension articulation.",
+      "potential_direction": "Design the driveshaft fairing with a maximally twisted/cambered profile taking full advantage of the 15-degree normal allowance, turning the articulating fairing into a dynamic cascade element to manage rear tyre squirt.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "must not vary the angle subtended... by more than \u00b15deg from that at Legality Setup over the range of suspension movement.",
+        "The angle between the normal to any point of the surface... must not exceed 15 degrees."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Wheel Debris Guards \u2194 Flow Conditioning",
+      "articles": [
+        "C3.14.9.b",
+        "C3.15.2"
+      ],
+      "observation": "Debris guards for the wheel scoop are exempt from single-section bodywork rules, provided each section's area is under 8mm\u00b2.",
+      "potential_direction": "Array dozens of high-aspect-ratio 8mm\u00b2 debris guards across the scoop inlet, effectively creating a dense aerodynamic cascade grid designed to aggressively condition flow and manage wheel wake, nominally justified as debris protection.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "To protect the Scoop inlet from debris ingestion, a Front Debris Guard and Rear Debris Guard",
+        "form one or more sections, each with a cross-sectional area no greater than 8mm2"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Damper Valves \u2194 Frequency Selective Damping",
+      "articles": [
+        "C10.2.6.g",
+        "C10.4.3.b"
+      ],
+      "observation": "Active suspension is banned, but internal damper valves that change characteristics between states are explicitly legal if they provide a purely 'passive' response.",
+      "potential_direction": "Develop highly non-linear, frequency-selective mechanical fluid logic circuits within the damper to passively drop damping rates over high-frequency kerb strikes while remaining hydro-locked for low-frequency aero-platform heave control.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Valves within a suspension damper element are acceptable as long as the only function is to provide a passive change in the damper force response",
+        "Any system... intended to change the suspension elements\u2019 characteristics between different states."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Saddle-Mounted CAC with Longitudinal Teardrop Sidepods",
+      "car_area": "cooling",
+      "concept_description": "A radical repackaging of the primary heat exchangers. The charge air cooler (CAC) is relocated from the sidepods to a 'saddle' mount over the gearbox, fed by a bifurcated roll-hoop intake. The remaining water and oil radiators are rotated and packaged longitudinally alongside the ICE block, hollowing out the traditional sidepod area.",
+      "performance_mechanism": "By completely emptying the front transverse section of the sidepod, the chassis frontal area is drastically narrowed. This creates a massive aerodynamic undercut, exposing the maximum allowed RV-FLOOR volume to clean, high-energy air. The increase in lateral floor expansion generates significantly more underbody downforce, while the saddle CAC blows its hot exit air directly into the low-pressure zone behind the beam wing.",
+      "lay_summary": "We are moving the main radiators out of the sidepods and placing them along the engine and over the gearbox. This allows us to make the sidepods incredibly narrow, feeding much cleaner air to the floor to generate massive downforce.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.1.1",
+        "C3.13.4"
+      ],
+      "regulatory_hook": "The regulations strictly define radiator material and core dimensions but deliberately leave their physical location, orientation, and ducting paths completely unconstrained, allowing relocation outside traditional sidepods.",
+      "feasibility_and_risk": "High manufacturing complexity and potential engine heat-soak issues. The longitudinal radiators will require sophisticated internal ducting and heat shielding to prevent thermal damage to the ICE, but the aerodynamic reward heavily outweighs the packaging difficulty."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Frequency-Selective Hydro-Mechanical Heave Damper",
+      "car_area": "suspension",
+      "concept_description": "A central heave damper featuring purely passive fluid-logic valving combined with a 40N/mm multi-node gas spring. The internal valves hydro-mechanically lock at the low-frequency velocities typical of aerodynamic loading and braking pitch, but physically blow-off at the high-frequency velocities of kerb strikes.",
+      "performance_mechanism": "Maintains a perfectly flat aerodynamic platform during heavy braking and high-speed cornering without requiring ultra-stiff mechanical springs. This stabilizes the front wing ride height to within its 5mm optimal window for maximum downforce, while the passive blow-off ensures the mechanical compliance required for low-speed mechanical grip and aggressive kerb riding.",
+      "lay_summary": "This suspension strut uses clever internal fluid valves that stay rigid when the aero pushes down on the car, but instantly soften when the wheel hits a kerb. It keeps the aerodynamics perfectly flat without ruining the car's bump-handling.",
+      "enabling_articles": [
+        "C10.4.3.b",
+        "C10.2.6.g"
+      ],
+      "regulatory_hook": "Explicitly permits internal passive damper valves that change state without electronic control, and allows gas springs for anti-cavitation up to 10N/mm per node (40N/mm total), providing legal heave resistance.",
+      "feasibility_and_risk": "Highly feasible but requires intensive physical dyno tuning. Must avoid any reliance on electronic control or inertial triggers to remain strictly within the 'passive' definition."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Co-Located Exhaust and Breather Rear Upwash Array",
+      "car_area": "powertrain",
+      "concept_description": "Routing the ICE single tailpipe and the PU breather exit tube to the absolute spatial limits of the allowed C5.1.10 coordinate box, angling them aggressively upwards to terminate immediately beneath the central elements of the beam wing.",
+      "performance_mechanism": "The high-velocity, high-temperature exhaust and breather gases physically energize the boundary layer under the rear beam wing cascade. This pneumatic pumping action artificially increases the mass-flow rate pulling through the central diffuser expansion ramp, restoring low-speed downforce lost from the MGU-H removal.",
+      "lay_summary": "We are pointing the engine exhaust and oil breather pipes upwards directly at the lower rear wing. The fast, hot air from the engine helps pull air out from under the car, creating free downforce in slow corners.",
+      "enabling_articles": [
+        "C5.1.10"
+      ],
+      "regulatory_hook": "Mandates the PU breather vents to the atmosphere through a specific 3D coordinate box located immediately ahead of rear aero surfaces, implicitly allowing targeted blowing of those surfaces.",
+      "feasibility_and_risk": "Requires careful thermal management of the carbon fiber beam wing to prevent delamination from exhaust heat. May introduce slight exhaust backpressure, trading a few peak horsepower for downforce."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Hydro-Mechanical BBW Phase-Delay Manifold",
+      "car_area": "suspension",
+      "concept_description": "An asymmetric fluid-restriction manifold located within the rear Brake-By-Wire hydraulic circuit that physically delays the initial pressure ramp of the rear brake calipers by roughly 50 to 100 milliseconds compared to the front calipers.",
+      "performance_mechanism": "During the micro-delay where mechanical rear braking is absent, the MGU-K regenerative braking torque dominates the rear axle. This transient spike in localized rear drag induces a micro yaw moment, effectively acting as passive rear-steer that actively rotates the car into the corner apex, saving front tyre graining.",
+      "lay_summary": "A physical valve delays the rear mechanical brakes by a fraction of a second when the pedal is pressed. In that split second, the electrical motor does all the braking at the rear, slightly sliding the rear end to help the car turn into the corner.",
+      "enabling_articles": [
+        "C11.6",
+        "C11.1.4"
+      ],
+      "regulatory_hook": "The rules cap rear BBW pressure at 1.2x the master cylinder pressure but do not govern the phase or temporal delivery profile of that pressure relative to the pedal stroke.",
+      "feasibility_and_risk": "Mechanically straightforward, but heavily relies on the driver's ability to adapt to a non-linear brake feel. The FIA could issue a Technical Directive if the delay is deemed to decouple driver input from brake response."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Non-Linear Cam-Track FW Active Aero Actuator",
+      "car_area": "aero_front_wing",
+      "concept_description": "A physical cam-track linkage within the front wing adjuster mechanism. When commanded to switch modes, the cam forces the flap to physically dwell at a specific intermediate angle for the majority of the allowed 400ms transition time before dropping into its final position.",
+      "performance_mechanism": "The intermediate angle is specifically designed to completely stall the front wing mainplane. Shifting aero balance radically rearward precisely during the 400ms of initial braking pins the rear axle to the ground as weight transfers forward, preventing rear locking and allowing significantly later braking.",
+      "lay_summary": "Instead of the front wing flap moving smoothly between its high and low downforce positions, the motor uses a specially shaped gear to pause the wing midway for almost half a second. This pause stalls the wing, pushing the rear of the car into the track exactly when the driver hits the brakes.",
+      "enabling_articles": [
+        "C3.10.10.n",
+        "C3.10.10.o"
+      ],
+      "regulatory_hook": "Specifies a maximum transition time of 400ms but leaves the transient aerodynamic state and the mechanical trajectory of the wing flap during that 400ms completely unpoliced.",
+      "feasibility_and_risk": "Highly feasible. The risk lies in aerodynamic instability if the stall re-attaches unpredictably, or if crosswinds alter the intended 400ms transient pressure distribution."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Aero-Elastic Downwash Floor Bib Lip",
+      "car_area": "aero_floor",
+      "concept_description": "A specially laid-up, thin carbon-laminate lip on the Floor Bib engineered with highly specific anisotropic material properties to bend downwards under the stagnation pressure generated at high speeds.",
+      "performance_mechanism": "At low speeds, the bib remains flush, generating vortex structures that seal the underfloor. At speeds exceeding 280km/h, the dynamic air pressure physically bends the compliant lip downwards, choking the front floor gap. This intentionally stalls the underfloor expansion, violently shedding downforce and drag to maximize straight-line speed.",
+      "lay_summary": "The front edge of the floor underneath the driver is made of a flexible carbon fiber. When the car drives really fast down a straight, the wind pressure pushes this edge down, blocking air from going under the car, which sheds huge amounts of drag.",
+      "enabling_articles": [
+        "C3.19.4",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "While bodywork must be completely rigid, C3.19.4 provides a specific exception for the Floor Bib, permitting compliant materials or thin laminates to survive ground strikes, which can be dual-purposed for aero-elasticity.",
+      "feasibility_and_risk": "Material engineering challenge to ensure the deflection is purely pressure-driven and does not fatigue and snap after repeated plank strikes on kerbs."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Monoalcohol Sub-Cooling Fuel Formulation",
+      "car_area": "powertrain",
+      "concept_description": "Formulating the allowable 1.0% non-sustainable fuel additive package exclusively from paraffinic monoalcohols chosen specifically for their extreme latent heat of vaporization, rather than solely for detonation resistance.",
+      "performance_mechanism": "The additive vaporizes rapidly within the intake tract, aggressively extracting heat and dramatically dropping the charge air temperature (sub-cooling). The denser intake charge improves Brake Specific Fuel Consumption (BSFC) on the primary sustainable fuel, allowing the car to be under-fueled by ~4kg for a race-long weight advantage.",
+      "lay_summary": "We use the 1% of non-sustainable fuel we are allowed to add as a chemical refrigerant. It evaporates in the engine intake, freezing the air to make the engine burn the rest of the sustainable fuel much more efficiently, saving weight.",
+      "enabling_articles": [
+        "C16.3.4",
+        "C16.3.3"
+      ],
+      "regulatory_hook": "The rules permit up to 1.0% non-sustainable additives and explicitly list paraffinic monoalcohols as allowed oxygenates, technically meant for anti-knock properties but fully exploitable for thermal charge sub-cooling.",
+      "feasibility_and_risk": "Requires deep chemical partnership with the fuel supplier. Must ensure the resulting blend does not violate the total composition minimums or drop below the threshold for sustainable certification."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Isolated ERS Start-Up Battery LV Launch Loom",
+      "car_area": "energy_recovery",
+      "concept_description": "A dedicated physical wiring loom and relay system connecting the 100kJ ERS safety start-up battery to the car's primary Low Voltage (LV) ancillaries, such as the hydraulic and coolant pumps.",
+      "performance_mechanism": "By powering heavy LV ancillaries directly from the 100kJ safety battery during the critical 0-100km/h launch phase, parasitic alternator drag is completely removed from the ICE. This mimics the benefit of an ultra-low inertia flywheel, allowing the engine to rev much faster off the line for a perfect launch.",
+      "lay_summary": "The car has a small backup battery just for starting the electrical system. We wired it to run the car's heavy pumps right at the start of the race, freeing up the engine to put 100% of its power directly to the rear wheels for the perfect launch.",
+      "enabling_articles": [
+        "C5.11.2",
+        "C5.17.6"
+      ],
+      "regulatory_hook": "Prohibits the 100kJ safety battery from feeding the High Voltage DC bus, but crucially omits any restriction on it supplying power to the Low Voltage ancillary bus.",
+      "feasibility_and_risk": "Simple electrical integration. The main risk is depleting the safety battery too far, failing a post-race FIA electrical safety audit if the shutdown protocols lack sufficient voltage."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Internal EC Rocket Aero Bypass Ducts",
+      "car_area": "aero_bodywork",
+      "concept_description": "Hollow, smooth-bore carbon ducts that capture high-pressure clean air from the front sidepod inlets, bypass the primary heat exchangers entirely, and route straight through the upper chassis volume to the 'EC Rocket' exit apertures.",
+      "performance_mechanism": "These ducts capture clean, cold air and blow it directly onto the lower elements of the rear wing and beam wing. Because the air hasn't passed through a radiator core, it retains its total pressure and momentum, dramatically increasing rear aerodynamic load.",
+      "lay_summary": "We built hidden tunnels inside the car's bodywork that take air from the front, completely bypass the radiators, and shoot it out the back over the rear wing. It turns cooling vents into pure downforce generators.",
+      "enabling_articles": [
+        "C3.16.11",
+        "C3.16.13",
+        "C3.1.1"
+      ],
+      "regulatory_hook": "The regulations grant massive reference volumes for cooling louvres and EC Rocket exits, but crucially do not mandate that the air passing through these apertures must have physically interacted with a heat exchanger.",
+      "feasibility_and_risk": "Packaging nightmare inside the already crowded sidepods, reducing available volume for actual cooling. Viable only if the PCM heat sink concept (WISH-001) sufficiently reduces primary cooling volume requirements."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "6 O'Clock Unsprung Caliper Repackaging",
+      "car_area": "suspension",
+      "concept_description": "Bolting the heavy brake calipers at the absolute lowest point (6 o'clock position) of the suspension upright, instead of the traditional 3 or 9 o'clock positions. This requires complex internal fluid galleries to route the bleed nipples to the top of the assembly.",
+      "performance_mechanism": "Radically lowers the unsprung mass center of gravity, improving tyre contact patch stability over bumps. Furthermore, placing the caliper at the bottom concentrates radiant heat perfectly in line with the wheel rim's lower hemisphere, maximizing the thermal transfer rate to the tyre carcass during safety car periods.",
+      "lay_summary": "We mounted the heavy brake calipers upside down at the very bottom of the wheel hub instead of the side. It lowers the car's center of gravity and helps bake heat directly into the bottom of the wheel rim to keep the tyres warm.",
+      "enabling_articles": [
+        "C11.2.3",
+        "C11.2.4"
+      ],
+      "regulatory_hook": "The rules heavily constrain caliper materials, pistons, and attachment counts, but conspicuously fail to regulate the rotational clocking or physical mounting position on the upright.",
+      "feasibility_and_risk": "Brake bleeding is the primary challenge. Calipers at the bottom trap air, so custom complex internal porting is required to ensure the fluid can be fully bled from the highest point in the circuit."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Fuel Collector Piston Tuned Mass Damper (TMD)",
+      "car_area": "other",
+      "concept_description": "Integrating a tuned hydraulic accumulator and specific fluid-restriction valving into the lift-pump circuit that actuates the internal pressurisation piston inside the fuel cell collector.",
+      "performance_mechanism": "Turns the moving piston and its associated fluid mass into a passive Tuned Mass Damper (TMD) situated perfectly in the center of the survival cell. The valving delays the piston's reaction to vertical chassis movements, absorbing specific frequencies over kerb strikes to increase mechanical grip.",
+      "lay_summary": "Inside the fuel tank, there is a piston that pushes the fuel to the engine. We added tiny hydraulic valves to it so that it bounces out of sync with the car, acting like a giant shock absorber inside the chassis to smooth out bumps.",
+      "enabling_articles": [
+        "C6.6.6",
+        "C4.3.1"
+      ],
+      "regulatory_hook": "Permits the fuel collector to be internally pressurized by a hydraulically driven piston, legally placing a heavy, moving, fluid-coupled mass inside the car without violating the ban on traditional mass dampers.",
+      "feasibility_and_risk": "Extremely difficult to tune perfectly, as the fluid mass changes dynamically as the collector fills and empties. Requires highly advanced hydraulic simulation to ensure it doesn't induce resonant chassis vibrations."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Dynamic Twisted Driveshaft Cascade Fairings",
+      "car_area": "aero_bodywork",
+      "concept_description": "Carbon fairings enveloping the driveshafts, manufactured with a severe 15-degree aerodynamic twist (camber) along their span, turning them into aggressive aerodynamic winglets.",
+      "performance_mechanism": "As the rear suspension squats under acceleration, the angle of the driveshafts alters relative to the airflow. The twisted fairings act as a dynamic multi-element cascade, generating powerful outwash vortices that physically push the destructive rear tyre squirt away from the diffuser exactly when the car needs traction.",
+      "lay_summary": "The covers over the rear axles are shaped like twisted airplane wings. When the car squats down under acceleration, these covers change angle to the wind, throwing bad air away from the rear tires to protect the underfloor downforce.",
+      "enabling_articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "regulatory_hook": "Explicitly permits driveshaft fairings to have a normal incidence deviation of 15 degrees and allows the fairing twist to vary by up to \u00b15 degrees during dynamic suspension articulation.",
+      "feasibility_and_risk": "Highly feasible. The main risk is that extreme twist geometries might induce aerodynamic drag penalties on the straights, requiring careful optimization of the baseline legality setup angle."
+    }
+  ]
+}

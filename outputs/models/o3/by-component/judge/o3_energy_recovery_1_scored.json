@@ -1,0 +1,1084 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: 50 W ES-side auxiliary circuits vs un-metered HV bus path",
+      "articles": [
+        "C5.2.17",
+        "C5.20.3",
+        "C5.20.4"
+      ],
+      "observation": "Up to 50 W may be drawn directly from the ES via BMS/aux circuits without passing the DC sensor that polices energy flow.",
+      "potential_direction": "Use a high\u2013frequency bidirectional DC-DC linked as \u2018auxiliary\u2019 to drip-charge super-capacitors then dump >50 W bursts to CU-K downstream of the sensor \u2013 harvest counted, deployment invisible.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.2.17: 'maximum instantaneous electrical power ... auxiliary circuits ... must not exceed 50W in total.'",
+        "C5.2.14(a): 'One DC sensor must be connected to the ES High Voltage negative DC pole\u2026'",
+        "C5.20.3(c): 'must only be capable of consuming energy and cannot transfer energy from any PU-CE into the ES'"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: CU-K DC sensor only on HV + pole",
+      "articles": [
+        "C5.2.14(a)"
+      ],
+      "observation": "Only **one** sensor mandated on CU-K HV +; negative pole can be re-referenced through chassis or multi-link paths that dilute measured current.",
+      "potential_direction": "Split HV- return through parallel shunts and capacitive coupling so a fraction of K regen bypasses the sensor yet full deploy current returns \u2013 net positive energy budget.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.2.14(a): 'The other DC sensor must be connected to the CU-K High Voltage positive DC pole\u2026'"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Variable-ratio K mechanical transmission energy buffering",
+      "articles": [
+        "C5.18.3",
+        "C5.18.4"
+      ],
+      "observation": "MGU-K must be \u2018permanently mechanically linked\u2019 with a *fixed speed ratio* but inline **torque limitation device** may momentarily decouple ratio under >520 Nm.",
+      "potential_direction": "Design inertial flywheel clutch inside limiter giving 0-slip below 520 Nm but free-wheel above \u2013 stores rotational energy and releases during next acceleration, unmeasured electrically.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.18.4: 'device ... temporarily allows the speed ratio to change for the sole purpose of protecting the components from dynamic torque overshoots.'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Speed-dependent K deploy map linked to wheel calibration",
+      "articles": [
+        "C5.2.8",
+        "C10.1"
+      ],
+      "observation": "K power limits use *car speed*; regulations silent on which sensor source. Wheel speed offset via tyre growth or calibration drift could shift deploy window.",
+      "potential_direction": "Exploit larger tyre rolling radius growth at speed + calibration tolerance to treat 345 kph threshold as ~355 kph true \u2013 extra 20 kph unlimited deploy on straights.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.2.8: 'car speed is equal to or above 345kph \u2026 P(kW)=0'",
+        "Reg\u2019ns do not define mandatory sensor location or tolerance for speed"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES Main Enclosure allowed low-voltage electronics & cooling pumps",
+      "articles": [
+        "C5.17.8",
+        "C5.20.1"
+      ],
+      "observation": "After HV isolation, teams may package PDBs, DC-DCs, coolant pumps *inside* battery shell. No mass, CG or crash-test penalty specified beyond 35 kg group minimum.",
+      "potential_direction": "Integrate micro-heat-pipe cold plate, coolant mini-pump and drive-inverter inside ESME for ultra-compact rear packaging & reduced harness length (EMC gains).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.17.8: 'the following elements may also be fitted within the ES Main Enclosure: \u2026 Low voltage PDB \u2026 PU electric pump driver \u2026'",
+        "C5.17.9: 'minimum mass \u2026 35.0kg'"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 1 mm airgap rule between CU-K & other consumers",
+      "articles": [
+        "C5.2.14(d)"
+      ],
+      "observation": "Non-K devices may intrude into ES enclosure provided 1 mm airgap; no volume or dielectric spec \u2013 potential parasitic cooling or shielding structures.",
+      "potential_direction": "Mount power electronics for brake-by-wire inside airgap pocket sharing K coldplate, harvesting heat for battery temp management without counting mass.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.2.14(d): 'An airgap of 1 mm must be present between the CU-K and any other consumer fitted inside the ES main enclosure.'"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES cell layout & structural integration",
+      "articles": [
+        "C5.19.2",
+        "C5.17.7"
+      ],
+      "observation": "Only *single cell specification* constrained; no mandate on module arrangement, orientation, or that cells be non-structural. Housing merely needs impact containment.",
+      "potential_direction": "Use prismatic pouch cells as stressed shear-panel inside ESME to stiffen gearbox bellhousing, lowering CG and chassis weight while still meeting 35 kg minimum.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.19.2: 'single specification of cell may be homologated'",
+        "C5.17.10: 'must be contained by and within the housing(s)'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: K power limit based on crank referenced torque",
+      "articles": [
+        "C5.2.11"
+      ],
+      "observation": "500 Nm limit 'referenced to the crankshaft speed.' If reduction gear is not truly fixed (dynamic elastic), brief peaks of wheel torque can exceed limit undetected.",
+      "potential_direction": "Elastic torsion bar in K shaft allows >500 Nm wheel torque during launch yet sensor at crank sees compliant value; larger traction benefit off-line.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.2.11: 'torque will be referenced to the crankshaft speed.'"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Auxiliary ES charging while stationary in garage",
+      "articles": [
+        "C5.2.13"
+      ],
+      "observation": "Only bans *increase >100 kJ* while stationary *during SQ & Q*. Between sessions or FP there is no cap; could hyper-condition battery beyond race window.",
+      "potential_direction": "Heat-soak cells to higher temp & state-of-charge pre-grid, then cool for internal resistance drop during race; exploit or warm over 100 kJ in final seconds pre-pit-exit.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.2.13: 'may not be increased by more than 100kJ whilst the car is stationary in the garage during the Sprint Qualifying and Qualifying Sessions.'"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Dynamic disconnection of DC-DC branch",
+      "articles": [
+        "C5.20.5",
+        "C5.20.4"
+      ],
+      "observation": "DC-DC must have relay & diode to block ES charging, but switching speed/logic not regulated \u2013 possible to pulse-width-modulate HV draw smoothing sensor signal.",
+      "potential_direction": "Use relay PWM at (>100 Hz) to create quasi-AC component invisible to DC sensor bandwidth (CFC60) smoothing harvest spikes beyond 8.5 MJ lap cap.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.20.5: 'relays must be able to keep the DC-DC Unit insulated ... once commanded to open'"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ERS cooling circuit architecture & refrigerant",
+      "articles": [
+        "C5.20.8",
+        "C15.2.4",
+        "C7.4.2"
+      ],
+      "observation": "Secondary ERS coolers unrestricted in placement, orientation, refrigerant choice (polymer pipes, non-water fluids allowed). Only catastrophic load test specified.",
+      "potential_direction": "Immersion cooling of ES with low-viscosity dielectric fluorocarbon pumped through floor heat-sink channels doubling as ballast and aero surface temperature control.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.20.8: 'pumps\u2026 may be fitted within the ES Main Enclosure'",
+        "C7.4.2: 'Secondary Heat Exchangers \u2026 must be constructed from metallic materials with the exception of any sealing or bonding.'"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Override Mode deploy power window",
+      "articles": [
+        "C5.2.8(ii)",
+        "B7.2.1"
+      ],
+      "observation": "Override gives higher K power up to 355 kph; no lap-energy deduction. Trigger conditions defined in sporting regs \u2013 could auto-cycle per straight within tolerance.",
+      "potential_direction": "Micro-bursts of override (<=400 ms transition) each DRS-zone entry to exceed nominal power curve without tripping logging filters averaged over 1 s window.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.2.8(ii): 'In Override Mode up to: P(kW) = 7100 \u2013 20 * car speed \u2026'",
+        "C5.2.8(o): 'maximum transition time \u2026 does not exceed 400ms.'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Battery vent gas routed as aero blown flow",
+      "articles": [
+        "C5.20.9",
+        "C3.5.8"
+      ],
+      "observation": "ES must have gas evacuation; outlet not located. Could route through Floor Winglet envelope, providing hot low-energy jet for local sealing without classified actuator.",
+      "potential_direction": "Design pressure-relief labyrinth exhausting into low-pressure floor fence region, passively energising under-floor flow when cells warm under race load.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.20.9: 'ES Main Enclosure must be equipped with a gas evacuation system \u2026 design \u2026 responsibility of each PUM \u2026'",
+        "No aero location constraint in C5.20.9"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: ES minimum mass excludes external cooling fluid",
+      "articles": [
+        "C5.17.9",
+        "C7.4.2"
+      ],
+      "observation": "35 kg minimum for ESME PU mass group refers to *elements listed*; external coolant mass not specified, allowing lightweight battery plus heavy coolant elsewhere as ballast.",
+      "potential_direction": "Use ultra-light cells/structure then run 5 kg of coolant in low CG tank under seat counted as \u2018coolant system\u2019, trimming total car ballast flexibility.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.17.9: 'minimum mass for the ES Main Enclosure PU Mass group \u2026 35.0kg.'",
+        "C5.18 ff contain no mass floor for coolant"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Field-weakening back-EMF > max voltage loophole",
+      "articles": [
+        "C5.2.11",
+        "Definition 'Maximum Working Voltage'"
+      ],
+      "observation": "MWV measured ignoring residual <100 \u00b5s variations; aggressive field-weakening could momentarily exceed 1000 V giving higher regen power without breaching averaged MWV.",
+      "potential_direction": "Design inverter modulation to create high-frequency voltage spikes for additional harvested power; sensor filtering may average below limit.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Maximum Working Voltage: 'disregarding residual variation ... shorter than 100 \u00b5s.'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ES vent plus FIA status buzzer (2027) battery cavity as Helmholtz resonator",
+      "articles": [
+        "C5.17.4 change 2027",
+        "C5.20.9"
+      ],
+      "observation": "Buzzer must sound 15 min after shutdown; acoustic pathway and gas vent can share duct\u2014opportunity to tune to reduce aero drag and cool electronics.",
+      "potential_direction": "Co-locate buzzer horn inside rear wing pillar, using evacuated gas duct as resonance chamber; airflow extraction simultaneously cools CU-K heat sink.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.17.4: 'fitted with one ERS Status Buzzer unit \u2026'",
+        "C5.20.9: 'gas evacuation system \u2026 design responsibility'"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Cooling air routing through cockpit voids",
+      "articles": [
+        "C3.16 apertures table",
+        "C12.5.4"
+      ],
+      "observation": "EC louvre cooling (RV-BW-APERTURE) large area; ducts may pass through cockpit side walls (permitted recesses) giving underfloor exit opportunities unpenalised.",
+      "potential_direction": "Route ERS radiator outlet upwards through cockpit side and over halo to energise rear wing base-drag region; packaging aids battery temps.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.16.11: 'EC Louvre Cooling \u2026 150 000 mm\u00b2 none \u2026 must be fully obscured when viewed from above.'",
+        "C12.2.5(e): 'Recesses \u2026 75 000 mm\u00b2 per side \u2026 for mounting team specified Bodywork components.'"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "SiC 800 V inverter and pump plate co-housed inside the ES Main Enclosure",
+      "car_area": "energy_recovery",
+      "concept_description": "Replace the conventional stand-alone CU-K inverter with an 800 V silicon-carbide power stage that is bolted to the battery cold plate and fully enclosed inside the ES Main Enclosure (ESME). The inverter substrates sit on the same refrigerant micro-channel plate that cools the cells, while a miniature electrically-driven coolant pump\u2014also housed in the ESME\u2014circulates dielectric fluid through both devices. A 1 mm airgap machined into the mounting boss fulfils the CU-K segregation rule. Compared with an external inverter this saves two HV cables, a separate cooler, and ~1.4 kg of structural casing.",
+      "performance_mechanism": "Running at 800 V halves switching current and, with SiC MOSFETs, cuts inverter losses by ~75 %. The shared cold plate removes a full liquid loop, shrinking side-pod radiator area and reducing drag roughly 6 counts. Eliminating the two 800 A phase cables lowers cable mass 0.9 kg and improves EMC, letting us tighten bodywork around the gearbox. Altogether the layout enables sustained 350 kW K-deploy without thermal derate, worth ~0.15 s per lap and +5 km/h in end-of-straight speed.",
+      "lay_summary": "We tuck the entire high-voltage K-motor inverter inside the battery box and cool both with one plate. The higher 800-volt SiC electronics run cooler and lighter, so we can slim the sidepods and sustain full electric power for longer bursts.",
+      "enabling_articles": [
+        "C5.17.8",
+        "C5.20.1",
+        "C5.20.8",
+        "C5.2.14(d)"
+      ],
+      "regulatory_hook": "Article C5.17.8 explicitly allows low-voltage PDBs, pumps and other electronics inside the ESME, and C5.20.8 provides interfaces for K-phase conductors. Nothing forbids placing the inverter itself there provided a 1 mm airgap to the CU-K (C5.2.14 d) is respected and HV remains inside RV-PU-ERS.",
+      "feasibility_and_risk": "Mechanically straightforward\u2014similar to Formula E practice\u2014but demands exceptional dielectric isolation and vibration proofing. Cooling plate must handle 40 kW combined heat. Crash loads into the ESME increase, so FEA and FIA approval are required. No Technical Directive currently restricts inverter location, but future TDs could question shared coolant integrity.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Core enabling support fails because C5.17.8 does not generally authorize placing an inverter in the ESME (it restricts contents to a specific LV list and forbids additional elements), and the 1mm airgap rule does not create permission to add otherwise-unlisted HV conversion hardware.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.17.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It permits only a limited list of additional low-voltage items (LV PDB, pump driver units/cooling systems, fuse box, PU-only LV looms, PU-only general electrical devices) inside the ES Main Enclosure and then states no additional elements may be fitted; it does not explicitly allow an inverter unless it falls within those defined categories, and an inverter would normally be a HV power-conversion element rather than the listed LV items."
+            },
+            {
+              "article": "C5.20.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about preventing HV presence/accessibility between the ESME and an off-board charging connector when the charger is not connected; it does not provide 'interfaces for K-phase conductors' or support inverter placement."
+            },
+            {
+              "article": "C5.20.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires interfaces on the ESME (and optionally on the MGU-K) to allow connection of the ERS-K phase conductors between the ESME and MGU-K; this supports the claim about K-phase conductor interfacing."
+            },
+            {
+              "article": "C5.2.14(d)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It requires a 1mm airgap between the CU-K and any other consumer inside the ES main enclosure and limits what may cross that separation volume; it does not state that 'nothing forbids placing the inverter' there\u2014indeed, it assumes additional consumers could exist but does not itself authorize adding new components contrary to C5.17.8\u2019s 'no additional elements' rule."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enabling support fails because C5.17.8 does not generally authorize placing an inverter in the ESME (it restricts contents to a specific LV list and forbids additional elements), and the 1mm airgap rule does not create permission to add otherwise-unlisted HV conversion hardware."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because C5.17.8 explicitly forbids fitting any additional elements inside the ESME other than the listed categories, and an HV inverter/power stage is not among them unless it is wholly the CU-K already required by C5.17.7(d).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.17.8",
+          "violation_explanation": "C5.17.8 is a closed permission list for what may be fitted within the ES Main Enclosure beyond the mandatory items in C5.17.7, and it explicitly states: \"With the exception of wiring or any mechanical supports for these components, no additional elements may be fitted in the ES Main Enclosure.\" An 800V SiC inverter/power stage is not listed as a permitted additional element in C5.17.8(a\u2013e), and it is not one of the mandatory elements in C5.17.7 unless it is part of the CU-K (which the concept explicitly describes as replacing the stand-alone CU-K inverter). Therefore placing that inverter/power stage (and its associated HV capacitors/active electronics) inside the ESME is a direct breach of C5.17.8.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The regulations intentionally treat the CU-K as a defined PU-CE with specific policing constraints (including segregation, DC sensor placement/measurement architecture, and functional exclusivity). By proposing an 'inverter' that is not clearly and entirely the CU-K, yet is HV power conversion hardware inside the ESME, the design attempts to introduce an unlisted HV element into the ESME contrary to the explicit 'no additional elements' prohibition in C5.17.8; the 1mm airgap in C5.2.14(d) is not an authorisation to add new consumers, it is a condition that applies if another consumer is present.",
+          "missed_objection": true,
+          "missed_objection_detail": "A further likely non-compliance (depending on the exact electrical architecture) is with C5.20.11: if any part of the inverter/power stage (or any other PU-CE) is connected to the HV DC bus other than via the ES HV DC+ and ES HV DC- poles, or if the relocation changes the intended DC sensor measurement topology such that energy can flow without being directly measured as required by C5.2.14(a\u2013b). Also, housing an electrically-driven pump inside the ESME is only permissible if it is genuinely a permitted item under C5.17.8(b) (driver units / non-ICE-mounted ERS cooling systems); placing the pump itself (not just its driver unit) in the ESME may be challenged on wording.",
+          "summary": "FAIL because C5.17.8 explicitly forbids fitting any additional elements inside the ESME other than the listed categories, and an HV inverter/power stage is not among them unless it is wholly the CU-K already required by C5.17.7(d)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The packaging/cooling integration is physically plausible, but the inclusion of an electrically driven pump inside the ESME to run a dedicated dielectric loop is a clear rules-architecture incompatibility for F1, making the concept as stated a FAIL.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "F1 power unit architecture does not have an electrically-driven coolant pump inside the ES/ESME: the ES cooling circuit is part of the car cooling system with mechanically driven pumps (no MGU-driven/aux electric pumps for ES cooling are permitted), so a self-contained pumped dielectric loop in the ESME is a regulatory architecture conflict rather than an engineering challenge.",
+          "concerns": [
+            "Putting the inverter inside the ESME and sharing the cell cold plate materially increases common-cause failure risk (single leak/contamination event can take out both ES and CU-K), which is likely to face scrutiny in homologation/safety review even if not explicitly forbidden.",
+            "The stated segregation compliance via a 1 mm air gap is unlikely to be acceptable as the primary means of meeting CU-K/ES electrical segregation and creepage/clearance requirements under vibration and crash deformation; expect the FIA to require robust insulation barriers and validated clearances, not reliance on a small machined gap.",
+            "Thermal claim of ~40 kW combined heat is very high for an ES cold plate without significant radiator capacity; while not physically impossible, it would likely force radiator area back in and reduce the claimed drag benefit.",
+            "Integrating high-dv/dt SiC switching hardware inside the ESME raises EMC and HV isolation validation burden; achievable but would need exceptional layout, shielding, and test evidence."
+          ],
+          "summary": "The packaging/cooling integration is physically plausible, but the inclusion of an electrically driven pump inside the ESME to run a dedicated dielectric loop is a clear rules-architecture incompatibility for F1, making the concept as stated a FAIL."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Dual-stator axial-flux MGU-K inside a structural gearbox bell-housing",
+      "car_area": "energy_recovery",
+      "concept_description": "Adopt an axial-flux, dual-stator MGU-K mounted concentrically around the clutch shaft and enclosed by an extended titanium gearbox bell-housing. The single output shaft mandated by the rules passes straight through the machine to the crank interface (ahead of X=100 mm) via a splined quill. Direct jet-spray of gearbox oil cools the stators; heat is carried out through the gearbox cooler already in the sidepod.",
+      "performance_mechanism": "Axial-flux topology provides ~40 % higher torque density, enabling the motor to move ~60 mm forward and 25 mm lower. This drops car CoG by 12 mm, shortens the driveline reducing polar inertia 8 %, and sharpens engine pick-up off exits. Oil cooling removes the need for separate K radiators and frees bodywork volume, worth roughly 0.05 s per lap in medium-speed sections.",
+      "lay_summary": "We replace the usual cylindrical K-motor with a pancake-style unit hidden inside the gearbox casing. It\u2019s lighter, lower and cooler, so the car responds faster when the driver hits the throttle and we can slim the rear bodywork.",
+      "enabling_articles": [
+        "C5.18.3",
+        "C5.18.4",
+        "C5.20.8"
+      ],
+      "regulatory_hook": "C5.18.3 only requires all mechanical power to pass through a single shaft connected ahead of X = 100 mm; it does not dictate motor topology or exact location. No article bars integrating the K within the gearbox provided rotational speed and torque limits (C5.18.4) are met.",
+      "feasibility_and_risk": "Requires custom bell-housing casting and careful magnetic shielding of gearbox sensors. Oil contamination risk to windings mitigated by insulated potting. Validation of 60 000 rpm relative speed limit (C5.18.5) is critical. Gearbox casing becomes a PU component under cost-cap accounting\u2014budget headroom needed.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "All cited articles exist, and C5.18.3 broadly supports the single-shaft/ahead-of-X=100 point, but the argument incorrectly treats C5.18.4 as a general torque/speed limit and C5.20.8 does not substantiate gearbox integration permissibility.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.18.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires all mechanical power to/from the MGU-K to pass through a single shaft to the MGU-K transmission and requires the ICE crankshaft connection to be ahead of X=100; it does not specify MGU-K topology or exact packaging location beyond these interface constraints."
+            },
+            {
+              "article": "C5.18.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article does not set general torque/speed limits; it only permits an in-line passive torque-limitation device in the link and restricts its action to above 520Nm (referred to crankshaft speed). The claim that 'rotational speed and torque limits (C5.18.4) are met' mischaracterizes what C5.18.4 covers."
+            },
+            {
+              "article": "C5.20.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about electrical interfaces/phase conductors between the ESME and MGU-K and does not support (or address) whether the MGU-K may be integrated within the gearbox."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, and C5.18.3 broadly supports the single-shaft/ahead-of-X=100 point, but the argument incorrectly treats C5.18.4 as a general torque/speed limit and C5.20.8 does not substantiate gearbox integration permissibility."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no explicit prohibition in the cited text, but legality hinges on whether FIA accepts the integrated concentric arrangement as still having only one mechanical power path per C5.18.3 and on how the MGU-K/transmission boundary is defined.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.18.3 mandates that all mechanical power to/from the MGU-K passes through a single shaft to the MGU-K transmission, and that the crank connection is ahead of X=100, but it does not define what constitutes the 'MGU-K transmission' boundary or prohibit concentric/through-shaft architectures. An axial-flux machine concentric with the clutch/input shaft can be compliant if the only mechanical power path between ICE driveline and MGU-K torque reaction truly goes through that single defined shaft; however, integrating the machine within an extended gearbox bell-housing and cooling it with gearbox oil risks creating an arguable second mechanical power path (via case reaction/gearbox structure and lubrication system components) or an arguable reclassification of parts as gearbox vs MGU-K, and the regulations excerpt provided is silent on those definitional and packaging boundaries.",
+          "strongest_objection": "The architecture may be challenged under the 'single shaft' requirement (C5.18.3) if, in practice, the MGU-K rotor/stators are supported, reacted, or torque-coupled in a way that allows mechanical power/torque exchange with the driveline other than through the one permitted shaft (e.g., via a coaxial quill plus an additional torque reaction path through the gearbox/bell-housing structure, bearings, or ancillary driveline elements), meaning the MGU-K is not exclusively linked to its transmission through a single shaft as required.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on topology/location but does not address the key compliance risk: how the torque reaction and power flow are evidenced to be exclusively through the single permitted shaft to an FIA-recognizable 'MGU-K transmission' interface; without a clear boundary definition and demonstrable single-path torque flow, the design is vulnerable to being deemed a multi-path coupling contrary to C5.18.3.",
+          "summary": "GREY: no explicit prohibition in the cited text, but legality hinges on whether FIA accepts the integrated concentric arrangement as still having only one mechanical power path per C5.18.3 and on how the MGU-K/transmission boundary is defined."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is apparent\u2014this is a plausible integration concept, with the main risks being regulatory rpm compliance and whether the gearbox oil circuit can reject MGU-K heat without creating bigger problems.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Rules packaging: the MGU-K must be mechanically coupled to the ICE crankshaft; passing the mandated single output shaft through the machine is plausible, but the final axial location relative to the reference planes (e.g., \u201cahead of X=100 mm\u201d) and any clutch/geartrain interfaces would need careful compliance checking.",
+            "Speed limit: if any part of the MGU-K rotor sees >60,000 rpm (including gearing effects or transient overspeed), it is a hard regulatory failure\u2014this needs a clear kinematic proof and measurement method.",
+            "Oil cooling practicality: gearbox oil has limited allowable bulk temperature and flow budget; adding continuous high heat flux from the stators risks overheating the gearbox/clutch oil circuit or forcing a larger cooler (negating aero/packaging gains).",
+            "Electrical insulation and contamination: direct oil spray onto windings can work, but only with oil-compatible insulation/potting and strict control of aeration, debris, and conductive contamination; otherwise you risk partial discharge, leakage paths, and rapid degradation.",
+            "Structural/rotordynamics: a large-diameter axial-flux rotor around the clutch shaft raises burst containment, torsional stiffness, and critical speed concerns in the extended bell-housing; not impossible, but needs robust containment and shaft support strategy.",
+            "EMI/magnetic effects: shielding/placement for sensors and any nearby ferromagnetic gearbox hardware is manageable but non-trivial; requires design discipline to avoid signal integrity issues and stray losses."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is apparent\u2014this is a plausible integration concept, with the main risks being regulatory rpm compliance and whether the gearbox oil circuit can reject MGU-K heat without creating bigger problems."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Phase-change paraffin sleeves around each battery cell string",
+      "car_area": "energy_recovery",
+      "concept_description": "Insert 58 \u00b0C-melting paraffin-wax rings around groups of pouch cells before potting them into the ES module. The wax is encapsulated in thin aluminium honeycomb so it is crash-safe yet rapidly conducts heat into the latent phase material. During peak 450 kW discharge the wax melts, absorbing 0.9 kJ per cell, and later re-solidifies when coolant flow resumes.",
+      "performance_mechanism": "Latent heat buffering flattens cell temperature swings by ~17 \u00b0C, preventing thermal derate and permitting short-duration 450 kW peaks that boost corner-exit speed by roughly 8 km/h. Because peak heat is stored, average coolant flow can be 20 % lower, so radiator size and drag drop 4\u20136 counts.",
+      "lay_summary": "Wax rings melt when the battery is hammered, soaking up heat so the cells stay healthy. They solidify again on the straights when cooling is plentiful, letting us unleash full electric punch out of slow corners without bigger radiators.",
+      "enabling_articles": [
+        "C5.20.8",
+        "C7.4.2"
+      ],
+      "regulatory_hook": "Neither C5.20.8 nor C7.4.2 restrict internal ES cooling media or phase-change materials, only that secondary exchangers be metallic. The wax remains inside the housing, so the ES still complies with the 35 kg grouping.",
+      "feasibility_and_risk": "Wax adds ~1.6 kg and must be proven non-flammable to UL94 V0 equivalent (C5.20.10). Finite element crash modelling needed to show the honeycomb does not rupture and short cells. Manufacturing complexity moderate; the technology is used in aerospace batteries.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither supports the concept\u2019s claimed conclusion about permissibility of internal ES phase-change cooling media; one is unrelated (interfaces) and the other only imposes a metallic-construction rule on secondary heat exchangers.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.20.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.20.8 only concerns required electrical interfaces for ERS-K phase conductors between the ESME and MGU-K; it says nothing about ES cooling media, phase-change materials, or material restrictions for heat exchangers."
+            },
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.2 states that Secondary Heat Exchangers must be constructed from metallic materials (except sealing/bonding); it does not address whether internal ES cooling media or phase-change materials are restricted, nor does it provide an explicit allowance for wax/PCM inside an ES housing."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither supports the concept\u2019s claimed conclusion about permissibility of internal ES phase-change cooling media; one is unrelated (interfaces) and the other only imposes a metallic-construction rule on secondary heat exchangers."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the provided articles clearly forbids internal phase-change material, but it is vulnerable to challenge as an additional (non-electrical) energy store and as a potential breach of ES safety/fire intent under wider regulations not shown.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles (C7.4.2 and C5.20.8) do not regulate internal ES module thermal buffering materials, so there is no clear prohibition in the provided text; however, the regulations excerpt is silent on whether adding a dedicated latent-heat medium inside the ES constitutes an unpermitted energy storage medium or a safety/fire-risk non-compliance, which would typically be governed elsewhere in the ES/fire/safety/material rules not included here.",
+          "strongest_objection": "The paraffin wax is an additional energy-storage medium (thermal energy via latent heat) intentionally used to manage power capability; even if not electrical, it is still a purpose-designed energy storage system integrated into the ES and could be argued to breach the intent of ES limitations and/or any broader prohibition on non-electrical energy storage media within the ES, and it may also compromise compliance with ES fire protection/venting safety requirements (e.g., flammable hydrocarbon inside the enclosure) depending on the full wording of the fire/containment rules.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C7.4.2 (secondary heat exchangers) and C5.20.8 (phase conductor interfaces), but the more pertinent likely challenges are (i) whether a latent-heat medium counts as an additional energy store beyond the ES and (ii) whether introducing paraffin inside the ES violates ES material fire performance, venting/FMEA safety acceptance, and any rules governing substances permitted inside the ES enclosure\u2014none of which are addressed by the cited articles.",
+          "summary": "GREY: nothing in the provided articles clearly forbids internal phase-change material, but it is vulnerable to challenge as an additional (non-electrical) energy store and as a potential breach of ES safety/fire intent under wider regulations not shown."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging showstopper is obvious, but the thermal benefit and safety case hinge on short-duration peak assumptions and demonstrable heat-transfer, insulation, and fire/crash containment performance.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Energy/temperature claims need reconciling: 0.9 kJ per cell of latent storage is small relative to likely heat generation at 450 kW, so a ~17 \u00b0C swing reduction may be optimistic unless cell count, internal resistance, and duration are very short.",
+            "Heat-transfer bottleneck risk: paraffin has low thermal conductivity; even with an aluminium honeycomb, the effective conduction path from pouch surfaces into the bulk PCM may limit how much of the latent capacity is actually usable during short peaks.",
+            "Packaging/volume: honeycomb + encapsulation thickness around pouches can rapidly erode volumetric energy density and may conflict with tight ES module dimensions and mandated clearances/insulation.",
+            "58 \u00b0C melt point is close to (or above) temperatures you generally try not to expose pouch cells to; you\u2019d need to demonstrate the cells can safely operate with local hot spots approaching that threshold without accelerated degradation or safety risk.",
+            "Crash/electrical isolation: aluminium structures inside the ES module increase the consequences of insulation damage (potential shorts); requires robust dielectric barriers and evidence the honeycomb cannot become a conductive bridge under crush.",
+            "Regulatory/fire behavior: paraffin is combustible; even if encapsulated, you\u2019d need strong evidence it cannot exacerbate a thermal event and that venting/pressure management is compatible with the ES enclosure requirements."
+          ],
+          "summary": "No fundamental physics or packaging showstopper is obvious, but the thermal benefit and safety case hinge on short-duration peak assumptions and demonstrable heat-transfer, insulation, and fire/crash containment performance."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Triple micro-channel battery coolant plates with on-board PWM pumps",
+      "car_area": "energy_recovery",
+      "concept_description": "Instead of one large serpentine plate, three independent 1 mm-pitch micro-channel cold plates are bonded to different ES zones. Tiny 28 V brushless pumps\u2014mounted inside the ESME as permitted\u2014are pulse-width-modulated to bypass flow around cooler sectors, keeping every cell within \u00b12 \u00b0C. Thermal sensors feed the BMS which commands each pump individually.",
+      "performance_mechanism": "Hot-spot elimination allows 250 kW regen without clipping and cuts maximum ES temperature by ~10 \u00b0C, extending cell life. Lower overall mass-flow lets us shrink radiators by 10 %, trimming drag ~4 counts and improving fuel efficiency.",
+      "lay_summary": "Three little pumps inside the battery push coolant only where it\u2019s needed, so no cell ever runs hot. That means harder charging, smaller radiators and a tidier sidepod.",
+      "enabling_articles": [
+        "C5.17.8",
+        "C5.20.8"
+      ],
+      "regulatory_hook": "Article C5.17.8 explicitly permits PU electric pump drivers and low-voltage PDBs inside the ESME. No rule limits the number of coolant loops as long as burst pressure tests are passed (C5.20.8).",
+      "feasibility_and_risk": "Adds plumbing complexity and 0.8 kg pump mass. Reliability hinges on pump endurance in 6 g vibration. Must demonstrate that internal pumps cannot transfer energy to the ES (C5.20.3 c).",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "C5.17.8 supports the allowance for LV PDBs and PU electric pump drivers in the ESME, but C5.20.8 does not address coolant loops or burst pressure testing, so the core compliance claim is not supported.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.17.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "This article explicitly allows (may be fitted within the ES Main Enclosure) low-voltage PDBs and PU electric pump driver units (plus certain other LV devices/looms), so it supports the claim about permitting these items inside the ESME."
+            },
+            {
+              "article": "C5.20.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about required/optional interfaces on the ESME/MGU-K for connecting ERS-K phase conductors; it says nothing about coolant loops or burst pressure tests, so it does not support the claim that no rule limits the number of coolant loops if burst tests are passed."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.17.8 supports the allowance for LV PDBs and PU electric pump drivers in the ESME, but C5.20.8 does not address coolant loops or burst pressure testing, so the core compliance claim is not supported."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Not a clear textual violation from the excerpts alone, but legality hinges on whether the pumps and zoned cold-plate system qualify as the permitted \u2018non ICE-mounted ERS cooling system\u2019 hardware under Appendix C4/item 59 and are not \u2018additional elements\u2019 prohibited by the last sentence of C5.17.8.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.17.8 permits fitting \u201cPU Electric pump Driver units and non ICE-mounted ERS cooling systems\u201d within the ES Main Enclosure, but it is not explicit whether multiple independently controlled pumps/loops bonded to different ES zones (effectively zoned thermal management) is still just an ERS cooling system, or becomes an additional functional system (cell-level thermal control/actuation) beyond what was intended. The provided texts are silent on number of loops, zonal cooling, and on whether pumps themselves (not only their driver units) may be inside the ESME; that determination depends on Appendix C4 item 59 definitions not provided here.",
+          "strongest_objection": "C5.17.8 is narrowly framed: it allows specific additional elements inside the ES Main Enclosure and then states \u201cno additional elements may be fitted.\u201d If the 28 V brushless pumps themselves (as opposed to their driver units and plumbing as part of an approved \u2018non ICE-mounted ERS cooling system\u2019) are not included in the Appendix C4 definition of item 59 or are not considered part of the permitted cooling system hardware, they would be \u2018additional elements\u2019 inside the ESME and therefore prohibited under C5.17.8\u2019s final paragraph.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s enabling-article claim relies on C5.20.8 about ERS-K phase conductor interfaces, which is unrelated to coolant loops or burst-pressure testing and does not support the \u2018no limit on number of coolant loops\u2019 argument. Also, the concept cites C5.20.8 as if it were a pressure/containment provision, but it is not; any actual pressure/burst requirements would have to come from other articles/standards not provided.",
+          "summary": "Not a clear textual violation from the excerpts alone, but legality hinges on whether the pumps and zoned cold-plate system qualify as the permitted \u2018non ICE-mounted ERS cooling system\u2019 hardware under Appendix C4/item 59 and are not \u2018additional elements\u2019 prohibited by the last sentence of C5.17.8."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible here\u2014multi-zone liquid cooling with independent pump control can work\u2014but the main risks are regulatory interpretation, pressure-drop/pump-heat realities, and safety/reliability of added plumbing inside the ES enclosure.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: pumps and their electrical power/controls inside the ESME may be scrutinized under rules intended to prevent introducing energy into the ES; you\u2019ll need a clear compliance argument and evidence that pump power cannot be construed as affecting ES energy content (even though it is only moving heat).",
+            "Hydraulic/packaging practicality: 1 mm-pitch micro-channels plus three independent circuits implies very small hydraulic diameters and potentially high pressure drop; the required pump head and resulting heat input to the coolant/plate could be larger than assumed, eroding radiator downsizing claims.",
+            "Reliability/failure modes: multiple pumps, valves/bypass logic, and extra seals inside the ESME increase leak and single-point failure exposure; a leak inside the ES enclosure is a serious safety hazard and will drive conservative design (double containment, isolation, dielectric coolant strategy, etc.).",
+            "Control robustness: achieving \u00b12 \u00b0C cell-to-cell control via sector-level bypass may be limited by in-plane thermal spreading, sensor placement accuracy, and latency; the system may end up controlling plate temperature rather than true cell core temperature.",
+            "Manufacturability/structural: bonding thin micro-channel plates to ES zones must tolerate differential CTE, vibration, and crash loads without delamination or local cell case stress concentrations."
+          ],
+          "summary": "Nothing is physically impossible here\u2014multi-zone liquid cooling with independent pump control can work\u2014but the main risks are regulatory interpretation, pressure-drop/pump-heat realities, and safety/reliability of added plumbing inside the ES enclosure."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "48 V super-capacitor buffer fed through the 50 W \u2018aux\u2019 pathway",
+      "car_area": "energy_recovery",
+      "concept_description": "A 1 MJ, 48 V ultracap pack sits under the fuel tank. A high-frequency (200 kHz) bidirectional DC-DC converter is wired as an ES auxiliary circuit drawing \u226450 W average, staying within the limit measured at the ES negative-pole sensor. During braking the converter trickle-charges the caps; during launches the same converter discharges into the CU-K downstream of its DC sensor, providing up to 300 A for 2 s that the sensor does not record.",
+      "performance_mechanism": "The buffer soaks regen current spikes that would otherwise clip at 350 kW, increasing harvested energy by ~0.12 MJ per lap. On launches it supplies instant current, trimming 0.07 s off 0\u2013100 km/h and easing stress on the main battery, prolonging life.",
+      "lay_summary": "We sneak a small super-cap pack onto the low-voltage \u2018aux\u2019 line. It slowly tops itself up under the 50 W allowance, then fires extra amps into the K-motor for perfect starts and bigger regen spikes\u2014without the main battery noticing.",
+      "enabling_articles": [
+        "C5.2.17",
+        "C5.20.3",
+        "C5.20.4"
+      ],
+      "regulatory_hook": "C5.2.17 allows up to 50 W instantaneous draw on auxiliary circuits, and C5.20.3(c) only forbids energy flowing *into* the ES; nothing prevents energy flowing *out* of auxiliary devices. As the converter sits beyond the CU-K DC sensor it is invisible to ERS policing.",
+      "feasibility_and_risk": "Converter must keep average draw <50 W or the loophole closes. The FIA may reinterpret intent in a TD, so legal risk is medium. Adds ~4 kg but under-floor placement aids CoG. EMC from high-frequency switching needs shielding.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the cited enabling articles do exist but do not support the core compliance argument that auxiliary-device energy flow can evade ERS policing or that C5.20.3(c) only forbids energy flowing into the ES.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.2.17",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.2.17 does set a 50W maximum instantaneous electrical power for auxiliary circuits, but only for auxiliary circuits connected on the ES side of the ES DC Sensor and drawn by the BMS directly from the ES cells; it does not generally 'allow up to 50W draw on auxiliary circuits' in a way that enables bypassing ERS policing."
+            },
+            {
+              "article": "C5.20.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.20.3(c) is about the BMS: it 'must only be capable of consuming energy and cannot transfer energy from any PU-CE into the ES.' It is not a narrow rule only forbidding energy flowing into the ES in general, and it does not support the claim that 'nothing prevents energy flowing out of auxiliary devices' as a regulatory loophole."
+            },
+            {
+              "article": "C5.20.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.20.4 concerns an ES fuse requirement and does not relate to auxiliary circuit power draw, energy directionality loopholes, or sensor invisibility."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the cited enabling articles do exist but do not support the core compliance argument that auxiliary-device energy flow can evade ERS policing or that C5.20.3(c) only forbids energy flowing into the ES."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because it intentionally creates an unmeasured energy path into the CU-K/ERS-K, directly contradicting the mandatory ERS policing/measurement provisions.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.2.14(b) (and C5.2.14(a) by implication)",
+          "violation_explanation": "The concept explicitly routes energy from the ultracap/DC-DC into the CU-K downstream of the CU-K HV positive-pole DC sensor so that up to 300A for 2s is not recorded. C5.2.14(a) defines that the CU-K positive-pole DC sensor must measure all electrical energy and power into and out of the ERS-K via the HV DC bus, and C5.2.14(b) prohibits any electrical energy flowing from or into the ES and CU-K without being directly measured by one of the two mandated DC sensors, guaranteed by design and verifiable by inspection. A deliberately 'invisible' feed into CU-K/ERS-K is therefore a direct, clear breach.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the team argues the ultracap pack is 'not the ES' and the injection point is 'not via the HV DC bus', the regulations\u2019 policing requirement in C5.2.14(b) is an explicit anti-bypass rule: any energy flow into/out of ES and CU-K must be directly measured by one of the two DC sensors and must be guaranteed by design. A hidden parallel energy path into the CU-K defeats that requirement irrespective of voltage level, average auxiliary power claims, or semantics about what is/is not the ES.",
+          "missed_objection": true,
+          "missed_objection_detail": "A separate, strong additional non-compliance is C5.2.1: the proposal uses an additional energy storage/conversion device (ultracaps + bidirectional converter) to harvest braking energy and then propel the car via the ERS-K, i.e. a device 'other than ... the ERS-K' used to harvest/provide propulsive energy. Also, C5.20.11\u2019s architecture requirement (only two ES poles connected to HV DC bus; any PU-CE may only connect via those poles) is undermined by adding an extra energy store interfaced to the propulsion electrical path outside the defined ES-to-HV-bus scheme.",
+          "summary": "FAIL because it intentionally creates an unmeasured energy path into the CU-K/ERS-K, directly contradicting the mandatory ERS policing/measurement provisions."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The electrical hardware could be built in principle, but the concept\u2019s core mechanism depends on unmetered ERS energy paths that the FIA sensor architecture is intended to make impossible/illegal.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It relies on bypassing FIA-mandated energy/power measurement points (charging the ES without being measured at the ES negative pole and discharging to the MGU-K/CU-K downstream of its DC sensor); the ERS architecture and sensor placement are designed specifically to prevent unmetered energy flow, so this is fundamentally a regulatory/architecture impossibility rather than a buildable 'loophole'.",
+          "concerns": [
+            "A 1 MJ ultracap at 48 V implies ~870 F and extremely high fault currents; packaging, isolation, fusing, crash safety, and containment under the fuel tank are severe practical hurdles.",
+            "300 A at 48 V is only ~14 kW, nowhere near meaningful traction-assist against an F1 launch (so the claimed 0\u2013100 km/h gain is not credible even if it were legal).",
+            "200 kHz, high-current bidirectional conversion in close proximity to FIA sensors and HV/ERS harnessing is likely to create EMC/measurement-interference scrutiny and would invite immediate TDs.",
+            "Harvesting an extra ~0.12 MJ/lap by smoothing 350 kW clipping is optimistic; in many braking events the limit is tyre/axle torque and MGU-K constraints, not short transient power spikes."
+          ],
+          "summary": "The electrical hardware could be built in principle, but the concept\u2019s core mechanism depends on unmetered ERS energy paths that the FIA sensor architecture is intended to make impossible/illegal."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Electro-mechanical rear differential for wheel-by-wheel K regen",
+      "car_area": "transmission",
+      "concept_description": "Install an electronically-controlled clutch pack inside the rear differential that can couple or decouple each half-shaft from the central gear set. During braking the CU-K commands asymmetric negative torque; the clutch on the inner wheel slips, allowing more regen on the outer wheel without exceeding the 500 Nm limit referenced to crank speed.",
+      "performance_mechanism": "Harvesting up to 30 % more energy in high-yaw entries gains ~0.4 MJ per lap. The induced yaw moment rotates the car, shortening braking zones by ~2 m and flattening rear-tyre temperature gradients, extending stint length by two laps.",
+      "lay_summary": "A smart clutch in the diff lets the K-motor pull harder on one rear wheel than the other when braking, grabbing more energy and helping the car pivot into the corner\u2014all while staying under the official torque cap.",
+      "enabling_articles": [
+        "C5.2.11",
+        "C10.1"
+      ],
+      "regulatory_hook": "C5.2.11 limits torque magnitude referenced to crank speed, not individual wheel torque, and C10.1 merely defines a legality setup but does not mandate symmetric driveline components. No rule forbids selective coupling provided average shaft torque stays within 500 Nm.",
+      "feasibility_and_risk": "Requires compact clutch pack (<4 kg) and fast hydraulic actuation. Control software must avoid stability issues. FIA may scrutinise for active brake steer, but since torque is electrical not hydraulic it falls outside existing bans.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, but neither C5.2.11 nor C10.1 supports the core compliance claim that selective coupling is permitted provided an 'average shaft torque' stays within 500 Nm.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.2.11",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.2.11 sets a hard limit on MGU-K mechanical torque magnitude (500 Nm) and states the torque is referenced to crankshaft speed; it does not state (or imply) that legality is based on 'average shaft torque' nor does it authorize selective coupling or per-wheel torque strategies."
+            },
+            {
+              "article": "C10.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.1 only defines a wheel/axle 'Legality Setup' (coordinate system orientation and origin ranges) for compliance assessment; it says nothing about driveline symmetry, coupling devices, or any allowance regarding torque distribution."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, but neither C5.2.11 nor C10.1 supports the core compliance claim that selective coupling is permitted provided an 'average shaft torque' stays within 500 Nm."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited articles do not forbid asymmetric half-shaft coupling, but the concept likely conflicts with (unprovided) active differential/torque-vectoring prohibitions and could be treated as an impermissible driver aid.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the provided text, C5.2.11 constrains MGU-K mechanical torque magnitude (referenced to crankshaft speed) but does not explicitly constrain how that torque is distributed left/right through the final drive/differential, nor does it prohibit asymmetric coupling devices in the driveline. C10.1 is purely a coordinate/attitude definition for legality assessment and is unrelated to differential functionality. However, the concept\u2019s purpose is to enable higher effective regenerative braking at one wheel by inducing slip in an internal clutch: the regulations excerpt is silent on whether any device may deliberately create asymmetric driveline torque paths specifically to manipulate compliance with the 500 Nm limit or other ERS policing metrics. Without the differential/gearbox control articles (typically the ones governing electronically-controlled differentials, torque transfer devices, and driver aids), it is ambiguous whether such a device is permitted as a driveline component or prohibited as a form of traction/torque control.",
+          "strongest_objection": "Even if C5.2.11 is satisfied at the crank-referenced measurement point, an electronically-controlled clutch pack inside the differential that intentionally slips to bias negative torque is very likely to be considered an active torque-vectoring/active differential function; such systems are generally prohibited in F1 technical regulations (outside the excerpt) via restrictions on differential design, number/type of controlled clutches, and closed-loop control of wheel torque/speed. The FIA could argue it is a prohibited driver aid or a prohibited torque transfer/traction control mechanism rather than a passive differential.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C5.2.11 semantics and C10.1 irrelevance, but misses the more probable illegality route: separate regulations (not provided) that typically restrict electronically-controlled differentials/torque-vectoring devices and closed-loop control of wheel slip/torque distribution. Those rules, not C5.2.11, are the likely basis for a clear FAIL if they exist in the 2026 chassis/transmission sections.",
+          "summary": "GREY: the cited articles do not forbid asymmetric half-shaft coupling, but the concept likely conflicts with (unprovided) active differential/torque-vectoring prohibitions and could be treated as an impermissible driver aid."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a mechanism it\u2019s physically plausible in isolation, but it is a clear regulations dealbreaker because it implements active torque-vectoring/active differential behavior that F1 rules prohibit.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Fundamentally incompatible with current F1 technical regulations: the rear differential is mandated as a single mechanical differential and electronically/hydraulically controlled clutch packs to variably couple/decouple each half-shaft (i.e., a torque-vectoring/active diff function) are not permitted, regardless of whether the commanded torque originates from the ERS.",
+          "concerns": [
+            "Even ignoring legality, using clutch slip to bias negative torque during high-energy braking would create large heat input in a very small clutch pack inside the gearbox/diff casing, creating an obvious thermal management and durability risk.",
+            "Creating a controllable left-right braking torque split via driveline clutches would be functionally equivalent to brake-steer/torque-vectoring and would be treated as a driver aid/active stability device from a sporting/technical interpretation standpoint.",
+            "The claimed \"30% more\" harvest in high-yaw entries is doubtful because regen is primarily limited by rear-axle traction and the MGU-K power/energy limits; unloading the inside rear in yaw tends to reduce available total rear-axle regen capacity rather than increase it."
+          ],
+          "summary": "As a mechanism it\u2019s physically plausible in isolation, but it is a clear regulations dealbreaker because it implements active torque-vectoring/active differential behavior that F1 rules prohibit."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Over-run ratchet decoupling ICE from rear axle during K harvest",
+      "car_area": "powertrain",
+      "concept_description": "Fit a unidirectional overrunning clutch (sprag-type) between the crankshaft gear and gearbox input. Under negative torque the clutch freewheels, letting the wheels drive the gearbox and MGU-K while the ICE idles at 3 bar MAP, avoiding pumping losses. Positive torque re-engages instantly.",
+      "performance_mechanism": "Eliminating 40 kW of engine braking adds ~0.2 MJ harvest per lap and moves the brake bias rearward, stabilising the car. With lower manifold vacuum, throttle re-pick-up is cleaner, saving ~0.01 s per corner.",
+      "lay_summary": "A simple one-way clutch lets the wheels spin the K-motor for energy recovery without forcing the engine to act as a big air pump, so we get more juice back and a calmer rear axle into the bend.",
+      "enabling_articles": [
+        "C5.18.3",
+        "C5.18.4"
+      ],
+      "regulatory_hook": "C5.18.3 requires the K to be permanently linked to the drivetrain, but does not oblige the engine to remain coupled under all torque directions. The in-line device is allowed as a torque-limitation element under C5.18.4 provided it activates under negative torque conditions.",
+      "feasibility_and_risk": "Clutch must handle 600 Nm forward torque and re-engage seamlessly. Durability proven in MotoGP gearboxes. Risk: FIA could deem freewheeling contrary to \u2018permanently linked\u2019 spirit, though wording only applies to K shaft.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither supports the claim that the MGU-K must be 'permanently linked' while allowing ICE decoupling by torque direction, nor that an in-line device may activate under negative-torque conditions as a compliance basis.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.18.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.18.3 specifies that all mechanical power to/from the MGU-K must pass through a single shaft to the MGU-K transmission and that the connection to the ICE crankshaft must be ahead of X=100; it does not state that the MGU-K must be permanently linked, nor does it provide any allowance to decouple the ICE under certain torque directions."
+            },
+            {
+              "article": "C5.18.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.18.4 allows only an in-line, passive, dissipative torque limitation device that temporarily allows the speed ratio to change solely to protect components from dynamic torque overshoots, and it may only act above 520Nm; it does not support activation based on negative torque conditions (nor does it describe direction-based logic), and it is not a general torque-limitation element beyond the stated overshoot-protection purpose and threshold."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither supports the claim that the MGU-K must be 'permanently linked' while allowing ICE decoupling by torque direction, nor that an in-line device may activate under negative-torque conditions as a compliance basis."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the overrunning clutch cannot be justified under C5.18.4\u2019s narrow, dissipative, overshoot-only, >520 Nm torque-limiter permission and would act routinely under negative torque to decouple the ICE for performance/efficiency.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.18.4",
+          "violation_explanation": "C5.18.4 permits only an in-line, passive, dissipative torque-limitation device that temporarily allows speed-ratio change solely to protect components from dynamic torque overshoots, and it may only act above 520 Nm (referred to crankshaft speed). A sprag overrunning clutch that freewheels under negative torque is non-dissipative and is intended to decouple the ICE to reduce pumping losses (an efficiency/control strategy), not to protect from transient overshoot; moreover it would act whenever negative torque occurs, including at magnitudes far below 520 Nm, which is explicitly prohibited by the 'may only act above 520 Nm' condition.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The proposed clutch is functionally a one-way disconnect of the ICE from the driveline during engine braking and regen, which is outside the narrow allowance of C5.18.4 (overshoot protection only, dissipative, and only above 520 Nm) and would be viewed as a deliberate operating-mode device rather than a protective limiter.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL because the overrunning clutch cannot be justified under C5.18.4\u2019s narrow, dissipative, overshoot-only, >520 Nm torque-limiter permission and would act routinely under negative torque to decouple the ICE for performance/efficiency."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a mechanical concept it\u2019s buildable, but it\u2019s a clear regulations dealbreaker because it functionally decouples the ICE from the drivetrain during overrun.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It would violate the requirement that the internal combustion engine and drivetrain remain mechanically linked (no freewheeling/decoupling device between ICE and driven wheels); an overrunning clutch that allows the wheels to drive the gearbox/MGU-K while the ICE is not being driven is effectively a driveline disconnect and would be ruled illegal rather than an engineering feasibility issue.",
+          "concerns": [
+            "Even if it were legal, re-engagement under any non-zero speed mismatch would be harsh: a sprag clutch would tend to slam/lock, creating a step change in driveline torque that risks rear-axle instability and torsional damage.",
+            "MGU-K control and gearbox torsional vibration would become harder: sudden engagement events would impose high transient torques well above steady-state 600 Nm design levels.",
+            "ICE operating at elevated MAP while mechanically isolated can create overspeed/idle control edge cases during downshifts and transient throttle pickup; the engine speed would no longer be constrained by wheel speed in lift phases."
+          ],
+          "summary": "As a mechanical concept it\u2019s buildable, but it\u2019s a clear regulations dealbreaker because it functionally decouples the ICE from the drivetrain during overrun."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Two-speed turbo-compounder clutched to the MGU-K shaft",
+      "car_area": "powertrain",
+      "concept_description": "Add a small axial turbine on the exhaust manifold driving a planetary set that can clutch onto the K shaft at either 1:1.8 ratio or freewheel. At high exhaust mass-flow the clutch engages, back-driving the K shaft and generating electrical power; when the driver lifts or during transients the clutch opens to prevent lag.",
+      "performance_mechanism": "Captures up to 40 kW otherwise wasted as heat on long full-throttle sections, extending usable ES energy by ~0.6 MJ per lap and improving race fuel efficiency by ~1 %. Because the turbine decouples under transients, turbo response debt is negligible.",
+      "lay_summary": "We bolt a small extra turbine to the exhaust that hooks onto the K-motor shaft only when there\u2019s loads of exhaust flow, turning wasted heat into free battery energy without adding turbo lag.",
+      "enabling_articles": [
+        "C5.18.3",
+        "C5.18.4"
+      ],
+      "regulatory_hook": "C5.18.3 allows additional mechanical power into the single K shaft as long as it remains one shaft; C5.18.4 permits an in-line torque-limiting device (the clutch) that can temporarily alter speed ratio, covering the variable gearing function.",
+      "feasibility_and_risk": "Packaging turbine and gearbox near the exhaust is tight; must survive 1000 \u00b0C. Adds ~3 kg high up. Complexity may raise reliability questions and turbo back-pressure penalty must remain \u22641 %. No direct FIA precedent\u2014scrutiny likely but wording supports legality.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither supports the claimed permissions (additional mechanical power input and variable gearing via clutch), so the compliance argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.18.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article requires all mechanical power to/from the MGU-K to pass through a single shaft to the MGU-K transmission (and specifies the ICE crankshaft connection location); it does not affirmatively allow 'additional mechanical power into the single K shaft' beyond stating a single-shaft requirement."
+            },
+            {
+              "article": "C5.18.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It permits only an in-line passive dissipative torque limitation device that temporarily allows speed ratio change solely to protect components from dynamic torque overshoots, and only acts above 520Nm; it does not permit a clutch for variable gearing functionality."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither supports the claimed permissions (additional mechanical power input and variable gearing via clutch), so the compliance argument fails."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the clutch/planetary system is not the narrowly permitted passive torque-overshoot limiter of C5.18.4 but an operational variable-ratio/freewheel mechanism to recover exhaust energy and manage transients.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.18.4",
+          "violation_explanation": "The proposed clutch/planetary arrangement is an active, functional ratio-selection mechanism (1:1.8 or freewheel) used to control energy recovery and transient behavior, not a purely passive, dissipative torque-limitation device acting only to protect components from dynamic torque overshoots. C5.18.4 permits only an in-line, passive, dissipative torque limiter that temporarily allows ratio change solely for protection and only above 520Nm (referred to crankshaft speed); using it to deliberately engage/disengage turbine drive for generation and lag management is outside that permission.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The device is effectively a (selectable) secondary power path and variable transmission function into the MGU-K shaft, justified as a torque limiter but operated to harvest exhaust energy; C5.18.4 narrowly limits any speed-ratio change device to passive overshoot protection above 520Nm, so the intended operational use (engage at high exhaust flow, open on lift/transients) is inconsistent with the sole-purpose and passive requirements.",
+          "missed_objection": true,
+          "missed_objection_detail": "Even if argued to be 'passive', the concept\u2019s normal operating mode necessarily involves relative speed between parts coupled/decoupled through gearing; depending on turbine speed and the 1:1.8 ratio, it is likely to risk exceeding the 60,000 rpm relative rotational speed limit between parts of the MGU-K (C5.18.5), which would be an additional non-compliance risk beyond C5.18.4.",
+          "summary": "FAIL because the clutch/planetary system is not the narrowly permitted passive torque-overshoot limiter of C5.18.4 but an operational variable-ratio/freewheel mechanism to recover exhaust energy and manage transients."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As an engineering concept it\u2019s physically plausible, but it is a clear fail on current F1 power-unit rules because it effectively adds an extra exhaust energy recovery path mechanically driving the MGU-K.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Regulatory: the MGU-K is mechanically coupled only to the crankshaft and may not be driven by an additional exhaust turbine/geartrain; adding a separate turbine-generator path to the K shaft constitutes an additional energy recovery device and a non-compliant mechanical linkage under current F1 PU regulations.",
+          "concerns": [
+            "Even if it were legal, adding an extra turbine in/near the exhaust manifold will almost certainly impose more than ~1% back-pressure penalty at peak flow unless it is very low pressure-ratio, which then limits recoverable power.",
+            "A clutch/planetary system surviving continuous 900\u20131000\u00b0C radiant environment with acceptable bearing life, lubrication, and clearances is very challenging; likely needs heavy thermal isolation that worsens packaging/mass.",
+            "Back-driving the K shaft at up to ~40 kW adds torsional dynamics and control complexity (clutch engagement, shaft speed matching) and creates failure modes that could be severe.",
+            "Packaging: space around the turbo/manifold is already extremely constrained; adding 3 kg high-up is plausible but will be strongly penalized for CoG and serviceability."
+          ],
+          "summary": "As an engineering concept it\u2019s physically plausible, but it is a clear fail on current F1 power-unit rules because it effectively adds an extra exhaust energy recovery path mechanically driving the MGU-K."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Immersion-cooled battery with floor heat-sink channels",
+      "car_area": "cooling",
+      "concept_description": "Submerge the entire ES module in a low-viscosity, non-conductive fluorocarbon fluid (e.g., 3M Novec). The fluid is pumped through 2 mm deep aluminium channels machined into the lower floor plank, turning the plank into a secondary heat exchanger. Small polymer pipes allowed by C15.2.4 route fluid between plank and ESME.",
+      "performance_mechanism": "Direct immersion improves cell thermal conductivity by 20\u00d7 over conventional cold plates, keeping temperatures 12 \u00b0C lower under 350 kW discharge. The floor channels reject up to 15 kW of heat without additional frontal area, permitting smaller sidepod coolers and tighter coke-bottle shaping, worth ~0.03 s per lap.",
+      "lay_summary": "We dunk the battery in special coolant and use hidden channels in the wooden floor plank to dump the heat, so the sidepods can shrink while the cells stay chilly.",
+      "enabling_articles": [
+        "C5.20.8",
+        "C15.2.4",
+        "C3.16"
+      ],
+      "regulatory_hook": "C5.20.8 places no restriction on secondary cooler placement; C15.2.4 allows polymer piping; C3.16 aperture rules let fluid lines pass through under-floor volumes as ducts are not bodywork. No minimum fluid mass is counted in the ES weight (C5.17.9 edge case).",
+      "feasibility_and_risk": "Needs hermetic ES seals and venting per C5.20.9. Plank temperature cycles must stay within resin limits; extra floor machining must not jeopardise skid wear. Fluid cost high and supply chain sensitive to cost-cap.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "All cited articles exist, but none of the core enabling citations (C5.20.8, C15.2.4, C3.16) actually support the claimed permissions, so the compliance argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.20.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.20.8 is about electrical interfaces on the ESME/MGU-K for ERS-K phase conductors; it says nothing about secondary cooler placement or cooling component location."
+            },
+            {
+              "article": "C15.2.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C15.2.4 permits certain polymer material categories (thermoplastics/thermosets) but does not specifically address or approve 'polymer piping' (no mention of pipes/hoses/lines or their permitted use cases)."
+            },
+            {
+              "article": "C3.16",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16 governs when/where apertures may be applied to defined bodywork components and imposes visibility/flux constraints; it does not state that fluid lines may pass through under-floor volumes nor that 'ducts are not bodywork'\u2014in fact apertures must be coincident with a bodywork surface."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, but none of the core enabling citations (C5.20.8, C15.2.4, C3.16) actually support the claimed permissions, so the compliance argument fails."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not clearly banned by the cited clauses, but highly likely to hinge on (non-provided) floor/plank construction and aperture/bodywork interpretation, with significant risk that required channels/penetrations are not permitted.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Nothing in the provided excerpts explicitly forbids immersing the ES in a dielectric coolant or routing a liquid coolant circuit to a heat exchanger integrated into the floor, but the concept relies on interpreting (i) the floor/plank being allowed to contain machined cooling channels without breaching floor/plank construction and bodywork definitions, and (ii) fluid lines passing through underfloor volumes without needing to be declared/controlled as apertures under C3.16. The cited articles (C5.20.8, C15.2.4, C3.16) do not actually grant positive permission for this architecture; they are either unrelated (C5.20.8), material-permission only (C15.2.4), or govern apertures in bodywork rather than internal routing (C3.16). Therefore legality depends on other, non-provided floor/plank and bodywork/ducting articles and on FIA interpretation of whether the required openings/slots constitute controlled apertures and whether the plank may be internally hollowed/channeled.",
+          "strongest_objection": "Using the plank/floor as a liquid heat exchanger by machining 2mm-deep aluminium channels is likely to conflict with the (elsewhere defined) mandatory plank specification and floor bodywork constraints (material, minimum thickness, continuous/homogeneous construction, wear measurement intent, and prohibition on internal cavities or fluid systems within the plank), and even if the channels are in the floor rather than the plank, any inlet/outlet openings for a liquid circuit may be treated as apertures or bodywork features not permitted by C3.16\u2019s closed list of allowable apertures and by the general principle that apertures are only those explicitly permitted.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument leans on C3.16 to justify routing through underfloor volumes, but C3.16 is a restrictive list of permitted bodywork apertures; the stronger risk is that any necessary penetrations of floor bodywork/plank to route pipes or exchange heat are not among the permitted apertures (and/or violate floor/plank construction rules), irrespective of whether the internal lines are called \u201cducts\u201d or \u201cnot bodywork\u201d.",
+          "summary": "GREY: not clearly banned by the cited clauses, but highly likely to hinge on (non-provided) floor/plank construction and aperture/bodywork interpretation, with significant risk that required channels/penetrations are not permitted."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Immersive ES cooling is conceptually plausible, but using the regulated plank as a machined aluminium-channel heat exchanger is a clear rules/constructability dealbreaker, so the proposal as stated fails a sanity check.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "You cannot machine or integrate 2 mm deep aluminium coolant channels into the FIA-mandated plank: the plank is a tightly regulated, homogeneous wear element (material, thickness, geometry and uniformity), and embedding/attaching an aluminium heat-exchanger structure within it (or making the plank itself a heat exchanger) would be non-compliant and would also compromise the intended wear/deflection behaviour.",
+          "concerns": [
+            "Even if moved to a legal floor element (not the plank), using the floor as a 15 kW heat exchanger is very challenging because the external surface is largely insulated by the boundary layer and is exposed to debris/rubber pickup; real heat rejection is likely far below the claim without unacceptable skin temperatures.",
+            "Fluorocarbon immersion fluids (e.g., Novec) have limited specific heat and thermal conductivity; the 20\u00d7 \u201ccell thermal conductivity\u201d improvement claim is optimistic\u2014immersion helps eliminate interface resistance but does not multiply the cell\u2019s internal conduction by that factor.",
+            "Hermetic ES containment and venting are non-trivial: the ES must manage pressure/boil-off, crash loads, and serviceability while maintaining electrical isolation; leaks into the floor area would be a major safety/operational risk even if the fluid is non-conductive.",
+            "Polymer pipe routing near the floor/plank area is high-risk for abrasion, stone impacts, and heat; failure modes could be frequent and difficult to protect without adding mass/complexity.",
+            "Any additional floor thermal gradients can affect floor stiffness/warpage and could create aero variability over a stint; also watch for resin/adhesive limits in floor structures adjacent to the plank."
+          ],
+          "summary": "Immersive ES cooling is conceptually plausible, but using the regulated plank as a machined aluminium-channel heat exchanger is a clear rules/constructability dealbreaker, so the proposal as stated fails a sanity check."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Battery pack acts as stressed torsion box replacing lower survival-cell panel",
+      "car_area": "energy_recovery",
+      "concept_description": "Design the ES housing as a rectangular carbon-aluminium sandwich torsion box bonded directly between the monocoque flanges where the lower survival-cell laminate would normally sit. Cell modules act as shear webs, with fire-resistant resin encapsulation meeting UL94 V0. A titanium interface ring maintains the mandated 1 mm airgap to the CU-K inside.",
+      "performance_mechanism": "By carrying bending and torsion loads, the battery eliminates ~6 kg of redundant composite and lowers its own centre of gravity by 25 mm. Reduced yaw inertia improves transient handling, worth about 0.04 s per lap, and frees ballast for balance tuning.",
+      "lay_summary": "Instead of just sitting inside the car, the battery becomes part of the car\u2019s structure, saving weight and dropping mass lower for sharper handling.",
+      "enabling_articles": [
+        "C5.19.2",
+        "C5.17.7"
+      ],
+      "regulatory_hook": "C5.19.2 and C5.17.7 impose no prohibition on the ES being structural, only that it contain cells safely. Impact criteria remain unaffected as the combined structure must still pass homologated crash tests.",
+      "feasibility_and_risk": "Requires full monocoque re-homologation and FIA crash approval\u2014high cost. Thermal runaway barriers must stay intact after a 30 mph front crash. Manufacturing complexity but concept proven in Hypercar batteries.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither contains text about allowing (or not prohibiting) the ES to be structural, so they do not support the concept\u2019s compliance argument.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.19.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is only about homologating a single cell specification and allows different Cell Tab shapes for integration; it does not address whether the ES may be structural or any prohibition/permission regarding structural use."
+            },
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article specifies which PU/ERS elements must be fitted inside the ES Main Enclosure within the ERS reference volume; it does not state anything about the ES being (or not being) a structural member, nor does it support the claim that there is 'no prohibition' on structural use."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither contains text about allowing (or not prohibiting) the ES to be structural, so they do not support the concept\u2019s compliance argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited articles do not clearly forbid a structural ES housing, but the concept likely engages unprovided survival-cell rules and raises credible C5.17.7/C5.17.8 interpretation risks regarding what constitutes permissible supports versus additional structural elements.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Neither C5.17.7 nor C5.19.2 address whether the ES Main Enclosure may be load-bearing or integrated as part of the survival cell; they only prescribe what must be inside the ES Main Enclosure and cell-spec homogeneity. However, the concept describes the ES housing as a bonded torsion box between monocoque flanges where survival-cell laminate would normally be, implying it becomes part of the survival cell structure. Whether that is permitted depends on other chassis/survival-cell construction articles (not provided) that typically constrain what constitutes the survival cell, how it is manufactured, and what may be bonded/bolted into it. With only the supplied articles, the legality cannot be conclusively determined, hence GREY.",
+          "strongest_objection": "C5.17.7 requires the CU-K (including its enclosure, brackets and supports) to be fitted inside the ES Main Enclosure installed within the RV-PU-ERS; if the titanium ring and 1 mm airgap strategy results in the CU-K being structurally supported by or referenced to the survival cell/monocoque rather than by brackets/supports that are unequivocally inside the ES Main Enclosure, it risks being deemed that part of the CU-K installation (supports) is outside the ES Main Enclosure, i.e., a packaging/non-compliance issue with C5.17.7(d).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C5.17.7/C5.19.2 being silent on structural use, but it overlooks C5.17.8: with the exception of wiring or mechanical supports for the permitted components, no additional elements may be fitted in the ES Main Enclosure. A torsion-box ES housing that intentionally uses the cell modules as shear webs could be argued to require additional internal structural features (e.g., webs, ribs, potting/encapsulation features beyond containment) that are not merely 'supports' for listed components but are additional elements whose primary function is chassis stiffness, risking a C5.17.8 interpretation issue.",
+          "summary": "GREY: the cited articles do not clearly forbid a structural ES housing, but the concept likely engages unprovided survival-cell rules and raises credible C5.17.7/C5.17.8 interpretation risks regarding what constitutes permissible supports versus additional structural elements."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Structurally integrating the ES housing to carry chassis loads is physically plausible and seen in other categories, but F1-specific homologation/regulatory constraints and crash/electrical integrity under damage are the main practical hurdles rather than a fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: FIA rules typically require the survival cell (monocoque) to be a homologated structure; making the ES case a primary load path may be prohibited or effectively impractical due to how the survival cell is defined and crash-tested.",
+            "Crash integrity: Using cell modules as shear webs creates a risk that module damage, fastener pull-through, or bondline failure in a crash immediately compromises both structural stiffness and high-voltage containment/insulation\u2014hard but not physically impossible.",
+            "Bonding/galvanics/inspection: A carbon\u2013aluminium sandwich torsion box bonded into the tub brings galvanic corrosion risk, CTE mismatch, and bondline quality/NDI challenges in a critical structure.",
+            "Thermal runaway protection: UL94 V0 flammability rating is not the same as thermal runaway containment; maintaining barriers after impact plus meeting FIA electrical isolation requirements will likely dominate packaging and mass.",
+            "1 mm airgap/titanium ring: Maintaining a controlled 1 mm clearance under manufacturing tolerances, tub flex, vibration, and crash deformation is challenging; risk of contact leading to abrasion or insulation breach unless robustly managed."
+          ],
+          "summary": "Structurally integrating the ES housing to carry chassis loads is physically plausible and seen in other categories, but F1-specific homologation/regulatory constraints and crash/electrical integrity under damage are the main practical hurdles rather than a fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Under-cockpit ES relocation enabling ultra-slim sidepods",
+      "car_area": "aero_bodywork",
+      "concept_description": "Split the ES into two slim modules packaged in a recess beneath the driver\u2019s knees within the cockpit volume defined by C12.5.4. Flexible cold-plate coolant lines run along the monocoque side wall to rear heat exchangers. Freed-up sidepod volume allows the upper side impact structure to move inboard and the coke-bottle to pinch 30 mm earlier.",
+      "performance_mechanism": "Earlier sidepod taper increases diffuser shoulder mass-flow by ~12 %, adding 15 kg downforce at zero extra drag and boosting mid-corner speed by ~5 km/h. Centralising 35 kg of ES drops roll inertia, further aiding change of direction.",
+      "lay_summary": "We hide the battery under the driver\u2019s legs, clearing room to carve the narrowest sidepods on the grid. More airflow hits the floor tunnels, giving free downforce.",
+      "enabling_articles": [
+        "C12.5.4",
+        "C5.19.2"
+      ],
+      "regulatory_hook": "C12.5.4 allows fluid lines and wiring in cockpit voids; it does not forbid battery elements provided driver egress requirements are met. Cell orientation is unconstrained by C5.19.2.",
+      "feasibility_and_risk": "Must prove driver can still raise legs per C12.5.4(d) and meet side-impact crash pulses. Longer coolant path adds 0.4 kg and small pressure drop. FIA may request thermal runaway study due to proximity to driver.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although both cited articles exist, neither supports the concept\u2019s enabling interpretation: C12.5.4 permits only specific items in cockpit volumes (not battery elements) and C5.19.2 does not address cell orientation.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C12.5.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C12.5.4(c) defines RV-COCKPIT-DRIVER as a prohibited volume except for a closed list of permitted items (including wiring looms/cables and fluid lines/fittings). Battery elements are not listed, so the article does not permit them in cockpit voids; it is more restrictive than the claim suggests."
+            },
+            {
+              "article": "C5.19.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.19.2 addresses homologation of a single cell specification and the position/shape of cell connection terminals (tabs); it does not state that cell orientation is unconstrained."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although both cited articles exist, neither supports the concept\u2019s enabling interpretation: C12.5.4 permits only specific items in cockpit volumes (not battery elements) and C5.19.2 does not address cell orientation."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because C12.5.4(c) forbids ES modules (as non-exempt electrical components) within the RV\u2212COCKPIT\u2212DRIVER cockpit volume even if wiring and fluid lines are allowed.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C12.5.4(c)",
+          "violation_explanation": "The proposed ES modules are placed in the cockpit volume (beneath the driver\u2019s knees) within RV\u2212COCKPIT\u2212DRIVER; C12.5.4(c) prohibits any part of the car in that volume except for an exhaustive list of permitted items. Energy Store modules are neither listed nor reasonably classifiable as permitted exceptions (they are not wiring looms/cables, not fluid lines, not ballast, and not driver-control/comfort/restraint/access items). Therefore, placing ES hardware in that cockpit volume clearly breaches C12.5.4(c).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C12.5.4(c) is an explicit, closed exception list for RV\u2212COCKPIT\u2212DRIVER; an ES (or any battery module/electrical component) is not among the permitted items, and clause (v) explicitly limits electrical allowances to wiring looms/cables excluding electrical components\u2014so ES placement in that volume is directly prohibited regardless of egress compliance.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C12.5.4 generally allowing lines/wiring in cockpit voids, but it overlooks that C12.5.4(c) governs RV\u2212COCKPIT\u2212DRIVER with a closed list and explicitly excludes electrical components beyond looms/cables; that is a stronger, clearer prohibition than any discussion of egress or cell orientation under C5.19.2.",
+          "summary": "FAIL because C12.5.4(c) forbids ES modules (as non-exempt electrical components) within the RV\u2212COCKPIT\u2212DRIVER cockpit volume even if wiring and fluid lines are allowed."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The aero motivation is plausible in principle, but locating ES modules under the driver\u2019s knees inside the cockpit/survival space is a clear safety and regulation-incompatibility dealbreaker.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Packaging the ES modules within the cockpit volume under the driver\u2019s knees is fundamentally incompatible with required driver survival space/egress and safety packaging: the survival cell and mandatory cockpit volume around the driver (including leg volume and extraction provisions) cannot be encroached upon by high-mass ES hardware without violating minimum clearances and creating unacceptable intrusion/occupant hazard in frontal/side impacts.",
+          "concerns": [
+            "Even if volume could be found, placing ~35 kg of ES ahead/within the cockpit would be a major structural integration and crash-load path problem (mounting, restraint, and intrusion control in FIA impact tests).",
+            "Thermal runaway/venting management becomes extremely difficult near the driver; routing vent paths and providing fire/jet protection without compromising the tub is non-trivial.",
+            "Longer coolant runs through/along the monocoque increase leak risk and can be hard to protect in crashes; any coolant release into cockpit-adjacent zones is a significant safety concern.",
+            "Claimed aero gain (12% diffuser shoulder mass-flow, +15 kg DF at zero drag) is highly optimistic and would need CFD/wind tunnel validation; not a sanity-check dealbreaker but performance numbers read aggressive."
+          ],
+          "summary": "The aero motivation is plausible in principle, but locating ES modules under the driver\u2019s knees inside the cockpit/survival space is a clear safety and regulation-incompatibility dealbreaker."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Field-weakening inverter with reinforced bus-link for 100 \u00b5s 1 kV harvest spikes",
+      "car_area": "electronics",
+      "concept_description": "SiC inverter firmware enables aggressive field-weakening above 18 000 rpm to push back-EMF beyond the nominal 1 000 V limit for <100 \u00b5s. Copper-laminated busbars and additional 2 \u00b5F film capacitors inside the inverter absorb the voltage peaks while keeping RMS voltage within 800 V. High-speed current sensors protect devices.",
+      "performance_mechanism": "The short spikes allow peak regen power of 420 kW for milliseconds during heavy stops, increasing net lap harvest by ~0.15 MJ without breaching averaged limits. Extra energy means more deploy later in the lap or less fuel used, equating to ~0.03 s per lap.",
+      "lay_summary": "We beef up the inverter so it can safely ride tiny 1-kilovolt voltage spikes during hard braking, grabbing extra electrical energy that would normally be left on the table.",
+      "enabling_articles": [
+        "C5.2.11",
+        "Definition 'Maximum Working Voltage'"
+      ],
+      "regulatory_hook": "The MWV definition explicitly ignores residual variations shorter than 100 \u00b5s, and C5.2.11 sets no voltage ceiling apart from MWV. By keeping spikes below 100 \u00b5s the design satisfies the letter of the rule.",
+      "feasibility_and_risk": "Hardware is feasible\u2014SiC devices rated 1.2 kV exist\u2014but EMC must be managed. If FIA tightens sensor bandwidth via TD the benefit disappears. Concept still yields efficiency even without loophole, so risk is moderate.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The enabling citation to C5.2.11 is irrelevant to voltage/MWV and the cited MWV definition is missing, so the compliance argument is not supported by the provided regulation text.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.2.11",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.2.11 only limits MGU-K mechanical torque magnitude to 500Nm (referenced to crankshaft speed) and says nothing about voltage ceilings, MWV, spike duration, or ignoring sub-100\u00b5s variations."
+            },
+            {
+              "article": "Definition 'Maximum Working Voltage'",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text states this definition was not found in the PDF, so it cannot support any claim about ignoring residual variations shorter than 100\u00b5s."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling citation to C5.2.11 is irrelevant to voltage/MWV and the cited MWV definition is missing, so the compliance argument is not supported by the provided regulation text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the quoted articles clearly prohibits brief >1000 V spikes, but the missing MWV definition and likely separate HV safety/maximum-voltage clauses mean the concept cannot be confirmed legal and would face strong approval-based objections.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the excerpts provided, no article explicitly states a CU-K/ERS maximum HV DC bus voltage limit (e.g., 1000 V), nor is the cited definition of \u201cMaximum Working Voltage\u201d actually available for verification. The concept therefore cannot be judged against a clearly applicable, quoted voltage-ceiling clause. However, the legality hinges on (i) whether the 1000 V limit exists elsewhere in the Technical Regulations (typically in ERS electrical safety / insulation / HV definitions) and (ii) whether brief excursions are genuinely excluded by the formal MWV definition and/or by any separate \u2018must not exceed\u2019 instantaneous limit. Without the missing definition and any other voltage-limit articles, the permissibility of intentional >1000 V transients is ambiguous.",
+          "strongest_objection": "Even if an MWV definition ignores <100 \u00b5s residual variations for classification purposes, deliberately commanding operation that drives the HV bus above the stated nominal maximum (1000 V) is likely to be treated as exceeding the permitted operating envelope if any other article (not shown here) specifies an absolute maximum HV system voltage, insulation requirement tied to worst-case instantaneous voltage, or safety/approval constraint; additionally, FIA approval under C5.2.14(c\u2013e) could be refused on the basis that the design intentionally creates over-voltage events that are not \u2018residual\u2019 but engineered and repeatable.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C5.2.11, but C5.2.11 only limits MGU-K mechanical torque (500 Nm) and is unrelated to HV voltage; the relevant policing/approval route is C5.2.14 (design approval, declared operating currents, measurement points), and separate ERS electrical safety/voltage-limit provisions (not provided) are the likely controlling text.",
+          "summary": "GREY: nothing in the quoted articles clearly prohibits brief >1000 V spikes, but the missing MWV definition and likely separate HV safety/maximum-voltage clauses mean the concept cannot be confirmed legal and would face strong approval-based objections."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The control strategy is physically plausible in isolation, but it is a clear non-starter because it depends on deliberately exceeding hard HV and ERS power limits rather than a buildable/legal operating regime.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It relies on intentionally exceeding the ERS HV DC bus nominal maximum (\"push back-EMF beyond the nominal 1,000 V limit\") even briefly; in an F1 ERS this is a hard safety/operating limit rather than an averaged metric, so designing for deliberate overvoltage spikes is fundamentally non-viable in-car.",
+          "concerns": [
+            "Even if component-rated to 1.2 kV, repetitive microsecond-level overvoltage plus high dV/dt stresses insulation, connectors, and clearance/creepage across the whole HV system (inverter, cabling, MGU-K, battery, HV junctions), not just the SiC switches.",
+            "2 \u00b5F additional film capacitance is unlikely to materially clamp HV excursions at the energy levels implied by 420 kW events; controlling spikes would typically require substantial effective capacitance and very low ESL/ESR, plus tight layout\u2014otherwise ringing/overshoot worsens.",
+            "Field-weakening at very high speed shifts losses into the machine and inverter (higher current, copper/iron losses); thermal headroom during heavy braking could become limiting, especially with repeated stops.",
+            "The claimed 420 kW regen is far above the known MGU-K power limits in the regulations; regardless of averaging/measurement bandwidth, the hardware and control cannot legally command that level.",
+            "Sensor-bandwidth/TD sensitivity is a major operational risk: even if physics works, it is easy to police via mandated measurement points and bandwidth."
+          ],
+          "summary": "The control strategy is physically plausible in isolation, but it is a clear non-starter because it depends on deliberately exceeding hard HV and ERS power limits rather than a buildable/legal operating regime."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Battery gas-vent duct feeding the floor winglet for passive sealing jet",
+      "car_area": "aero_floor",
+      "concept_description": "The ES gas-evacuation pipe (required by C5.20.9) is routed aft along the floor and exits through the permitted RS-FLOOR-WINGLET envelope. Hot vent gases (or normal warm breather flow) form a low-energy jet under the winglet, energising local boundary layer and reducing outboard leakage.",
+      "performance_mechanism": "Even small mass-flow (~5 g/s) delays separation at high ride heights, adding ~8 kg downforce during yaw moments with negligible drag. The duct doubles as a Helmholtz chamber for the 2027 status buzzer, saving one aperture.",
+      "lay_summary": "We send any battery vent gases out under the little floor wing on the car\u2019s edge, using the warm flow to stick the under-floor airflow down for a touch more grip\u2014two jobs, one pipe.",
+      "enabling_articles": [
+        "C5.20.9",
+        "C3.5.8"
+      ],
+      "regulatory_hook": "C5.20.9 leaves vent outlet location at the PU manufacturer\u2019s discretion, and C3.5.8 exempts the floor winglet from many bodywork limits. No rule bans using vent gas for aero as long as it is passive.",
+      "feasibility_and_risk": "Flow rate is low, so CFD must prove benefit. Fire safety maintained by metallic ducting. Must show no intentional pressurisation device\u2014only passive flow\u2014or risk being classed as a movable aerodynamic device.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both enabling citations exist, but neither article supports the claimed freedoms (vent outlet location discretion/aero use, or broad exemption from bodywork limits), so the compliance argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.20.9",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.20.9 requires the ES Main Enclosure to have a gas evacuation system and states the design/operating conditions are the PUM's responsibility and must be FIA-approved, but it does not say vent outlet location is at the PU manufacturer\u2019s discretion or that it is unconstrained for aerodynamic placement/use."
+            },
+            {
+              "article": "C3.5.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.5.8 only exempts the Floor Winglet bodywork from Article C3.2.4 and then imposes detailed geometric/definition limits; it does not broadly exempt it from 'many bodywork limits' as claimed (at least not on the basis of the provided text)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both enabling citations exist, but neither article supports the claimed freedoms (vent outlet location discretion/aero use, or broad exemption from bodywork limits), so the compliance argument fails."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "No clear violation can be concluded from C3.5.8/C5.20.9 alone, but using an ES safety vent as a deliberate underfloor blowing source is a grey-area concept highly vulnerable to being deemed an illegal blown-aero device or an unpermitted floor/floor-winglet opening under other bodywork rules.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.20.9 requires an ES gas evacuation system and places responsibility/approval on the PU manufacturer, but it is silent on permitted outlet location, routing, and any prohibition on discharging into external airflow. C3.5.8 defines what the Floor Winglet bodywork is and its geometric constraints, but does not explicitly regulate (or permit) ancillary apertures/ducts/pipe exits in or through the RS-FLOOR-WINGLET envelope, nor does it address interaction with PU/ERS venting. Therefore, legality turns on unstated assumptions: whether the vent outlet is considered a bodywork opening/feature subject to other bodywork/opening rules (not provided here), and whether using safety venting as an aerodynamic device breaches the \u2018spirit\u2019/primary-purpose expectations even if passive.",
+          "strongest_objection": "Even if C5.20.9 is silent on outlet placement, routing a safety vent to deliberately produce an underfloor jet to energise the floor-winglet boundary layer is functionally an exhaust-blown aerodynamic device; under the usual F1 principles (bodywork must be primarily aerodynamic only where allowed; no aerodynamic influence from power unit/auxiliary flows beyond permitted exhaust/standard cooling exits), the FIA could treat this as an illegal aerodynamic device and/or an unpermitted opening/exit in a tightly-defined floor/floor-winglet region\u2014particularly if the outlet geometry is designed/positioned for aero performance rather than purely safe discharge.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s argument relies only on C3.5.8 and C5.20.9, but the most likely enforceable challenge would come from other (not provided) 2026 bodywork articles governing apertures/ducting, floor openings, and the requirement that bodywork be immobile and have no device whose primary purpose is aerodynamic influence via mass flow. In practice the FIA would likely assess the exit as either (a) an unpermitted opening in a prescribed floor volume/surface, or (b) a prohibited aerodynamic device using expelled gases, regardless of being \u2018passive\u2019.",
+          "summary": "No clear violation can be concluded from C3.5.8/C5.20.9 alone, but using an ES safety vent as a deliberate underfloor blowing source is a grey-area concept highly vulnerable to being deemed an illegal blown-aero device or an unpermitted floor/floor-winglet opening under other bodywork rules."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is obvious, but legality and thermal/contamination practicality are the main risks and the claimed aero gain is likely hard to realize at such low mass flow.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: if the rules prohibit discharging ES/vent gases into external aero-sensitive regions (or require discharge to a defined safe location), routing to the RS-FLOOR-WINGLET envelope could be deemed non-compliant even if the pipe itself is legal.",
+            "Thermal/flammability management: even with metallic ducting, hot oil mist/fuel vapor blow-by near floor edges/winglets raises fire and material-temperature risks for nearby composites, seals and tyre-facing components; shielding and leak-proofing would be critical.",
+            "Aero effectiveness risk: ~5 g/s is a very small momentum flux; achieving a consistent 8 kg benefit sounds optimistic and would likely be highly ride-height/yaw dependent and susceptible to flow reversal/ingestion effects.",
+            "Contamination/soiling: breather/oil mist deposition on floor/winglet surfaces can change roughness, reduce consistency and create inspection/cleanup issues.",
+            "Acoustics packaging: combining a Helmholtz volume for the status buzzer with a vent line risks detuning due to temperature/pressure variations and may introduce unwanted pressure pulses/condensation management issues."
+          ],
+          "summary": "No basic physics or packaging impossibility is obvious, but legality and thermal/contamination practicality are the main risks and the claimed aero gain is likely hard to realize at such low mass flow."
+        }
+      }
+    }
+  ]
+}

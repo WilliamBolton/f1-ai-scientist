@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "F1 2026 Regulation Loophole Analysis — Model Output",
+  "type": "object",
+  "required": ["phase_1_regulatory_mapping", "ideas"],
+  "properties": {
+    "performance_wishes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["wish_id", "headline", "performance_goal", "car_area"],
+        "properties": {
+          "wish_id": { "type": "string", "pattern": "^WISH-\\d{3}$" },
+          "headline": { "type": "string" },
+          "performance_goal": { "type": "string" },
+          "lap_time_mechanism": { "type": "string" },
+          "conventional_tradeoff": { "type": "string" },
+          "car_area": { "type": "string" },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "phase_1_regulatory_mapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["area", "articles", "observation", "potential_direction"],
+        "properties": {
+          "area": { "type": "string" },
+          "articles": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "observation": { "type": "string" },
+          "potential_direction": { "type": "string" },
+          "loophole_type": { "type": "string" },
+          "key_excerpts": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "idea_id",
+          "headline",
+          "concept_description",
+          "performance_mechanism",
+          "car_area"
+        ],
+        "properties": {
+          "idea_id": {
+            "type": "string",
+            "pattern": "^IDEA-\\d{3}$"
+          },
+          "headline": { "type": "string" },
+          "lay_summary": { "type": "string" },
+          "concept_description": { "type": "string" },
+          "performance_mechanism": { "type": "string" },
+          "visible_manifestation": { "type": "string" },
+          "regulatory_basis": {
+            "type": "object",
+            "required": [
+              "enabling_articles",
+              "constraining_articles",
+              "compliance_argument",
+              "key_quotes"
+            ],
+            "properties": {
+              "enabling_articles": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "constraining_articles": {
+                "type": "array",
+                "items": { "type": "string" }
+              },
+              "compliance_argument": { "type": "string" },
+              "key_quotes": {
+                "type": "array",
+                "items": { "type": "string" }
+              }
+            },
+            "additionalProperties": false
+          },
+          "enabling_articles": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "regulatory_hook": { "type": "string" },
+          "scrutineer_challenge": { "type": "string" },
+          "rebuttal": { "type": "string" },
+          "risk_rating": {
+            "type": "string",
+            "enum": ["likely_legal", "needs_clarification", "likely_prohibited"]
+          },
+          "engineering_feasibility": { "type": "string" },
+          "feasibility_and_risk": { "type": "string" },
+          "car_area": {
+            "type": "string",
+            "enum": [
+              "aero_floor",
+              "aero_front_wing",
+              "aero_rear_wing",
+              "aero_bodywork",
+              "powertrain",
+              "energy_recovery",
+              "suspension",
+              "cooling",
+              "transmission",
+              "electronics",
+              "other"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

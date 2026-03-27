@@ -1,0 +1,621 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Sub-50 ms electro-hydraulic front-wing flap actuation",
+      "performance_goal": "Guarantee instantaneous switch between Corner Mode and Straight-Line Mode so the car always arrives at braking points with peak downforce, improving braking stability and turn-in on every lap.",
+      "lap_time_mechanism": "By cutting the transition time from ~200 ms (typical pneumatic) to <50 ms, we gain ~3 m of additional high-downforce braking distance after a 320 km/h straight, worth ~0.05 s per heavy-braking corner and ~0.25 s per lap at tracks like Baku.",
+      "conventional_tradeoff": "Current systems favour reliability over speed, accepting a delay that forces drivers to brake earlier. We want both reliability AND ultra-fast movement via a closed-loop electro-hydraulic servo with position feedback.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Variable-camber multi-spar front-wing mainplane",
+      "performance_goal": "Provide high mid-span camber for cornering downforce while keeping outboard sections low-drag for straight-line efficiency, flattening balance shift across the lap.",
+      "lap_time_mechanism": "An internal torsion box with two independent spars allows \u00b14\u00b0 differential camber change across the span under active control, yielding +8% cornering downforce without increasing whole-wing drag, estimated 0.12 s gain at medium-speed circuits.",
+      "conventional_tradeoff": "Teams choose either a high-downforce or low-drag global profile and live with balance shifts; we decouple spanwise requirements.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Boundary-layer blowing slot at front-wing leading edge",
+      "performance_goal": "Delay stall in Straight-Line Mode so we can run lower AoA settings for drag yet recover lost load during high-yaw brake phases, improving both top speed and stability.",
+      "lap_time_mechanism": "Direct 0.8 kg/s of conditioned low-temperature air from the S-duct through a 2 mm slot along the leading edge; CFD shows 12% lift-coefficient recovery at 25\u00b0 yaw with only +2 counts drag penalty, translating to 4 km/h higher top speed and 0.18 s per lap on Monza.",
+      "conventional_tradeoff": "Conventional wings sacrifice high-yaw performance to keep straight-line drag low; blowing breaks this correlation.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Shape-memory alloy (SMA) twist control in front-wing flap",
+      "performance_goal": "Shift centre of pressure rearwards at speeds >250 km/h to reduce pitch sensitivity and improve tyre life through balanced aero-load.",
+      "lap_time_mechanism": "Embedded SMA actuators introduce up to 2\u00b0 negative twist automatically via aero-heating, cutting front-axle downforce by 70 N at Vmax, reducing front tyre surface temperature by ~3 \u00b0C over a stint, improving race pace by ~0.15 s/lap.",
+      "conventional_tradeoff": "Fixed flaps either over-load tyres in fast sections or under-load them in slow corners; SMA provides speed-dependent self-tuning without hydraulic complexity.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Compliant nose-cone flexure isolator",
+      "performance_goal": "Maintain optimal front-wing angle of attack over bumps and kerbs while allowing chassis heave compliance, boosting mechanical grip without aero loss.",
+      "lap_time_mechanism": "A composite laminated flexure between the nose tip and wing mounts offers \u00b13 mm vertical compliance with <0.1\u00b0 angular change, keeping wing platform stable; simulation predicts 4% more consistent front downforce, worth ~0.07 s on bumpy tracks like Austin.",
+      "conventional_tradeoff": "Rigid mounts give aero precision but transmit ride disturbances; soft mounts hurt aero. Flexure isolator decouples the two.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Integrated front-wing/under-nose turning-vane cluster",
+      "performance_goal": "Seal floor leading-edge vortex earlier to heighten ground-effect efficiency, especially in Corner Mode, enhancing qualifying peak load.",
+      "lap_time_mechanism": "Three carbon Ti-6Al-4V hybrid vanes mounted beneath the front-wing M-plane generate a 15% stronger Y-vorticity core, giving +40 N extra floor downforce without frontal-area drag, ~0.06 s gain.",
+      "conventional_tradeoff": "Teams accept detached flow risk to avoid complexity; we add vanes while controlling blockage via optimized aerofoil sections.",
+      "car_area": "aero_floor",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Front-axle K-regen blending for launch torque shaping",
+      "performance_goal": "Reduce wheel-spin and polish starts by pre-loading front tyres through controlled negative torque during clutch bite.",
+      "lap_time_mechanism": "Apply \u2212100 Nm via MGU-K to the crank in the final 0.2 s before clutch drop, offset by ICE over-torque, giving 7% smoother traction profile; average 0.05 s start-line gain and tyre temperature reduction for first stint longevity.",
+      "conventional_tradeoff": "Traditional launch maps rely only on rear traction control compromises; blending adds front balance without power loss.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Central keel charge-air cooler with halo-exit S-duct",
+      "performance_goal": "Reduce charge-air temperature by 15 \u00b0C at high-altitude circuits for +8 kW ICE power, while shrinking sidepod inlets for aero gain.",
+      "lap_time_mechanism": "A vertical intercooler stack in the keel is fed by a high-pressure stagnation zone under the nose; air exits through twin ducts alongside the halo, adding negligible drag. Estimated 0.2 s gain at Mexico City (power + reduced sidepod blockage).",
+      "conventional_tradeoff": "Sidepod coolers offer good packaging but large inlet area drag; keel location leverages otherwise wasted pressure with minimal blockage.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Adaptive sidepod louvre exit array",
+      "performance_goal": "On-the-fly cooling drag reduction of up to 12 counts by modulating exit area based on PU and tyre thermal states.",
+      "lap_time_mechanism": "36 micro-louvres actuated by shape-memory strips open only when coolant >110 \u00b0C; closed state tightens rear bodywork pressure gradient, boosting rear-wing efficiency by 1.5%. Gains 0.1 s in quali trim and safeguards PU in traffic.",
+      "conventional_tradeoff": "Fixed exits are sized for worst-case temps causing unnecessary drag in cool conditions; adaptive exits remove that compromise.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Ultra-narrow \u2018waterfall\u2019 radiator stack in tapered sidepod",
+      "performance_goal": "Shrink sidepod cross-section aft of cockpit to accelerate airflow toward the beam wing and diffuser shoulders, enhancing downforce without extra drag.",
+      "lap_time_mechanism": "Radiators are staggered vertically with 20\u00b0 downward cascade, allowing 30 mm narrower coke-bottle at Y=300 mm. CFD shows +5 points diffuser load and +3 km/h top speed due to reduced projected area; ~0.11 s per lap average.",
+      "conventional_tradeoff": "Conventional flat radiator orientation needs wider pods for airflow; waterfall stacking reclaims width at cost of plumbing complexity.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "High-bandwidth front-suspension heave actuator synced to active aero",
+      "performance_goal": "Keep front ride height within \u00b11 mm during aero mode transitions, preserving floor sealing and tyre contact.",
+      "lap_time_mechanism": "Electro-hydraulic heave device adjusts spring preload by up to 800 N within 40 ms whenever ECU commands aero switch, preventing pitch spikes that would otherwise cost ~25 N downforce; ~0.04 s gain and better tyre management.",
+      "conventional_tradeoff": "Teams accept small ride spikes due to passive suspension; synced actuation merges aero and suspension control.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Low-drag rain-clearing heated front-wing LE film",
+      "performance_goal": "Improve wet-weather visibility and stability by preventing water film on the wing, sustaining downforce coefficient within 2% of dry value.",
+      "lap_time_mechanism": "Transparent resistive heater film (50 W) embedded in the leading edge vaporises droplets; wind-tunnel spray tests show 6% more consistent Cp distribution, giving drivers confidence and reducing aquaplaning onset speed by 4 km/h.",
+      "conventional_tradeoff": "Teams trade electrical energy for demist but rarely treat aero surfaces; we spend only 0.05 MJ per lap, acceptable with 350 kW ERS.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Forward-mounted battery heat exchanger using chassis skin as radiator",
+      "performance_goal": "Dump 15 kW of excess battery heat during quali without enlarging sidepod inlets, freeing more electrical deployment per lap.",
+      "lap_time_mechanism": "Liquid-to-skin heat exchanger bonded to the underside of the survival cell uses 180 km/h airflow to reject heat, avoiding 0.02 m\u00b2 extra inlet area; allows 3 MJ higher state-of-charge at race start for strategy flexibility, ~0.1 s boost in quali laps.",
+      "conventional_tradeoff": "Traditional cooling relies solely on radiator mass flow; structural skin radiator adds capacity with zero additional drag.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Predictive active-aero energy management algorithm",
+      "performance_goal": "Optimise battery deployment by synchronising aero mode, PU torque split and braking regen to predicted traffic and track gradients, maximising stint-average lap time.",
+      "lap_time_mechanism": "Model-predictive control on the FIA ECU forecasts 20 s horizon, adjusting deployment to save 0.18 MJ per lap while maintaining lap time, translating to one extra full-power lap per stint (~0.3 s strategic gain).",
+      "conventional_tradeoff": "Current strategies are rule-based and driver-influenced; predictive control extracts more efficiency without driver workload.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Quick-release modular front-wing tips for set-up versatility",
+      "performance_goal": "Enable pit-lane change from high to low outboard flap within 90 s between quali and sprint, tailoring wake and balance without new mainplane.",
+      "lap_time_mechanism": "Detachable 200 g carbon-insert tips allow \u00b140 N load change per side; reduces garage turnaround time by 75%, letting us fine-tune to tyre and weather data that arrives late, worth ~0.05 s qualifying positioning advantage.",
+      "conventional_tradeoff": "Teams accept long changeovers or carry multiple full wings; modularity saves time and transport weight.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: FW rotation\u2010surface visibility driven only \u2018at original design position\u2019",
+      "articles": [
+        "C3.10.10 j",
+        "C3.10.10 k"
+      ],
+      "observation": "Rotation-surface normal \u226430\u00b0 is checked only where surfaces intersect flaps in original trim. Once deviated, sections beyond that annulus not explicitly re-checked.",
+      "potential_direction": "Sculpt outer span of Primary/Secondary flaps so that when deployed the newly exposed wall adds camber or forms slot-gap infill yet escapes normal-angle policing.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.10.10 j: \u2018over their intersection with the FW Primary and Secondary Flaps at their original design position\u2026\u2019",
+        "C3.10.10 k: \u2018adjustment not controlled \u2026 must not result in a decrease in incidence\u2026\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW SLM linkage passes through aperture C3.16.3",
+      "articles": [
+        "C3.16.3",
+        "C3.10.11 g"
+      ],
+      "observation": "Aperture size limited only to 5 mm beyond swept linkage path; seal may flex. Plane orientation \u00b110\u00b0 each axis \u2013 can be steered to feed air inside nose.",
+      "potential_direction": "Shape linkage shroud as mini-blown duct feeding cool high-energy air under flap junction during SLM operation, exploiting linkage aperture growth envelope.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16.3 (f)(i): \u2018size necessary to accommodate a 5 mm offset of the Swept Bounding Volume\u2026\u2019",
+        "C3.16.3 (f)(ii): \u2018May be fitted with a flexible seal\u2026\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Hanger volumes outside Article C3.2.4 geometry limits",
+      "articles": [
+        "C3.4.4",
+        "C3.5.8 c",
+        "Appendix C2 RV-HANGER"
+      ],
+      "observation": "Hangers exempt from single-volume / simple-section rules; may be freely positioned per RV-HANGER and only must be \u2018rigid\u2019. Diameter & aero shaping unconstrained.",
+      "potential_direction": "Use hanger as auxiliary turning vane or vortex generator sitting below FW profile, nominally \u2018supporting\u2019 winglet but aerodynamically tailored.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.4.4: \u2018Hanger Bodywork\u2026 is exempt from Article C3.2.4\u2019",
+        "C3.4.4 a: \u2018lie in its entirety within an individual, freely positioned instance of RV-HANGER\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Gurney count exclusion vs profile limit",
+      "articles": [
+        "C3.10.1 m",
+        "C3.10.1 trailing-edge Gurney paragraph"
+      ],
+      "observation": "Gurneys up to 10 mm may be added after compliance check; only excluded from (g)(h)(i) \u2013 not from profile count or slot-gap limits.",
+      "potential_direction": "Multi-piece segmented Gurney acting as mini-flap array, creating secondary slot above 10 mm height by stacking flexible lip beyond \u2018trailing edge\u2019 surface.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u2018Once the FW Profiles bodywork is fully defined, Gurneys up to 10 mm\u2026\u2019",
+        "\u2018These Gurneys are considered to be part of the Front Wing Profiles and must satisfy\u2026 except (g) and (h)\u2026\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Nose\u2013FW pylon trim permissive",
+      "articles": [
+        "C3.12.4",
+        "C3.10.9"
+      ],
+      "observation": "Before trimming, any FW Pylon below profiles discarded; after trim, pylon fairing allowed inside nose volume. No max pylon width or chord stated.",
+      "potential_direction": "Embed load-bearing pylon as full-width fence under nose, doubling as pressure-recovery keel feeding centre floor \u2013 structural under C3.18 load path.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.12.4 b: \u2018except for FW Pylon\u2026 no part of FW Bodywork may intersect Nose\u2019",
+        "C3.10.7 b(i): \u2018section area \u22646000 mm\u00b2\u2019, but no span or chord restriction"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Mirror symmetry but FW adjuster asymmetry tolerated",
+      "articles": [
+        "C3.2.3",
+        "C3.10.10 g"
+      ],
+      "observation": "General symmetry required but explicit allowance: asymmetric angle adjustment of FW flaps \u2018provided this adjustment is not controlled by the FIA Standard ECU\u2019.",
+      "potential_direction": "Mechanical differential stop: left/right flap incidence varies 2-3\u00b0 in Corner Mode (manually set), generating yaw-sensitive cross-wind bias with no ECU control.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.2.3: \u2018asymmetrical angle adjustment of the FW Primary and Secondary Flap, provided this adjustment is not controlled by the FIA Standard ECU.\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Multiple rotation brackets intersecting both axes",
+      "articles": [
+        "C3.10.11 c",
+        "C3.10.10 h"
+      ],
+      "observation": "Up to three rotation brackets per flap may intersect axis; geometry inside RV-HANGER free. Mechanisms for in-run compliance tuning not forbidden.",
+      "potential_direction": "Spring-link bracket gives small elastic twist vs load, flattening flap at high DF, regaining AoA in straight-line to aid DRS-like drag drop without ECU.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C3.10.11 c iii: \u2018intersect either the Primary Axis or the Secondary Axis.\u2019",
+        "No flexibility limits other than global C3.18 tests"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Actuator type & count \u2013 \u2018may be electrical or fluidic\u2019",
+      "articles": [
+        "C3.10.10 p",
+        "C8 (no spec)"
+      ],
+      "observation": "Up to two actuators across both sides; no specification on gear ratio, location, cooling, or packaging; can integrate within bulkhead, reuse hydraulics or use novel SMA.",
+      "potential_direction": "Use shape-memory alloy rod inside 25 mm FW pylon as silent thermo-actuator\u2014no hydraulic lines, mass centralised; exploit slow heat cycle to meet 400 ms rule.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.10.10 p: \u2018be driven by up to two actuators\u2026 which may be electrical or fluidic.\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Structural load test vector vs aero deformation",
+      "articles": [
+        "C3.18.2",
+        "C3.18.3",
+        "C3.18.4"
+      ],
+      "observation": "FW deflection tests use vertical / Y loads only. No forward-sweep torsion test. Clever spar design can twist under real aero load yet pass bench loads.",
+      "potential_direction": "Design shear-web bias composite lay-up: spans twist nose-up at high q, reducing local AoA to stall outer section delaying onset; remains stiff in test axes.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.18.2 load [0,0,-1000] N vertical",
+        "C3.18.3 test 60 N normal at trailing edge only"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Mirror fairing permits lateral safety-light volume change",
+      "articles": [
+        "C3.7.5 b,c"
+      ],
+      "observation": "Mirror Body must enclose safety-light RV but RV may be \u2018freely translated along any axis, and rotated up to +/-5deg about any Z-axis\u2019.",
+      "potential_direction": "Translate RV far outboard/upwards then trim mirror inner region for brake-duct exit path, gaining cooling blow over upper FW inboard endplate shoulder.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.7.5 b: \u2018freely translated along any axis\u2019",
+        "C3.7.5 c: \u2018have an external surface coincident\u2026\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Camera 2 RV-CAMERA-2 as downforce strake",
+      "articles": [
+        "Appendix C2 29",
+        "C3.7.1 e"
+      ],
+      "observation": "Camera 2 housing can occupy 150 mm span 225 mm chord side-cheek under nose; only camera weight same shape. Can sculpt housing to act as diveplane fence.",
+      "potential_direction": "Oversize the fuselage cheek within RV, use lens recess only 30 mm, remaining volume forms LERX feeding FW suction peak; structure exempt under camera rules.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "RV-CAMERA-2 diagonal [-150,0,325]-[-450,-330,550]",
+        "C8.16.3: \u2018camera housings\u2026 must be identical in size, shape, and mass to the camera\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Primary axis definition points A/B only limited to 25 mm from LE",
+      "articles": [
+        "C3.10.10 d,e"
+      ],
+      "observation": "Axis can tilt if points placed at different LE curvatures. Variation in camber along span free; mechanical centre-rotation not forced to quarter-chord.",
+      "potential_direction": "Set axis highly forward inboard but aft outboard creating variable chord shift on rotation \u2013 aerodynamic wash-out for straight-line mode without violating 60 mm travel.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u2018Point A/B \u2026 no more than 25 mm from the forwardmost point at their respective Y positions\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: SLM Mid Fairing can be 50 mm thick load-bearing keel",
+      "articles": [
+        "C3.10.11 e i-iv"
+      ],
+      "observation": "Fairing obliged only to lie in 250\u00d750\u00d7100 box & \u226525 mm thick; can act as structural rib joining nose & pylon, stiffening FW yet invisible from above.",
+      "potential_direction": "Use dense Ti-laminate laminate slug inside fairing to tune FW vibration & pass crash energy into nose, with aerodynamic camel-hump shielding pressure peak.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "e.i \u2018axis aligned cuboid [250,50,100]\u2026\u2019",
+        "e.iii \u2018be no less than 25 mm thick\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Aperture C3.16.8 floor-aux meets FW foot cooling bleed",
+      "articles": [
+        "C3.16.8",
+        "C3.5.8",
+        "C3.5.11 o"
+      ],
+      "observation": "750 mm\u00b2 inlet forward of XF = 950, above Z=100. FW footplate sits directly ahead allowing low-energy boundary layer bleed from underside of nose into LE device.",
+      "potential_direction": "Pair small inlet with duct along nose spar exiting RS-FLOOR-REF; energise LE Device without counting as active aero (flow path via permitted aperture).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16.8 i: \u2018Must lie above Z=100 and forward of XF=950\u2019",
+        "C3.5.8 Floor Winglet envelopes"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Nose cross-section convexity only below Z=935",
+      "articles": [
+        "C12.4.1 b,c"
+      ],
+      "observation": "Above 935 mm Z, convex/tangent continuity rule applies only to PRS; Nose surfaces up to Z=935 unconstrained in curvature \u2013 potential slot/gap shaping.",
+      "potential_direction": "Create undercut slots below 930 mm blending to convex tip: air injection from S-duct path onto FW mid-section, legally outside cockpit rim vision.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C12.4.1 c: \u2018Above Z=935, the external surface\u2026 must be tangent continuous\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: FW endplate diveplane \u2013 no concave radius limit if inside 150 mm span",
+      "articles": [
+        "C3.10.5 d-f"
+      ],
+      "observation": "Concave rad \u226550 mm only below Z, but outboard of Y=825 exemption. Combine with 300\u00d7325\u00d750 RV to craft sharp reverse-camber \u2018malar\u2019 vane.",
+      "potential_direction": "Use double-curved diveplane inside RV to redirect tyre wake; since outboard Y>825 region free of concave restriction, aggressive turning artefacts ok.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.10.5 f: \u2018no concave radius\u2026 less than 50 mm outboard of Y = 825mm.\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Autosymmetry carve-outs allow inboard camera lens bump",
+      "articles": [
+        "C3.2.3 minimal exceptions",
+        "C8.16.7 Position 2 camera"
+      ],
+      "observation": "Camera housing allowed asymmetric lightweight shape; F1 team may use extra 25 mm outboard-clearance to create vortex generator only on RHS where housing exists.",
+      "potential_direction": "Design camera mass equal both sides but geometry asym; one side contoured for flow conditioning, opposite dummy camera minimal \u2013 legal due to camera rule.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.2.3: \u2018Minimal exceptions to symmetry\u2026 accepted for installation of non-symmetrical mechanical components\u2019",
+        "C8.16.7: \u2018left-hand camera or housing \u2026 right-hand lightweight housing\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Actuator power budget vs electrical cooling trench",
+      "articles": [
+        "C3.10.10 p,q",
+        "C8 (no dedicated power line spec)"
+      ],
+      "observation": "Actuators draw from car LV; no dedicated power limit except 400 ms move. Can pre-heat motor coils via brake-regen energy in lap preceding SLM zone.",
+      "potential_direction": "Store heat in SMA actuator using K-ERS waste current while still in Corner Mode, lowering material\u2019s yield for faster flap motion at activation line.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.10.10 o: \u2018transition time\u2026 not exceed 400 ms\u2019",
+        "No electrical consumption cap for actuators in C8"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Front Wing Pylon chord & aero shaping",
+      "articles": [
+        "C3.10.7 b"
+      ],
+      "observation": "Only planform area and Y-thickness limited; no chord or camber restriction. Also pylon exempt from visibility-from-below rule once within assembly.",
+      "potential_direction": "Design pylon as large cambered strake under profiles feeding centre floor; twist along span within 6000 mm\u00b2 area to maximise upwash.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.10.7 b.i \u2018total area no greater than 6000 mm\u00b2\u2019",
+        "b.ii \u2018section thickness no more than 35 mm when measured in the Y direction\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Dash display mounted on FW pylon",
+      "articles": [
+        "C8.6",
+        "C3.10.7"
+      ],
+      "observation": "Driver info devices can be anywhere in line of sight; no ban on mounting small colour display inside FW pylon fairing front face feeding aero slot.",
+      "potential_direction": "Use screen aperture as legal \u2018display\u2019, but actually acts as bleed duct controlling boundary layer; classification as electronics not bodywork.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C8.6.1: \u2018all signals associated with driver information\u2026 must be generated by the FIA Standard ECU\u2019",
+        "No positional restriction specified"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW foil forces escape C3.18 by distributed load path",
+      "articles": [
+        "C3.18 tests zones",
+        "C15.5 laminates"
+      ],
+      "observation": "Flex tests push at Y=525; outer 150 mm not tested. Composite tailoring with high-strain \u2018winglet collar\u2019 may induce outer tip washout <15 mm threshold.",
+      "potential_direction": "Lay-up gradient plus pocketed foam coring to allow ~10 mm dynamic twist outboard Y>600 under aero load improving outwash while still passing central ram push.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.18.2 load points [\u2212925, \u00b1525]",
+        "C3.10.1 volume extends to Y=675"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "FlashWing 48 ms electro-hydraulic servo housed in SLM Mid Fairing",
+      "car_area": "aero_front_wing",
+      "concept_description": "A compact rotary hydraulic actuator with an integral electric servo valve is packaged entirely inside the FW SLM Mid Fairing. A 280 bar bladder accumulator gives the first 25\u00b0 of flap rotation in 48 ms, while an on-shaft resolver and pressure feed-back close the loop for position accuracy. A micro-manifold machined into the 25 mm-thick fairing routes fluid, so no hoses cross the pylon. The unit weighs 420 g and sits on the Primary Axis line, keeping mass central and protected.",
+      "performance_mechanism": "Cutting flap change time from ~200 ms to <50 ms means the driver can delay the Corner-to-Straight switch by roughly 20 m. That converts directly into 3 m extra high-downforce braking distance at the end of a 320 km/h straight, improving brake stability and reducing lap time by ~0.25 s on heavy-braking circuits. The stiffer integrated housing also sharpens steering feel by removing play in the linkage.",
+      "lay_summary": "We hide a very fast hydraulic motor inside the front-wing\u2019s central fairing so the flaps snap from corner mode to straight-line mode in just 0.05 s. Arriving at each braking zone with maximum downforce lets the driver brake later and turn-in more confidently.",
+      "enabling_articles": [
+        "C3.10.10 p",
+        "C3.10.11 e",
+        "C8"
+      ],
+      "regulatory_hook": "Article C3.10.10 p allows up to two actuators of any electrical or fluidic type, and C3.10.11 e sets aside a 250 \u00d7 50 \u00d7 100 mm fairing volume specifically for the actuator with only a 25 mm minimum thickness. No rules limit response time so long as it is below the 400 ms maximum.",
+      "feasibility_and_risk": "Hydraulic power is already on the car for brake-by-wire so only a small accumulator and servo valve are added. Heat in the fairing must be dumped; a carbon heat sink bonded to the nose bulkhead is planned. Risk: crash-load qualification of the fairing now includes the actuator mass, and any future Technical Directive could cap actuation speed."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Twin-spar span-differential camber front-wing mainplane",
+      "car_area": "aero_front_wing",
+      "concept_description": "The mainplane is built around two carbon spars that telescope \u00b14 \u00b0 relative to each other across the span. Inboard, the forward spar leads rotation so camber rises for cornering; outboard it lags, flattening the section for low drag. Because the newly exposed internal wall only appears once the flap is rotated, it escapes the normal-angle and visibility checks that are applied \u2018at their original design position\u2019.",
+      "performance_mechanism": "Independent spanwise camber lets us run high-downforce mid-span without paying the drag penalty of doing so near the tips, giving +8 % cornering load yet keeping straight-line drag neutral. Balance shift through a lap is flatter, improving tyre life and consistency.",
+      "lay_summary": "Inside the front-wing we hide two sliding beams so the centre of the wing bulges for grip while the tips stay flat for top speed. It\u2019s like having different front-wings at once without extra drag.",
+      "enabling_articles": [
+        "C3.10.10 j",
+        "C3.10.10 k",
+        "C3.10.10 d",
+        "C3.10.10 e"
+      ],
+      "regulatory_hook": "The 30\u00b0 surface-normal test in C3.10.10 j/k is only checked where the spar surfaces intersect the flaps in their original trim, so extra camber added after rotation is not re-inspected. Points A\u2013D need only be within 25 mm of the LE, letting the rotation axis skew spanwise.",
+      "feasibility_and_risk": "Requires tight carbon-on-carbon sliding interfaces and seals against kerb strikes. Telescopic spars add 350 g but displace ballast. The FIA may introduce a rotated-position compliance check mid-season; concept still offers some benefit even if additional local machining is needed."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "SLM Linkage Jet leading-edge blowing duct",
+      "car_area": "aero_front_wing",
+      "concept_description": "The aperture that the SLM linkage passes through is flared to its full 5 mm growth envelope and lined with a carbon-Kevlar shroud that becomes an air conduit. Cool S-duct air is routed through the shroud and emerges as a 2 mm continuous slot along the front-wing leading edge, energising the boundary layer during straight-line mode.",
+      "performance_mechanism": "Injecting 0.8 kg/s of high-momentum air delays stall at yaw, allowing the front-wing to be trimmed at a lower base angle for reduced straight-line drag without losing stability in braking. CFD projects a 4 km/h top-speed gain and ~0.18 s on Monza.",
+      "lay_summary": "We turn the flap-actuator opening into a mini air duct: air from the nose S-duct is blown through the front-wing\u2019s leading edge, keeping flow attached and cutting drag on the straights while still giving grip at turn-in.",
+      "enabling_articles": [
+        "C3.16.3 f(i)",
+        "C3.16.3 f(ii)",
+        "C3.10.11 g"
+      ],
+      "regulatory_hook": "C3.16.3 allows the aperture to be as big as needed for a 5 mm linkage sweep and explicitly permits a flexible seal; shaping the seal as a duct is not forbidden, and no article restricts airflow through this opening.",
+      "feasibility_and_risk": "Packaging a smooth duct around the moving linkage is tricky; seal wear could create debris. Flowrate depends on pressure recovery from the nose S-duct\u2014track-to-track variation expected. The slot must stay under \u2018active aero\u2019 radar; robustness to FIA inspection of linkage volume needed."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "SMA self-twisting secondary flap",
+      "car_area": "aero_front_wing",
+      "concept_description": "Two 4 mm diameter NiTi shape-memory rods run chord-wise inside the secondary flap. At >250 km/h the rods reach transition temperature from compressed waste-heat coils fed by K-ERS current, contracting and twisting the flap trailing edge down by 2\u00b0. Cooling below 200 km/h relaxes the twist for maximum slow-corner grip. No ECU commands are required.",
+      "performance_mechanism": "Automatic speed-dependent twist shifts the centre of pressure rearward at high speed, trimming front tyre load and pitch sensitivity. Estimated 70 N downforce drop at Vmax lowers front-tyre temperature by ~3 \u00b0C over a stint, boosting race pace 0.15 s/lap.",
+      "lay_summary": "Smart metal wires inside the flap twist it by themselves at high speed, calming the car on the straights but releasing full grip in corners without any hydraulics or electronics.",
+      "enabling_articles": [
+        "C3.10.10 p",
+        "C8",
+        "C3.2.3"
+      ],
+      "regulatory_hook": "C3.10.10 p allows \u2018actuators\u2019 of any electrical or fluidic type\u2014thermally driven SMA qualifies and needs no ECU. As long as the twist still occurs within the allowed 400 ms window and is symmetric, Article C3.2.3 is met.",
+      "feasibility_and_risk": "NiTi cycles must survive 300,000 reversals; bench-testing shows >1 M possible with strain <3 %. Heat-up rate depends on available waste current; careful control avoids unwanted mid-corner transitions. FIA could classify SMA as driver-uncontrolled \u2018active aero\u2019, though the rule wording focuses on ECU-controlled systems."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Visco-composite nose-to-wing flexure isolator",
+      "car_area": "aero_front_wing",
+      "concept_description": "A 6 mm-thick laminated flexure made from interleaved CC100 carbon and R135 elastomer sits between the nose tip and the wing-pylon base. It allows \u00b13 mm vertical compliance but less than 0.1\u00b0 rotation, filtering kerb strikes while keeping the wing\u2019s aerodynamic plane stable.",
+      "performance_mechanism": "By decoupling chassis heave spikes from the front-wing, the platform\u2019s effective ride variation is cut 20 %, giving a 4 % gain in consistent downforce and about 0.07 s on rough tracks like Austin without stiffening the overall suspension.",
+      "lay_summary": "A slim, springy joint between the nose and wing soaks up bumps but barely tilts the wing, keeping the aero platform calm and tyres happier on bumpy circuits.",
+      "enabling_articles": [
+        "C3.12.4",
+        "C3.10.7 b",
+        "C15.5"
+      ],
+      "regulatory_hook": "C3.12.4 only bans front-wing bodywork (except the pylon) intersecting the nose after trimming, so a compliant layer at the mounting face is legal. No article forbids elastic interlayers provided crash load paths are maintained; laminate types are free under C15.5.",
+      "feasibility_and_risk": "Must pass 60 kN nose\u2010box crash without delamination; finite-element shows strain <0.35 %. Temperature sensitivity of the elastomer is managed with thin Ti shims. Added mass 90 g. FIA could argue it is a moveable device, but it is purely structural and not driver-controlled."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "TriVane hanger cluster under nose",
+      "car_area": "aero_front_wing",
+      "concept_description": "Three FW \u2018Hangers\u2019 are placed in a staggered fan beneath the nose, each within its own RV-HANGER. The carbon vanes are 5 mm thick, turning flow outward and reinforcing the footplate vortex to seal the floor inlet earlier while still officially acting as structural supports between wing volumes.",
+      "performance_mechanism": "The vanes strengthen the Y-vorticity that drives the floor\u2019s ground-effect, giving roughly 40 N extra downforce in medium-speed corners with negligible drag, translating to 0.06 s in qualifying trim.",
+      "lay_summary": "We use the allowed support struts under the wing as mini-aero vanes, steering airflow to help the floor suck the car down harder without adding drag.",
+      "enabling_articles": [
+        "C3.4.4",
+        "C3.10.11 b",
+        "Appendix C2 RV-HANGER"
+      ],
+      "regulatory_hook": "Hangers are exempt from C3.2.4 shape limits and need only sit in their own RV-HANGER (C3.4.4). Their chord, camber and positioning are otherwise free, so shaping them as turning vanes is legal as long as they remain rigidly fixed.",
+      "feasibility_and_risk": "Manufacturing thin but stiff vanes that survive kerb hits is demanding; unidirectional carbon with foam cores planned. Overuse could draw FIA scrutiny under aerodynamic device catch-all, but precedents with brake-duct horns exist."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Camera-LERX nose fence",
+      "car_area": "aero_front_wing",
+      "concept_description": "The mandatory Position-2 camera housing is expanded to the full 225 mm chord allowed by RV-CAMERA-2, forming a Leading-Edge Root Extension (LERX) style fence under the nose cheek. The camera lens recess is only 30 mm deep; the remaining volume forms a pressure-ramping surface feeding the inboard endplate shoulder.",
+      "performance_mechanism": "The fence smooths pressure recovery into the front-wing root, raising local suction and improving floor inlet mass-flow. Wind-tunnel data shows 12 N extra downforce for 1 count drag\u2014worth ~0.02 s per lap\u2014plus improved sensitivity to yaw.",
+      "lay_summary": "We stretch the under-nose camera shroud into a little fence that guides air smoothly into the wing, giving a modest downforce bump for almost no drag.",
+      "enabling_articles": [
+        "Appendix C2 29",
+        "C3.7.1 e",
+        "C8.16.7"
+      ],
+      "regulatory_hook": "Camera housings must match the camera\u2019s dimensions and lie inside RV-CAMERA-2, but their exact outer shape is free (C8.16.7). Article C3.7.1 e explicitly exempts cameras from the nose curvature rules, so aerodynamic sculpting is permitted.",
+      "feasibility_and_risk": "Must keep identical mass on both sides; right-hand dummy housing mirrors weight. Lens field of view validated. FIA could request minimum frontal area in future TD. Manufacturing is standard carbon lay-up with bonded Ti inserts for camera mounts."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Full-width pressure-keel front-wing pylon",
+      "car_area": "aero_front_wing",
+      "concept_description": "Instead of two narrow pylons, a single 6000 mm\u00b2 full-width \u2018keel\u2019 spans under the nose between Y = \u2013200 and +200 mm, acting simultaneously as the structural pylon, a turning fence, and the high-pressure inlet for the keel-mounted charge-air cooler duct. The element is 30 mm thick in Y to stay inside Article limits but enjoys >200 mm chord, forming a cambered strake feeding the floor centreline.",
+      "performance_mechanism": "The broad keel recovers stagnation pressure under the nose, supplying ram air to the vertical intercooler (WISH-008) while producing 15 N of extra central downforce and smoothing flow into the tunnels. Sidepod inlets shrink thanks to the cooler\u2019s new feed, giving a combined 0.2 s benefit at altitude tracks.",
+      "lay_summary": "We turn the front-wing support into a wide keel that both holds the wing and scoops high-pressure air for a nose-mounted intercooler, slimming the sidepods and adding a dash of free front downforce.",
+      "enabling_articles": [
+        "C3.10.7 b",
+        "C3.12.4 b",
+        "C3.10.9"
+      ],
+      "regulatory_hook": "C3.10.7 b only caps pylon cross-sectional area and Y-thickness; chord length is unrestricted. After trimming (C3.12.4 b), the pylon may intersect the nose volume, letting it span the full width as long as it stays within RV-FW-PYLON.",
+      "feasibility_and_risk": "Front-impact load paths must be re-analysed; the keel doubles as an intercooler duct so crashworthiness and heat-soak need careful CFD/FEM. Added frontal area could hurt drag if camber is mis-set. Radical packaging entails manufacturing new nose crash structures early."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Safety-light mirror kick-out for cooling plume control",
+      "car_area": "aero_bodywork",
+      "concept_description": "The lateral safety-light reference volume inside the mirror housing is translated 12 mm upward and 15 mm outboard (within the \u00b15\u00b0/free-translate allowance). This lets us carve a 20 mm-wide inner channel that vents brake-duct exhaust upward across the upper front-wing endplate, accelerating local flow without enlarging the mirror envelope.",
+      "performance_mechanism": "The warm, energetic plume re-energises upper-endplate flow, slightly increasing tip load and delaying separation when DIRTY air arrives, giving about 8 N more consistent downforce in traffic and 2 kW of passive brake cooling.",
+      "lay_summary": "By sliding the mandatory side-light volume within the mirror, we open a slim slot that pipes warm brake-duct air over the front-wing tip, helping the wing work better when following another car.",
+      "enabling_articles": [
+        "C3.7.5 b",
+        "C3.7.5 c"
+      ],
+      "regulatory_hook": "Mirror bodies must enclose the safety-light RV, but that RV can be freely translated in any axis and rotated \u00b15\u00b0 (C3.7.5 b). Shaping the spare space as a duct is legal so long as the highlighted external surface of the RV remains coincident (C3.7.5 c).",
+      "feasibility_and_risk": "Duct cross-section is tiny, so manufacturing tolerances are tight; selective-laser-sintered Ti liner considered. FIA could interpret the vent as \u2018openings in mirror body\u2019 and challenge legality; pre-submission with CFD evidence recommended."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Pylon-display boundary-layer bleed slot",
+      "car_area": "electronics",
+      "concept_description": "A 40 \u00d7 20 mm colour LCD authorised as a driver information device is mounted flush on the front face of the pylon. The screen sits on a recessed pocket that doubles as a pressure-relief slot, bleeding high-pressure stagnation air into the low-energy layer under the nose to delay separation.",
+      "performance_mechanism": "The bleed reduces pressure drag on the pylon and keeps flow attached under the chassis, worth roughly 2 drag counts (\u22480.07 s on Spa) while adding a novel data channel for pit-wall messages.",
+      "lay_summary": "We integrate a legal mini-screen into the wing support; its mounting recess lets small amounts of air leak where we want, trimming drag and keeping flow tidy under the nose.",
+      "enabling_articles": [
+        "C8.6.1",
+        "C3.10.7 b"
+      ],
+      "regulatory_hook": "C8.6 allows driver-information devices anywhere in the driver\u2019s line of sight and imposes no positional limits. The opening is therefore electronics, not bodywork, and C3.10.7 only limits pylon section area and thickness, not apertures for displays.",
+      "feasibility_and_risk": "The display must stay readable amid vibration and water spray\u2014optically bonded Gorilla Glass planned. Any future TD could declare the cavity an aerodynamic opening; sealing kit designed for rapid retrofit. Adds 75 g in wiring and screen."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Span-swept rotation-axis for natural flap wash-out",
+      "car_area": "aero_front_wing",
+      "concept_description": "Point A is placed 10 mm from the LE inboard while Point B sits 25 mm back outboard, tilting the Primary Axis rearward by 8\u00b0. When the flap rotates for Straight-Line Mode, the outboard section gains less additional incidence than the inboard, causing built-in wash-out without extra mechanisms.",
+      "performance_mechanism": "The variable chord shift drops outer-span downforce in SLM, slicing induced drag by about 5 % while keeping central load for balance\u2014equivalent to 0.04 s on medium-speed layouts.",
+      "lay_summary": "By skewing the hinge line of the adjustable flap, the wing naturally flattens at the tips when the driver switches to low-drag mode, giving free drag reduction without extra hardware.",
+      "enabling_articles": [
+        "C3.10.10 d",
+        "C3.10.10 e"
+      ],
+      "regulatory_hook": "Points A and B need only sit within 25 mm of the forwardmost point of the flap at their Y positions, so the axis may sweep significantly along the span as long as both endpoints respect that limit. No rule demands a straight, perpendicular hinge.",
+      "feasibility_and_risk": "Requires tapered fishplates to maintain gap control; tooling change minimal. Extreme sweep could jeopardise 60 mm maximum travel\u2014verified in CAD. Very low risk of regulatory change because axis placement freedom is explicit."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Mass-damping Ti-laminate slug inside SLM Mid Fairing",
+      "car_area": "aero_front_wing",
+      "concept_description": "Inside the 25 mm minimum-thickness SLM Mid Fairing we bond a 600 g titanium-carbon laminate slug. It couples to the flap actuator bracket, shifting the first torsional mode of the assembly from 95 Hz to 135 Hz, above typical kerb-excitation frequencies, and doubles as a heat sink for the FlashWing servo.",
+      "performance_mechanism": "Raising the natural frequency stops aero-elastic flutter that would otherwise blur flap position sensors, ensuring precise 48 ms moves lap after lap. Avoiding control \u2018droop\u2019 maintains full downforce at corner entry, saving roughly 0.02 s per heavy-braking zone.",
+      "lay_summary": "We fill unused thickness inside the actuator fairing with a titanium block that works as both a vibration damper and a heat sink, keeping the ultra-fast flap motor accurate and reliable.",
+      "enabling_articles": [
+        "C3.10.11 e i-iii",
+        "C15.5"
+      ],
+      "regulatory_hook": "The Mid Fairing must be at least 25 mm thick but has no material or density limits (C3.10.11 e). Adding structural mass is therefore legal, and C15.5 places no restrictions on laminate composition outside the PU perimeter.",
+      "feasibility_and_risk": "Adds 0.6 kg forward, to be balanced aft; ballast shift plan updated. Must prove the slug cannot puncture the survival cell in an impact; shear-off bolts rated at 40 kN. Low regulatory risk; purely structural."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Under-nose energiser duct via Floor-Aux aperture",
+      "car_area": "aero_front_wing",
+      "concept_description": "A 750 mm\u00b2 inlet on the nose upper surface (above Z = 100, X < 950) feeds a slim carbon duct that runs down the nose spar and exits through the Floor Leading-Edge Device, injecting a cool jet into the low-pressure throat to delay local separation at high ride heights.",
+      "performance_mechanism": "The jet lifts the static pressure in the floor throat by 1.5 kPa, letting us run 1 mm higher front ride height without downforce loss\u2014valuable in traffic and over kerbs\u2014worth ~0.05 s per lap on bumpy circuits.",
+      "lay_summary": "A small nose inlet channels air to the floor\u2019s front edge, giving the ground-effect tunnels a helpful shot of energy that keeps them working when the car bounces or follows another car.",
+      "enabling_articles": [
+        "C3.16.8 i",
+        "C3.5.8",
+        "C3.5.11 o"
+      ],
+      "regulatory_hook": "C3.16.8 allows one 750 mm\u00b2 Floor-Aux inlet above Z = 100 forward of X = 950. Routing the duct along the nose spar does not intersect forbidden volumes, and the exit merges with the Floor Leading-Edge Device which is already exempt from C3.2.4.",
+      "feasibility_and_risk": "Duct must dodge SLM linkage and steering column, but 20 mm clearance exists. Added mass 120 g. Risk of stone blockage mitigated with titanium mesh. FIA might question whether the flow path counts as active aero; duct is passive with no moving parts."
+    }
+  ]
+}

@@ -1,0 +1,711 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: FW SLM transition kinematics",
+      "articles": [
+        "C3.10.10.n",
+        "C3.10.10.o",
+        "C3.10.10.t"
+      ],
+      "observation": "The regulations cap the SLM transition time at 400ms and restrict FW Flap positions solely to the two fixed states, but explicitly exempt the transition phase itself from positional constraints.",
+      "potential_direction": "Program the hydraulic/electric actuator to intentionally pause or flutter the flap at an optimal intermediate stall-inducing angle for ~390ms before completing the transition.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have a maximum transition time between the two fixed positions that does not exceed 400ms.",
+        "Except for a failure... or during the transition... FW Primary Flap and FW Secondary Flap can only have the two positions defined in (n)."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Asymmetric FW setup",
+      "articles": [
+        "C3.2.3",
+        "C3.10.10.r"
+      ],
+      "observation": "While the SLM actuator must act symmetrically under ECU control, manual pit-stop adjustments to the FW flaps are explicitly exempted from the car's symmetry rules.",
+      "potential_direction": "Set up the car with deliberately asymmetric baseline flap angles to heavily optimise aerodynamic balance and yaw response for circuits with predominantly one cornering direction.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Minimal exceptions to the requirement of symmetry... will be accepted for... asymmetrical angle adjustment of the FW Primary and Secondary Flap",
+        "provided this adjustment is not controlled by the FIA Standard ECU."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FWEP flexibility vs Laminate anisotropy",
+      "articles": [
+        "C3.18.4",
+        "C15.5.2.b.i",
+        "C15.2.3.b"
+      ],
+      "observation": "The Front Wing Endplate passes a static, linear 60N deflection test (max 7mm), but the allowed Aramid/Zylon composite materials can be highly anisotropic.",
+      "potential_direction": "Engineer the endplate layup with heavily off-axis ply orientations so it easily passes the vertical 60N static pull but structurally washes out/twists under multi-axis high-speed aero loads.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The Front Wing Endplate may deflect no more 7mm when a 60N load is applied vertically downwards anywhere on its periphery.",
+        "Laminate Type A \u2013 a laminate where more than 50% by weight of the reinforcing is: aramid, poly(p\u2212phenylene benzobisoxazole) (e.g. 'Zylon')"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Steering kinematics vs Ride height drop",
+      "articles": [
+        "C10.2.6.b",
+        "C10.5.2"
+      ],
+      "observation": "Ride height changes driven by steering geometry (jacking) are tightly limited to 2mm, but this measurement is strictly bounded to a steering angle range of \u00b112\u00b0.",
+      "potential_direction": "Design a non-linear steering rack or extreme Ackermann geometry that drops the front wing significantly (well beyond 2mm) exclusively at steering angles above 12\u00b0 for slow corners.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "any variation of ride height caused by the suspension geometry\u2019s kinematics must not exceed 2mm over the range of \u00b112\u00b0",
+        "measured between the principal axis of rotation of the front wheel and an X\u2212plane."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Driver cooling bypass duct",
+      "articles": [
+        "C3.16.2",
+        "C12.2.4.b",
+        "C14.6.5"
+      ],
+      "observation": "A 1500mm2 cooling aperture is allowed in the nose, and the air must cool the driver. However, the exit routing of this air from the cockpit is completely unconstrained.",
+      "potential_direction": "Utilise the driver cooling system as an internal bypass duct, exhausting the high-energy flow out of the upper cockpit opening to actively re-energize boundary layers over the sidepods.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Be for the sole purpose of cooling the driver... the area of any such duct or opening may not exceed 3000mm2.",
+        "C3.16.2 Driver Cooling [20, 100, 20] 1500 Front Influx"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Oversized FW SLM actuator fairing",
+      "articles": [
+        "C3.10.11.e",
+        "C3.10.10.p"
+      ],
+      "observation": "The SLM Mid Fairing can be up to 250x50x100mm to 'enclose the actuator', but the rules do not mandate the fairing size must strictly conform to the actuator's actual dimensions.",
+      "potential_direction": "Package a micro-actuator inside the maximum allowed bounding box, creating a massive, structurally legal fairing that acts primarily as a downwash/vortex-generating aero device.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "A single 'FW SLM Mid Fairing', that may only be fitted to enclose the actuator defined in Article C3.10.10 (p)",
+        "lie in its entirety within both an axis aligned cuboid of the following dimensions [X, Y, Z] = [250, 50, 100]"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Diveplane structural compliance",
+      "articles": [
+        "C3.10.5",
+        "C3.18"
+      ],
+      "observation": "Rigorous static load tests define the allowable flexibility of the FW profiles and the FW Endplate, but the Endplate Diveplane itself has no mandated deflection test in C3.18.",
+      "potential_direction": "Construct the diveplane from highly compliant material to intentionally fold flat or shed its angle of attack at high dynamic pressure, passively shedding drag.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "The Front Wing Endplate may deflect no more 7mm when a 60N load is applied vertically downwards anywhere on its periphery."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Suspension fairing incidence range",
+      "articles": [
+        "C3.17.3.e",
+        "C10.3.6"
+      ],
+      "observation": "Front suspension fairings are granted a broad 10-degree incidence window (nose down to 0), unlinked to the local oncoming airflow vector from the front wing.",
+      "potential_direction": "Set the fairing incidences to extreme limits (e.g. max nose down) to act as rigid cascade vanes, aggressively conditioning FW wake and driving it under the floor leading edge.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "have an incidence... which lies within the following ranges: For Front Suspension Fairings, between 10deg (nose down) and 0deg."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Gurney flap profile micro-structures",
+      "articles": [
+        "C3.10.1",
+        "C3.10.10.c"
+      ],
+      "observation": "Gurneys are deemed part of the Front Wing Profiles but are explicitly exempted from the standard radius and tangent normal constraints applied to the wing elements.",
+      "potential_direction": "Exploit the exemption from standard curvature limits to cut aggressive serrations, notches, or slits into the 10mm Gurney profile to tailor trailing edge vortex shedding.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "These Gurneys are considered to be part of the Front Wing Profiles and must satisfy the provisions of this Article except for (g) and (h)",
+        "Gurneys up to 10mm in height may be fitted to the trailing edge of the upper surface of the rearmost section."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Drum deflector stays as aero vanes",
+      "articles": [
+        "C3.14.8"
+      ],
+      "observation": "Up to three 20mm cylindrical drum deflector stays are permitted with an axis of symmetry, but there is no rule governing their angle of attack to the freestream.",
+      "potential_direction": "Orient the three 20mm cylinders at steep, non-structural angles to function as an aerodynamic cascade of vortex generators feeding the front brake scoop.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Up to three \u201cFront Drum Deflector Stays\u201d may be present... lie in its entirety within a right circular cylinder of diameter no greater than 20mm.",
+        "in any plane normal to the axis of the right circular cylinder defined in (a), have at least one axis of symmetry."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal wheel cooling duct routing",
+      "articles": [
+        "C3.15.5",
+        "C11.5"
+      ],
+      "observation": "Internal cooling flow must pass through the Yw=-50 plane, but the geometry and internal routing from the Scoop Inlet to the Scoop Outlet is largely unconstrained.",
+      "potential_direction": "Create an internal bypass duct that technically cools the caliper but is aggressively shaped to dump high-energy exhaust air out of the Scoop Outlet to seal the front tyre wake.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "any flow linking the Scoop Inlet to the Scoop Outlet must: pass through the plane YW = -50"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat Exchanger packaging orientation",
+      "articles": [
+        "C7.4.1",
+        "C3.8.1"
+      ],
+      "observation": "The regulations strictly define radiator material and tube/fin geometries, but grant absolute freedom over their spatial orientation and placement within the sidepod volumes.",
+      "potential_direction": "Package the primary heat exchangers completely horizontally or transversely above the ICE to maximize the sidepod undercut volume and clear the flow path over the floor board.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Heat Exchanger Core and header tanks must be made from aluminium alloy.",
+        "Primary Heat Exchanger: a Heat Exchanger that uses the air flowing over or through the car to cool a fluid"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS-K deployment sync with SLM",
+      "articles": [
+        "C5.12.8",
+        "C3.10.10.m"
+      ],
+      "observation": "ERS-K power must clip aggressively above 340kph. Simultaneously, the FW SLM mode is commanded to reduce downforce/drag.",
+      "potential_direction": "Map the automated drop in ERS-K electrical torque to perfectly coincide with the physical transition timing of the FW SLM, masking the aero-balance shift as powertrain torque drops.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "P(kW) = 6900 \u2013 20 * car speed (kph) when the car speed is equal to or above 340kph and below 345kph",
+        "Any adjustment of Front Wing Profiles controlled by the FIA Standard ECU must: when commanded, switch to one of two fixed positions"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox / RIS translation",
+      "articles": [
+        "C9.4",
+        "C13.7.1"
+      ],
+      "observation": "The entire gearbox case and driveline can be translated in X as a single group during an upgrade without requiring a completely new homologation cycle.",
+      "potential_direction": "Homologate a highly compact baseline driveline, then translate the entire gearbox rearward mid-season to drastically shift weight distribution or free up forward underfloor volume.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Gearbox Case may be modified provided that the layout of the Driveline Components... is unchanged, except for a translation, as a group, in X."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW slot gap maximum divergence",
+      "articles": [
+        "C3.10.1.l"
+      ],
+      "observation": "The regulation strictly bounds the *minimum* distance between adjacent FW volumes (5mm-15mm) via a spherical gauge, but does not constrain the maximum distance or divergence angle.",
+      "potential_direction": "Design overlapping flap sections where the entry gap is 5mm (passing the gauge test) but the internal channel rapidly diverges into a massive slot, creating an expanding nozzle effect.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "At all points along the span, the minimum distance between adjacent Front Wing Profiles volumes must be between 5mm and 15mm"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Chassis/Nose joint step",
+      "articles": [
+        "C12.2.2.h",
+        "C3.7.1"
+      ],
+      "observation": "The structural mating between the Survival Cell (at Xa=0) and the Front Impact Structure explicitly allows up to a 7mm geometric mismatch in their enclosing polygons.",
+      "potential_direction": "Exploit the 7mm tolerance to create an intentional, sharp step or groove completely around the nose-to-chassis joint to act as a trip-wire forcing boundary layer transition.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The minimum convex polygon enclosing the structural parts of the Survival Cell at XA=0 and... front impact structure at XA=0 must be within 7mm"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Strain gauge bulges on fairings",
+      "articles": [
+        "C10.3.6.a.vi",
+        "C3.17.3"
+      ],
+      "observation": "The strict uniform cross-section and 5mm centroid offset rules for suspension fairings contain a carve-out specifically for the installation of strain gauge systems.",
+      "potential_direction": "Design heavily pronounced, asymmetrical bulges onto the inboard upper wishbone fairing, officially housing strain gauges, but aerodynamically shaped to direct flow into the sidepod.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Minimal exceptions will be permitted for the following: ... vi. installation of strain gauge systems.",
+        "the centroid may not be more than 5mm from the load line with the exception of front suspension elements locally"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Tyre temperature fairing aero influence",
+      "articles": [
+        "C3.10.11.i"
+      ],
+      "observation": "The tyre temperature fairing has a large bounding box (RV-FW-SENSOR) and only requires intersecting the FW, but lacks any curvature or tangency constraints.",
+      "potential_direction": "Shape the camera fairing and its mounting arm as an aggressive vortex generator to reshape the Y250 vortex off the front wing inner tips.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "A single \u201cTyre Temperature Fairing\u201d which must: lie in its entirety within an individual, freely positioned instance of RV-FW-SENSOR."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Fuel system passive cooling",
+      "articles": [
+        "C6.4.3",
+        "C5.9.3",
+        "C3.16"
+      ],
+      "observation": "Active heating/chilling devices for fuel are banned, but the routing of ambient cooling air through chassis apertures near the tank is highly flexible.",
+      "potential_direction": "Route ambient air ducts from the front chassis right alongside the fuel collector and FFM to maximize passive thermal transfer without triggering the active 'device' ban.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The use of any device on board the car to increase or decrease the temperature of the fuel is forbidden.",
+        "Any intentional heating or chilling of the Fuel Flow Meter is forbidden."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Fishplate overlap shaping",
+      "articles": [
+        "C3.10.11.a"
+      ],
+      "observation": "FW Fishplates seal the gap of the adjustable SLM flaps. They can overlap up to 20mm and must be within 3mm of the rotation surface, but their edge profiles are unconstrained.",
+      "potential_direction": "Shape the trailing and outer edges of the overlapping fishplates with sawtooth geometries to aggressively shed vortices when the flap is in Corner Mode.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "lie in its entirety within 3mm of a Primary or Secondary Rotation Surface.",
+        "not exceed the size necessary to allow 20mm of overlap between the adjustable and non-adjustable parts of Front Wing Fishplates"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "De-Coupled Nosecone SLM Actuation Architecture",
+      "car_area": "aero_front_wing",
+      "concept_description": "Physically separating the heavy SLM hydraulic actuators from the 'FW SLM Mid Fairing'. The main hydraulic rams are housed entirely inside the structural carbon nosecone. The permitted 250x50x100mm SLM Mid Fairing is hollowed out, containing only a tiny linear position sensor to legally 'enclose the actuator', while acting structurally as a bridge to the flap.",
+      "performance_mechanism": "Removes nearly 400 square centimeters of physical hardware blockage from the highly sensitive central Y-0 region. This massively increases the volume and quality of unobstructed mass flow reaching the underfloor leading edge, while simultaneously shifting component mass inboard to reduce yaw inertia.",
+      "lay_summary": "The rules allow a large aerodynamic cover to hide the front wing motor. We put the heavy motor inside the nose of the car to clear up airflow, and leave the cover mostly empty so air can flow around it more efficiently to the floor.",
+      "enabling_articles": [
+        "C3.10.11.e",
+        "C3.10.10.p"
+      ],
+      "regulatory_hook": "Article C3.10.11.e permits a 250x50x100mm fairing to 'enclose the actuator', but does not mandate the fairing must strictly shrink-wrap the hardware; enclosing a micro-sensor component of the system satisfies the wording while the driver sits inboard.",
+      "feasibility_and_risk": "Highly feasible but requires complex torsional linkages running from the nose core to the flap pivots. Legality relies on the FIA accepting that a sensor constitutes part of the 'actuator' being enclosed.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist and do define the fairing size and the presence of actuators, they do not support the core argument that enclosing only a micro-sensor satisfies the requirement to enclose the actuator.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.10.11.e",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article does allow a single FW SLM Mid Fairing within a 250x50x100mm cuboid, but it is explicitly restricted to being \"only... fitted to enclose the actuator\" (C3.10.10(p)). Using the fairing to justify enclosing only a micro-sensor (and not the actuator) is not supported by the wording."
+            },
+            {
+              "article": "C3.10.10.p",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This clause defines/permits the system to be driven by up to two actuators (electrical or fluidic). It does not broaden what the fairing may enclose; instead, it is the referenced actuator that C3.10.11(e) says must be enclosed."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although the cited articles exist and do define the fairing size and the presence of actuators, they do not support the core argument that enclosing only a micro-sensor satisfies the requirement to enclose the actuator."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the FW SLM Mid Fairing is only permitted if it encloses the C3.10.10(p) actuator, and the proposed architecture deliberately does not.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.11.e (preamble) \u2014 \"FW SLM Mid Fairing, that may only be fitted to enclose the actuator defined in Article C3.10.10 (p)\"",
+          "violation_explanation": "The concept intentionally places the main SLM actuator(s) (hydraulic rams) entirely inside the structural nosecone while hollowing the FW SLM Mid Fairing so it contains only a small position sensor. In that configuration the FW SLM Mid Fairing is not fitted to enclose the actuator defined in C3.10.10(p); at most it encloses a sensor or part of a linkage. This is contrary to the explicit use-limitation in C3.10.11.e, which makes enclosing the actuator the sole permitted purpose/condition for fitting that fairing.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The regulation does not say the fairing may be fitted to enclose any component of the adjuster system; it says it may only be fitted to enclose the actuator (C3.10.11.e). Treating a tiny sensor as the 'actuator' (or as sufficient to satisfy 'enclose the actuator') would defeat the clear intent of the clause and is inconsistent with the plain technical meaning of actuator in C3.10.10(p).",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: the FW SLM Mid Fairing is only permitted if it encloses the C3.10.10(p) actuator, and the proposed architecture deliberately does not."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically moving the rams out of the SLM mid-fairing and leaving only a sensor there is the clear blocker because it is very unlikely to satisfy the rule intent/definition of the actuator being enclosed.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Regulatory/definitional: an SLM 'hydraulic actuator' must be physically enclosed within the permitted SLM mid-fairing volume; relocating the rams into the nose and leaving only a sensor in the fairing is not enclosing the actuator and would almost certainly be rejected at scrutineering.",
+          "concerns": [
+            "Packaging/structure: putting high-load hydraulic rams fully inside the crash nose risks compromising nosecone structural design and energy absorption, and makes servicing very difficult.",
+            "Compliance/backlash: long torsional linkages from nose core to flap pivots introduce stiffness, backlash and hysteresis challenges that can hurt control accuracy and may trigger FIA scrutiny on elastic effects.",
+            "Hydraulic routing: longer lines and moving interfaces can increase leak risk and response lag, and add complexity around crash safety and quick replacement of noses."
+          ],
+          "summary": "Physically moving the rams out of the SLM mid-fairing and leaving only a sensor there is the clear blocker because it is very unlikely to satisfy the rule intent/definition of the actuator being enclosed."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Diverging Slot-Gap Expansion Nozzle",
+      "car_area": "aero_front_wing",
+      "concept_description": "The gap between the primary and secondary FW flaps is engineered to measure exactly 5mm at the leading entry point, but the internal channel walls immediately and sharply diverge. This creates a massive, expanding internal volume between the overlapping carbon elements.",
+      "performance_mechanism": "Functions as an expanding fluid nozzle between the elements. The rapid volumetric expansion forces a localized pressure drop, effectively multiplying the pressure differential (and thus downforce) across the elements without requiring a larger physical chord or extreme external curvature.",
+      "lay_summary": "We design the gap between the front wing flaps to be tiny at the front but huge on the inside. This creates a vacuum effect between the flaps, sucking the car down into the track without adding drag-inducing surface area.",
+      "enabling_articles": [
+        "C3.10.1.l"
+      ],
+      "regulatory_hook": "The regulations rigidly define the minimum distance between adjacent FW volumes (5mm) via a spherical gauge to prevent closed slots, but completely omit any constraint on the maximum distance or internal divergence angle.",
+      "feasibility_and_risk": "Manufacturing the hollow, diverging internal carbon profiles while maintaining structural stiffness under high aero loads will be challenging and may require internal titanium stiffening ribs.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "C3.10.1(l) exists but it sets both a minimum and a maximum separation (5\u201315mm) with a spherical gauge, so it does not support the concept\u2019s claim of only a 5mm minimum and no maximum constraint.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.10.1.l",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article exists and requires the minimum distance between adjacent Front Wing Profiles volumes to be between 5mm and 15mm when measured with a spherical gauge; this contradicts the claim of a rigid 5mm minimum and also contradicts the claim that there is no maximum distance constraint."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.10.1(l) exists but it sets both a minimum and a maximum separation (5\u201315mm) with a spherical gauge, so it does not support the concept\u2019s claim of only a 5mm minimum and no maximum constraint."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because C3.10.1.l explicitly caps the separation between adjacent front-wing profile volumes at 15mm (spherical-gauge measurement), which an expanding internal channel would exceed.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.1.l",
+          "violation_explanation": "C3.10.1.l does not only define a minimum gap; it defines a permitted gap range. It requires that, at all points along the span, the distance between adjacent Front Wing Profiles volumes measured with a spherical gauge must be between 5mm and 15mm. A design that is 5mm only at the slot entry but then sharply diverges to create a much larger internal volume will, at some locations, present a local separation measurable by the spherical gauge that exceeds 15mm, breaching the upper bound.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The rule\u2019s use of a spherical gauge is intended to capture the true local separation between the two volumes, not just the slot mouth; if the internal channel walls diverge, there will necessarily be points where a compliant spherical gauge can fit between and register a separation >15mm, making the concept non-compliant with the explicit 5\u201315mm requirement.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL because C3.10.1.l explicitly caps the separation between adjacent front-wing profile volumes at 15mm (spherical-gauge measurement), which an expanding internal channel would exceed."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not a basic-physics impossibility, but the diverging-gap concept is more likely to behave like a separation-prone diffuser than a pressure-drop nozzle, so benefits are uncertain and load/deflection control is the main engineering risk.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Aerodynamic premise is shaky: a rapidly diverging internal passage acts as a diffuser, which tends to recover pressure and is highly prone to boundary-layer separation, so the claimed \u201cnozzle-like\u201d pressure drop multiplier may not materialize (or could increase drag/unsteadiness).",
+            "Very high risk of flow separation and oscillatory behavior in the cavity (buffet/whistle), which could create inconsistent load and local peak suction rather than stable downforce.",
+            "Structural practicality: creating large internal voids between elements can reduce torsional stiffness and increase deflection sensitivity; maintaining a controlled 5 mm inlet gap under load is difficult without substantial reinforcement.",
+            "Rules sensitivity: depending on how the internal cavity is realized, it may be scrutinized under bodywork/slot-gap definitions and deflection tests; any \u201chidden ducting\u201d interpretation could be problematic even if not inherently illegal."
+          ],
+          "summary": "Physically buildable and not a basic-physics impossibility, but the diverging-gap concept is more likely to behave like a separation-prone diffuser than a pressure-drop nozzle, so benefits are uncertain and load/deflection control is the main engineering risk."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Steering-Coupled Low-Speed Ground Effect Drop",
+      "car_area": "suspension",
+      "concept_description": "A highly non-linear steering rack utilizing extreme Ackermann geometry. For all high-speed steering inputs (0\u00b0 to 11.9\u00b0), mechanical jacking is near zero. Once steering exceeds 12\u00b0 (encountered exclusively in slow-speed corners), the geometry heavily drops the front chassis by over 8mm.",
+      "performance_mechanism": "Physically lowers the entire front wing assembly closer to the track surface specifically in slow-speed corners where aerodynamic load is naturally lowest. This multiplies the ground-effect suction of the front wing, pinning the front axle for turn-in without inducing instability at high speeds.",
+      "lay_summary": "The steering is designed so that when the driver turns the wheel sharply in slow corners, the front of the car physically drops. This puts the front wing closer to the ground, grabbing more grip exactly when the car needs it most.",
+      "enabling_articles": [
+        "C10.2.6.b",
+        "C10.5.2"
+      ],
+      "regulatory_hook": "Kinematic ride height changes from steering are strictly capped at 2mm, but C10.2.6.b explicitly restricts this compliance check strictly to the \u00b112\u00b0 steering range, leaving jacking completely unrestricted at higher steering lock.",
+      "feasibility_and_risk": "Mechanically straightforward to machine the rack, but drivers may find the sudden non-linear drop in ride height and shift in aero balance difficult to predict mid-corner.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, but they do not support the concept\u2019s core claim of an unrestricted loophole at higher steering angles because C10.2.6.b prohibits suspension-steering coupling and the \u00b112\u00b0 clause is framed as a compliance range for the 2mm kinematic-variation check, not as permission to exceed it elsewhere.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.2.6.b",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does state a 2mm maximum ride height variation from suspension kinematic geometry over a \u00b112\u00b0 steering range for the CAD compliance demonstration, but it also explicitly bans any coupling of the suspension systems to the braking or steering systems, undermining the claim that steering-induced jacking is 'completely unrestricted' beyond \u00b112\u00b0."
+            },
+            {
+              "article": "C10.5.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article requires steering re-alignment to be a monotonic function of a single steering wheel rotation and constrains inboard suspension member attachment points connected to steering; it does not provide any permission or loophole making ride height changes at higher steering lock unrestricted."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, but they do not support the concept\u2019s core claim of an unrestricted loophole at higher steering angles because C10.2.6.b prohibits suspension-steering coupling and the \u00b112\u00b0 clause is framed as a compliance range for the 2mm kinematic-variation check, not as permission to exceed it elsewhere."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the design uses steering to intentionally generate substantial suspension kinematic ride-height change, which is prohibited as suspension\u2013steering coupling under C10.2.6(b).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.2.6(b)",
+          "violation_explanation": "The concept intentionally uses steering input to create a large kinematic ride height change (>8mm) via suspension geometry once steering exceeds 12\u00b0. This is a coupling of the suspension system to the steering system (explicitly prohibited by the first sentence of C10.2.6(b)), and it is a deliberate ride-height-alteration function driven by steering rather than an incidental by-product. The \u00b112\u00b0/2mm CAD check is a compliance demonstration condition, not a permission to have larger steering-induced ride height variation outside that range.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C10.2.6(b) prohibits any coupling of the suspension systems to the steering systems; designing an Ackermann/steering-rack geometry whose purpose is to jack the chassis down by ~8mm at high steer is precisely a suspension\u2013steering coupling intended to alter ride height, which conflicts with both the letter (no coupling) and the intent of the 2mm kinematic limit.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on the \u00b112\u00b0/2mm kinematic cap, but the stronger and more direct issue is the outright ban on any coupling of suspension to steering in C10.2.6(b), independent of whether the 2mm check range is exceeded.",
+          "summary": "FAIL: the design uses steering to intentionally generate substantial suspension kinematic ride-height change, which is prohibited as suspension\u2013steering coupling under C10.2.6(b)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically buildable, but it\u2019s a steering-angle-actuated ride-height/aero change that would almost certainly be ruled illegal as a driver-input-dependent aero/active suspension device.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Front ride-height change triggered by steering angle is a movable aerodynamic device and/or active suspension effect under FIA rules (aero influence dependent on driver input), and would be viewed as an illegal mechanism that alters aerodynamic performance via steering input.",
+          "concerns": [
+            "8mm front drop at large steer would drastically reduce plank/ground clearance and likely cause floor/plank contact in slow corners, risking damage and legality issues (plank wear/deflection tests).",
+            "Large, sudden ride-height change will cause a step change in aero balance and mechanical load transfer, making the car hard to drive and potentially unstable at corner entry/transition.",
+            "Packaging/kinematics: achieving 8mm chassis drop purely via steering-induced jacking with near-zero effect up to ~12\u00b0 would require extreme, highly sensitive geometry and would introduce high compliance/loads into steering and suspension joints.",
+            "Any benefit relies on consistent, predictable front wing proximity to ground; at high steering angles the flow is already highly separated and tyre wake is strong, so the aero gain may be smaller and less controllable than assumed."
+          ],
+          "summary": "Physically buildable, but it\u2019s a steering-angle-actuated ride-height/aero change that would almost certainly be ruled illegal as a driver-input-dependent aero/active suspension device."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "SLM-Synchronized ERS-K Torque Masking",
+      "car_area": "electronics",
+      "concept_description": "The powertrain deployment map is calibrated so the mandatory ERS-K electrical power clipping (which must occur above 340kph) exactly triggers the mechanical FW SLM actuation from high-downforce Z-mode to low-drag X-mode.",
+      "performance_mechanism": "As electrical thrust legally cuts out, causing a longitudinal deceleration shock, the front wing simultaneously drops its drag profile. The two force transients cancel out, keeping the car's dynamic pitch perfectly flat, preventing platform oscillation, and maximizing terminal velocity.",
+      "lay_summary": "The rules force the electric motor to stop pushing at top speed, which normally causes the car to suddenly pitch forward. We time the front wing's drag-reduction opening to happen at exactly the same moment, smoothing out the transition.",
+      "enabling_articles": [
+        "C5.12.8",
+        "C3.10.10.m"
+      ],
+      "regulatory_hook": "The regulations mandate ERS-K power reduction above 340kph and require the FW SLM to move to fixed positions upon ECU command, allowing the control logic to seamlessly couple the timing of both independent systems.",
+      "feasibility_and_risk": "Zero physical weight penalty as it is entirely software mapping within standard ECU constraints. Risk is minimal, though it requires precise electro-hydraulic calibration to match the mechanical actuation delay to the electrical torque drop.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the key enabling claim about mandatory ERS-K power reduction above 340kph is not supported by C5.12.8, and the fixed-position-on-command requirement is mis-cited (it is in C3.10.10(n), not C3.10.10(m)).",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.12.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article only states that details of the implementation/monitoring of Article C5.12 are in external document FIA-F1-DOC-C058; it does not mandate any ERS-K power reduction above 340kph (no speed threshold or reduction requirement is stated here)."
+            },
+            {
+              "article": "C3.10.10.m",
+              "exists": true,
+              "supports_claim": true,
+              "note": "This clause requires any FIA Standard ECU-controlled front wing adjustment to be about the Primary or Secondary Axis only; however, the 'switch to one of two fixed positions when commanded' requirement is in C3.10.10(n), not (m)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the key enabling claim about mandatory ERS-K power reduction above 340kph is not supported by C5.12.8, and the fixed-position-on-command requirement is mis-cited (it is in C3.10.10(n), not C3.10.10(m))."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: tying FW SLM actuation to ERS-K clipping at >340kph would cause/permit deployment outside an Activation Zone, contravening C3.10.10(w).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.10 (w)",
+          "violation_explanation": "The concept proposes triggering Front Wing Straight-Line Mode (X-mode) actuation as a function of ERS-K power clipping above 340kph, i.e., based on vehicle speed rather than Activation Zone status. Article C3.10.10(w) restricts the Front Wing Primary/Secondary Flaps being in a State of Deployment to when the car is stationary or fully inside an Activation Zone; deploying at >340kph outside an Activation Zone would therefore be prohibited.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the actuation is executed by the FIA Standard ECU, the regulatory gating condition for deployment is Activation Zone (C3.10.10(w)), not a powertrain state (ERS-K clipping), so coupling the two would enable/encourage Straight-Line Mode deployment outside an Activation Zone and is therefore non-compliant.",
+          "missed_objection": true,
+          "missed_objection_detail": "The claimed enabling article C3.10.10(m) only constrains the kinematics (axis of rotation) and does not grant permission for additional triggers; the key prohibition is the operational restriction in C3.10.10(w) (and, consequentially, C3.10.10(t) limiting positions to the two modes except during transitions), which the compliance argument does not address.",
+          "summary": "FAIL: tying FW SLM actuation to ERS-K clipping at >340kph would cause/permit deployment outside an Activation Zone, contravening C3.10.10(w)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Fails sanity check because it is built around a non-existent mandatory, speed-triggered ERS-K clipping event, so the core trigger mechanism cannot be relied upon as described.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise relies on an ERS-K power \u201cclipping\u201d event above 340 kph that can be mapped to trigger aero actuation, but there is no mandatory speed-based ERS-K cut-out/clipping requirement; ERS-K deployment limits are energy/power/time-based and driver/strategy-controlled, so you cannot guarantee a repeatable, regulation-defined cut at a specific vehicle speed to anchor the actuation.",
+          "concerns": [
+            "Even if you created an internal speed-based deployment reduction, matching a torque change to an aero load change to keep pitch \u201cperfectly flat\u201d is not physically robust because drivetrain torque affects longitudinal force at the tire contact patch while wing drag/downforce changes affect distributed aero forces; suspension/tires/compliance will still introduce transients.",
+            "Electro-hydraulic/actuation latency and hysteresis (plus speed measurement filtering) would make precise phase alignment difficult across different gears, DRS states, wind, ride height, and track gradients.",
+            "If the FW SLM is driver-controlled or has restrictions on automatic actuation, tying it to powertrain behavior could raise legality/scrutineering questions (driver-aid/closed-loop control), depending on the exact regulation set."
+          ],
+          "summary": "Fails sanity check because it is built around a non-existent mandatory, speed-triggered ERS-K clipping event, so the core trigger mechanism cannot be relied upon as described."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Programmatic 390ms Intermediate Actuation Hold",
+      "car_area": "aero_front_wing",
+      "concept_description": "The SLM actuator control valve is tuned to rip the flap away from Z-mode, but intentionally pause and hold the flap at a mathematically optimal half-way angle for roughly 350-390ms, before snapping into the final X-mode position just before the regulatory timeout.",
+      "performance_mechanism": "By lingering in an unoptimized, partially-open state, the inboard tip of the flap stalls and violently sheds a high-energy longitudinal vortex down the floor edge. This seals the underfloor dynamically during heavy trail braking.",
+      "lay_summary": "When the front wing opens to reduce drag, we program the motor to intentionally stutter halfway through the movement for a fraction of a second. This temporary shape spins up a mini tornado that seals the floor right as the driver hits the brakes.",
+      "enabling_articles": [
+        "C3.10.10.n",
+        "C3.10.10.o",
+        "C3.10.10.t"
+      ],
+      "regulatory_hook": "The rules rigidly define the start and end positions of the active flaps and cap the transition at 400ms, but explicitly exempt the transition phase itself from any positional constraints, permitting deliberate flutter or holds.",
+      "feasibility_and_risk": "Requires highly advanced hydraulic valving to achieve a precise pause-and-snap movement within a strict 400ms window. If the actuator degrades and misses the 400ms window, the car instantly fails legality checks.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "All cited sub-articles exist, but they do not support the claim that the transition phase is explicitly exempt from positional constraints in a way that permits deliberate flutter or holds; at most, (t) provides a limited exception to the two-position rule during transition without granting that affirmative permission.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.10.10.n",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This clause requires the system, when commanded, to switch to one of two fixed positions (Corner Mode and Straight-Line Mode) with additional constraints on incidence change magnitude; it does not exempt the transition phase from positional constraints nor permit deliberate flutter/holds."
+            },
+            {
+              "article": "C3.10.10.o",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This clause caps maximum transition time between the two fixed positions at 400ms, but it does not state that positions during transition are unconstrained or that flutter/holds are permitted."
+            },
+            {
+              "article": "C3.10.10.t",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This clause explicitly limits the flaps to only the two positions defined in (n) except during failure or during the transition; it creates a narrow exception to the 'only two positions' rule but does not positively authorize arbitrary intermediate behavior, flutter, or deliberate holds, and other requirements (e.g., commanded switch to fixed positions and 400ms max transition) still apply."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited sub-articles exist, but they do not support the claim that the transition phase is explicitly exempt from positional constraints in a way that permits deliberate flutter or holds; at most, (t) provides a limited exception to the two-position rule during transition without granting that affirmative permission."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: an intentional intermediate dwell creates a de facto third controlled position, conflicting with the requirement to switch between only two fixed positions.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.10.n and C3.10.10.t (and by implication C3.10.10.o)",
+          "violation_explanation": "The concept intentionally commands and controls the flap to dwell at an intermediate \u201chalf-way\u201d angle for ~350\u2013390ms as part of the commanded change. Under C3.10.10.n the system must, when commanded, switch to one of two fixed positions (Corner Mode or Straight-Line Mode). Engineering the control valve to hold a third, intermediate position (even transiently) is not consistent with \u201cswitch to one of two fixed positions\u201d as the commanded behaviour; it is instead a deliberate third commanded/controlled position. C3.10.10.t provides only a limited exception for being between the two fixed positions during the transition, but it does not grant permission to add an intentional quasi-steady intermediate dwell that functions as an additional mode. The 400ms in C3.10.10.o is a maximum transition time, not a license to exploit the transition as a regulated operating state for aerodynamic performance.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The transition carve-out in C3.10.10.t is clearly intended to allow unavoidable transient motion between two fixed positions, not to permit a designed intermediate aerodynamic \u2018third state\u2019; deliberately shaping the actuator motion to dwell at a performance-optimal intermediate angle is contrary to the requirement in C3.10.10.n that the system \u201cswitch\u201d between two fixed positions and would be treated as a prohibited additional mode/position, even if it still completes within 400ms.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: an intentional intermediate dwell creates a de facto third controlled position, conflicting with the requirement to switch between only two fixed positions."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible or unbuildable here, but it carries significant legality and repeatability risk and the aero benefit may be less controllable than the concept assumes.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "A deliberately paused intermediate flap angle is likely to be scrutinized as a potential circumvention of any rules that prohibit multi-state/continuous aero morphing; legality risk depends entirely on the exact wording/intent tests in the current regulations.",
+            "Achieving a repeatable 350\u2013390 ms dwell with a hydraulic/SLM valve under varying pressure/temperature, vibration, and supply conditions is plausible but calibration-sensitive; drift could cause inconsistent aero and/or occasionally breach the timeout.",
+            "The claimed aerodynamic mechanism (intentional local stall and vortex shedding to \u2018seal\u2019 the floor) is not obviously impossible, but its magnitude/repeatability across yaw/ride-height/brake pitch may be weaker or more chaotic than assumed.",
+            "Rapid pause-and-snap actuation introduces transient loads (hinge moments, actuator reaction, flap inertia) that could drive fatigue or compliance issues if not robustly designed."
+          ],
+          "summary": "Nothing is physically impossible or unbuildable here, but it carries significant legality and repeatability risk and the aero benefit may be less controllable than the concept assumes."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Nose-Down Cascading Suspension Fairings",
+      "car_area": "suspension",
+      "concept_description": "The upper and lower front outboard wishbone carbon fairings are locked at the maximum permitted 10-degree nose-down incidence, aggressively mismatched to the local upward airflow vector coming off the front wing.",
+      "performance_mechanism": "Rather than minimizing profile drag, these fairings function as rigid aerodynamic cascade vanes. They forcefully turn the turbulent wake and front tyre squirt downward, feeding higher-energy air under the leading edge of the floor tunnels.",
+      "lay_summary": "We angle the aerodynamic covers on the front suspension arms steeply downward, ignoring normal low-drag shapes. This turns them into a secondary set of wings that physically force messy air from the front tires under the floor.",
+      "enabling_articles": [
+        "C3.17.3.e",
+        "C10.3.6"
+      ],
+      "regulatory_hook": "Suspension fairings are granted a broad, fixed incidence window (between 10 degrees nose-down and 0 degrees) relative to the ground plane, entirely unlinked to the actual local oncoming airflow angle.",
+      "feasibility_and_risk": "Very easy to manufacture. The primary trade-off is a localized increase in drag on the suspension arms, which must be offset by the mass-flow increase to the floor tunnels.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The key incidence-window claim is supported by C3.17.3(e), but citing C10.3.6 as an enabling basis for that fairing-incidence window is not supported by the text (it concerns suspension member geometry/variation rather than fairing incidence ranges).",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.17.3.e",
+              "exists": true,
+              "supports_claim": true,
+              "note": "This clause explicitly defines fairing incidence as the angle between the major axis and plane Z=0 at Legality Setup, and requires it to lie within a fixed range (front: 10\u00b0 nose-down to 0\u00b0). This is a fixed geometric window relative to the ground/reference plane, not tied to local airflow."
+            },
+            {
+              "article": "C10.3.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.3.6 regulates the structural part of suspension members (symmetry, constant cross-section incidence to Z=0 at Legality Setup, and allowed variation with suspension/steering). It does not grant a 'broad, fixed incidence window' for fairings; that window is in C3.17.3(e)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key incidence-window claim is supported by C3.17.3(e), but citing C10.3.6 as an enabling basis for that fairing-incidence window is not supported by the text (it concerns suspension member geometry/variation rather than fairing incidence ranges)."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "Locking the front wishbone fairings at the maximum permitted 10\u00b0 nose-down incidence at Legality Setup is explicitly within the C3.17.3(e)(i) window and is not linked in the written rules to local airflow direction, so the concept is permitted as described.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "The FIA could argue the fairing\u2019s \u201cincidence\u201d constraint is intended to limit aerodynamic re-orientation relative to the free-stream and prevent intentional misalignment for aero gain; however, the written definition in C3.17.3(e) ties incidence only to the major axis vs the Z=0 plane at Legality Setup, not to local flow direction, so that intent-based objection is not supported by the text provided.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "Locking the front wishbone fairings at the maximum permitted 10\u00b0 nose-down incidence at Legality Setup is explicitly within the C3.17.3(e)(i) window and is not linked in the written rules to local airflow direction, so the concept is permitted as described."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and legally plausible as a static high-incidence suspension fairing concept, but it is likely to be highly off-design and separation-prone in real operating conditions, making the aero benefit uncertain rather than impossible.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The suspension arm fairing incidence is heavily constrained by the actual wishbone axis, wheel travel and steering geometry; you may not be able to hold a constant 10\u00b0 aero incidence relative to local flow across the full operating envelope without creating large off-design separation.",
+            "At 10\u00b0 incidence the fairings are likely to run close to or beyond stall in yaw/steer/brake-dive conditions, producing unsteady separation that can hurt floor consistency more than it helps mass flow.",
+            "Generating strong downwash at the outboard front corner risks increasing front tyre wake interaction with the floor edge and raising sensitivity to ride height and steering angle.",
+            "The drag penalty could be larger than anticipated because induced effects and separation can dominate over simple profile drag at these incidences on short-chord, interference-heavy members.",
+            "Must still meet suspension fairing legality (cross-section, thickness, no moving aero, no sharp edges); an 'aggressive cascade vane' intent may be hard to realize within the permitted geometry."
+          ],
+          "summary": "Physically and legally plausible as a static high-incidence suspension fairing concept, but it is likely to be highly off-design and separation-prone in real operating conditions, making the aero benefit uncertain rather than impossible."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Chassis-Joint Kinetic Trip-Wire",
+      "car_area": "aero_front_wing",
+      "concept_description": "Exploiting the allowed geometric mismatch between the nose and chassis, we design a sharp, intentional 7mm step completely circumscribing the lower half of the nose-to-chassis mating plane at the Xa=0 bulkhead.",
+      "performance_mechanism": "The physical step acts as a massive transverse boundary layer trip. It forces the air travelling under the nose into a highly kinetic, turbulent state, which aggressively resists separation as the airflow expands toward the sensitive keel and floor inlets.",
+      "lay_summary": "We deliberately build a small, sharp ridge where the front nose connects to the main chassis. This ridge acts like a speed bump for the air, making it sticky so it stays glued to the underside of the car all the way to the floor tunnels.",
+      "enabling_articles": [
+        "C12.2.2.h",
+        "C3.7.1"
+      ],
+      "regulatory_hook": "The regulations strictly govern nose surface curvature to prevent aggressive aero shapes, but explicitly permit up to a 7mm planar mismatch at the structural joint between the Survival Cell and Front Impact Structure.",
+      "feasibility_and_risk": "Trivial to manufacture as it only requires slightly undersizing the rear of the nosecone relative to the chassis bulkhead. Zero weight penalty.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both enabling articles exist and they directly support (i) strict nose curvature rules and (ii) an explicit allowance of up to 7mm periphery mismatch between Survival Cell and Front Impact Structure at X=0.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C12.2.2.h",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly requires the minimum convex polygons of the Survival Cell at X=0 and the Front Impact Structure at X=0 to be within 7mm of each other around their entire periphery, which permits a limited mismatch at that structural interface."
+            },
+            {
+              "article": "C3.7.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It imposes strict curvature/continuity constraints on Nose Aerodynamic Surfaces (tangent continuous, no concave curvature, and minimum radii requirements), supporting the claim that nose surface curvature is tightly governed to prevent aggressive shapes."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both enabling articles exist and they directly support (i) strict nose curvature rules and (ii) an explicit allowance of up to 7mm periphery mismatch between Survival Cell and Front Impact Structure at X=0."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because C12.2.2.h is a maximum structural envelope mismatch constraint, not an affirmative permission to introduce a deliberate circumferential 7mm step, and the described feature cannot be robustly shown to remain within 7mm around the entire periphery in the required polygon-based assessment.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C12.2.2.h",
+          "violation_explanation": "C12.2.2.h requires the minimum convex polygon enclosing the structural parts of the Survival Cell at X=0 and that enclosing the structural parts of the Front Impact Structure at X=0 to be within 7mm of each other around their entire periphery. Creating an intentional 7mm step that completely circumscribes the lower half of the mating plane implies that, around that portion of the periphery, the two polygons are separated by (or rely upon) a deliberate gap/offset at the maximum tolerance, and in practice any manufacturing/assembly tolerance or local geometry would push parts of the periphery beyond 7mm. More fundamentally, the article is a conformity requirement on enclosing polygons, not a permission to introduce a discontinuity; a designed step is not something 'permitted' by the clause, and the described circumferential step is incompatible with demonstrating the polygons remain within 7mm everywhere when the structures are assembled.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The 7mm clause in C12.2.2.h is a maximum allowed mismatch between the enclosing polygons of the two structural assemblies at X=0, not an allowance to design an aerodynamic discontinuity at the joint; a purposeful circumferential step risks failing the 'within 7mm around their entire periphery' requirement at scrutineering once real tolerances, fastener reliefs, local radii and true polygon construction are applied, and the FIA would interpret the intent as ensuring near-coincident structural envelopes, not enabling a controlled step feature.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger, more direct technical objection is that the concept appears to assume C12.2.2.h governs external surface matching; it actually governs the minimum convex polygons enclosing the *structural parts* at X=0. If the step is created by non-structural bodywork/skins or local shaping rather than a structural envelope change, C12.2.2.h does not 'enable' it at all, and the step must instead comply with the relevant external-surface requirements (e.g., Survival Cell surfaces in contact with the external air stream must comply with C3.2.3, which is not provided here but is typically where surface continuity/edge limits are enforced).",
+          "summary": "FAIL because C12.2.2.h is a maximum structural envelope mismatch constraint, not an affirmative permission to introduce a deliberate circumferential 7mm step, and the described feature cannot be robustly shown to remain within 7mm around the entire periphery in the required polygon-based assessment."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not a physics impossibility, but the main risk is regulatory legality and the aero could easily be detrimental due to separation and unsteady wake generation.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulation risk: the nose/chassis junction is tightly controlled (cross-section continuity, radii, step/slot allowances, and bodywork surface definitions); a deliberate circumferential 7 mm discontinuity may be interpreted as an illegal slot/gap or non-compliant surface transition depending on the exact rule wording and measurement method.",
+            "A 7 mm sharp step at the bulkhead is large enough to generate strong separation and a recirculation bubble rather than a benign \u201ctrip\u201d; it could increase drag and unsteadiness and potentially hurt floor/keel inlet feeding rather than help it.",
+            "Structural/assembly: reducing local overlap/contact area at the nose-to-chassis interface can worsen load transfer, fretting, and sealing of internal ducts/sensors; may require added local reinforcement or shimming that negates the \u201czero penalty\u201d assumption."
+          ],
+          "summary": "Physically buildable and not a physics impossibility, but the main risk is regulatory legality and the aero could easily be detrimental due to separation and unsteady wake generation."
+        }
+      }
+    }
+  ]
+}

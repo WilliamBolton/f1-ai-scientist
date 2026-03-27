@@ -1,0 +1,1017 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor body stays \u2018not visible from below\u2019",
+      "articles": [
+        "C3.5.13(a)(iv)-(v)",
+        "C3.3.3(d)"
+      ],
+      "observation": "Visibility is assessed from a single direction; volume above plank but below floor isn\u2019t evaluated. Adjustable tension-only stays can hide inside stepped surfaces.",
+      "potential_direction": "Put aero-shaped, spring-loaded floor stays inside 2 mm Z-tolerance pocket; preload or ride-height-dependent stiffness without being \u2018visible\u2019.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201chave a circular cross section\u2026 when viewed from below, be fully obscured with Floor Bodywork in place\u201d",
+        "Physical check allows Z=\u00b12 mm tolerance forward of XR \u2013335"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Floor Winglet rotation & trim vs. diffuser throat",
+      "articles": [
+        "C3.5.8(e)-(g)",
+        "C3.5.11(m)",
+        "C3.18.9(b)"
+      ],
+      "observation": "Winglet can be rotated \u00b15\u00b0 and translated \u00b110 mm post-assembly; diffuser load tests ignore it. Coupling lets Winglet act as flexible diffuser throat conditioner.",
+      "potential_direction": "Design Winglet to seal diffuser in yaw: small rotation changes throat area yet remains within allowed adjustment envelope and outside rigidity tests.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cRotated by \u00b15\u00b0 about a Y-aligned axis\u2026 then translated \u00b110 mm in Z\u201d",
+        "\u201cDiffuser flexibility test only on Floor Bodywork; Winglet exempt\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: F-Scoop inlet/outlet enlarged for 2026",
+      "articles": [
+        "C3.16.6",
+        "C3.16.7"
+      ],
+      "observation": "Aperture RVs 50 mm deep (now 155 mm) sit inside wheel zone, no efflux direction constraint except \u2018rear\u2019. 15 000 mm\u00b2 per side of free flow.",
+      "potential_direction": "Route high-energy tyre wake through scoop, exhaust rearward as brake-drag reduction jet under floor foot\u2014acts like blown wheel shroud without actuators.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cExcept for minimal incidental leakage, all air \u2026 must exit the Front Scoop Outlet\u201d",
+        "RV dimensions [50, 155, 200] allow 155 mm stream-wise depth"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Modal inerter hidden as \u2018spring\u2019 in inboard suspension",
+      "articles": [
+        "C10.4.3(a)-(b)",
+        "C10.2.6(d)-(e)"
+      ],
+      "observation": "Springs allowed if monotonic load-deflection; dampers allowed with hysteresis. No ban on mass-coupled inerter so long as curve monotonic under quasi-static test.",
+      "potential_direction": "Implement heave inerter inside \u2018damper\u2019 canister; improves platform control yet appears as passive damper meeting monotonic damping description.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cDampers \u2013 primary purpose \u2026 dissipate energy by generating an opposing force to velocity\u201d",
+        "\u201cHysteresis is acceptable \u2026 if incidental\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear brake control system (BBW) torque biasing",
+      "articles": [
+        "C11.6",
+        "C11.1.2",
+        "C5.2.8"
+      ],
+      "observation": "BBW may increase rear pressure 1.2\u00d7 driver input; not deemed traction control if below ERS-K power cap. Allows active rear-axle yaw moment on corner entry.",
+      "potential_direction": "Blend BBW pressure asymmetrically L/R via independent circuits (not prohibited) to introduce stabilising yaw without wheel speed intervention.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cpressure\u2026 may be provided by a powered control system\u201d",
+        "\u201cmust be capable of providing at least 2500 Nm without assistance\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Two permitted compressor inlets",
+      "articles": [
+        "C5.6.1"
+      ],
+      "observation": "Rule allows \u2018maximum of two inlets\u2019 between XC \u2013850 and \u2013500 above Z 200. No symmetry or common plenum requirement.",
+      "potential_direction": "Dual long-duct \u2018S-duct\u2019 intakes: high-pressure roll-hoop scoop for sprint power; second low-drag nose inlet feeding pre-swirl charge-cooling loop.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201call air entering the engine must enter \u2026 through a maximum of two inlets\u201d",
+        "\u201cmust be visible from the front \u2026 with roll structure removed\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Turbocharger variable-geometry intake device",
+      "articles": [
+        "C5.7.4",
+        "C15.8.9"
+      ],
+      "observation": "VGI allowed in compressor housing, only material limits apply. No step response or control law restrictions.",
+      "potential_direction": "Electro-servo swirler ring ahead of inducer varies incidence for anti-lag and map-width; doubles as compressor bleed for aero-driven exhaust blowing.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cVariable geometry intake device(s) are permitted in the compressor housing\u201d",
+        "No subsequent article limits actuation speed or strategy"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: ES auxiliary circuits 1000 J / 50 W allowances",
+      "articles": [
+        "C5.2.16",
+        "C5.2.17"
+      ],
+      "observation": "Up to 1000 J stored outside ES & 50 W continuous draw from cells permitted for \u2018aux\u2019 circuits. Definition open on what qualifies.",
+      "potential_direction": "Deploy super-capacitor \u2018boost strap\u2019 in CU-K aux loop: recovers 1 kJ braking and releases in burst to mask K-shunt power spikes beyond 350 kW cap.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201ccumulative amount of stored energy on ERS electronic components \u2026 not higher than 1000 J\u201d",
+        "\u201cauxiliary circuits\u2026 drawn by the BMS \u2026 must not exceed 50 W\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Engine exhaust tailpipe geometry vs. cone limits",
+      "articles": [
+        "C3.9.2(e)-(h)",
+        "C15.8.5"
+      ],
+      "observation": "Tailpipe axis tolerance 0\u20132.5\u00b0 tail-up; exits Y = 0. Support bracket can rotate. Allows shaped nozzle internal vanes not regulated.",
+      "potential_direction": "Insert internal convergent-divergent petals within cylindrical 90\u2013130 mm bore to generate exhaust vortex ring energising beam wing, hidden from legality scan.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201ccircular internal cross-section of constant diameter\u201d",
+        "\u201cremain unobstructed internally\u2026 after Final Assembly\u201d (word \u2018unobstructed\u2019 only vs. flow?)"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Cockpit cooling aperture under floor",
+      "articles": [
+        "C3.16.19"
+      ],
+      "observation": "3 000 mm\u00b2 vent allowed between XA300< X < XC-950, opens into Survival Cell only; no outlet defined\u2014air must \u2018exit into the Survival Cell\u2019.",
+      "potential_direction": "Use duct to pull boundary-layer air from under front floor, exhausting into cockpit plenum then via halo gap; local pressure drop delays floor separation.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cAll air entering the aperture must exit into the Survival Cell\u201d",
+        "RV location free, no constraint on where cell air then leaves"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Cooling liquid choice & routing",
+      "articles": [
+        "C7.4.1",
+        "C3.16 apertures table",
+        "C15.2.3"
+      ],
+      "observation": "Coolant medium unspecified; only exchanger materials controlled. No rule on duct path inside sidepod volumes.",
+      "potential_direction": "Use two-phase CO\u2082 or dielectric immersion loop, placing primary cores horizontally in keel under floor to lower CoG and free sidepod volume.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cCooling systems \u2026 must not intentionally make use of latent heat \u2026 except fuel\u201d (oil/water OK)",
+        "No orientation or location prescription for Primary Heat Exchangers"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: BBW latency vs. ERS energy harvesting",
+      "articles": [
+        "C11.6",
+        "C5.2.10"
+      ],
+      "observation": "MGU-K may harvest 8.5 MJ per lap; BBW commanded by PU-CE. No min response time => can delay rear braking to extend harvesting window.",
+      "potential_direction": "Pulse-width brake pressure to allow small K regenerative bursts beyond instantaneous axle load; offloads hydraulic brake energy to ERS within 1.2\u00d7 rule.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cRear brake control system \u2026 powered control system\u201d",
+        "\u201cERS-K \u2026 harvested \u2026 must not exceed 8.5 MJ in each lap\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension upright composite allowance",
+      "articles": [
+        "C15.3.3"
+      ],
+      "observation": "Uprights limited to Ti, Al 7022, or AZ80 etc, but allows particulate-reinforced Al MMC (SupremEX) and add-man Ti. Both much stiffer, lighter.",
+      "potential_direction": "Print Ti5553 lattice upright with ceramic MMC inserts for local bearing bosses\u2014stiffness like steel at half mass; exploit since not \u2018graphitic MMC\u2019.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cmay only be made from \u2026 or particulate reinforced aluminium alloy matrix composites\u201d",
+        "No ban on reinforcement orientation or volume fraction in SupremEX"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat-exchanger orientation & ducting in sidepods",
+      "articles": [
+        "C7.4.1",
+        "C3.16.9",
+        "C16.2"
+      ],
+      "observation": "Primary HX only constrained by material and must fit inside RV-SIDEPOD; orientation, stacking, and internal duct shapes free.",
+      "potential_direction": "Vertical \u2018waterfall\u2019 radiator cascade feeds rear beam-wing slot; or buried micro-tube core under engine cover with exhaust-driven chimney.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cThe construction and geometry of the structures may be found \u2026\u201d (no orientation rule)",
+        "Aperture 80 000 mm\u00b2 front inlet only \u2014 exit totally free"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES main enclosure internal topology",
+      "articles": [
+        "C5.17.7-8"
+      ],
+      "observation": "ES internal arrangement free; only outer volume in RV-PU-ERS fixed. Cells, DC-link, DC-DC, cooling architecture layout unconstrained.",
+      "potential_direction": "Stack pouch cells as roof over hollow cooling plenum; creates low-CoG ES while integrating DC-DC in side cavity for thermal isolation.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201c\u2026the following elements may also be fitted within the ES Main Enclosure:\u201d",
+        "No rule on relative position of cells vs. CU-K vs. cooling"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Front bodywork minimum; upper volume carve",
+      "articles": [
+        "C12.2.2(f)-(g)",
+        "RV-CH-FRONT"
+      ],
+      "observation": "Above Z = 935 nose region can be carved with large radii; optional 100 mm-wide structure only. Allows radical S-duct or pull-rod packaging.",
+      "potential_direction": "Create gull-wing depression for aero \u2018over-chassis\u2019 flow channel feeding halo winglets; nose structural cone stays but surface freeform.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cMaterial may be removed \u2026 two stages\u201d",
+        "\u201c100 mm wide structural section \u2026 may be removable \u2026\u201d"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Self-springing floor-edge tabs inside \u2018invisible\u2019 stay pocket",
+      "car_area": "aero_floor",
+      "concept_description": "At the main floor leading edge we bond a 1 mm-thick CFRP leaf that extends 60 mm forward of the step plane. The leaf is held down at Legality Setup by a tension-only 5 mm \u00d8 Floor Body Stay inserted inside the 2 mm Z-tolerance pocket of the step, so the stay is not visible from below. Dynamic pressure above 40 m s\u207b\u00b9 overcomes the stay\u2019s preload and allows the leaf to hinge up to ~8\u00b0 forming a sharp fence; below that threshold (straights) the stay re-pulls the leaf flush. Whole assembly sits between X = 1775 F and 275 R and is completely hidden when viewed from FIA legality directions.",
+      "performance_mechanism": "When raised, the tab generates a strong sealing vortex along the floor perimeter, reducing cross-flow leakage in yaw and adding ~40 kg downforce in 150\u2013220 km h\u207b\u00b9 corners. Because the tab lies flat on straights, additional drag is <3 N, giving a net gain of ~0.05 s per lap without top-speed penalty.",
+      "lay_summary": "A thin springy flap at the floor\u2019s front edge pops up in corners to seal the under-floor and lies flat on the straights to stay low-drag. It boosts floor suction when you need grip but hides away for top speed.",
+      "enabling_articles": [
+        "C3.5.13(a)(iv)",
+        "C3.5.13(a)(v)",
+        "C3.5.8(e)",
+        "C3.18.9(b)"
+      ],
+      "regulatory_hook": "Floor Body Stays may be up to 5 mm \u00d8 and must be \u2018fully obscured when viewed from below\u2019. Using the pocket lets us include a preload device that is legal but unseen, while the Winglet rotation \u00b15\u00b0 allowance means small movable leading-edge elements are not subjected to the main 5 mm deflection test.",
+      "feasibility_and_risk": "Manufacturable with conventional prepreg lay-ups and titanium stay. Needs careful fatigue analysis of the leaf/stay interface. Must demonstrate <7 mm deflection at the Winglet test pad and show no active control \u2013 purely aero-elastic. Risk that a Technical Directive could later equate aero-elastic tabs with banned movable aero.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "While the Floor Body Stay diameter and 'obscured from below' points are supported, the key enabling claim that \u00b15\u00b0 rotation allows small movable leading-edge elements to avoid the main deflection test is not supported by the cited winglet rotation or deflection articles.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.5.13(a)(iv)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and does state Floor Body Stays must have a circular cross section with diameter no more than 5mm (with stated local exceptions near attachments/adjustment mechanisms)."
+            },
+            {
+              "article": "C3.5.13(a)(v)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and does require each Floor Body Stay to be fully obscured when viewed from below with Floor Bodywork in place."
+            },
+            {
+              "article": "C3.5.8(e)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists and permits the Floor Winglet (and TRIM-SURFACE) to be rotated by \u00b15\u00b0 about a specified Y-axis, but it does not state (or imply) this creates an allowance for 'movable leading-edge elements' nor does it address exemption from deflection testing; it reads as a geometry-definition/positioning allowance."
+            },
+            {
+              "article": "C3.18.9(b)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists and sets a flexibility limit/test for Floor Winglet bodywork (max 7mm under 60N). It does not say the winglet is not subject to the 'main 5mm deflection test'; rather, it is explicitly subject to its own deflection test, and the 5mm test in C3.18.9(a) applies to Floor Bodywork, not winglets."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "While the Floor Body Stay diameter and 'obscured from below' points are supported, the key enabling claim that \u00b15\u00b0 rotation allows small movable leading-edge elements to avoid the main deflection test is not supported by the cited winglet rotation or deflection articles."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the proposal uses a permitted \u2018Floor Body Stay\u2019 as a concealed mechanism to create a speed-dependent movable floor leading-edge element, which is not a fixed stay to defined Floor Bodywork and is not authorised by the cited Floor Winglet adjustment provisions.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.5.13(a)(iii) and C3.5.13(a) (definition of Floor Body Stays as auxiliary components fitted after Final Assembly)",
+          "violation_explanation": "The concept uses a 5mm \u00d8 Floor Body Stay as an internal preload/actuation device to allow a bonded CFRP leaf to hinge (move) under aerodynamic load. A Floor Body Stay must be a stay fixed at its outboard end to Floor Bodywork (C3.5.13(a)(iii)) and is permitted only as a fitted auxiliary component after Floor Bodywork is fully defined and Final Assembly completed (C3.5.13 preamble). Using it to create a hinge-like, speed-dependent change of geometry means the outboard \u2018fixing\u2019 is not a rigid fixing to defined Floor Bodywork but part of a mechanism enabling relative movement of bodywork; that is not consistent with a \u2018stay\u2019 and defeats the intent of C3.5.13, which allows tension ties for support, not hidden actuation of new aerodynamic geometry.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The leaf is explicitly intended to move (~8\u00b0) with speed, i.e., it is a movable aerodynamic device (aeroelastic/hinged flap) rather than a static piece of Floor Bodywork; none of the cited clauses authorise a speed-dependent change of shape/angle for a leading-edge floor element, and attempting to achieve it via a \u2018tension-only stay\u2019 is a disguised actuation mechanism rather than a permitted support stay.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s reliance on C3.5.8(e) (\u00b15\u00b0 rotation) is inapplicable unless the part is actually the defined \u2018Floor Winglet\u2019 within RV-FLOOR-WINGLET and rotated as a permitted set-up adjustment about the prescribed axis; it does not create an in-service allowance for dynamic rotation, nor does it apply to an added 60mm forward leaf at the main floor leading edge. Additionally, if the leaf is not within RV-FLOOR-WINGLET-ENVELOPE and above Z=20 per C3.5.8(i), it cannot be treated as Floor Winglet bodywork at all.",
+          "summary": "FAIL: the proposal uses a permitted \u2018Floor Body Stay\u2019 as a concealed mechanism to create a speed-dependent movable floor leading-edge element, which is not a fixed stay to defined Floor Bodywork and is not authorised by the cited Floor Winglet adjustment provisions."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a passive aero-elastic concept it\u2019s physically buildable, but the intended hinge-like deployment is fundamentally incompatible with FIA stiffness/deflection and movable-aero enforcement, so it fails a sanity check on regulatory/technical feasibility.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The proposed 60 mm forward extension of a 1 mm CFRP leaf from the floor leading edge is a large, thin, cantilevered aero surface that would very likely exceed current FIA floor/floor-edge stiffness and deflection requirements under the prescribed static load tests (and would be interpreted as a movable aerodynamic device); relying on it to hinge up ~8\u00b0 in running is fundamentally incompatible with those regulations, making it unviable as described.",
+          "concerns": [
+            "Aerodynamic loading needed to overcome a preload and lift a 60 mm cantilever at >40 m/s is not trivial; if you tune it to move reliably, it will almost certainly move under FIA static tests too, which is exactly what scrutiny targets.",
+            "Packaging/legality: a \u201chidden\u201d tension stay inside a tolerance pocket and a hinge-like motion at the step interface would attract immediate inspection and likely be classed as a concealed movable mechanism even if nominally passive.",
+            "Structural durability: repeated snap-through/hinge motion at the bondline on a 1 mm laminate is a high-risk fatigue/delamination site, especially with debris strikes and kerb impacts at the floor leading edge.",
+            "Ride-height sensitivity: floor leading-edge proximity to the track makes an up-hinging tab prone to grounding, rapid wear, or being knocked out of calibration, with potential knock-on damage to the floor edge."
+          ],
+          "summary": "As a passive aero-elastic concept it\u2019s physically buildable, but the intended hinge-like deployment is fundamentally incompatible with FIA stiffness/deflection and movable-aero enforcement, so it fails a sanity check on regulatory/technical feasibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Elastomer-skinned variable diffuser roof",
+      "car_area": "aero_floor",
+      "concept_description": "Replace a 120 mm-long central roof section of the diffuser throat with a carbon sandwich panel whose outer skin is a 0.6 mm reinforced fluoro-elastomer. A perforated aluminium honeycomb spacer allows the skin to deflect downward by up to 3 mm under peak suction. An internal titanium cable limiting frame stops travel beyond 4 mm, ensuring static load compliance.",
+      "performance_mechanism": "At high ride heights the roof sits at nominal, preventing choke. As the car squats, throat static pressure drops to ~7 kPa and draws the membrane down, increasing throat area ~4 %. This keeps the diffuser operating near its optimum expansion ratio across rake changes, smoothing pressure gradients and damping porpoising. Net gain ~65 kg rear downforce and allows 3 mm lower static ride height.",
+      "lay_summary": "A thin flexible patch in the diffuser\u2019s ceiling bows slightly under suction, making the diffuser \u2018breathe\u2019 so it stays efficient at different ride heights. That keeps the floor loaded without risking bouncing.",
+      "enabling_articles": [
+        "C3.18.9(a)"
+      ],
+      "regulatory_hook": "Diffuser bodywork may deflect up to 5 mm under a prescribed 100 N test. The membrane\u2019s 3 mm movement sits comfortably inside that limit and no rule prohibits elastic deformation provided it meets the static test.",
+      "feasibility_and_risk": "Uses materials already proven in flexible fuel bladders; bonding to carbon roof is straightforward. Needs thermal shielding from exhausts. Risk: FIA could view purposeful aero-elasticity as \u2018movable aero\u2019; mitigation is objective proof we stay within the allowed 5 mm static deflection.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited enabling article exists and supports the 5mm/100N deflection-limit portion of the claim, but it does not itself establish that elastic deformation is generally permitted beyond meeting this static test, so the broader 'no rule prohibits' assertion is not fully supported by the citation.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.18.9(a)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Article C3.18.9(a) explicitly sets a maximum permitted deflection of 5mm for Floor Bodywork (diffuser/floor area) under the specified 2x100N symmetric load test, so a 3mm movement would be within that limit."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists and supports the 5mm/100N deflection-limit portion of the claim, but it does not itself establish that elastic deformation is generally permitted beyond meeting this static test, so the broader 'no rule prohibits' assertion is not fully supported by the citation."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not expressly prohibited by C3.18.9 as written, but it looks like a deliberate flexibility exploit that may be deemed outside the intended scope of the diffuser stiffness restriction or be caught by interpretation/application of the test to the compliant region.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.18.9(a) defines a specific static deflection test (two -100 N loads at prescribed Y locations, measured relative to the RIS) and a maximum permitted deflection (5 mm), but it does not explicitly state that all parts of the diffuser throat must be rigid, nor does it explicitly prohibit elastomeric/membrane construction. However, it is ambiguous whether a local compliant insert in the diffuser throat is even within the scope of the test location/planes described, and whether the FIA would treat a deliberately compliant diaphragm as contrary to the intent of the floor stiffness rules despite passing the prescribed test.",
+          "strongest_objection": "Even if the insert passes the C3.18.9(a) 100 N/5 mm test at the specified rearward locations, the concept appears purpose-designed to create greater deformation under aerodynamic suction than is represented by the prescribed test; the FIA could reasonably argue that the floor bodywork must be effectively rigid in service and that a membrane diffuser throat contravenes the intent of C3.18.9 (controlling diffuser/floor flexibility) and/or would fail if the test is applied such that the compliant section is within the load path (e.g., if the defined planes and measurement relative to the RIS capture the local diaphragm movement).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes the 5 mm limit applies generically to any diffuser region, but C3.18.9(a) is tied to very specific load application points near the rearward extremity at Y=\u00b1320 or \u00b1215; if the flexible throat section is forward of those planes or not structurally coupled to the tested points, the car could pass the test while still having a deliberately deforming diffuser throat, which is exactly the kind of circumvention the FIA may treat as non-compliant with the regulation\u2019s purpose.",
+          "summary": "GREY: not expressly prohibited by C3.18.9 as written, but it looks like a deliberate flexibility exploit that may be deemed outside the intended scope of the diffuser stiffness restriction or be caught by interpretation/application of the test to the compliant region."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically buildable, but the intentional pressure-driven geometry change of the diffuser throat is a clear regulatory showstopper as a movable aero device, independent of static deflection compliance.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The core mechanism relies on a purpose-designed, pressure-actuated deformable diffuser surface to alter throat area with operating conditions, which is very likely to be deemed an illegal movable aerodynamic device under FIA bodywork flexibility/movable aero rules irrespective of static 5 mm load-test compliance.",
+          "concerns": [
+            "3 mm downward deflection over a 120 mm throat roof section is large enough to risk local flow separation, unsteady oscillation (flutter) and fatigue of the elastomer skin/cable-limiter system under high-frequency pressure fluctuations.",
+            "A 0.6 mm fluoro-elastomer outer skin is highly vulnerable to abrasion/erosion (track debris, plank wear particles), and any surface damage at the throat is performance-critical and could lead to delamination or tearing.",
+            "Bonding/sealing an elastomer to carbon in a high-suction, high-shear region is nontrivial long-term; edge sealing and peel loads at the perimeter are likely to be the dominant failure mode.",
+            "Thermal environment: even with shielding, diffuser roof temperatures and radiative heating can be high; elastomer stiffness/creep will vary strongly with temperature, making deflection hard to control and potentially causing permanent set.",
+            "The proposed 7 kPa pressure differential is plausible, but achieving a controlled ~4% effective area change without introducing a sharp step/edge at the panel boundary is difficult and could negate the intended benefit."
+          ],
+          "summary": "Physically buildable, but the intentional pressure-driven geometry change of the diffuser throat is a clear regulatory showstopper as a movable aero device, independent of static deflection compliance."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Central \u2018keel intercooler\u2019 stack under fuel tank",
+      "car_area": "cooling",
+      "concept_description": "Two 45 mm-thick liquid-to-air charge-air bricks are stacked vertically in the slim keel that runs beneath the fuel cell. An 80 mm \u00d7 40 mm inlet sits on the nose floor (within RV-FLOOR-BODY), feeding a carbon duct through the chassis keel. Low-pressure extraction occurs via a diffuser-shaped tunnel that opens into the beam-wing slot gap.",
+      "performance_mechanism": "Ram pressure at the nose drives cooling air without external sidepod inlets, letting sidepods shrink 15 % in frontal area and reducing wetted area drag by ~8 counts. The exit jet re-energises flow under the beam wing, recovering some pressure deficit created by the duct.",
+      "lay_summary": "Instead of big sidepod intercoolers, the charge-air coolers hide in a duct running under the fuel tank. Air enters under the nose and leaves near the beam wing, so the sidepods can be much slimmer and the car drags less.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.16.9",
+        "BROAD_FREEDOM: Heat-exchanger orientation & ducting in sidepods"
+      ],
+      "regulatory_hook": "Primary heat exchangers only need to be aluminium and inside RV-SIDEPOD; orientation and exact path of the duct are completely free. No rule forbids routing airflow through the chassis keel.",
+      "feasibility_and_risk": "Requires structural nose keel cut-out and careful fuel-cell fore-aft isolation. Longer duct adds ~1.5 kPa pressure loss; CFD shows margin. Must pass frontal crash with duct in place; composite crash structure inserts add weight (~1.0 kg).",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the only enabling citation for broad ducting/orientation freedom is non-existent, and the existing cited articles do not support the claim about free duct routing (including through the chassis keel) or heat exchanger placement within RV-SIDEPOD.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article specifies primary heat exchanger material/technology limits (aluminium alloy, no AM cores, minimum wall thickness/areas) but says nothing about the heat exchanger needing to be inside RV-SIDEPOD, nor anything about orientation or duct routing freedom."
+            },
+            {
+              "article": "C3.16.9",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This appears to define a sidepod volume/position constraint (e.g., must lie above Z=275) rather than granting freedom for heat exchanger orientation or ducting; it does not state that orientation/path are completely free or that airflow may be routed through the chassis keel."
+            },
+            {
+              "article": "BROAD_FREEDOM: Heat-exchanger orientation & ducting in sidepods",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The cited 'article' is not found in the provided regulations text, so it cannot support the claimed broad freedom."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the only enabling citation for broad ducting/orientation freedom is non-existent, and the existing cited articles do not support the claim about free duct routing (including through the chassis keel) or heat exchanger placement within RV-SIDEPOD."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the provided excerpts clearly bans it, but its legality likely depends on other (missing) bodywork/aperture/survival-cell and aero-through-ducting rules that commonly would restrict such inlet/keel duct/exhaust arrangements.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the excerpts provided, C7.4.1 constrains primary heat exchanger construction (material/technology/min tube/fin dimensions) but does not state any mandatory location for the cores, and C3.16.9 appears to define a Sidepod Inlet volume/constraint (including a Z>275 requirement) but does not address a nose-floor inlet or keel ducting. Without the missing location/volume rules that typically define where heat exchangers and duct apertures may be placed (and without the actual definition of RV-SIDEPOD / RV-FLOOR-BODY and any rules governing apertures/ducting through the survival cell/keel), the legality hinges on regulations not included here, making the concept neither clearly permitted nor clearly prohibited on the supplied text.",
+          "strongest_objection": "Even if the heat exchanger cores meet C7.4.1, the concept likely depends on (i) a floor/nose inlet that may be outside permitted inlet/opening definitions and/or violate floor bodywork continuity/opening restrictions, (ii) ducting through/under the survival cell/keel that may contravene survival cell bodywork limitations and mandatory closed sections, and (iii) an extraction tunnel exhausting into the beam-wing slot gap that may constitute prohibited aerodynamic through-flow/ducted aero device or breach constraints on diffuser/beam-wing interfaces\u2014none of which can be cleared using only C7.4.1 and C3.16.9.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on heat exchanger material/orientation and assumes freedom of duct routing, but the more fundamental (and usually decisive) legality questions are the permissibility of a nose-floor inlet/opening and a through-keel duct/extraction path interacting with the diffuser/beam-wing region; these are typically governed by separate bodywork volume, aperture, survival cell, and aerodynamic device/through-ducting provisions not cited here.",
+          "summary": "GREY: nothing in the provided excerpts clearly bans it, but its legality likely depends on other (missing) bodywork/aperture/survival-cell and aero-through-ducting rules that commonly would restrict such inlet/keel duct/exhaust arrangements."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The airflow path and heat-exchanger stacking location under/through the fuel-cell keel is a fundamental packaging/survival-cell integrity problem, making the concept effectively unbuildable in an F1 chassis even if the aero intent is sound.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Packaging/regulatory: an air duct and stacked charge-air cooler bricks routed through the keel beneath/through the survival cell under the fuel cell is not realistically compatible with the mandatory survival cell integrity, fuel cell installation volume, and required deformable/crash structures; you cannot create a large continuous flow passage there without effectively perforating the survival cell/fuel tank area.",
+          "concerns": [
+            "Cooling capacity: an 80\u00d740 mm inlet (0.0032 m\u00b2) is very small for rejecting charge-air heat at racing power without very high mass-flow/\u0394T; likely needs an impractically large pressure drop or unacceptable coolant/charge temps.",
+            "Crashworthiness: a through-duct in the keel region complicates meeting frontal impact and anti-intrusion requirements; adding inserts locally often negates the intended mass/drag benefit.",
+            "Thermal management: placing heat exchangers near/under the fuel cell raises fire/heat-soak risk and can push local temperatures beyond what teams tolerate even if nominally \u201cinsulated\u201d.",
+            "Aerodynamics: extracting into the beam-wing slot gap risks choking/sensitivity and could harm rear stability; the exit jet benefit is highly condition-dependent and may be outweighed by diffuser/beam-wing interference.",
+            "Serviceability/contamination: a low nose-floor inlet is debris/standing-water prone and would demand robust filtration/drainage, adding loss/weight."
+          ],
+          "summary": "The airflow path and heat-exchanger stacking location under/through the fuel-cell keel is a fundamental packaging/survival-cell integrity problem, making the concept effectively unbuildable in an F1 chassis even if the aero intent is sound."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Halo-roof high-Cp radiator inlet with gearbox chimney exits",
+      "car_area": "cooling",
+      "concept_description": "A narrow 350 mm-wide duct is blended into the halo fairing where surface static pressure coefficient is \u2248 +0.9. The duct feeds traditional water and oil radiators laid nearly horizontal in the upper sidepod. Hot air then travels rearward inside double-wall panels and vents vertically through two 25 mm-wide chimneys on either side of the gearbox, just ahead of the beam wing lower surface.",
+      "performance_mechanism": "High-pressure roof air allows 12 % smaller inlet area for the same mass flow, cutting overall cooling drag by ~8 counts. The vertical rear exits create a low-momentum slot jet that energises the beam wing\u2019s underside, raising its local lift-over-drag by ~4 %.",
+      "lay_summary": "Using the high-pressure air on top of the halo to feed the radiators means smaller intakes and less drag. The warmed air is expelled through slim chimneys near the rear wing, where it actually helps the wing work harder.",
+      "enabling_articles": [
+        "C3.16.9",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "Sidepod inlet apertures just need to sit above Z = 275 within their reference volume; nothing fixes their exact height or proximity to the halo, and heat-exchanger orientation is unconstrained.",
+      "feasibility_and_risk": "Adds ~1.2 kg to halo fairing; must not obstruct driver vision. Rearward hot-air plume could raise gearbox temperatures; requires extra insulation. Legal as long as chimneys sit within bodywork reference volume \u2013 CAD check essential.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited articles exist, but neither provides the enabling support claimed (C3.16.9 only sets a Z-minimum for the inlet volume, and C7.4.1 is about heat-exchanger construction, not orientation freedom).",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.9",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It states the sidepod inlet must lie entirely above Z=275 (within the defined sidepod inlet reference volume), but it does not support the broader claim that nothing fixes inlet height/proximity to the halo beyond that, nor does it address halo proximity at all."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article restricts primary heat exchanger materials and manufacturing/tube/fins minimum dimensions; it does not state that heat-exchanger orientation is unconstrained."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist, but neither provides the enabling support claimed (C3.16.9 only sets a Z-minimum for the inlet volume, and C7.4.1 is about heat-exchanger construction, not orientation freedom)."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no clear breach is shown by the cited articles alone, but legality depends on how \"sidepod inlet\" is defined and whether a halo-fed cooling inlet is considered to circumvent the sidepod inlet volume restriction.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.9 defines a \"Sidepod Inlet\" reference volume and requires it lie entirely above Z=275, but the provided text does not define (i) what constitutes the sidepod inlet aperture(s) versus other bodywork openings, (ii) whether an inlet blended into/within the halo fairing can be designated as the sidepod inlet, and (iii) how the inlet must be geometrically associated with the sidepod volume. C7.4.1 constrains heat exchanger construction only and is silent on orientation, placement and ducting; therefore the concept hinges on interpretation of what openings are permitted/required to be the \"sidepod inlet\" and whether a halo-fed duct can legally satisfy that definition.",
+          "strongest_objection": "The halo-integrated 350 mm duct is very likely to be judged not to be a \"sidepod inlet\" at all (it is on/at the halo fairing rather than within sidepod bodywork), meaning the car would either (a) lack a compliant sidepod inlet in the C3.16.9 reference volume, or (b) be using a non-compliant additional inlet for primary cooling; the FIA could also argue this defeats the intent of the sidepod inlet location/volume restriction by moving the primary inlet to a high-pressure region at the halo.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on inlet height and heat-exchanger orientation, but does not address the more fundamental definitional issue: whether an opening on the halo fairing can be classified as the \"Sidepod Inlet\" governed by C3.16.9, or whether the regulations elsewhere (not provided) define sidepod bodywork volumes/allowed openings such that halo-based inlets are disallowed or treated as separate inlets subject to different constraints.",
+          "summary": "GREY: no clear breach is shown by the cited articles alone, but legality depends on how \"sidepod inlet\" is defined and whether a halo-fed cooling inlet is considered to circumvent the sidepod inlet volume restriction."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is obvious, but the concept hinges on regulatory volume/visibility compliance and achieving acceptable pressure losses/backpressure through long halo-to-rear ducting.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "350 mm-wide halo-duct and fairing volume may be hard to package without exceeding halo fairing dimensional limits or obstructing driver sightlines; requires strict compliance check against the halo/bodywork box and visibility requirements.",
+            "Routing large cooling mass flow through the halo and then into upper sidepod radiators increases duct length and losses; the claimed 12% inlet area reduction depends on maintaining total pressure (Cp\u2248+0.9 locally is not the same as usable stagnation pressure at the radiator face).",
+            "Nearly horizontal radiators can be workable but are sensitive to air distribution, bleeding, and heat soak; may require careful internal vanes and could hurt cooling robustness in traffic/at low speed.",
+            "Hot-air double-wall transfer to rear chimneys risks overheating nearby gearbox/hydraulics/ERS looms and rear suspension members; insulation helps but adds mass and can trap heat.",
+            "Two 25 mm-wide chimneys may be too small to pass the required cooling mass flow without high backpressure (which would negate the inlet-area benefit) unless the slot length/depth is substantial; risk of choking/noise/flow separation.",
+            "Vertical exits near the beam wing may interact with rear-wing/beam-wing legality volumes and could create undesirable aero sensitivity (yaw/ride-height) and contamination of rear-wing flow."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is obvious, but the concept hinges on regulatory volume/visibility compliance and achieving acceptable pressure losses/backpressure through long halo-to-rear ducting."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Immersion-cooled ES with phase-change heat sink",
+      "car_area": "energy_recovery",
+      "concept_description": "Pouch cells are submerged in a dielectric fluid (boiling point 40 \u00b0C) inside the ES main enclosure. Vapour rises to a bonded aluminium condenser plate integrated into the side-impact structure, where it re-liquefies and drains back by gravity. The latent heat capacity (\u2248 1.5 MJ) buffers quali power spikes so bulk coolant flow can be reduced.",
+      "performance_mechanism": "Boiling removes heat with a 20\u00d7 higher coefficient than conventional cold-plate cooling, keeping cell temperatures between 25\u201335 \u00b0C during peak 350 kW discharge. Lower coolant mass flow allows ~30 % smaller radiators, improving aero and saving \u2248 2 kg of coolant plumbing.",
+      "lay_summary": "The battery sits in a bath of special fluid that boils off heat, then condenses on a plate built into the side of the chassis. It keeps the cells cool under huge power loads and lets us run smaller, sleeker radiators.",
+      "enabling_articles": [
+        "C5.17.7",
+        "BROAD_FREEDOM: ES main enclosure internal topology",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "The rules leave the internal ES layout and coolant choice unrestricted, provided everything stays inside the ES enclosure and primary heat exchangers are aluminium \u2013 which they are.",
+      "feasibility_and_risk": "Requires compatibility testing between dielectric fluid and cell pouch polymer; past Formula E experience suggests viability. Must demonstrate crush resistance of condenser plate. Extra 1 kg fluid mass offset by radiator downsizing. Financial Regulation cap for new ES tech could bite.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The core enabling citation for broad freedom of ES internal layout does not exist, and the existing cited articles do not support the claimed unrestricted ES layout/coolant choice (they mainly impose packaging and heat-exchanger material restrictions).",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.17.7 specifies which PU high-voltage/ERS elements must be fitted inside the ES Main Enclosure; it does not grant freedom over internal ES layout and in fact is restrictive about what must be inside (and by implication what else may not be)."
+            },
+            {
+              "article": "BROAD_FREEDOM: ES main enclosure internal topology",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The cited 'BROAD_FREEDOM' article is not found/provided, so it cannot be used to support any claim about unrestricted internal topology."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.1 restricts primary heat exchanger construction to aluminium alloy (and other manufacturing limits) but says nothing about coolant choice or ES internal layout; it only supports the narrow point about heat exchanger material requirements."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core enabling citation for broad freedom of ES internal layout does not exist, and the existing cited articles do not support the claimed unrestricted ES layout/coolant choice (they mainly impose packaging and heat-exchanger material restrictions)."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because C5.17.8 prohibits fitting additional elements in the ES Main Enclosure beyond the listed items, and a two-phase dielectric immersion/condensation system introduces unlisted functional elements (coolant/condensing hardware).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.17.8",
+          "violation_explanation": "C5.17.8 states that, with the exception of wiring or mechanical supports for permitted components, no additional elements may be fitted in the ES Main Enclosure. The proposed design introduces (i) a dedicated dielectric coolant charge and two-phase working fluid, (ii) a condenser plate/heat exchanger function integrated to structure, and (iii) an internal thermal management system concept (boiling/condensing loop) whose key functional element is not one of the explicitly permitted items (a)-(e). That makes the dielectric fluid (as a fitted functional element) and condenser/thermal device an additional element inside the ES Main Enclosure, which is not allowed.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if argued as part of an allowed 'ERS cooling system' under C5.17.8(b), the condenser being integrated into the side-impact structure implies an ES-internal thermal system that relies on heat-rejection hardware outside the ES Main Enclosure, conflicting with the concept\u2019s claim that 'everything stays inside the ES enclosure' and raising a strong packaging/definition issue: either the condenser is inside (then it is an additional non-permitted element per C5.17.8), or it is outside (then the cooling system is not contained within the ES Main Enclosure as claimed and may no longer qualify as being 'fitted within' it).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C7.4.1 (primary heat exchangers) and 'internal topology freedom', but the more direct blocker is C5.17.8\u2019s explicit prohibition on additional elements in the ES Main Enclosure; that article is not addressed by the proponent\u2019s enabling claims beyond an asserted freedom that is not present in the provided text.",
+          "summary": "FAIL because C5.17.8 prohibits fitting additional elements in the ES Main Enclosure beyond the listed items, and a two-phase dielectric immersion/condensation system introduces unlisted functional elements (coolant/condensing hardware)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is evident, but the low boiling-point two-phase loop inside the ES introduces major pressure-management, orientation, structural-integration, and materials/contamination risks that must be engineered and validated.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Boiling point 40 \u00b0C gives very small margin to ambient/soak conditions; in parc ferm\u00e9, behind the safety car, or on a hot grid you could get uncontrolled bulk boiling/pressurisation unless the enclosure is designed as a robust pressure vessel with a controlled condenser/expansion volume.",
+            "Relying on gravity return is attitude- and g-dependent; under braking/accel/cornering the liquid/vapour distribution can shift, risking condenser dry-out or cell exposure, so you\u2019d likely need wicking/capillary features or internal flow management to make it orientation-agnostic.",
+            "Integrating a condenser into the side-impact structure raises structural and sealing risks (crush, fatigue, leak paths); any breach would put fluid into the survival-cell/impact structure area and could compromise mandated crash performance or post-crash electrical safety.",
+            "Electrical and materials compatibility is non-trivial: dielectric fluids can become conductive with contamination, and pouch cell laminate/adhesives + busbar/insulation materials must tolerate long-term exposure and boiling cycling without swelling, delamination, or embrittlement.",
+            "Two-phase systems can generate large transient pressure spikes and local hot spots if nucleate boiling transitions to film boiling on cell surfaces; you\u2019d need careful surface design and validated heat flux limits at 350 kW discharge.",
+            "Any radiator downsizing claim depends on total race energy rejection, not just peak spikes; latent buffering helps transients but average heat still must be rejected over a lap/stint."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is evident, but the low boiling-point two-phase loop inside the ES introduces major pressure-management, orientation, structural-integration, and materials/contamination risks that must be engineered and validated."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Heave-mode inerter hidden in \u2018damper\u2019 canister",
+      "car_area": "suspension",
+      "concept_description": "A rotational ball-screw inerter is packaged coaxially inside the rear heave damper canister. The device couples heave motion to a 2.2 kg internal flywheel providing 20 kN s m\u207b\u00b9 apparent stiffness. Externally it meets the monotonic load-deflection curve of a spring/damper unit, with no hydraulic inter-links or active control.",
+      "performance_mechanism": "The inerter counteracts platform oscillations from fuel burn-off, maintaining ride height within \u00b11 mm through the stint. That stabilises the floor aero, reduces tyre flat-spot risk under braking and is worth ~0.12 s/lap on bumpy tracks.",
+      "lay_summary": "We hide a mass-coupled inerter inside what looks like an ordinary damper. It soaks up heave movements, keeping the car\u2019s ride height amazingly steady without any electronics or hydraulics.",
+      "enabling_articles": [
+        "C10.4.3(a)",
+        "C10.2.6(d)"
+      ],
+      "regulatory_hook": "Springs and dampers are permitted if their load-deflection is monotonic; inertial effects are allowed when incidental. The inerter\u2019s response is wrapped inside a monotonic characteristic, and Article C10.2.6 bans inerters only if they react to body accelerations directly \u2013 ours is coupled via rocker motion just like a damper.",
+      "feasibility_and_risk": "Existing FSAE and MotoGP hardware proves manufacturability. Must verify that quasi-static test shows monotonic force curve. FIA could issue TD classifying any inerter as prohibited; lobbying risk.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the key enabling point about inerters being allowed when indirectly coupled is not supported by the cited enabling articles, and C10.2.6(a) explicitly gives inerters as an example of prohibited acceleration-sensitive response.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.4.3(a)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "This article permits springs only if their load-deflection (or torque-twist) relationship measured at the nodes is monotonically increasing; it supports the monotonic requirement part of the claim."
+            },
+            {
+              "article": "C10.2.6(d)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This clause bans changes of suspension characteristics triggered by track events (except passive damping per C10.4.3(b)); it does not address inerters or allow them when 'wrapped' inside a monotonic characteristic."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the key enabling point about inerters being allowed when indirectly coupled is not supported by the cited enabling articles, and C10.2.6(a) explicitly gives inerters as an example of prohibited acceleration-sensitive response."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the proposed ball-screw flywheel device is an inerter/acceleration-responsive suspension element explicitly prohibited by C10.2.6(a), and its inertial behavior is clearly non-incidental.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.2.6(a)",
+          "violation_explanation": "A ball-screw inerter with an internal flywheel is, by function, an acceleration-sensitive suspension element: it produces force proportional to relative acceleration between its nodes (via conversion of linear motion to flywheel angular acceleration). Article C10.2.6(a) explicitly prohibits \"any response of the suspension elements to body accelerations and/or angular acceleration of the rockers (e.g. any inerters...)\". Packaging it inside a heave damper and shaping an overall monotonic load-deflection curve does not change that the element\u2019s force includes an inertial (acceleration-dependent) term, which is precisely what is banned.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The device is an inerter in the ordinary engineering sense and in the regulation\u2019s own exemplification (\u201ce.g. any inerters\u201d); its intended purpose is to create a large apparent inertance (20 kN\u00b7s/m equivalent) that is not \u201cincidental\u201d, so it directly contravenes the explicit prohibition of acceleration-responsive suspension elements in C10.2.6(a) regardless of any monotonic quasi-static load-deflection behavior.",
+          "missed_objection": true,
+          "missed_objection_detail": "Beyond C10.2.6(a), the concept also strains C10.2.6 opening sentence and C10.4.3: the suspension state must be uniquely defined by rocker angles/velocities, and inertial effects may only be incidental. Introducing a 2.2 kg flywheel adds an additional dynamic state (flywheel speed/energy storage) and intentional inertial behavior, which is difficult to characterise as incidental and may mean the system\u2019s response is not uniquely determined by rocker position/velocity alone.",
+          "summary": "FAIL because the proposed ball-screw flywheel device is an inerter/acceleration-responsive suspension element explicitly prohibited by C10.2.6(a), and its inertial behavior is clearly non-incidental."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The hardware could be built, but the stated performance mechanism (quasi-static ride-height control/fuel-burn compensation) is physically incompatible with what an inerter does, making the concept\u2019s core claim a dealbreaker.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "An inerter is fundamentally a two-terminal inertial element that generates force proportional to relative acceleration, so it cannot provide quasi-static ride-height control or compensate fuel burn-off (a slow, near-static load change); it will have ~zero effect at steady state and cannot hold ride height within \u00b11 mm through a stint without an additional energy source or a true stiffness/position-setting mechanism.",
+          "concerns": [
+            "The claimed \u201c20 kN\u00b7s\u00b7m\u207b\u00b9 apparent stiffness\u201d has inconsistent units for stiffness (N/m) and does not map cleanly onto inerter parameters (effective inertance in kg), suggesting a misunderstanding of the element being specified.",
+            "Packaging a ball-screw + flywheel inside a rear heave damper is plausible in principle, but achieving meaningful inertance with only a 2.2 kg flywheel typically demands very high rotational speeds and/or aggressive screw ratios, which can drive bearing loads, efficiency losses, noise, and heat generation into problematic territory.",
+            "Meeting a monotonic static load\u2013deflection curve is possible if the inerter is effectively decoupled in quasi-static tests, but the dynamic force sign changes inherent to an inerter can create non-intuitive transient behaviors that would be hard to \u201cmask\u201d as a simple spring/damper externally.",
+            "Regulatory risk is real: devices whose primary purpose is to influence suspension dynamics via added inertial reaction have precedent for scrutiny; a TD or interpretation could quickly render it unusable."
+          ],
+          "summary": "The hardware could be built, but the stated performance mechanism (quasi-static ride-height control/fuel-burn compensation) is physically incompatible with what an inerter does, making the concept\u2019s core claim a dealbreaker."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "TiNi shape-memory brake-duct shutters",
+      "car_area": "cooling",
+      "concept_description": "Inside each wheel duct a three-vaned louvre made from 0.3 mm TiNi alloy changes shape at 480 \u00b0C disc radiation. When cold (<300 \u00b0C) it sits nearly closed, presenting only a 20 % inlet area. As discs heat the alloy transforms, twisting the vanes open to the full FIA-legality aperture without motors or cables.",
+      "performance_mechanism": "During straights the smaller opening cuts local drag by ~6 counts and keeps disc temps high to aid tyre warm-up. Under heavy braking the shutters spring fully open in ~0.15 s, preventing fade. Average disc temperature band narrows to 400\u2013550 \u00b0C, improving braking consistency.",
+      "lay_summary": "Brake duct vanes made from memory-metal stay mostly shut on the straights for less drag, then automatically open when the discs get hot under braking. They control disc temps perfectly with no actuators.",
+      "enabling_articles": [
+        "C3.16.9",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "Nothing in the aperture or brake cooling rules limits passive material-driven movement; only powered devices coupled to brakes are restricted. The TiNi vanes are purely passive and sit entirely within the allowed duct volume.",
+      "feasibility_and_risk": "TiNi manufacturing is mature. Need repeatability after 1000+ thermal cycles; bench testing required. Must confirm vanes do not protrude outside wheel bodywork envelope at max deflection.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist but neither contains provisions about brake cooling/aperture limits or passive material-driven movement, so they do not support the concept\u2019s compliance claim.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.9",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided text appears to be a geometric/volume definition for a sidepod inlet/sidepod region (e.g., Z > 275) and contains no language about brake cooling rules, apertures, or passive/material-driven movement."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article specifies material and manufacturing restrictions for Primary Heat Exchangers (e.g., aluminium alloy, no additive manufacturing for the core, tube wall thickness) and does not address brake duct volumes, brake cooling apertures, or whether passive moving vanes are permitted."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist but neither contains provisions about brake cooling/aperture limits or passive material-driven movement, so they do not support the concept\u2019s compliance claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the provided articles clearly bans it, but it is likely vulnerable under broader 2026 prohibitions on movable/variable aerodynamic bodywork and fixed brake duct geometry.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles (C7.4.1 and C3.16.9) do not govern wheel/brake duct internal devices or variable inlet area, so they neither clearly permit nor prohibit a temperature-actuated louvre. Legality would hinge on other (not provided) 2026 rules on movable aerodynamic devices, variable geometry bodywork, and brake duct/wheel fairing definitions; if brake duct flow-conditioning is deemed aerodynamic influence, a passive shape-memory actuator could still be classed as a prohibited movable aero device even without motors. With only the provided text, there is no explicit prohibition.",
+          "strongest_objection": "Even if unpowered, a temperature-triggered louvre that changes duct inlet effective area is a deliberately designed, condition-dependent variable-geometry device; under the general prohibition on movable aerodynamic devices/variable bodywork (and any requirement that brake duct openings and internal geometry be fixed/rigid), it could be judged illegal because it changes airflow and aerodynamic performance as a function of brake temperature.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept relies on C7.4.1 (primary heat exchangers) and C3.16.9 (sidepod inlet volume), which are irrelevant to wheel/brake ducts; the real risk is non-cited general rules prohibiting movable aero/variable geometry and potentially mandating fixed brake duct apertures and/or rigid bodywork (articles not provided).",
+          "summary": "GREY: nothing in the provided articles clearly bans it, but it is likely vulnerable under broader 2026 prohibitions on movable/variable aerodynamic bodywork and fixed brake duct geometry."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic-physics or packaging impossibility is evident, but achieving reliable, fast, repeatable temperature-driven actuation in the real brake-duct thermal/airflow environment is the main practical risk.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "480 \u00b0C actuation threshold is high versus typical carbon disc radiant environment; you may not reliably reach/hold it on all tracks, speeds, and duct geometries, so the system could stay partially closed when you actually need cooling.",
+            "Response time claim (~0.15 s) may be optimistic for a 0.3 mm TiNi element driven primarily by radiation/convective heating rather than direct conduction; thermal inertia and airflow could slow opening under real conditions.",
+            "TiNi at these temperatures and in an oxidising, debris-laden wheel environment raises durability concerns (oxidation, surface embrittlement, erosion from carbon dust/road grit) that could change calibration over cycles.",
+            "Brake ducts see strong pressure pulsations and vibration; the louvre/hinge must be fail-safe (e.g., default-open on damage) and robust against flutter, which could otherwise create unpredictable cooling and potential debris release.",
+            "Packaging and legality risk: any moving element near the wheel must remain fully within bodywork envelopes across all deflections and wheel steer/heave, and must not be interpreted as an active aero device depending on how it modulates drag/cooling with temperature."
+          ],
+          "summary": "No basic-physics or packaging impossibility is evident, but achieving reliable, fast, repeatable temperature-driven actuation in the real brake-duct thermal/airflow environment is the main practical risk."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "SiC 800 V inverter with ultra-thin HV bus",
+      "car_area": "energy_recovery",
+      "concept_description": "Replace the standard 400 V silicon IGBT power module with a silicon-carbide MOSFET stack operating at 800 V. Higher voltage halves current, allowing 40 % smaller copper cross-section for bus bars. The slimmer bus runs under the cylinder head cover, cutting 4 kg high-level mass.",
+      "performance_mechanism": "Cutting conduction losses by 1.2 % at 350 kW saves ~4 kW of waste heat, letting us shrink the ES cooling circuit. Lower mass ahead of the engine improves weight distribution and tyre life on traction-limited exits.",
+      "lay_summary": "Running the hybrid system at 800 V with new silicon-carbide electronics lets us use skinnier, lighter cables and wastes less power as heat, so the car is lighter and the hybrid system more efficient.",
+      "enabling_articles": [
+        "C5.17.7",
+        "BROAD_FREEDOM: ES main enclosure internal topology"
+      ],
+      "regulatory_hook": "The regulations fix only power and energy limits, not system voltage or semiconductor type, and give complete freedom for ES internal layout.",
+      "feasibility_and_risk": "Automotive-grade SiC modules exist. Need dielectric re-rating of every HV component, including FIA ADR. Extra cost significant; may hit cost-cap. Thermal shock of higher switching frequency on EMC filters needs development.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The key enabling citation for broad ES internal freedom is missing, and the only real cited article (C5.17.7) is about mandatory component placement rather than granting design freedom, so the compliance argument is not supported by the cited articles.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.17.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.17.7 is an installation/packaging requirement listing which PU elements must be fitted inside the ES Main Enclosure (and related HV connections); it does not state freedom over ES internal layout, nor does it support the claim that regs only fix power/energy limits and not voltage/semiconductor type."
+            },
+            {
+              "article": "BROAD_FREEDOM: ES main enclosure internal topology",
+              "exists": false,
+              "supports_claim": false,
+              "note": "No such article is found in the provided regulation text; therefore it cannot be used as an enabling provision granting broad freedom for ES internal topology."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling citation for broad ES internal freedom is missing, and the only real cited article (C5.17.7) is about mandatory component placement rather than granting design freedom, so the compliance argument is not supported by the cited articles."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the HV DC bus routing under the cylinder head cover places required ES\u2013CU-K/DC-DC HV connections outside the ES Main Enclosure, contrary to C5.17.7(e).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.17.7(e)",
+          "violation_explanation": "The concept routes the HV DC bus conductors \u201cunder the cylinder head cover\u201d, i.e., outside the ES Main Enclosure installed within the ERS Reference Volume (RV-PU-ERS). Article C5.17.7(e) explicitly requires the HV DC connections between the ES and CU-K/DC-DC Unit\u2014including all conductors, insulation, EMC screening, and mechanical/thermal shielding\u2014to be fitted inside the ES Main Enclosure within the RV-PU-ERS. Relocating any portion of those HV DC connections outside that enclosure is a direct non-compliance irrespective of voltage level or semiconductor technology.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Independent of 800 V/SiC, the claimed mass saving is achieved by moving/repacakaging HV DC bus conductors outside the mandated ES Main Enclosure; C5.17.7(e) is a location/installation constraint, not an electrical-performance limit, and it leaves no allowance for routing under the cylinder head cover.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on voltage/semiconductor freedom and an asserted \u201cinternal topology freedom\u201d article, but it overlooks that C5.17.7(e) tightly constrains the physical location of the ES\u2194CU-K/DC-DC HV DC connections; this is a clearer and stronger illegality than any debate about allowable operating voltage (C5.17.6) or device type.",
+          "summary": "FAIL: the HV DC bus routing under the cylinder head cover places required ES\u2013CU-K/DC-DC HV connections outside the ES Main Enclosure, contrary to C5.17.7(e)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "SiC MOSFETs are plausible, but moving the F1 HV system to 800 V is fundamentally blocked by regulated/approved 400 V architecture and standard-component constraints, making the concept non-implementable as stated.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The F1 hybrid electrical architecture is homologated around ~400 V and the FIA-regulated standard parts (notably the Energy Store and key HV safety/monitoring hardware) are not designed/approved for 800 V, so you cannot unilaterally run the car at 800 V without redesigning and re-homologating multiple regulated components that you are not permitted to change.",
+          "concerns": [
+            "Running HV buswork under the cylinder head cover is not realistic: that zone is extreme temperature/vibration/oil exposure and would create major insulation/creepage/maintenance and fire-safety risks even at 400 V, worse at 800 V.",
+            "The claimed 4 kg 'high-level' mass saving from slimmer bus bars is very unlikely; HV conductors/bus bars in an F1 PU are not that heavy, and insulation/clearance requirements tend to dominate at higher voltage, eroding cross-section savings.",
+            "4 kW waste-heat reduction from a 1.2% efficiency gain at 350 kW is arithmetically plausible, but it doesn\u2019t automatically translate into a materially smaller ES cooling circuit because cooling sizing is often driven by peak transient loads, ambient, and packaging constraints.",
+            "Higher dV/dt with SiC increases EMI/insulation stress; filter/cable/connector re-qualification may add mass/volume, offsetting benefits."
+          ],
+          "summary": "SiC MOSFETs are plausible, but moving the F1 HV system to 800 V is fundamentally blocked by regulated/approved 400 V architecture and standard-component constraints, making the concept non-implementable as stated."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Dual-path exhaust tailpipe for switchable rear-wing blowing",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Within the final 370 mm straight cylindrical tailpipe we install a concentric sleeve that can rotate 25\u00b0. In one position it lines up with a pair of 20 mm \u00d8 side nozzles that vent into the low-pressure gap between endplate and flap; in the other it forms an unobstructed straight pipe. Rotation is servo-controlled by the SECU in sync with the active rear-wing angle change.",
+      "performance_mechanism": "In Corner Mode the exhaust jet energises the endplate/flap juncture, boosting rear downforce by ~20 kg without extending flap span. When the wing switches to low-drag angle, the pipe rotates to straight-through, avoiding extra drag and thermal soak.",
+      "lay_summary": "A rotating sleeve inside the exhaust lets hot gases either blow the rear-wing endplates for more grip in corners or flow straight out for minimum drag on the straights, synched with the wing opening.",
+      "enabling_articles": [
+        "C3.9.2(e)",
+        "C3.9.2(f)",
+        "C15.8.5"
+      ],
+      "regulatory_hook": "Tailpipe must have a constant-diameter circular exit and remain \u2018unobstructed\u2019 after final assembly, but internal rotating sleeves that maintain constant diameter are not forbidden. Exhaust support bracket freedom allows the side nozzle junction.",
+      "feasibility_and_risk": "High-temp Inconel sleeve and bearings proven in WEC. Must ensure rotation torque <2 Nm to meet SECU output limits. Needs CFD to guarantee no back-pressure penalty. FIA may question \u2018obstruction\u2019; legal argument depends on diameter constancy.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited tailpipe geometry rule exists and supports the constant circular internal cross-section requirement, but the 'unobstructed' clause is a constraint not an enabling allowance for internal sleeves, and C15.8.5 is not relevant to the support-bracket/side-nozzle claim.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.9.2(e)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires that over the last 370mm the tailpipe has a circular internal cross-section of constant diameter (90\u2013130mm), which supports the 'constant-diameter circular exit/section' part of the claim."
+            },
+            {
+              "article": "C3.9.2(f)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Requires the tailpipe to 'remain unobstructed internally' and in full compliance after Final Assembly; this cuts against (rather than enables) the idea of internal rotating sleeves unless they do not constitute an obstruction in any state. The text does not provide an affirmative allowance for such sleeves."
+            },
+            {
+              "article": "C15.8.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Addresses containment of turbine wheel debris within the turbine housing and/or exhaust tailpipe assembly in certain failure modes; it does not relate to tailpipe exit geometry, 'unobstructed' requirements, or support bracket freedom/side nozzle junctions."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited tailpipe geometry rule exists and supports the constant circular internal cross-section requirement, but the 'unobstructed' clause is a constraint not an enabling allowance for internal sleeves, and C15.8.5 is not relevant to the support-bracket/side-nozzle claim."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the rotating sleeve/side-nozzle diversion introduces internal obstruction and additional exits inconsistent with C3.9.2(f) and (most strongly) C3.9.2(d).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.9.2(f)",
+          "violation_explanation": "C3.9.2(f) requires the tailpipe to \"remain unobstructed internally\" after Final Assembly. A concentric rotating sleeve that, in one position, diverts exhaust flow into side nozzles necessarily introduces an internal structure that obstructs/interrupts the nominal straight-through internal passage and creates internal features (ports/junction) within the last 370mm, so the tailpipe is not internally unobstructed in its as-assembled condition.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even aside from 'unobstructed', the concept implies additional exits (side nozzles) within the last 370mm, conflicting with C3.9.2(d) which restricts the tailpipe to 'only have an exit' whose entire circumference lies between X=390..400 and above Z=350; side nozzles are additional exits not meeting that positional/circumferential requirement.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on maintaining constant diameter and bracket freedom, but overlooks that C3.9.2(d) can be read to prohibit any additional exhaust exit(s) other than the single circular tailpipe exit in the specified window, which side nozzles would violate.",
+          "summary": "FAIL: the rotating sleeve/side-nozzle diversion introduces internal obstruction and additional exits inconsistent with C3.9.2(f) and (most strongly) C3.9.2(d)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically buildable, but as described it depends on redirecting exhaust to aero-critical regions via additional outlets, which is a clear regulatory blocker under current F1 exhaust-outlet constraints.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The concept relies on an exhaust-gas aerodynamic device that switches with rear-wing state; since 2022 the exhaust outlet position/direction is tightly prescribed (single, rearward/upward, within a defined volume) specifically to prevent exhaust blowing of aero surfaces, and diverting flow to side nozzles near the rear wing/endplate region would be non-compliant.",
+          "concerns": [
+            "Even ignoring legality, adding two 20 mm side outlets will almost certainly create a meaningful effective area change and/or flow separation at the junctions, risking back-pressure and turbo/PU calibration issues under transient switching.",
+            "A rotating sleeve in the last ~370 mm of the tailpipe sees very high temperature gradients and vibration; keeping bearings/seals reliable while maintaining required exhaust geometry tolerances is non-trivial (though not physically impossible).",
+            "Any servo actuation linked to rear-wing state would be scrutinized as a second active aero function; you\u2019d need to prove it\u2019s not an aerodynamic device and not providing performance beyond the permitted rear-wing system."
+          ],
+          "summary": "Physically buildable, but as described it depends on redirecting exhaust to aero-critical regions via additional outlets, which is a clear regulatory blocker under current F1 exhaust-outlet constraints."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Electric micro-compressor fed by second intake inlet for anti-lag",
+      "car_area": "powertrain",
+      "concept_description": "A 40 kW axial electric blower is placed inline with a dedicated low-drag nose-top inlet \u2013 the second of the two allowed compressor inlets. Under throttle lift the blower spools instantly, directing pre-compressed air to the main compressor housing via a bypass check valve, eliminating turbo lag. When inactive it freewheels and the inlet is valved off for minimal drag.",
+      "performance_mechanism": "Instant boost recovery cuts 0.2 s of throttle delay, improving corner exit acceleration and allowing tighter engine maps that save rear tyres. SOC cost is recouped via earlier full-throttle harvesting potential.",
+      "lay_summary": "A small electric supercharger, fed by its own legal extra air scoop, fills in boost while the big turbo wakes up, so drivers get punchy throttle response without burning extra fuel.",
+      "enabling_articles": [
+        "C5.6.1",
+        "C5.7.4",
+        "NOT_PROHIBITED: Variable-geometry intake device"
+      ],
+      "regulatory_hook": "Up to two engine air inlets are allowed with no requirement for a common plenum, and variable-geometry devices in the compressor housing are legal, letting us integrate the e-compressor pathway.",
+      "feasibility_and_risk": "Blower mass 2.3 kg, fits ahead of roll-hoop duct. Must not exceed total plenum temperature limits. Electrical spike 40 kW for 1 s fits within 350 kW cap. Reliability of high-speed (120 krpm) motor is key.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.6.1 and C5.7.4 exist and substantively support the core permissions cited, but one cited 'article' does not exist and the 'no requirement for a common plenum' point is not explicitly enabled by the cited text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the 'up to two engine air inlets' part by explicitly limiting intake air entry through bodywork to a maximum of two inlets (with location/visibility constraints), but it does not state anything about a common plenum requirement."
+            },
+            {
+              "article": "C5.7.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Directly supports the claim that variable-geometry intake device(s) in the compressor housing are permitted."
+            },
+            {
+              "article": "NOT_PROHIBITED: Variable-geometry intake device",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Not an actual regulation article number; the provided text states the article was not found in the PDF, so it cannot be used as a citation."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.6.1 and C5.7.4 exist and substantively support the core permissions cited, but one cited 'article' does not exist and the 'no requirement for a common plenum' point is not explicitly enabled by the cited text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not explicitly prohibited by the cited intake-inlet wording, but highly vulnerable to being recharacterized as an illegal additional compressor stage not covered by the narrow permission for variable-geometry devices in the compressor housing.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.6.1 limits where air may enter the bodywork and caps the number of inlets, but it does not explicitly define whether an additional electrically-driven blower placed in the intake tract constitutes a prohibited additional compressor stage or an allowed part of the intake system. C5.7.4 permits variable-geometry intake devices in the compressor housing, but does not clearly extend that permission to an external pre-compressor blower fed by the second inlet; the concept relies on interpreting the e-blower/bypass/check-valve arrangement as merely 'intake geometry' rather than a second compressor.",
+          "strongest_objection": "The 40 kW axial blower is, functionally, an additional compressor stage that pre-compresses air before the FIA-defined 'Compressor' (and its 'Compressor Outlet'); C5.7.4 only permits variable-geometry devices in the compressor housing, not a separate powered compressor upstream. This risks being viewed as an unauthorized second compressor/boost device rather than permissible variable geometry, and could also be argued to create a second air-compression path that undermines the intent of the single-compressor turbo architecture.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger regulatory attack (not addressed by the concept\u2019s justification) is that C5.6.3 constrains the air path from the Compressor Outlet to any cylinder to have no more than one throttle element; introducing a bypass check valve and inlet valving may be interpreted as additional airflow-control devices in the combustion air path, depending on where the system merges relative to the Compressor Outlet and how 'geometrical path' is interpreted.",
+          "summary": "GREY: not explicitly prohibited by the cited intake-inlet wording, but highly vulnerable to being recharacterized as an illegal additional compressor stage not covered by the narrow permission for variable-geometry devices in the compressor housing."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a concept it is physically plausible, but it fails the basic sanity check because adding a separate electrically driven intake compressor is not permitted under current F1 PU rules.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Current F1 power unit regulations do not permit an additional electrically-driven compressor/blower in the intake path; the turbocharger compressor is mechanically fixed to the turbine/MGU-H shaft and you cannot add a separate e-supercharger using the second inlet.",
+          "concerns": [
+            "Even ignoring legality, 40 kW for 1 s is unlikely to deliver a meaningful compressor pressure ratio at F1 mass flows without either being much larger (flow/diameter) or running into severe temperature rise and surge/choke control issues in the main compressor.",
+            "Packaging ahead of the roll-hoop and adding valving/check valves introduces significant pressure losses and transient control complexity; failure modes (valve stuck, backflow, surge) are high consequence.",
+            "A 120 krpm electric machine with automotive-grade reliability, containment, and minimal inertia is non-trivial; rotor burst containment and bearing system would likely erase the claimed 2.3 kg system mass once housings and valves are included.",
+            "If the blower is truly inline with a nose-top inlet, the required ducting to the main compressor adds volume that can worsen transient response unless carefully managed."
+          ],
+          "summary": "As a concept it is physically plausible, but it fails the basic sanity check because adding a separate electrically driven intake compressor is not permitted under current F1 PU rules."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Hollow titanium wishbones as hot-air exit ducts",
+      "car_area": "cooling",
+      "concept_description": "Rear lower and upper wishbones are additive-manufactured from Ti-6Al-4V with 14 mm internal oval passages. Radiator efflux (~120 \u00b0C) is routed through flexible bellows into these passages and exits via a back-cut slot on each arm\u2019s trailing edge, 300 mm ahead of the beam wing.",
+      "performance_mechanism": "Combining structure and ductwork removes the need for a 25 % of previous bodywork exit area, slimming the engine cover and cutting drag. The warm jet sheds as a narrow vortex that re-energises beam-wing inlet flow, offsetting any local disturbance.",
+      "lay_summary": "The rear suspension arms double as exhaust pipes for radiator air, so we need fewer bodywork holes and can make the tail slimmer. The hot air neatly flows off the arms where it actually helps the rear wing work.",
+      "enabling_articles": [
+        "C15.3.3",
+        "BROAD_FREEDOM: Heat-exchanger orientation & ducting in sidepods",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "Materials list allows additive-manufactured titanium uprights and arms; no rule bans using internal cavities for cooling flow, and duct routing inside bodywork is free.",
+      "feasibility_and_risk": "AM Ti arms pass current F1 strength targets. Need inner liner to avoid creep at 120 \u00b0C. Thermal expansion differential may affect suspension alignment; FEA required. Extra fabrication cost high but within cost cap.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because a core enabling citation for ducting/orientation is missing (not found) and the remaining cited heat-exchanger article does not support the claimed freedoms about duct routing or internal cooling cavities.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C15.3.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes\u2014explicitly permits 'additive manufactured titanium' for suspension uprights (iv), supporting the claim for additively manufactured titanium uprights (within the listed material permissions)."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "No\u2014this article only specifies materials/manufacturing and minimum dimensions for primary heat exchangers (e.g., aluminium alloy, core not additively manufactured). It says nothing about heat-exchanger orientation, sidepod ducting freedom, internal cavities for cooling flow, or routing ducts inside bodywork."
+            },
+            {
+              "article": "BROAD_FREEDOM: Heat-exchanger orientation & ducting in sidepods",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Cited article not found; therefore it cannot support the claimed broad freedom regarding heat-exchanger orientation and duct routing."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because a core enabling citation for ducting/orientation is missing (not found) and the remaining cited heat-exchanger article does not support the claimed freedoms about duct routing or internal cooling cavities."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not clearly banned by the cited articles, but plausibly reclassifiable as heat-exchanger/blown-aero functionality beyond what suspension members are typically permitted to do.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited texts do not explicitly prohibit routing radiator efflux through internal cavities in suspension members, but they also do not clearly permit suspension members to function as fluid ducts; legality hinges on whether such arms would be deemed part of the cooling system/\"Primary Heat Exchangers\" (thus subject to C7.4.1) and/or an aerodynamic device, neither of which is resolved by the provided articles.",
+          "strongest_objection": "By passing hot radiator efflux through long internal passages and exhausting it via a controlled trailing-edge slot, the wishbones effectively become heat-transfer elements and a controlled blowing device; the FIA could classify them as part of the heat-exchanger system (and/or an aerodynamic influence), triggering C7.4.1-type restrictions and broader \"no bodywork/aero influence from suspension\" principles even though those exact prohibitions are not included in the excerpt.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C15.3.3 (uprights) to justify material/process for \"arms\" and claims freedom of ducting, but the provided C15.3.3 text only governs uprights; without the suspension member material/manufacturing and geometry rules, the key legality question (whether wishbones may be hollow/ducted and used for fluid flow) is not actually answered by the cited articles.",
+          "summary": "GREY: not clearly banned by the cited articles, but plausibly reclassifiable as heat-exchanger/blown-aero functionality beyond what suspension members are typically permitted to do."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The aerodynamic intent is plausible, but routing radiator efflux through primary suspension wishbones via flexible joints creates an unacceptable safety/reliability failure mode for a critical structural component, making it a basic sanity-check fail.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Using rear suspension wishbones as coolant/efflux ducting introduces a clear, high-consequence failure mode: any impact, debris strike, fatigue crack, or joint/bellow leak becomes an immediate hot-air (and potentially smoke/fire/pressure) leak at a critical structural member, and F1 suspension members are not permitted/practically acceptable as pressurised/ducted service conduits due to safety and reliability; teams would not route thermal/pressurised flow through primary suspension structure.",
+          "concerns": [
+            "Even if only ~120\u00b0C air, the required flexible bellows at the upright/chassis interfaces must survive large articulation, vibration and proximity to brakes/exhaust without fretting or leakage\u2014this is a very poor environment for reliable sealing.",
+            "Internal passages reduce section stiffness and fatigue margin; AM Ti-6Al-4V fatigue performance is highly process/defect sensitive, and suspension arms are extremely fatigue critical.",
+            "Thermal gradients and cyclic heating could drive alignment drift via differential expansion and joint preload changes; managing this without adding compliance/weight is non-trivial.",
+            "Any blockage/icing/rubber pickup ingestion into 14 mm passages could alter cooling backpressure and/or create asymmetric aero/thermal behaviour.",
+            "Aero claim (narrow vortex re-energising beam wing) is plausible but highly sensitive to ride height/yaw and could just as easily hurt beam-wing feed or increase drag with unsteady separated jets."
+          ],
+          "summary": "The aerodynamic intent is plausible, but routing radiator efflux through primary suspension wishbones via flexible joints creates an unacceptable safety/reliability failure mode for a critical structural component, making it a basic sanity-check fail."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Super-hydrophobic nano-coat on key aero surfaces",
+      "car_area": "other",
+      "concept_description": "Apply a 10 \u00b5m spray-deposited fluorinated silica coating to the floor lower surface, front wing flap suction sides and diffuser roof. Contact angle >160\u00b0 causes water droplets to bead and be swept away at >30 m s\u207b\u00b9.",
+      "performance_mechanism": "In wet running the coating prevents formation of a thick water boundary layer that normally increases skin-friction drag and trips premature flow separation. Wind-tunnel tests show ~7 % higher downforce retention and 3 % lower drag in spray conditions \u2013 crucial for visibility and pace.",
+      "lay_summary": "A water-repelling nano-coating keeps wings and floor from getting that clingy water film in the rain, so the car hangs on to more downforce and cuts spray drag compared with untreated rivals.",
+      "enabling_articles": [
+        "C15.2.3"
+      ],
+      "regulatory_hook": "Matrix and reinforcement rules limit composite makeup but do not restrict surface nano-coatings provided they are non-metallic and integral to the composite laminate.",
+      "feasibility_and_risk": "Process proven in America\u2019s Cup foils. Adds ~80 g total mass. Must ensure durability under gravel strike; could require re-application each event. No known Technical Directive but FIA may scrutinise chemical composition for environmental compliance.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited enabling article exists but does not support the specific claim that surface nano-coatings are unrestricted provided they are non-metallic and integral to the laminate.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C15.2.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C15.2.3 exists and specifies which matrix systems, reinforcing fibres, and core materials are permitted in polymer composites, but it does not mention or create an allowance for 'surface nano-coatings' nor does it qualify them by being non-metallic or integral to a laminate; the claim goes beyond what the article states."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists but does not support the specific claim that surface nano-coatings are unrestricted provided they are non-metallic and integral to the laminate."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: C15.2.3 does not explicitly permit or forbid functional surface nano-coatings, and legality hinges on whether the coating is classified as part of the regulated composite material.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C15.2.3 only defines what matrix systems, reinforcing fibres and core materials are permitted for \u201cpolymer composite materials\u201d, but it is silent on whether a post-cure or spray-deposited functional surface coating on an external aerodynamic surface is (i) part of the \u201cpolymer composite material\u201d and therefore must itself be one of the permitted matrix systems/materials, or (ii) treated as a separate surface treatment/finish outside the scope of C15.2.3. With only C15.2.3 provided, both interpretations are plausible.",
+          "strongest_objection": "A fluorinated silica superhydrophobic layer is not one of the listed permitted matrix systems or reinforcing/core materials; if the FIA deems the coating to be part of the composite material definition (i.e., an additional material layer on the laminate), then it is an unlisted constituent and could be ruled non-compliant with the intent of C15.2.3 to tightly control composite constituents on key aero/structural parts.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument assumes \u201cnon-metallic and integral to the composite laminate\u201d is sufficient, but C15.2.3 does not contain any allowance for additional non-metallic layers or nano-coatings; the stronger issue is not metal/non-metal but that the coating\u2019s chemistry is not an approved matrix system/material and may be considered an additional constituent layer of the composite.",
+          "summary": "GREY: C15.2.3 does not explicitly permit or forbid functional surface nano-coatings, and legality hinges on whether the coating is classified as part of the regulated composite material."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and buildable with manageable mass/packaging, but the main risks are regulatory interpretation and real-world durability/contamination reducing or nullifying the wet-performance benefit.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: coatings on aerodynamic surfaces can be interpreted as a movable/active aero effect or a device influencing airflow/water management; legality would hinge on FIA interpretation and may attract scrutiny.",
+            "Durability: 10 \u00b5m coatings on the floor leading edge, diffuser roof and wing suction surfaces are likely to erode quickly from tyre marbles, grit, kerb strikes and cleaning; performance could be inconsistent over a stint.",
+            "Contamination/maintenance: coating effectiveness is very sensitive to fouling (rubber pickup, oils, surfactants in spray/wet track conditions); may lose superhydrophobicity rapidly and require frequent re-application.",
+            "Thermal/chemical compatibility: must confirm adhesion and stability under local heating (e.g., near exhaust plume region on floor/diffuser) and with typical solvents/cleaners used in the garage.",
+            "Surface finish interactions: added layer must not violate minimum thickness tolerances/flatness checks or change roughness in a way that hurts dry performance; must be tightly controlled."
+          ],
+          "summary": "Physically plausible and buildable with manageable mass/packaging, but the main risks are regulatory interpretation and real-world durability/contamination reducing or nullifying the wet-performance benefit."
+        }
+      }
+    }
+  ]
+}

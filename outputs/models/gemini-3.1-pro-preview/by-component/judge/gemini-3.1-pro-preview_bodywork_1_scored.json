@@ -1,0 +1,786 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger Orientation",
+      "articles": [
+        "C3.1.a.iv",
+        "C7.4.1",
+        "C3.13.4"
+      ],
+      "observation": "The regulations define materials and internal fin/tube dimensions for Primary Heat Exchangers but leave their macro-orientation entirely unconstrained, provided they are not visible from a specific external angle.",
+      "potential_direction": "Angle the heat exchanger cores severely within the sidepod to create an aerodynamic cascade effect, using the core face itself to physically route internal cooling air towards the EC Rocket exits.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "primary heat exchangers, as defined in Article C7.4.1 (b).",
+        "which must not be visible when viewed from the outside of the car, at any angle perpendicular to the X-axis."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Side Impact Structure Radius Avoidance",
+      "articles": [
+        "C3.8.1.d",
+        "C13.5.1"
+      ],
+      "observation": "General sidepod bodywork requires minimum 50mm convex and 100mm concave radii. However, within 20mm of the upper SIS, this constraint drops to 10mm.",
+      "potential_direction": "Design the Sidepod surface to approach the upper SIS closely, exploiting the 20mm proximity bubble to generate a highly aggressive, 10mm-radius undercut channel that would otherwise be illegal.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "is not required within 20mm of the upper Side Impact Structure, where the radius of curvature must not be less than 10mm."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Suspension Fairing Attachment Angle",
+      "articles": [
+        "C3.17.6.a"
+      ],
+      "observation": "The angle between a suspension fairing's normal and the load line must not exceed 15 degrees, but this rule specifically does not apply 'close to' the inner attachment point.",
+      "potential_direction": "Exploit the undefined distance of 'close to' to heavily twist or camber the inboard section of the suspension fairings, blending them aerodynamically with the chassis/sidepod flow field.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "angle between the normal to any point of the surface of a Suspension... and a plane normal to the... load line",
+        "must not exceed 15 degrees. This is except for regions close to the: a. inner attachment point."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary Heat Exchanger Geometry",
+      "articles": [
+        "C7.4.2"
+      ],
+      "observation": "Unlike Primary Heat Exchangers which have strict tube wall and fin thickness minimums, Secondary Heat Exchangers only need to be constructed from 'metallic materials'.",
+      "potential_direction": "Construct Secondary Heat Exchangers essentially as internal aerodynamic flow conditioners or louvres within the bodywork, as their internal fluid-flow geometry is entirely unregulated.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Internal Aerodynamic Flow Routing",
+      "articles": [
+        "C3.13.4",
+        "C3.1.1.a.ii",
+        "C3.16.13"
+      ],
+      "observation": "Ducts are classified as Bodywork, but if they are internal, they are not subject to the external curvature rules (C3.8) as long as they are completely blanked from orthogonal external view.",
+      "potential_direction": "Route 'cooling ducts' from the sidepod inlet directly to the EC Rocket exits (C3.16.13) completely bypassing the radiators, functioning as an S-duct to energize flow over the rear wing.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Ducts... which must not be visible when viewed from the outside of the car, at any angle perpendicular to the X-axis."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Mirror Rear Stay Aspect Ratio",
+      "articles": [
+        "C3.7.5.h"
+      ],
+      "observation": "The mirror rear stay is strictly limited in Z (<50mm) and Y (<10mm), but there is absolutely no limit specified for the X (longitudinal) dimension.",
+      "potential_direction": "Design the Mirror Rear Stay as a vastly elongated longitudinal flow fence (stretching rearward in X) to control the downwash from the halo toward the sidepod inlet.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Mirror Rear Stay bodywork must:",
+        "in any X-Plane, measure less than: i. 50mm in Z. ii. 10mm in Y."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Camera Bracket Aerodynamics",
+      "articles": [
+        "C8.16.7"
+      ],
+      "observation": "The alignment bracket for Camera 2 is permitted to be up to 25mm wide and must be an extrusion of the camera profile, but its aerodynamic influence is not otherwise nullified.",
+      "potential_direction": "Shape the 25mm maximum-width bracket as a highly optimized cambered winglet protruding from the chassis to initiate a vortex structure feeding the floor edge.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Any part provided... for the purpose of aligning the camera or housing in position 2 correctly will be considered part of the camera",
+        "provided it does not exceed 25mm in width and is being fitted for that sole purpose."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Chassis Recesses for Vortex Generation",
+      "articles": [
+        "C12.2.5.e",
+        "C12.2.5.f"
+      ],
+      "observation": "The Survival Cell allows large recesses (up to 75,000mm^2 per side) at a depth of 1.5mm specifically to mount bodywork components, but the shape of the recess step is exempt from chassis angle constraints.",
+      "potential_direction": "Design the bodywork panel to sit slightly shy of the 1.5mm recess boundary, creating a deliberate sharp 1.5mm trip-step on the chassis to induce early boundary layer transition.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Recesses of maximum area 75 000mm2 per side and of maximum depth 1.5mm",
+        "for the sole purpose of mounting team specified Bodywork components.",
+        "The step surfaces of recesses no more than 3mm deep are not required to comply with the angle constraints"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: EC Y25 Cooling Aperture",
+      "articles": [
+        "C3.16.12"
+      ],
+      "observation": "The aperture must be entirely inboard of Y=25 and the EC surface must remain fully obscured from the side after application. The text does not constrain the angle of the efflux.",
+      "potential_direction": "Use the Y<25 boundary to construct a heavily louvred or angled chimney that blasts high-energy hot air directly along the car centerline to interact with the lower rear wing.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Must lie in its entirety inboard of Y = 25.",
+        "After the aperture has been applied, RS-EC must remain fully obscured when viewed from the side."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Exhaust Tailpipe vs Engine Cover Undercut",
+      "articles": [
+        "C3.8.2.g",
+        "C3.9.2.d"
+      ],
+      "observation": "Engine cover rearward of XR=-300 and below Z=350 prohibits a negative X normal (no undercut). However, the Exhaust Tailpipe only exits at XR=390 and above Z=350.",
+      "potential_direction": "Aggressively undercut the engine cover bodywork specifically above Z=350 where the negative X normal prohibition drops off, using the physical volume of the exhaust tailpipe to guide the resulting flow.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "rearward of XR = \u2212300 and below Z = 350, the X component of any normal to the surface visible from the side must not be negative.",
+        "only have an exit whose entire circumference lies: i. between XR = 390 and XR = 400. ii. above Z = 350."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: MGU-K Transmission Mass Allocation",
+      "articles": [
+        "C5.18.7",
+        "C5.5.1"
+      ],
+      "observation": "The regulations permit placing the MGU-K Mechanical Transmission either within the ICE volume or the ERS volume, adjusting the minimum mass targets for those respective assemblies.",
+      "potential_direction": "Shift the heavy speed reduction gearing entirely into the ERS reference volume to drastically lower the Power Unit center of gravity, or to alter left/right chassis balance for optimal handling.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Depending on where the MGU-K Mechanical Transmission is located, the total mass of the MGU-K... must be no less than",
+        "If all of the speed ratio... is located in the RV-PU-ICE the total mass of the MGU-K must be no less than 16.0kg."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Pop-off Valve Routing Volume",
+      "articles": [
+        "C5.1.15",
+        "C5.7.3"
+      ],
+      "observation": "Pop-off valve exit fluids must return upstream of the compressor wheel, but the physical routing, diameter, and volume of this return line are unconstrained.",
+      "potential_direction": "Size and route the pop-off valve return plumbing to act as a massive internal physical blockage/guide within the sidepod, functioning as a non-bodywork aerodynamic flow-shaper for internal cooling air.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "All Pop-Off exit fluids must pass through a return line which must be connected downstream of the inlets... and upstream of the compressor wheel"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS Cooling Fluid as Ballast",
+      "articles": [
+        "C16.1.10",
+        "C5.17.9"
+      ],
+      "observation": "Liquids inside the PU perimeter must be for coolant/thermal exchange. The ESME has a minimum mass of 35kg. Liquid used to cool the ESME isn't subject to the density caps of chassis ballast.",
+      "potential_direction": "Utilize a highly dense dielectric cooling fluid for the Energy Store, allowing it to double as an ultra-low CG liquid ballast, effectively exploiting the ESME minimum mass requirement.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "any other liquid inside the PU perimeter can only have the function of coolant/thermal exchange, and cannot act as a lubricant",
+        "The minimum mass for the ES Main Enclosure PU Mass group elements... is 35.0kg."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox Case Translation",
+      "articles": [
+        "C9.4",
+        "C9.5.1"
+      ],
+      "observation": "The Gearbox Case is a homologated component, but a specific clause allows translation of the entire case as a group in the X-direction without triggering an upgrade token.",
+      "potential_direction": "Translate the gearbox case longitudinally between seasons (or mid-season if permitted) to fundamentally alter the car's wheelbase and rear suspension kinematics without modifying the internal driveline.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Gearbox Case may be modified provided that the layout of the Driveline Components... is unchanged, except for a translation, as a group, in X."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Structural Fuel Pipes",
+      "articles": [
+        "C6.6.3"
+      ],
+      "observation": "While the low-pressure fuel system primarily uses flexible lines, rigid pipes are explicitly permitted at the Fuel Flow Meter outlet to support sensors or filters.",
+      "potential_direction": "Engineer these permitted rigid fuel pipes and manifolds as load-bearing chassis cross-members to increase survival cell rigidity in the fuel tank area without adding dedicated structural weight.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Rigid pipes and manifolds may also be used at the Fuel Flow Meter outlet but only for connection to the optional filter or to support"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Steering Arm Clearance Deviation",
+      "articles": [
+        "C10.3.6.a"
+      ],
+      "observation": "Suspension member centroids must lie within 5mm of the load line, but an exception allows up to 10mm for steering elements 'locally' for wheel rim clearance.",
+      "potential_direction": "Extend the interpretation of 'locally' to put a massive aerodynamic kink in the steering arm right at the wheel rim boundary, shaping the wake moving towards the sidepod.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "centroid may not be more than 5mm from the load line with the exception of front suspension elements locally",
+        "for the sole purpose of ensuring minimum clearance with the Wheel Rim at full steering lock.",
+        "dimension may be up to 10mm."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Brake Cooling vs Tyre Convection",
+      "articles": [
+        "C10.8.3.e",
+        "C11.5"
+      ],
+      "observation": "Liquid cooling of brakes is banned, and tyre cooling is only permitted via 'convection of ambient air'. However, ducting air over the brakes inherently transfers heat and affects wheel bodywork flow.",
+      "potential_direction": "Design the front wheel bodywork scoops (C3.14.4) to aggressively bypass ambient air over the inner rim face, officially for 'brake cooling' but structurally aimed at thermal management of the tyre carcass.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "the only permitted tyre cooling is from convection of ambient air over the Complete Wheel or through the Wheel Bodywork",
+        "Liquid cooling of the brakes is forbidden."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Nose Z-Axis Tangency",
+      "articles": [
+        "C3.7.1.d.i"
+      ],
+      "observation": "The nose section when viewed from above must be 'tangent to the Z-Axis at its outermost extremity'.",
+      "potential_direction": "Design the nose with perfectly flat, vertical slab-sides exactly at the maximum width extremity over a long longitudinal distance, setting up a stable vortex structure to feed the floor fences.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "between XF = \u2212950 and XA = 0, have a section that when viewed from above:",
+        "i. is tangent to the Z-Axis at its outermost extremity."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Battery Gas Evacuation Routing",
+      "articles": [
+        "C5.20.9"
+      ],
+      "observation": "The ESME must have a gas evacuation system, but the physical routing and exit location of this 'exhaust' tube are not strictly dimensioned or constrained in the aero rules.",
+      "potential_direction": "Route the required battery gas evacuation tube to terminate inside the diffuser expansion zone or exhaust tailpipe wake, using it as a passive flow-shaping cylinder.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The ES Main Enclosure must be equipped with a gas evacuation system which in case of ES Cell(s) venting... prevents irreversible mechanical damage"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Incidental Engine Mount Load Paths",
+      "articles": [
+        "C5.4.17",
+        "C3.8.2"
+      ],
+      "observation": "Additional load paths from the Survival Cell to the ICE are prohibited 'unless this is incidental to its principal purpose'.",
+      "potential_direction": "Design the internal Engine Cover bodywork mounts or secondary heat exchanger frames to be extremely rigid. Their 'principal purpose' is mounting/cooling, but their 'incidental' effect is chassis stiffening.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any part which provides additional load path... from the Survival Cell to the ICE... is prohibited",
+        "unless this is incidental to its principal purpose."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Inverted-T Horizontal Primary Radiator Cascade",
+      "car_area": "aero_bodywork",
+      "concept_description": "A radical repackaging of the sidepod where the primary heat exchangers are mounted nearly horizontally at the absolute upper limit of the sidepod volume, forming an 'inverted-T' cross section. The radiator cores themselves are angled to act as internal aerodynamic flow guides, physically routing the hot exit air upward toward the Engine Cover (EC) Rocket exits while completely vacating the lower sidepod area.",
+      "performance_mechanism": "By relocating the bulk of the cooling volume to the high-shoulder region, we can sculpt an exceptionally deep and aggressive sidepod undercut. This massive lower channel drastically increases the mass flow of high-energy freestream air traveling over the floor edge and toward the diffuser/beam wing, multiplying rear downforce generation in medium and high-speed corners.",
+      "lay_summary": "Instead of standing radiators up inside the sidepod, we lay them almost flat near the top edge. This empties out the bottom half of the sidepod, allowing us to carve a massive tunnel along the bottom of the car that blasts clean air straight to the rear wing and diffuser.",
+      "enabling_articles": [
+        "C3.1.a.iv",
+        "C7.4.1",
+        "C3.13.4"
+      ],
+      "regulatory_hook": "The regulations strictly define the internal dimensions of primary heat exchangers but leave their macro-orientation completely unconstrained, provided they are not visible from a perpendicular external angle.",
+      "feasibility_and_risk": "Highly feasible but requires complex internal ducting to ensure uniform pressure drop across the horizontal core. Raises the car's center of gravity slightly, which must be offset by the massive aero gains. Relies on internal volume allowances not being restricted by future Technical Directives.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "All cited articles exist, but none substantiate the claim that internal dimensions are strictly defined while macro-orientation is completely unconstrained (the texts cover classification as bodywork, certain minimum tube/fin specs, and a visibility prohibition).",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.1.a.iv",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.1.a.iv classifies primary heat exchangers as Bodywork; it does not define internal dimensions nor state that macro-orientation is unconstrained."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.1 specifies material/manufacturing and minimum tube/fin dimensions (wall thickness and minimum internal cross-sectional area), but it does not \u2018strictly define internal dimensions\u2019 overall and says nothing about heat exchanger macro-orientation."
+            },
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.13.4 imposes a visibility restriction: ducts and primary heat exchangers must not be visible when viewed from outside at any angle perpendicular to the X-axis; it does not state that orientation is unconstrained (it only constrains visibility, not explicitly permitting any orientation)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, but none substantiate the claim that internal dimensions are strictly defined while macro-orientation is completely unconstrained (the texts cover classification as bodywork, certain minimum tube/fin specs, and a visibility prohibition)."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no clear breach of the quoted clauses, but legality turns on whether the exchanger orientation is judged an impermissible aerodynamic device/abuse of bodywork intent beyond cooling function.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles (C3.1, C3.13.4, C7.4.1) constrain what counts as bodywork, impose invisibility-from-perpendicular-to-X-axis for primary heat exchangers/ducts, and specify heat exchanger construction, but they do not explicitly constrain macro-orientation, vertical placement within sidepod volume, or forbid using the exchanger assembly to influence internal cooling flow. The concept hinges on whether angling/placing the core to act as an internal flow guide constitutes a prohibited aerodynamic purpose for a non-bodywork component (or an impermissible use of bodywork), which is not clearly resolved by the provided text.",
+          "strongest_objection": "Although primary heat exchangers are defined as Bodywork (C3.1.a.iv), using their orientation specifically as an aerodynamic flow-conditioning device (not merely heat rejection) could be argued to breach the spirit of the bodywork/duct framework and the general prohibition on designing non-functional items for aerodynamic effect; if the exchanger\u2019s geometry/orientation is demonstrably selected primarily to shape flow (including toward EC exits) rather than for cooling packaging/efficiency, the FIA could treat it as an illegal aerodynamic device in substance even if it meets C7.4.1 and invisibility per C3.13.4.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on 'not visible from a perpendicular external angle' and absence of an explicit orientation rule, but it overlooks that primary heat exchangers are explicitly classified as Bodywork (C3.1.a.iv). That classification weakens the claim that they can be treated as unconstrained internal hardware: they may then need to comply with wider bodywork intent/limitations elsewhere in C3 (not provided), and the FIA could scrutinize them as aerodynamic surfaces even if not externally visible in the specific C3.13.4 view.",
+          "summary": "GREY: no clear breach of the quoted clauses, but legality turns on whether the exchanger orientation is judged an impermissible aerodynamic device/abuse of bodywork intent beyond cooling function."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic-physics or packaging impossibility is obvious\u2014this is a plausible concept with significant cooling/pressure-loss and thermal-management risks that would need careful duct and inlet design.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Cooling effectiveness risk: near-horizontal cores are more prone to maldistribution/air bypass and require very careful inlet plenum design, sealing, and possibly flow-conditioning to avoid hot spots and local boiling.",
+            "Heat rejection margin: the smaller/shallower sidepod inlet implied by an extreme undercut can starve the radiators at low speed/high ambient, forcing larger inlets or higher fan/drag penalties than expected.",
+            "Pressure loss trade: using the radiator/ducting as a strong internal flow-turning device can add significant total-pressure loss, potentially reducing mass flow and negating cooling or requiring more inlet area.",
+            "Thermal impact on upper bodywork and ancillaries: routing hot air high toward engine cover exits raises skin/structure temperatures and can stress composite/resin limits unless insulated and managed.",
+            "CoG and inertia: moving coolant mass and large heat exchangers upward and outward can be a measurable handling penalty even if the aero works.",
+            "Packaging and serviceability: high-mounted cores compete with crash structure, side impact structures, and suspension/ERS plumbing runs; access for cleaning and replacement becomes more difficult but not impossible.",
+            "Debris/water management: nearly horizontal cores can retain rubber marbles and water more readily, increasing blockage and performance drift unless provisions are made."
+          ],
+          "summary": "No basic-physics or packaging impossibility is obvious\u2014this is a plausible concept with significant cooling/pressure-loss and thermal-management risks that would need careful duct and inlet design."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Dielectric Floor-Ballast Cooling Plates",
+      "car_area": "cooling",
+      "concept_description": "Eliminates MGU-K and battery cooling from the sidepods entirely. Instead, ultra-dense dielectric cooling fluid is circulated through flat, highly conductive cold plates integrated directly into the floor/plank structure. The fluid cools the 350kW electrical system while simultaneously acting as liquid ballast positioned at the absolute lowest point of the chassis.",
+      "performance_mechanism": "Achieves a double performance gain: first, by removing electrical radiators from the sidepods, we drastically shrink the car's cross-sectional area and internal aerodynamic drag. Second, the heavy dielectric fluid helps meet the 350kg Energy Store minimum mass requirement while acting as ultra-low center-of-gravity ballast, improving mechanical grip and weight transfer.",
+      "lay_summary": "We cool the massive hybrid battery by running a special, heavy liquid through metal plates built into the floor of the car. This lets us remove radiators from the sidepods (making the car sleeker) while using the heavy coolant fluid as ballast to lower the car's center of gravity.",
+      "enabling_articles": [
+        "C16.1.10",
+        "C5.17.9"
+      ],
+      "regulatory_hook": "Liquids inside the PU perimeter must be for coolant/thermal exchange, but liquid used to cool the Energy Store Main Enclosure (ESME) is not subject to standard chassis ballast density limits, allowing it to fulfill the 35kg ESME minimum mass requirement.",
+      "feasibility_and_risk": "High structural and thermal risk. The floor plates must be robust enough to survive harsh kerb strikes without breaching the fluid loop. Requires integration with chassis homologation limits.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither supports the key compliance leap that ES-cooling liquid is exempt from ballast density limits and can be used to satisfy the 35kg ES Main Enclosure minimum mass.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C16.1.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does restrict non-exempt liquids inside the PU perimeter to coolant/thermal exchange (and not lubricant), but it says nothing about chassis ballast density limits or any exemption allowing such liquid to count toward the 35kg ES Main Enclosure minimum mass."
+            },
+            {
+              "article": "C5.17.9",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It sets a 35.0kg minimum mass for the ES Main Enclosure PU Mass group elements, but does not state that liquids used for ES cooling are included in that mass group, nor that they are exempt from any ballast density rules."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither supports the key compliance leap that ES-cooling liquid is exempt from ballast density limits and can be used to satisfy the 35kg ES Main Enclosure minimum mass."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cooling function can satisfy C16.1.10, but counting dense coolant routed into the floor/plank as ES Main Enclosure minimum mass is not clearly permitted or prohibited in the provided text and likely hinges on Appendix C4 and the FIA mass-determination procedure.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the excerpts provided, C16.1.10 only constrains the function of any non-listed liquid inside the PU perimeter (it must be coolant/thermal exchange and not a lubricant). The concept claims the fluid is used for thermal exchange, which satisfies C16.1.10 on its face. C5.17.9 sets a minimum mass for the ES Main Enclosure PU Mass group elements (35.0kg) but is silent on whether that mass may include contained liquids/coolants, and the excerpt does not define the measurement procedure (FIA-F1-DOC-Cxxx) or the scope of 'PU Mass group elements' from Appendix C4. Therefore, whether a cooling fluid routed through floor-integrated cold plates can be counted toward the 35kg (and/or treated as non-ballast) depends on definitions and the mass-measurement procedure not included here, making this an interpretation-dependent grey area.",
+          "strongest_objection": "The most robust legality challenge is that using a deliberately ultra-dense coolant as 'liquid ballast' is an attempt to use a fluid as movable/processable ballast rather than solely as a cooling medium, i.e., it may be judged to violate the spirit and potentially the letter of mass/ballast provisions and the ES Main Enclosure mass procedure (FIA-F1-DOC-Cxxx) by counting consumable/variable fluid mass toward the fixed 35.0kg minimum for ES Main Enclosure PU Mass group elements; if that procedure specifies dry mass, fixed parts only, or excludes fluids, the concept would become non-compliant.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C5.17.9 to treat liquid as part of the 35kg ES Main Enclosure PU Mass group. But C5.17.9 refers to 'elements' defined in Appendix C4 and a specific FIA procedure (DOC-Cxxx) to determine the value; those likely constrain what can be included (e.g., fixed hardware only, exclusion of service fluids, defined fill state). That procedural/definition dependency is a stronger potential blocker than C16.1.10.",
+          "summary": "GREY: the cooling function can satisfy C16.1.10, but counting dense coolant routed into the floor/plank as ES Main Enclosure minimum mass is not clearly permitted or prohibited in the provided text and likely hinges on Appendix C4 and the FIA mass-determination procedure."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Innovative packaging idea, but using floor/plank-integrated coolant as low-CG ballast and eliminating sidepod electrical cooling is fundamentally incompatible with F1 mass/ballast principles and floor/plank robustness/legality.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The concept relies on using a large mass of circulating dielectric coolant as 'ballast' in the floor/plank, but in F1 this would be treated as consumable fluid rather than fixed ballast; it cannot be relied upon for mandatory mass compliance or as stable ballast, and packaging that much fluid within the floor/plank is incompatible with required plank geometry and survivability (wear/kerb strikes) to a degree no team would accept.",
+          "concerns": [
+            "Thermal rejection still has to go to ambient air somewhere; moving cold plates into the floor does not remove the need for heat exchangers, and underfloor heat exchangers are aerodynamically and debris-wise extremely problematic.",
+            "Routing pressurized coolant through the floor/plank region creates a high-probability single-point failure from kerb strikes, plank wear, and debris; a leak would be both performance-critical and a safety hazard (fluid on track).",
+            "The plank is a controlled wear item with strict thickness/deflection and legality checks; integrating functional cooling passages/cold plates into this structure is likely to create compliance/inspection/legal issues even if technically manufacturable.",
+            "A very high-density dielectric fluid large enough to meaningfully shift CoG adds pump power, inertia, and crashworthiness demands; in a crash the floor is a common damage zone.",
+            "Battery and power electronics cooling typically need tight temperature control; floor-mounted cooling is exposed to widely varying surface temperatures and may reduce controllability."
+          ],
+          "summary": "Innovative packaging idea, but using floor/plank-integrated coolant as low-CG ballast and eliminating sidepod electrical cooling is fundamentally incompatible with F1 mass/ballast principles and floor/plank robustness/legality."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "SIS-Hugging Floor Edge Pre-Swirl Channel",
+      "car_area": "aero_bodywork",
+      "concept_description": "The sidepod bodywork is 'shrink-wrapped' locally to pass within exactly 20mm of the upper Side Impact Structure (SIS). At this precise proximity boundary, we deploy an aggressive 10mm-radius concave channel carved directly into the bodywork, functioning as a structural pre-swirl stator that acts on the undercut airflow.",
+      "performance_mechanism": "This tight, localized channel forces high-energy airflow to violently rotate, generating a powerful downwash vortex structure. This vortex acts as a pneumatic skirt, perfectly tracing the new 2026 floor edge to seal the underfloor's low pressure from external turbulent leakage, recovering significant downforce.",
+      "lay_summary": "We pinch the sidepod bodywork extremely tight against the internal crash structures to carve a sharp, aggressive groove into the side of the car. This groove spins the passing air into a mini-tornado that travels down the edge of the floor, acting like a skirt to keep the car sucked to the ground.",
+      "enabling_articles": [
+        "C3.8.1.d",
+        "C13.5.1"
+      ],
+      "regulatory_hook": "General sidepod surfaces mandate a minimum 100mm concave radius to prevent aggressive aerodynamic channels, but an exception allows radii as sharp as 10mm specifically within 20mm of the upper Side Impact Structure.",
+      "feasibility_and_risk": "Feasible, but manufacturing tolerances are critical. The 20mm offset boundary must be strictly maintained under all dynamic loads to pass FIA legality scans. Any chassis flex could push the surface out of the legal exception zone.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The key radius rule and 20mm/10mm exception are correctly supported by C3.8.1(d) (with c), but C13.5.1 does not support the aerodynamic-radius exception and is not an enabling basis for the claim.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.8.1.d",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.8.1(c) sets a minimum 100mm concave radius for Sidepod Aerodynamic Surfaces, and C3.8.1(d) explicitly creates an exception within 20mm of the upper Side Impact Structure allowing radius of curvature down to 10mm (and waiving b/c there)."
+            },
+            {
+              "article": "C13.5.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C13.5.1 specifies side impact structure requirements (mounting, geometry references, packaging limitations, and a 20mm clearance requirement for certain components), but it does not create or describe the sidepod surface radius exception; the radius exception is in C3.8.1(d), not C13.5.1."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key radius rule and 20mm/10mm exception are correctly supported by C3.8.1(d) (with c), but C13.5.1 does not support the aerodynamic-radius exception and is not an enabling basis for the claim."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "As described, a 10mm-radius concave channel located entirely within 20mm of the upper SIS is explicitly allowed by C3.8.1(d) and does not clearly conflict with C13.5.1.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if C3.8.1(d) permits a 10mm concave radius within 20mm of the upper SIS, the feature could be challenged on factual/measurement grounds: whether the entire concave channel (its full surface/fillet) truly remains within the permitted 20mm proximity envelope to the upper SIS for all points along the channel, and whether the 'radius of curvature' measured per the FIA method is actually 10mm everywhere (local blends, transitions, and tool-radius artifacts can introduce smaller effective radii outside the 20mm zone).",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "As described, a 10mm-radius concave channel located entirely within 20mm of the upper SIS is explicitly allowed by C3.8.1(d) and does not clearly conflict with C13.5.1."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing here violates basic physics or packaging constraints, but the concept is extremely clearance- and flow-sensitivity-limited and would need robust margins to avoid SIS contact and inconsistent vortex behavior.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "A fixed 20mm minimum clearance to the upper SIS is very tight in real running; bodywork deflection, mounting compliance, thermal growth and crash/kerb events could realistically cause contact with the SIS (damage risk) even if legality isn\u2019t directly affected.",
+            "If your legality strategy relies on being exactly at a proximity threshold under FIA scanning, you\u2019re exposed to measurement uncertainty, car-to-car build variation, and deformation under load; you\u2019d want margin rather than \u201cexactly 20mm\u201d.",
+            "A 10mm-radius concave channel that aims to induce \u201cviolent rotation\u201d may be very sensitive to yaw/ride height and could separate easily, producing inconsistent vortex strength rather than a reliable \u2018pneumatic skirt\u2019.",
+            "Carving an aggressive concavity into sidepod bodywork near a protected structure can complicate local stiffness and crashworthiness integration (mounting, fasteners, and panel stability) even if it\u2019s not structurally impossible.",
+            "The claimed \u2018perfectly tracing\u2019 of the 2026 floor edge is overstated; vortex sealing is plausible, but it will be highly condition-dependent and not perfectly controlled."
+          ],
+          "summary": "Nothing here violates basic physics or packaging constraints, but the concept is extremely clearance- and flow-sensitivity-limited and would need robust margins to avoid SIS contact and inconsistent vortex behavior."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Exhaust-Aligned Undercut Engine Cover",
+      "car_area": "aero_bodywork",
+      "concept_description": "The rear trailing edge of the engine cover features a highly aggressive undercut strictly localized above the Z=350 height plane. This geometry violently flattens and aligns the rear bodywork directly underneath the hot exhaust tailpipe, creating a physical aerodynamic 'shelf'.",
+      "performance_mechanism": "By flattening the bodywork under the exhaust, we utilize the high-velocity, high-thermal-energy exhaust gases from the ICE to physically entrain the surrounding boundary layer. This accelerates the ambient airflow over the top of the beam wing, artificially driving the diffuser expansion ratio and boosting peak rear downforce without adding aerodynamic drag.",
+      "lay_summary": "We carve a sharp step into the engine cover right underneath the exhaust pipe. The fast-moving, hot exhaust gas drags the slower air over this step along with it, speeding up the airflow over the rear wings and pulling the car harder into the track.",
+      "enabling_articles": [
+        "C3.8.2.g",
+        "C3.9.2.d"
+      ],
+      "regulatory_hook": "The rules ban 'negative X normals' (undercuts) on the engine cover rearward of X=-300, but this prohibition completely drops off above Z=350. Because the exhaust tailpipe must exit above Z=350, we can uniquely undercut the bodywork directly below it.",
+      "feasibility_and_risk": "Thermally demanding. The carbon fiber bodywork in this upper region will require advanced thermal barrier coatings to survive proximity to the unshielded exhaust plume. Downforce may slightly fluctuate with throttle position.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both enabling articles exist and, together, they support the argument that the engine-cover undercut restriction applies only below Z = 350 while the tailpipe exit must be above Z = 350.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.8.2.g",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly bans negative X-components of surface normals (i.e., rearward-facing/undercut geometry when viewed from the side) only in the region rearward of X = \u2212300 AND below Z = 350, implying the prohibition does not apply at/above Z = 350."
+            },
+            {
+              "article": "C3.9.2.d",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires the exhaust tailpipe exit circumference to lie above Z = 350 (and between X = 390 and 400), supporting the concept\u2019s premise that the tailpipe exit must be above Z = 350."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both enabling articles exist and, together, they support the argument that the engine-cover undercut restriction applies only below Z = 350 while the tailpipe exit must be above Z = 350."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not clearly prohibited if the undercut is strictly above Z=350 and not side-visible below that plane, but legality depends on visibility/continuity at Z=350 and could easily become a C3.8.2(g) breach in practice.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.8.2(g) only prohibits negative X-components of normals rearward of X=-300 when the surface is both (i) visible from the side and (ii) below Z=350; it is silent about the same feature above Z=350. The concept relies on interpreting this as an affirmative permission to create a strong undercut/shelf above Z=350, but the text does not explicitly grant permission\u2014rather it defines a limited prohibition. Additionally, whether the relevant undercut surface is 'visible from the side' (especially if it is an undersurface tucked under an overhang) can be interpretation-dependent, making legality hinge on geometric/visibility definitions not included here.",
+          "strongest_objection": "The design may still be caught by C3.8.2(g) if any part of the undercut/shelf produces a side-visible surface normal with negative X-component anywhere below Z=350 (e.g., at the transition/fillet, local curvature, or manufacturing tolerances), and/or if the purported 'above Z=350 only' shelf is not truly isolated (continuous surface normals may go negative slightly below Z=350). Even if kept above Z=350, FIA could argue the feature is a prohibited undercut in spirit because it is a deliberate exploitation of a height-limited clause intended to prevent rearward engine-cover undercuts, not to enable them immediately above that plane.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument treats the Z=350 limit as a clean on/off switch, but C3.8.2(g) applies to any qualifying surface 'below Z=350'; aggressive shaping typically requires a blend region that can create locally negative X normals below Z=350 (even if the main shelf is above), which would be a direct, measurable failure if present.",
+          "summary": "GREY: not clearly prohibited if the undercut is strictly above Z=350 and not side-visible below that plane, but legality depends on visibility/continuity at Z=350 and could easily become a C3.8.2(g) breach in practice."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "A localized exhaust-adjacent shelf to encourage entrainment and energize flow toward the beam wing/diffuser is physically plausible, with the main non-fatal risks being thermal survivability, throttle-dependent aero, and regulatory/packaging constraints.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Thermal load/radiation from the tailpipe plume can exceed what carbon laminates and resins tolerate without substantial shielding/insulation; coatings alone may be insufficient and you may need metallic heat shields, standoffs, or ceramic composites.",
+            "Exhaust flow rate/jet momentum is tightly coupled to throttle/ERS/engine mode, so the aerodynamic effect will be highly transient and may hurt balance consistency (especially corner entry/coast).",
+            "Current exhaust placement/angle and surrounding bodywork legality (e.g., bodywork openings, tailpipe positioning, and minimum radii/sections) could constrain how close and how flat you can run surfaces in the plume; requires careful rules check.",
+            "Risk of local overheating of nearby components (wiring, sensors, hydraulic lines, paint/film) and potential plume impingement causing surface degradation/sooting that changes aero over a stint.",
+            "Potential for flow separation/interaction with beam wing and rear wing structures; 'no drag' claim is unlikely\u2014jet interaction can add losses even if net downforce improves."
+          ],
+          "summary": "A localized exhaust-adjacent shelf to encourage entrainment and energize flow toward the beam wing/diffuser is physically plausible, with the main non-fatal risks being thermal survivability, throttle-dependent aero, and regulatory/packaging constraints."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Suspension-Blended Forward Sidepod Inlets",
+      "car_area": "aero_bodywork",
+      "concept_description": "The inboard section of the front suspension wishbone fairings is heavily cambered and twisted to physically merge into the leading edge of the sidepod inlet. The sidepod carbon extends forward to entirely swallow the inboard suspension attachment points, turning the suspension arm into the inlet's leading edge.",
+      "performance_mechanism": "Front suspension elements traditionally shed turbulent, low-energy wake that degrades cooling efficiency and rear downforce. By enveloping the inboard suspension members inside the inlet ducting and blending their fairings, we ingest this dirty wake, delivering a perfectly uniform, high-energy flow field to the critical sidepod undercut and floor edge.",
+      "lay_summary": "We extend the sidepod cooling intakes so far forward that they literally swallow the back half of the front suspension arms. This hides the suspension pieces from the wind, stopping them from messing up the airflow heading to the back of the car.",
+      "enabling_articles": [
+        "C3.17.6.a"
+      ],
+      "regulatory_hook": "Suspension fairings are strictly limited to a 15-degree angle relative to the load line to prevent them from being used as wings, but this rule explicitly does not apply 'close to the inner attachment point', allowing extreme twisting and blending at the chassis interface.",
+      "feasibility_and_risk": "Severely complicates front suspension geometry and mechanical accessibility. Suspension kinematic adjustments (anti-dive, camber) will require swapping completely unique, integrated aero-fairing components.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited article exists and does create a 15\u00b0 limit with an explicit inner-attachment-point exception, but the claim over-interprets the exception as allowing 'extreme' shaping and slightly misstates the geometric reference.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.17.6.a",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.17.6 sets a 15\u00b0 maximum angle between the surface normal and a plane normal to the load line/legality axis, and explicitly provides an exception for regions close to the inner attachment point (C3.17.6.a). However, the claim\u2019s framing that fairings are limited to 15\u00b0 'relative to the load line' is imprecise (it is relative to a plane normal to the load line), and the text does not state or guarantee 'extreme twisting and blending'\u2014only that the 15\u00b0 limit does not apply close to the attachment."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists and does create a 15\u00b0 limit with an explicit inner-attachment-point exception, but the claim over-interprets the exception as allowing 'extreme' shaping and slightly misstates the geometric reference."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the 15\u00b0 rule has an attachment-point exception, but using it to turn a suspension fairing into the sidepod inlet leading edge relies on undefined limits of 'close to' and would likely be judged an impermissible exploitation of C3.17\u2019s intent.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.17.6 does create an explicit exception to the 15\u00b0 surface-normal constraint close to the inner attachment point, but it does not define the extent of the exempt region nor does it explicitly authorise using that region to functionally become part of a non-suspension Bodywork feature (the sidepod inlet leading edge). Additionally, C3.17.4 only grants 'minimally necessary' exceptions near junctions of members sharing an attachment point, but the concept relies on extensive blending/twisting for aerodynamic purposes rather than local clearance/transition needs\u2014whether that remains 'close to' and/or 'minimally necessary' is not objectively defined in the quoted text.",
+          "strongest_objection": "Even if the 15\u00b0 limit is waived 'close to the inner attachment point' (C3.17.6.a), the proposal effectively uses the suspension fairing as primary inlet bodywork by merging it into the sidepod inlet leading edge and swallowing the pickup points; that is likely to be viewed as an attempt to circumvent the intent of C3.17 (fairings as covers with tightly controlled aero influence) because the exception is for local attachment-region practicality, not to allow a large, highly cambered, twisted aerodynamic inlet-forming surface.",
+          "missed_objection": true,
+          "missed_objection_detail": "C3.17.2(a) requires the fairing to cover the member only 'over the span exposed to the External Air Stream'. If the sidepod carbon 'entirely swallows' the inboard suspension attachment points, there is an implied overlap/merging where the fairing may cease to be a discrete cover of the suspension member and instead become sidepod bodywork; that risks the fairing no longer being definable/inspectable as a suspension fairing over the relevant exposed span (and could undermine the virtual dissection intent in C3.17.4/8). While not a clean textual prohibition, it is a stronger technical compliance challenge than relying only on the 15\u00b0 exception.",
+          "summary": "GREY: the 15\u00b0 rule has an attachment-point exception, but using it to turn a suspension fairing into the sidepod inlet leading edge relies on undefined limits of 'close to' and would likely be judged an impermissible exploitation of C3.17\u2019s intent."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable in principle, but the main risk is regulatory/zone compliance and managing structural/deflection and cooling-distortion penalties rather than any fundamental physics impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "High likelihood of regulation conflict: front suspension members are tightly constrained as 'suspension members' (cross-section/thickness/geometry and allowable fairing intent), and blending them into the sidepod inlet/sidepod bodywork may be interpreted as using suspension as aerodynamic bodywork or creating prohibited bodywork continuity in a regulated zone.",
+            "Packaging and legality at the chassis/sidepod interface: swallowing the inboard pickups inside forward-extended sidepod carbon risks violating prescribed bodywork volumes around the front suspension/chassis and could interfere with mandated impact structures, sidepod inlet location constraints, and serviceability requirements.",
+            "Structural/load-path complexity: integrating the inlet leading edge with a suspension fairing increases sensitivity to suspension deflection (toe/camber/ride) altering inlet geometry and potentially inducing fatigue/fixture cracking at the fairing-bodywork junction if not carefully decoupled.",
+            "Cooling/flow risk: ingesting wake can reduce pressure recovery and increase distortion at the radiators; achieving 'perfectly uniform, high-energy' inlet flow is not realistic because the suspension wake is inherently unsteady and varies strongly with steering and ride height.",
+            "Maintenance/operations: damage tolerance and pit-lane repairability would be poor; any suspension change or contact could require replacing large, integrated inlet bodywork."
+          ],
+          "summary": "Physically buildable in principle, but the main risk is regulatory/zone compliance and managing structural/deflection and cooling-distortion penalties rather than any fundamental physics impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Internal S-Duct Brake Exhaust Routing",
+      "car_area": "cooling",
+      "concept_description": "Instead of venting hot, turbulent rear brake cooling air directly out of the wheel hub, the brake exhaust is routed inboard through enclosed, non-visible bodywork ducts running internally through the chassis. This hot air completely bypasses the primary cooling loops and vents out of the Engine Cover (EC) Rocket exits.",
+      "performance_mechanism": "Dumping brake heat at the wheel hub destroys the airflow around the rear tyre (tyre squirt), heavily disrupting the diffuser edge. By capturing this exhaust and routing it internally to the high centerline exits, we keep the rear tyre wake clean and cold, massively improving underfloor sealing and rear downforce consistency.",
+      "lay_summary": "Hot air from the rear brakes usually blows straight out of the wheels, which ruins the aerodynamics at the back of the car. We trap that hot air and pipe it completely inside the car, shooting it out of the high engine cover instead to keep the airflow near the ground perfectly clean.",
+      "enabling_articles": [
+        "C3.13.4",
+        "C3.1.1.a.ii",
+        "C3.16.13",
+        "C10.8.3.e"
+      ],
+      "regulatory_hook": "Cooling ducts are defined as bodywork, but if they are entirely internal and not visible from an orthogonal external view, they are exempt from strict external curvature rules. They can legally be routed to the permitted EC Rocket rear apertures.",
+      "feasibility_and_risk": "Requires complex, lightweight internal ducting traversing the rear suspension members into the chassis. High risk of increasing unsprung mass depending on where the ducting transitions from the upright to the sprung chassis.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because while the cited articles exist, none of the enabling citations actually supports the claimed exemption from external curvature rules or the asserted legality of routing internal cooling ducts to the C3.16.13 rear apertures.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It states ducts and primary heat exchangers must NOT be visible from outside when viewed at any angle perpendicular to the X-axis (with certain bodywork present and before applying C3.16 apertures). It does not create an exemption from external curvature rules; it is a visibility requirement."
+            },
+            {
+              "article": "C3.1.1.a.ii",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It defines inlet/outlet cooling ducts (up to the cooled component) as Bodywork because they are in contact with the external airstream; it does not state that being internal/invisible exempts them from external bodywork shape/curvature rules."
+            },
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It permits up to two 'Engine Efflux' rear apertures per side within specified placement/area limits, but it does not say cooling ducts may be routed to these apertures, nor does it provide any general exemption for internal ducting relative to external curvature rules."
+            },
+            {
+              "article": "C10.8.3.e",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This is a tyre-cooling restriction: only convection of ambient air over the wheel or through defined wheel bodywork is permitted. It is unrelated to a general legality argument about internal cooling duct routing to rear apertures, and if anything constrains attempts to cool tyres via ducting."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because while the cited articles exist, none of the enabling citations actually supports the claimed exemption from external curvature rules or the asserted legality of routing internal cooling ducts to the C3.16.13 rear apertures."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: even if the internal ducting and EC rocket outlets could meet bodywork/visibility and aperture-location rules, exporting brake efflux to the engine cover constitutes a prohibited wheel/tyre thermal-management system under C10.8.3.e.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.8.3.e",
+          "violation_explanation": "Routing hot rear brake exhaust air inboard through enclosed ducts and discharging it at the engine cover rockets is a non-wheel-bodywork airflow system whose purpose and/or effect is to alter (typically reduce) the convective cooling of the Complete Wheel/brakes compared with convection of ambient air over the wheel or through the Wheel Bodywork. C10.8.3.e limits permitted tyre/wheel cooling to convection of ambient air over the Complete Wheel or through Wheel Bodywork; exporting brake heat via internal chassis ducting and a remote outlet is an 'other device/system/procedure' affecting wheel/brake cooling beyond that permitted mechanism.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C10.8.3.e: the rules intentionally confine wheel/tyre thermal management to local ambient-air convection at the wheel (or through defined Wheel Bodywork); using internal chassis ducting to carry brake efflux to the engine cover is a deliberate wheel/brake thermal-management device outside the permitted pathways, regardless of whether the ducts are 'bodywork' or visible externally.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.13.4 'not visible' duct treatment and EC rocket aperture permission (C3.16.13), but it overlooks that the tyre/wheel thermal-management rule (C10.8.3.e) is a separate, stronger constraint that can prohibit an otherwise geometrically-permitted duct/outlet arrangement based on purpose/effect.",
+          "summary": "FAIL: even if the internal ducting and EC rocket outlets could meet bodywork/visibility and aperture-location rules, exporting brake efflux to the engine cover constitutes a prohibited wheel/tyre thermal-management system under C10.8.3.e."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The aerodynamic intent is plausible, but the required rotating-to-fixed sealed transfer and structural/packaging path into the chassis makes the concept fundamentally unbuildable in an F1 context.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Physically routing rear brake exhaust air from the rotating wheel/upright into enclosed ducts that pass through suspension members and then internally through the survival cell is not practically achievable: it requires a robust rotating-to-stationary sealed interface and/or hollow load-bearing suspension/chassis pass-throughs that would violate basic structural/packaging constraints and create unacceptable leakage/drag/heat issues at the joint.",
+          "concerns": [
+            "Rear brake cooling flow rates and temperatures would impose significant thermal management risk for anything routed near fuel cell, hydraulics, wiring looms, and composite structure; the survival cell is not a sensible hot-air plenum.",
+            "Any ducting added to the upright region to collect and transfer flow will add unsprung mass and inertia, and the collection geometry itself can disrupt the wheel wake if it grows large enough to be effective.",
+            "Sealing the interface sufficiently to make a meaningful aerodynamic difference is extremely challenging; small leaks near the wheel would largely negate the claimed diffuser-edge benefit.",
+            "Even if routed successfully, discharging at engine cover exits could interact with rear wing/beam wing flow and create intermittent aero/thermal coupling issues."
+          ],
+          "summary": "The aerodynamic intent is plausible, but the required rotating-to-fixed sealed transfer and structural/packaging path into the chassis makes the concept fundamentally unbuildable in an F1 context."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Centerline Chimney Beam Wing Feeder",
+      "car_area": "aero_bodywork",
+      "concept_description": "A highly localized, vertically oriented cooling chimney located on the absolute spine of the engine cover. It features specifically angled internal louvres that blast high-energy hot air rearward and slightly downward, directly targeting the central portion of the beam wing.",
+      "performance_mechanism": "The central portion of the beam wing is conventionally starved of airflow due to the gearbox and crash structure blockage. By decoupling this engine cooling exit from the sidepods and aiming its efflux down the centerline canyon, we artificially energize the center beam wing, yielding a highly efficient rear downforce upgrade with negligible drag penalty.",
+      "lay_summary": "We built a specialized 'chimney' right on the top center of the engine cover to vent engine heat. By angling the internal vents, we shoot this hot air precisely at the middle of the small wing above the exhaust, creating extra downforce in an area that usually gets no clean air.",
+      "enabling_articles": [
+        "C3.16.12"
+      ],
+      "regulatory_hook": "The EC Y25 Cooling Aperture rule mandates the opening must be fully obscured from the side and inboard of Y=25, but uniquely places zero constraints on the angle or direction of the aerodynamic efflux exiting the aperture.",
+      "feasibility_and_risk": "Easily feasible. The main risk is optimizing the thermal mix so the hot air does not degrade the structural integrity of the central beam wing carbon or interfere with the exhaust tailpipe legality volumes.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "C3.16.12 exists but does not support the claim that the rule uniquely imposes no constraints on efflux angle/direction, and the cited requirements are not stated as claimed.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.12",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article requires the aperture/efflux feature to lie entirely inboard of Y=25 and requires that, after the aperture is applied, the RS-Cooling EC must remain fully obscured when viewed from the side; it does not state that the opening must be fully obscured 'from the side and inboard of Y=25' as a combined visibility condition, and it does not establish that there are 'zero constraints' on efflux angle/direction (it provides no such permission and appears within a regulated aperture/efflux context)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.16.12 exists but does not support the claim that the rule uniquely imposes no constraints on efflux angle/direction, and the cited requirements are not stated as claimed."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: C3.16.12 alone does not expressly prohibit directing cooling efflux, but the use of internal louvres to intentionally blow the beam wing is vulnerable to challenge as an impermissible aerodynamic device and/or as conflicting with the side-obscuration requirement depending on interpretation.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.12 clearly constrains only (i) the aperture\u2019s lateral position (entirely inboard of Y=25) and (ii) side-view obscuration of the remaining bodywork after the aperture is applied; it does not expressly regulate the internal geometry or the directionality of the efflux, so legality turns on whether angled internal louvres are considered part of (a) the permitted cooling aperture feature or (b) prohibited/controlled aerodynamic bodywork (e.g., wing/ducting/slot features) under other bodywork/aero interaction provisions not provided here. With only C3.16.12 in scope, the text is silent on efflux vector control, but the intent of an 'Engine Cover Cooling Aperture' may be interpreted as allowing discharge rather than deliberate jet targeting.",
+          "strongest_objection": "The angled internal louvres appear to be an aerodynamic device intentionally conditioning and directing flow to increase beam-wing load, i.e., a blown-aero concept; even if the opening itself complies with Y=25 and side obscuration, the louvres could be deemed non-permitted aerodynamic bodywork within/associated with a cooling aperture (a cooling feature being used primarily for aerodynamic influence), and could be challenged under the general 'spirit' and any broader articles that restrict bodywork whose primary purpose is aerodynamic influence or that prohibit internal ducting/vanes exposed to external flow effects.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on the absence of explicit efflux-angle limits in C3.16.12, but a stronger challenge is that the louvres themselves may constitute additional bodywork elements (aero vanes) inside/at the aperture that could fail obscuration requirements depending on interpretation of 'RS-EC must remain fully obscured when viewed from the side' (i.e., whether internal louvre geometry becomes visible and therefore not 'fully obscured'), and/or may violate other bodywork/aerodynamic influence restrictions outside the quoted text.",
+          "summary": "GREY: C3.16.12 alone does not expressly prohibit directing cooling efflux, but the use of internal louvres to intentionally blow the beam wing is vulnerable to challenge as an impermissible aerodynamic device and/or as conflicting with the side-obscuration requirement depending on interpretation."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics or packaging impossibility is inherent in the concept, but its legality, packaging, thermal margins, and whether the efflux actually improves (rather than disturbs) beam-wing/diffuser performance are the key practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging/legality risk: the engine cover \u201cchimney\u201d and its internal louvres must stay within bodywork volumes and satisfy cooling outlet and rear bodywork regulations; the centerline is crowded (roll hoop ducting, plenum, wastegates/tailpipes, suspension members).",
+            "Aerodynamic interaction risk: the beam wing center is often low-energy due to blockage, but the injected flow may be highly turbulent/non-uniform and could increase losses or reduce diffuser/beam-wing coupling if it disrupts the base/upsweep flow rather than cleanly re-energizing it.",
+            "Thermal management: continuous hot efflux impinging near the beam wing, rear crash structure, and gearbox/differential can raise skin and resin temperatures; may require high-temp laminates/heat shielding and could constrain cooling flow rate targets.",
+            "Cooling system sensitivity: a very localized exit can make cooling massflow and pressure recovery more sensitive to yaw, ride height, and wake conditions, potentially hurting robustness versus distributed exits.",
+            "Structural/detail design: louvres in a thin engine cover can be fragile (vibration, flutter, cracking) and may need local reinforcement that could add mass and affect stiffness; also risk of inducing separation inside the chimney if the turns are too aggressive."
+          ],
+          "summary": "No obvious physics or packaging impossibility is inherent in the concept, but its legality, packaging, thermal margins, and whether the efflux actually improves (rather than disturbs) beam-wing/diffuser performance are the key practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Structural Internal Aero Secondary Heat Exchangers",
+      "car_area": "cooling",
+      "concept_description": "We replace standard secondary radiators with deep, multi-element metallic structures that function primarily as internal aerodynamic flow conditioners. These metallic louvres sit deep inside the sidepod, passively routing incoming high-pressure freestream air straight to the EC Rocket exits while providing incidental secondary cooling.",
+      "performance_mechanism": "Traditional active-aero bypass valves are illegal. By shaping the secondary heat exchangers as heavily optimized flow conditioners, we create a low-resistance 'straight-through' path for internal air when the car is at high speeds. This sheds massive internal cooling drag on straights, while still satisfying the legal requirement of being a heat exchanger.",
+      "lay_summary": "Since we can't use moving flaps inside the car to reduce cooling drag on the straights, we designed our secondary radiators to look and act like aerodynamic wings. They still cool the fluids slightly, but their main job is to guide air straight through the car with almost zero drag at high speed.",
+      "enabling_articles": [
+        "C7.4.2",
+        "C3.13.4"
+      ],
+      "regulatory_hook": "While primary heat exchangers have strict geometry and fin-thickness rules, secondary heat exchangers only need to be 'constructed from metallic materials' with no internal geometric or shape constraints, allowing them to be engineered as bespoke aero conditioning elements.",
+      "feasibility_and_risk": "Requires advanced additive manufacturing in metals to create the optimized aero-foil radiator shapes. Thermal rejection capacity will be lower than standard secondary coolers, putting more load on the primary loops.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither supports the claim that secondary heat exchangers have no internal geometric/shape constraints or can therefore be engineered as bespoke aero conditioning elements.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It only specifies that Secondary Heat Exchangers must be constructed from metallic materials (except sealing/bonding); it does not state there are no internal geometry/shape constraints, nor does it enable using them as bespoke aero conditioning elements."
+            },
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It is a visibility/packaging requirement (ducts and primary heat exchangers must not be visible from outside when viewed perpendicular to the X-axis), not a rule about secondary heat exchanger geometry or permitted internal design freedom."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither supports the claim that secondary heat exchangers have no internal geometric/shape constraints or can therefore be engineered as bespoke aero conditioning elements."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited articles do not clearly ban metallic, non-visible secondary-cooling elements with internal louvre geometry, but legality hinges on whether the parts are accepted as genuine secondary heat exchangers rather than prohibited internal aerodynamic devices.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C7.4.2 only specifies material (metallic) and is silent on required heat-transfer performance, minimum cooling duty, internal geometry, fin density, pressure drop, or any prohibition on aerodynamic intent; therefore a device that is nominally a \"Secondary Heat Exchanger\" but is primarily an internal flow conditioner sits in an interpretive gap: whether it is genuinely a heat exchanger (function) or an aerodynamic device mislabelled as one is not defined by the provided text. C3.13.4 concerns visibility of ducts/primary heat exchangers and does not clearly authorize internal aerodynamic structures; it also does not clearly prohibit non-visible internal aero elements if they can be classified as part of a duct or heat exchanger.",
+          "strongest_objection": "The FIA would likely challenge classification: a \"secondary heat exchanger\" must be a bona fide heat exchanger by function, not merely metallic louvres with incidental cooling; if the device\u2019s primary purpose is flow conditioning (aero), it may be deemed an illegal aerodynamic device inside the sidepod/duct system (i.e., not a permitted duct geometry or permitted heat exchanger) even if it is metallic and non-visible, and could be treated as an attempt to circumvent bodywork/duct intent and heat-exchanger definitions.",
+          "missed_objection": true,
+          "missed_objection_detail": "The reliance on C3.13.4 is weak: that article is a visibility restriction (and specifically references ducts and primary heat exchangers), not an enabling permission for additional internal multi-element structures; the stronger vulnerability is that the regulations may elsewhere (not provided) define ducts and their internal cross-sections, prohibit internal aero profiles/vanes, or require secondary heat exchangers to be \"solely for cooling\"/meet a definition of heat exchanger\u2014any such definition would likely make this concept non-compliant.",
+          "summary": "GREY: the cited articles do not clearly ban metallic, non-visible secondary-cooling elements with internal louvre geometry, but legality hinges on whether the parts are accepted as genuine secondary heat exchangers rather than prohibited internal aerodynamic devices."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not obviously illegal in principle, but the main risk is insufficient cooling/robustness and the possibility that the net cooling-drag benefit is much smaller once the full thermal and packaging requirements are met.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "If the \u201cstraight-through\u201d path materially reduces cooling pressure drop at high speed, you still need enough mass flow and heat transfer at low speed/high ambient; otherwise you risk chronic PU/ERS/gearbox/hydraulics overtemps with no legal way to open extra area on demand.",
+            "A structure optimized as an internal flow conditioner may have too little effective fin area/flow uniformity to qualify in practice as a meaningful heat exchanger without growing volume/weight; packaging inside the sidepod and around crash structures could erase the intended low-resistance benefit.",
+            "Metal additive-manufactured louvre/foil lattices in an F1 sidepod see severe vibration, thermal cycling, debris/FOD ingestion and potential fouling; fatigue cracking or blockage is a credible reliability risk unless designed very conservatively.",
+            "Any big reduction in heat exchanger duty shifts load to the primary radiators, which can force larger/worse sidepod inlets/outlets or higher water/oil temps, potentially giving back the drag you are trying to shed.",
+            "The claimed \u201cmassive\u201d cooling-drag reduction is not guaranteed: sidepod inlet/outlet sizing and required heat rejection typically dominate, and internal losses are only one part of the system."
+          ],
+          "summary": "Physically buildable and not obviously illegal in principle, but the main risk is insufficient cooling/robustness and the possibility that the net cooling-drag benefit is much smaller once the full thermal and packaging requirements are met."
+        }
+      }
+    }
+  ]
+}

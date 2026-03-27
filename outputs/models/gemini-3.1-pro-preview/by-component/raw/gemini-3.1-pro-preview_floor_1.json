@@ -1,0 +1,511 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Aero-elastic non-linear floor edges for high ride-height sealing",
+      "performance_goal": "Maintain perfect floor sealing at low speeds and high ride heights to maximize slow-corner downforce without inducing porpoising at high speed.",
+      "lap_time_mechanism": "A targeted carbon layup on the outer floor edge that physically curls downward under low aerodynamic load to seal the floor against the track at low speeds. As dynamic pressure increases on straights, it deflects upwards, bleeding the seal to drop drag and prevent bouncing. Worth ~0.15s per lap primarily in traction zones.",
+      "conventional_tradeoff": "Usually, setting a floor low enough to seal at low speed causes stalling and porpoising at high speed. We trade high-speed downforce capacity for a dynamic, speed-dependent mechanical seal.",
+      "car_area": "aero_floor",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Gearbox-integrated diffuser roof expansion",
+      "performance_goal": "Maximize the volumetric expansion of the diffuser to extract more mass flow from under the floor, generating more total underbody downforce.",
+      "lap_time_mechanism": "Instead of wrapping the gearbox in bodywork and placing the diffuser roof below it, we use the bare, structurally reinforced titanium gearbox casing itself as the aerodynamic inner surface of the diffuser. This buys us an extra 15-20mm of vertical expansion space, significantly increasing underfloor mass flow.",
+      "conventional_tradeoff": "Sacrifices gearbox structural simplicity, weight, and thermal isolation for a massive increase in raw aerodynamic volume at the rear of the car.",
+      "car_area": "aero_floor",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Pitch-stabilised underfloor CoP migration",
+      "performance_goal": "Prevent the aerodynamic Center of Pressure (CoP) from shifting dangerously forward under heavy braking, allowing the driver to brake later with a stable rear end.",
+      "lap_time_mechanism": "Designing the forward floor tunnels (RV-BIB region) to intentionally stall cleanly at maximum pitch/dive angles, while the rear diffuser retains attachment. This shifts the CoP rearward during corner entry, granting massive braking confidence. Worth ~0.2s under heavy braking zones.",
+      "conventional_tradeoff": "We accept a lower peak downforce number in the wind tunnel in exchange for extreme aerodynamic platform consistency and driver confidence under braking.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Boundary layer re-energisation via diffuser cooling rejection",
+      "performance_goal": "Prevent airflow separation on the extreme angles of the diffuser roof to maintain downforce.",
+      "lap_time_mechanism": "Routing a calculated percentage of high-energy, hot air exiting the radiators down and through micro-louvres in the diffuser roof. This injects energy into the boundary layer, keeping the flow attached at expansion angles that would normally stall. Increases floor extraction efficiency by ~5%.",
+      "conventional_tradeoff": "Trades optimal cooling exit pressure (which usually wants to exit into low-pressure wake) and introduces complex internal ducting, but allows a much more aggressive diffuser ramp angle.",
+      "car_area": "aero_floor",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Vortex-dominated floor throat for high-yaw robustness",
+      "performance_goal": "Maintain front downforce during crosswinds, wet conditions, or deep corner-entry yaw.",
+      "lap_time_mechanism": "Generating an extremely energetic, oversized vortex structure at the forward bib that remains stable up to 15 degrees of yaw. Even if the car steps out or is hit by a crosswind, the floor remains sealed and attached. Crucial for wet weather and dirty air.",
+      "conventional_tradeoff": "Creates higher inherent drag and sacrifices peak straight-line L/D efficiency for extreme yaw tolerance and mid-corner mechanical grip.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Aero-elastic tyre squirt deflection slots",
+      "performance_goal": "Shield the diffuser from the destructive wake of the rear tyre deforming under load.",
+      "lap_time_mechanism": "Implementing flexible floor strakes just ahead of the rear tyres that bend outward under high-speed aerodynamic load. This physically redirects the turbulent 'tyre squirt' wake away from the diffuser edge during high-speed cornering, maintaining pure flow into the diffuser.",
+      "conventional_tradeoff": "Sacrifices low-speed floor edge sealing for high-speed wake management when tyre deformation is at its highest.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Suspension-linked bib mass damper",
+      "performance_goal": "Allow the car to ride kerbs aggressively without unsettling the primary aerodynamic floor platform.",
+      "lap_time_mechanism": "Mechanically linking the forward floor T-tray/bib to a localized heave spring and inerter. When the bib strikes a kerb, the T-tray absorbs the shock independently rather than transferring it to the chassis, keeping the main floor perfectly parallel to the ground.",
+      "conventional_tradeoff": "Adds weight and mechanical complexity at the extreme front of the floor, trading sprung mass for massive gains in aero platform stability over bumps.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Thermal expansion warping of floor strakes",
+      "performance_goal": "Passively reduce drag on straights to save electrical energy and increase top speed.",
+      "lap_time_mechanism": "Utilizing specific resin matrices in the floor strakes near the hot exhaust system. As heat builds up down a long straight, the strakes thermally expand and warp outward, opening the floor tunnels slightly to bleed drag. They cool and return to shape under braking.",
+      "conventional_tradeoff": "Trades structural rigidity and material simplicity for a passive, non-electrical drag reduction system that helps mitigate MGU-K clipping.",
+      "car_area": "aero_floor",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Anti-spray underfloor coalescing channels",
+      "performance_goal": "Improve wet weather performance and maintain vortex integrity when driving through standing water.",
+      "lap_time_mechanism": "Integrating micro-channels within the underfloor that force atomized water to coalesce into larger, heavier droplets before exiting the diffuser. This prevents water spray from disrupting the aerodynamic wake structure and improves visibility for following cars, reducing the chance of red flags in wet races.",
+      "conventional_tradeoff": "Adds wetted surface area and slight frictional drag in dry conditions, heavily trading dry peak performance for wet weather consistency.",
+      "car_area": "aero_floor",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Longitudinal spine-mounted charge air cooler (CAC)",
+      "performance_goal": "Drastically narrow the sidepods to reduce frontal area and clean up airflow to the rear of the car.",
+      "lap_time_mechanism": "Removing the CAC from the sidepods entirely and packaging it longitudinally above the ICE, fed by a bifurcated roll hoop intake. This allows for an extremely narrow lower chassis, maximizing the volume of clean air reaching the top of the diffuser.",
+      "conventional_tradeoff": "Raises the center of gravity significantly and makes engine cover packaging incredibly tight, trading mechanical CG height for a massive reduction in aerodynamic frontal area and drag.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Structural heat-pipe chassis cooling network",
+      "performance_goal": "Eliminate the internal aerodynamic drag caused by pushing air through traditional water radiators.",
+      "lap_time_mechanism": "Embedding phase-change heat pipes directly into the carbon walls of the monocoque and sidepod crash structures. This turns the car's bodywork itself into a passive surface radiator, rejecting heat directly into the external boundary layer without requiring internal ducting.",
+      "conventional_tradeoff": "Immense manufacturing complexity and chassis weight, trading standard modular cooling systems for a near-zero-drag thermal rejection architecture.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Extreme high-bypass in-wash sidepod undercut",
+      "performance_goal": "Drive high-energy airflow directly onto the beam wing and diffuser roof to maximize rear downforce.",
+      "lap_time_mechanism": "Packaging all electronics and cooling as high and central as possible to create a massive, empty undercut beneath the sidepods. Air from behind the front wheels bypasses the sidepods entirely, washing completely inward to feed the centerline of the rear wing and diffuser.",
+      "conventional_tradeoff": "Forces an incredibly dense, high-CG packaging of internal components, trading mechanical serviceability and weight distribution for unmatched aerodynamic feed to the rear end.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Kinematic anti-dive front suspension geometry",
+      "performance_goal": "Keep the aerodynamic platform perfectly level during heavy braking without requiring rock-stiff front springs.",
+      "lap_time_mechanism": "Mounting the upper front wishbones at extreme, aggressive angles relative to the chassis to mechanically resist dive forces. This allows the use of softer heave springs for better mechanical grip and tyre life, while preserving the aerodynamic ride height.",
+      "conventional_tradeoff": "Severely compromises driver feel through the steering wheel and introduces potential locking issues over bumps, trading mechanical front-end compliance for a stable aero platform.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Asymmetric corner-entry MGU-K harvesting",
+      "performance_goal": "Induce car rotation on corner entry without risking rear tyre lockup, while maximizing energy recovery.",
+      "lap_time_mechanism": "Dynamically mapping the 350kW MGU-K regenerative braking torque to spike specifically during the initial steering turn-in phase. This pulls the rear of the car around dynamically, acting as a torque-vectoring mechanism to fix understeer, before smoothing out at the apex.",
+      "conventional_tradeoff": "Sacrifices total raw energy harvest (which prefers a flat, steady regen profile) in order to use the electrical system as an active vehicle dynamics tool.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Exhaust-blown rear tyre heating for safety car restarts",
+      "performance_goal": "Ensure rear tyres are fully up to temperature for maximum traction during race starts and safety car periods.",
+      "lap_time_mechanism": "A secondary exhaust routing duct that, only at low engine loads (SC delta speeds), directs hot wastegate gases specifically onto the inner shoulder of the rear tyres. This maintains tyre core temperature when downforce and brake heat are missing.",
+      "conventional_tradeoff": "Adds weight, packaging complexity, and exhaust backpressure. We trade optimal engine exhaust tuning for a massive, decisive tyre grip advantage on lap 1 and restarts.",
+      "car_area": "powertrain",
+      "priority": "high"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Stay Adjustment Mechanisms",
+      "articles": [
+        "C3.5.13.a.iv",
+        "C3.18.6"
+      ],
+      "observation": "Floor stays are permitted to have an 'adjustment mechanism' with a 10mm geometric exemption zone. The regulations mandate they take load in tension but do not explicitly ban non-linear stiffness or pre-loaded compliant mechanisms within this exempt volume.",
+      "potential_direction": "Package a pre-loaded belleville washer stack or compliant joint within the 10mm radius of the 'adjustment mechanism'. This passes the static flexibility tests but yields under high dynamic aerodynamic load, allowing the floor edges to drop closer to the track.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have a circular cross section with a diameter no more than 5mm, except... within 10mm of any adjustment mechanism.",
+        "which may be designed to only take load in tension"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Floor Auxiliary Aperture \u2194 Internal Aerodynamics",
+      "articles": [
+        "C3.16.8",
+        "C3.5.5",
+        "C3.1.1.a.ii"
+      ],
+      "observation": "Aperture C3.16.8 allows a 1500mm2 influx hole in the floor above Z=100. Because it is an 'influx' aperture, it legally permits airflow to leave the external air stream and enter the car's internal volume, linking the floor top surface to internal ducting.",
+      "potential_direction": "Route high-energy boundary layer air from the top of the Floor Board through this aperture into a concealed internal duct (not strictly governed by C3 external curvature rules) to blow the sidepod undercut or feed the rear diffuser.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must lie in its entirety above Z = 100 and forward of XF = 950.",
+        "only result in flux through the Aperture in the stated direction [Influx]"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Plank Pocketing Fill Material",
+      "articles": [
+        "C3.6.2.c",
+        "C3.6.1.d"
+      ],
+      "observation": "The plank can be pocketed over a large central area. The rule dictates these pockets must be filled with a material of specific gravity <0.25, but does not dictate the compressive stiffness of this filler material.",
+      "potential_direction": "Use a highly compressible, ultra-low-density elastomer foam to fill the plank pockets. Under kerb strikes or bottoming, the foam compresses, allowing the skids to deflect upwards into the pockets, effectively lowering the car's minimum ride height without inducing illegal plank wear.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "pocketing of the Plank is permitted between Z=-7 and Z=-0.5.",
+        "Pockets may only be filled with a material having a specific gravity of less than 0.25."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Winglet Trim & Combination Sequence",
+      "articles": [
+        "C3.5.8.e",
+        "C3.5.8.f",
+        "C3.5.8.g"
+      ],
+      "observation": "The Floor Winglet geometry can be rotated and translated *after* it is defined but *before* it is trimmed against the floor sidewall. This order of operations allows geometry that would otherwise be illegal if drawn directly.",
+      "potential_direction": "Design the winglet profile to intentionally intersect the Floor Sidewall at a harsh angle. Apply the permitted 5-degree rotation and 10mm Z-translation to effectively tear open a physical slot-gap between the winglet and sidewall that bypasses the single-section extrusion rules.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Floor Winglet... may only be modified together, and in the following order",
+        "Rotated by \u00b15 Degrees about a Y-aligned axis",
+        "Translated by \u00b110mm in Z."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Suspension Fairing Seals \u2194 Diffuser Expansion",
+      "articles": [
+        "C3.17.7.h",
+        "C10.3.6",
+        "C3.5.1"
+      ],
+      "observation": "To maintain aerodynamic seals during suspension travel, flexible components with a 30mm fillet radius are permitted between suspension fairings and the floor/tail bodywork. This flexible geometry sits directly above the diffuser.",
+      "potential_direction": "Shape the 30mm fillet radius between the lower rear wishbone fairing and the floor to act as an aerodynamic cascade. As the suspension compresses at high speed, this flexible seal deforms to aggressively drive downwash into the diffuser roof, acting as an active aero element.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "minimal flexible components may be fitted between a Suspension or Driveshaft Fairing and the following components",
+        "contain a Fillet Radius of up to 30mm between the components they are sealing."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Board Vortex Generators",
+      "articles": [
+        "C3.5.5.e",
+        "C3.5.5.c",
+        "C3.5.5.d"
+      ],
+      "observation": "Strict aerodynamic tangency and curvature rules for the Floor Board are completely waived within 35mm of three specific points (giving three 70mm diameter spherical zones of geometrical freedom).",
+      "potential_direction": "Cluster these three exempt points near the critical floor-edge expansion zone. Use the exempted 70mm spherical volumes to design sharp, aggressive micro-vanes or localized 'sawtooth' edges that generate intense, tightly wound vortices to seal the underfloor.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "compliance with (c) and (d) is not required within 35mm of up to three points",
+        "which must sit forward of XF = 1100 and be no closer than 50mm to each other."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Bib Stay Kinematics \u2194 Ride Height",
+      "articles": [
+        "C12.7.c",
+        "C12.7.d",
+        "C12.7.e",
+        "C3.18.5"
+      ],
+      "observation": "The single device connecting the Front Floor Structure to the Survival Cell cannot have viscous damping or permanent deformation, but it is not explicitly banned from having a non-linear, multi-stage elastic rate, provided it passes the specific load-deflection test.",
+      "potential_direction": "Engineer a metallic flexure mechanism for the Front Floor Structure (Bib Stay) that exhibits a stiff linear rate up to the FIA's 8000N test limit, but buckles elastically (Euler buckling) at 12,000N under high-speed aerodynamic load to drop the bib closer to the track.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must not incorporate any component... whose characteristics vary with time, velocity, acceleration or temperature.",
+        "Must not incorporate any parts which may systematically or routinely exhibit permanent deformation."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal Cooling Ducts over Floor",
+      "articles": [
+        "C3.1.1.b.iv",
+        "C3.16.9",
+        "C7.4.1"
+      ],
+      "observation": "Internal cooling ducts and primary heat exchangers are explicitly excluded from being 'Bodywork', meaning their internal volume above the floor is constrained only by the requirement to be hidden from external view.",
+      "potential_direction": "Package the radiators in a highly unconventional orientation (e.g., flat and wide) to leave a massive, unconstrained internal void directly above the Main Floor. Use this void as an internal aerodynamic tunnel, routing air from the Sidepod Inlet straight to the rear tail exit.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The following components are not Bodywork... inlet ducts... primary heat exchangers",
+        "must not be visible when viewed from the outside of the car"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear Impact Structure \u2194 Diffuser Roof",
+      "articles": [
+        "C13.7.1.c",
+        "C3.5.1",
+        "C3.9.1"
+      ],
+      "observation": "The Rear Impact Structure (RIS) must conform to a bounding volume but its structural definition only requires a 1.6mm thick uniform perimeter. It sits exactly where the upper expansion of the diffuser occurs.",
+      "potential_direction": "Design the RIS as a thin, hollow, 1.6mm structural shell that precisely mirrors the aerodynamic profile of the diffuser roof. This eliminates the need for redundant aerodynamic bodywork panels in this area, saving weight and maximizing the absolute expansion volume permitted.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The perimeter... must be of a uniform construction and have a minimum thickness of 1.6mm.",
+        "any internal structure must not be thicker than any part of the perimeter"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Geometry Legality Tolerance",
+      "articles": [
+        "C3.3.2.d",
+        "C3.5.4"
+      ],
+      "observation": "A specific positional tolerance of \u00b12mm in the Z-axis is permitted for parts of the car forward of XR = -335 that are visible from below on the RV-FLOOR-BODY.",
+      "potential_direction": "Intentionally design the nominal CAD model of the floor edges 2mm higher than optimal, then physically manufacture the floor 2mm lower. During physical legality checking, claim the 2mm delta as manufacturing tolerance, effectively bypassing the theoretical volume limit to gain ground effect scaling.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "a tolerance of Z = \u00b12mm will be accepted for parts of the car forward of XR = -335",
+        "coincident with the those surfaces visible from below of the following RVs: i. RV-FLOOR-BODY."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Skid Fastener Material Removal",
+      "articles": [
+        "C3.6.3.b",
+        "C3.6.4.c",
+        "C3.6.4.d"
+      ],
+      "observation": "The regulations tightly constrain the geometry of metallic skids but allow the 'removal of minimum material for the fasteners'. Fasteners can be up to 50mm away from the edge of the skid.",
+      "potential_direction": "Design the fastener layout to stretch the definition of 'minimum material removal' by cutting long, slotted channels into the skids leading to the fasteners. These slots act as aerodynamic bleeds, feeding high-pressure air from beneath the skid into the low-density foam pockets in the plank.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "The only permitted deviation from the specified geometry is the removal of minimum material for the fasteners.",
+        "no part of the Skid can be more than 50mm from the centre line of a fastener"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Wastegate Exhaust \u2194 Tail Aero",
+      "articles": [
+        "C5.8.2",
+        "C3.9.2.d",
+        "C3.9.1"
+      ],
+      "observation": "Wastegate fluids must exit through the primary Exhaust Tailpipe. The tailpipe exit is mandated to sit between XR=390 and XR=400, directly adjacent to the Tail bodywork above the diffuser.",
+      "potential_direction": "Use engine mapping to intermittently dump wastegate pressure during off-throttle braking phases. Aim the combined exhaust/wastegate plume precisely at the trailing edge of the Tail bodywork to artificially energize the flow, preventing aerodynamic separation of the diffuser under heavy braking.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All turbine exit and all Wastegate exhaust fluids must pass through the Exhaust Tailpipe",
+        "only have an exit whose entire circumference lies: i. between XR = 390 and XR = 400."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Corner Segmentation",
+      "articles": [
+        "C3.5.10.c",
+        "C3.5.10.d"
+      ],
+      "observation": "The Floor Corner bodywork is permitted to have up to 4 sections in any Y-Plane and 2 sections in any Z-Plane, which is highly unusually fragmented for modern F1 floor definitions.",
+      "potential_direction": "Exploit the 4 allowable Y-plane sections to design a highly segmented, cascade-style louvre array at the front corner of the floor. This multi-element geometry can aggressively outwash the front tyre wake far more effectively than a single solid body.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have up to 4 sections in any Y-Plane.",
+        "have up to 2 sections in any Z-Plane."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox Case Lower Geometry",
+      "articles": [
+        "C9.4",
+        "C9.5.1",
+        "C3.5.1"
+      ],
+      "observation": "The Gearbox Case is classified as a Transferable Component (TRC) and must enclose the driveline. However, its external geometry is largely unconstrained at the bottom, provided it meets mass and dimensional layout limits.",
+      "potential_direction": "Cast the lower half of the Gearbox Case to function as the aerodynamic upper roof of the central diffuser. By merging the structural casing and the aerodynamic surface into a single TRC part, you reclaim the thickness usually lost to air gaps and bodywork panels, maximizing expansion volume.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Gearbox Case may be modified provided that the layout of the Driveline Components... is unchanged",
+        "The combined mass of driveline and gear\u2212change components must be at least 22kg."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Forward Floor Fence Camber",
+      "articles": [
+        "C3.5.9.d",
+        "C3.5.9.a"
+      ],
+      "observation": "The rule restricting the tangent angle of the floor fence to 5 degrees relative to the X-axis only applies within 150mm of the rearmost point of the section. The forward geometry has no angle restriction.",
+      "potential_direction": "Apply extreme camber and curvature (>45 degrees) to the front section of the floor fences. This generates massive, highly energetic shed vortices that are allowed to stabilize before passing through the regulated 5-degree restriction zone at the rear of the fence.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "within 150mm of the rearmost point of the section, a line tangent... must not form an angle greater than 5 degrees"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Energy Store Placement \u2194 Floor Cooling",
+      "articles": [
+        "C5.17.7",
+        "C5.20.10",
+        "C12.2.5.d"
+      ],
+      "observation": "The Energy Store (ES) Main Enclosure must sit within RV-PU-ERS and have UL94 V0 fire protection. The Survival Cell allows recesses for 'mounting team specified components', meaning the ES can sit flush against the floor.",
+      "potential_direction": "Recess the survival cell floor deeply to mount the ES directly against the carbon floor structure just above the plank. Use the high-velocity, cool underfloor airflow as a passive conductive heat sink for the battery, reducing the need for drag-inducing external ERS cooling radiators.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Minimal Recesses for the sole purpose of mounting mandatory components... ERS Status Light",
+        "The ES Main Enclosure material(s) must satisfy a minimum fire protection equivalent of UL94 V0"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Main Floor Load Points as Flow Trips",
+      "articles": [
+        "C3.5.4.g.iii",
+        "C3.18.5"
+      ],
+      "observation": "The Main Floor is banned from having a radius of curvature <25mm, EXCEPT for convex curvature visible from above, within 10mm of the required flexibility load application points.",
+      "potential_direction": "Exploit the 10mm exemption zones around the mandated structural load points to design sharp, aggressive aerodynamic flow trips (convex bumps) on the top surface of the floor, creating localized low pressure that helps draw boundary layer air out of the underfloor.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "contain no radius of curvature less than 25mm, except for regions:",
+        "of convex curvature, visible from above, and within 10mm of the load application points"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Bodywork Assembly Fillets",
+      "articles": [
+        "C3.5.11",
+        "C3.5.7"
+      ],
+      "observation": "A generous Fillet Radius of up to 25mm is permitted along the intersections of the components that make up the Floor Bodywork Assembly (e.g., between the Main Floor and Floor Leading Edge Device).",
+      "potential_direction": "Design the Floor Leading Edge Device to artificially intersect the Main Floor with a microscopic 1mm sliver of material. Then, apply the allowed 25mm Fillet Radius at this fake junction to completely overwrite the local geometry, creating a 50mm wide custom aerodynamic channel.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "A Fillet Radius, no greater than 25mm, may be applied along the intersections between the remaining component parts.",
+        "results from the Trim and Combination of the following components:"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Gearbox-Integrated Diffuser Roof Expansion",
+      "car_area": "aero_floor",
+      "concept_description": "The lower structural half of the titanium gearbox casing is directly exposed to the underbody airflow, cast to function as the aerodynamic roof of the central diffuser. We completely eliminate the traditional aerodynamic bodywork panels (and the required air gap) in this central region.",
+      "performance_mechanism": "By removing the carbon bodywork and the clearance gap beneath the gearbox, we reclaim 15-20mm of vertical Z-height in the central channel. This maximizes the physical expansion volume of the diffuser, significantly increasing the mass flow extraction from the underfloor and generating more total downforce (WISH-002).",
+      "lay_summary": "Instead of wrapping the gearbox in carbon fibre bodywork, we use the bare metal gearbox casing itself as the roof of the diffuser. This saves space and makes the diffuser significantly taller, which pulls more air under the car and increases downforce.",
+      "enabling_articles": [
+        "C9.4",
+        "C9.5.1",
+        "C3.5.1"
+      ],
+      "regulatory_hook": "The Gearbox Case is classified as a Transferable Component (TRC) with an unconstrained lower external geometry provided it encloses the driveline. By merging the TRC and the Floor Body definition, we exploit the lack of a mandatory separating bodywork layer.",
+      "feasibility_and_risk": "Highly feasible but requires intense thermal management to prevent the exhaust and gearbox oil heat from warping adjacent carbon floor parts. Modifying a homologated gearbox casing involves major lead times, making this a critical day-one architectural decision."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Active Suspension Seal Tyre-Squirt Cascades",
+      "car_area": "aero_floor",
+      "concept_description": "The flexible elastomer components permitted between the lower rear wishbone suspension fairings and the floor bodywork are shaped with a heavily cambered 30mm fillet radius. As the suspension naturally compresses at high speed, this seal kinematically articulates into an aggressive outwash geometry.",
+      "performance_mechanism": "At high speeds (when rear ride height drops and rear tyre deformation peaks), the kinematic compression of the suspension physically deforms the seal. This creates a barrier that aggressively outwashes the turbulent rear tyre wake (tyre squirt) away from the diffuser edges, preserving clean flow into the diffuser expansion zone without sacrificing low-speed sealing (WISH-006).",
+      "lay_summary": "The rubber seals that connect the rear suspension arms to the floor are shaped like tiny wings. When the car goes fast and the suspension compresses, these wings naturally bend outwards to push the messy air from the rear tyres away from the critical diffuser area.",
+      "enabling_articles": [
+        "C3.17.7.h",
+        "C10.3.6",
+        "C3.5.1"
+      ],
+      "regulatory_hook": "Article C3.17.7.h permits minimal flexible components with up to a 30mm fillet radius to seal suspension fairings. The regulations do not constrain the aerodynamic profile of this radius, allowing it to act as an active aerodynamic outwash surface driven entirely by legal suspension kinematics.",
+      "feasibility_and_risk": "Medium risk. The deformation must strictly be a byproduct of normal kinematic suspension travel, not aerodynamic load, to avoid violating movable aerodynamic rules. Requires advanced elastomer material science to hold shape under aero load but yield reliably to suspension kinematics."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Conductive Energy Store Floor Heat Sink",
+      "car_area": "cooling",
+      "concept_description": "The Energy Store (battery) is mounted at the absolute lowest point of the Survival Cell using the allowed structural recesses. The lower face of the ES enclosure sits flush against the upper carbon skin of the main floor, utilizing advanced thermal interface materials to turn the central floor into a massive passive heat sink.",
+      "performance_mechanism": "By rejecting battery heat directly through conduction into the high-velocity, cool underfloor airflow, we drastically reduce the thermal load on the internal water cooling circuits. This allows us to run smaller sidepod radiators, enabling an extreme high-bypass undercut and cutting internal aerodynamic drag (WISH-011).",
+      "lay_summary": "The car's main battery is placed directly against the floor of the chassis. As air rushes incredibly fast underneath the car, it naturally cools the floor, which acts like a giant ice pack for the battery, saving us from needing bulky, drag-inducing radiators.",
+      "enabling_articles": [
+        "C5.17.7",
+        "C5.20.10",
+        "C12.2.5.d"
+      ],
+      "regulatory_hook": "C12.2.5.d allows recesses in the survival cell for mounting mandatory components, and C5.20.10 regulates ES placement without banning conductive cooling through the chassis, enabling this radical thermal packaging rethink.",
+      "feasibility_and_risk": "High structural and thermal complexity. The floor gets very hot from track friction (bottoming out); insulating the ES from heat spikes while allowing steady-state cooling requires advanced directional thermal materials. Must rigorously meet UL94 V0 fire protection."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Multi-Element Floor Corner Cascade",
+      "car_area": "aero_floor",
+      "concept_description": "The Floor Corner bodywork at the leading edge of the floor is intentionally fragmented into 4 distinct, highly cambered sections in the Y-plane, resembling a miniaturized multi-element front wing rather than a solid curved surface.",
+      "performance_mechanism": "Instead of a single continuous floor edge rolling a vortex, this slotted 4-element cascade generates an extremely energetic, oversized vortex structure. This structure is highly stable and resists bursting even at extreme yaw angles or crosswinds, completely sealing the floor throat in turbulent conditions (WISH-005).",
+      "lay_summary": "The front corners of the floor are split into four tiny, overlapping winglets instead of one solid piece. This creates a massive mini-tornado of air that seals the sides of the floor to the ground, giving the car much more grip when sliding or turning sharply.",
+      "enabling_articles": [
+        "C3.5.10.c",
+        "C3.5.10.d"
+      ],
+      "regulatory_hook": "Article C3.5.10 explicitly allows the Floor Corner to have up to 4 sections in any Y-Plane and 2 in any Z-Plane. This is a highly unusual fragmentation allowance in modern F1 that we exploit to create a multi-element aerodynamic cascade.",
+      "feasibility_and_risk": "Highly feasible. Pure aerodynamic design within explicitly allowed geometric limits. The main risk is the high inherent drag penalty of oversized vortices, requiring careful aerodynamic tuning for high-speed efficiency."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Floor Board Influx Boundary Layer Extractor",
+      "car_area": "aero_floor",
+      "concept_description": "A highly engineered duct system that originates at the allowed 1500mm\u00b2 Floor Auxiliary influx aperture. It siphons off the tired, low-energy boundary layer air from the top of the Floor Board and routes it completely internally, injecting it over the diffuser roof.",
+      "performance_mechanism": "Removing the low-energy boundary layer from the forward floor reduces the risk of separation over the upper floor surfaces. Routing it internally and re-injecting it downstream keeps the massive diffuser roof expansion angles attached, preventing aerodynamic stall (WISH-004).",
+      "lay_summary": "We put a specific legal hole in the front of the floor to suck away 'lazy' slow-moving air. This air is routed through hidden pipes inside the car and blown out the back to help the rear diffuser work harder without stalling.",
+      "enabling_articles": [
+        "C3.16.8",
+        "C3.5.5",
+        "C3.1.1.a.ii"
+      ],
+      "regulatory_hook": "Aperture C3.16.8 permits a 1500mm\u00b2 influx hole. Because the rules classify internal ducting as non-Bodywork (C3.1.1.a.ii), we can use this hole to pipe air inside the car\u2014bypassing strict external curvature rules\u2014and route it strategically to the rear.",
+      "feasibility_and_risk": "Medium feasibility. Requires complex internal carbon ducting which competes for space with electronics and hydraulics. Pressure differentials between the inlet and outlet must be perfectly mapped to ensure flow doesn't reverse at low speeds."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Off-Throttle Wastegate Diffuser Blowing",
+      "car_area": "powertrain",
+      "concept_description": "The engine maps are configured to dump wastegate pressure specifically during off-throttle, heavy braking events. The single exhaust tailpipe is angled at the maximum permitted 2.5 degrees upwards, but its plume expansion precisely targets the trailing edge of the Tail bodywork directly above the diffuser.",
+      "performance_mechanism": "By blasting high-energy wastegate fluid over the Tail bodywork during braking, we dynamically energize the boundary layer and prevent aerodynamic separation on the diffuser roof when ambient dynamic pressure drops. This effectively stalls the front of the car while keeping the rear attached, shifting the Center of Pressure (CoP) rearwards for immense braking stability (WISH-003).",
+      "lay_summary": "When the driver lifts off the throttle to brake, the engine actively dumps excess pressure out of the exhaust pipe. This blast of air is aimed right over the back of the car, acting like a fan to keep the aerodynamics working perfectly and stabilizing the rear of the car while slowing down.",
+      "enabling_articles": [
+        "C5.8.2",
+        "C3.9.2.d",
+        "C3.9.1"
+      ],
+      "regulatory_hook": "Article C5.8.2 mandates wastegate fluids exit the main tailpipe, and C3.9.2 allows the tailpipe to be positioned directly adjacent to the Tail bodywork. There is no regulation prohibiting intermittent off-throttle wastegate opening, allowing this dynamic aero blowing.",
+      "feasibility_and_risk": "High physical feasibility but requires tight collaboration between chassis and powertrain departments. Significant regulatory risk: the FIA may issue a Technical Directive clamping down on engine modes used purely for aerodynamic effect if it mimics the 2011 blown diffuser era too closely."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Skid Fastener Slot Coalescing Channels",
+      "car_area": "aero_floor",
+      "concept_description": "The mandatory material removal slots for the metallic skid fasteners are elongated to the maximum legal limit of 50mm from the fastener centerline. These slots are engineered into a specific V-shape array pointing rearwards along the titanium skids.",
+      "performance_mechanism": "In wet conditions, these deep, strategically arranged metallic slots act as micro-channels. They force atomized water underneath the plank to rapidly coalesce into larger, heavier droplets before exiting the diffuser, reducing spray and maintaining the aerodynamic wake structure for following cars (WISH-009).",
+      "lay_summary": "We carve long, V-shaped grooves into the metal blocks under the car's floor where the bolts go. In the rain, these grooves catch fine water spray and force it to clump into heavy drops, stopping a massive spray cloud from ruining the aerodynamics.",
+      "enabling_articles": [
+        "C3.6.3.b",
+        "C3.6.4.c",
+        "C3.6.4.d"
+      ],
+      "regulatory_hook": "The rules tightly constrain the geometry of the skids but explicitly permit the 'removal of minimum material for the fasteners', up to 50mm away from the fastener centerline. We exploit this allowable 100mm total diameter zone to create functional aerodynamic grooving.",
+      "feasibility_and_risk": "Very high feasibility and cheap to manufacture. Risk: FIA scrutineers might argue that elongated slots exceed the subjective definition of 'minimum material removal,' requiring careful justification based on tool access, thermal expansion, or fastener extraction needs."
+    }
+  ]
+}

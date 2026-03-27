@@ -1,0 +1,477 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "MGU-K Torque-Infill Seamless Shifting",
+      "performance_goal": "Eliminate longitudinal acceleration dips and tyre micro-slip events during upshifts to maximize straight-line acceleration and corner-exit traction.",
+      "lap_time_mechanism": "By programming the MGU-K to precisely spike electrical torque during the 30-50ms ICE ignition cut on upshifts, we maintain absolute constant torque at the rear wheels. This prevents suspension pitch changes and tyre contact patch load variation, allowing earlier full-throttle application on exit without triggering traction control interventions.",
+      "conventional_tradeoff": "Conventional ICE seamless shifts rely on overlapping clutch/gear engagements that introduce micro-shocks to the driveline. You traditionally trade shift speed against tyre preservation and chassis pitch stability.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Forward-Mounted Differential Architecture",
+      "performance_goal": "Maximize rear diffuser expansion volume and shift weight distribution forward to compensate for the massive 2026 battery.",
+      "lap_time_mechanism": "Packaging the differential ahead of the gearbox gear cluster (mid-engine style) pushes the driveshaft axis forward by ~100mm. This clears extreme physical volume at the rear of the car, allowing the floor to begin its upward expansion earlier, maximizing the yield of the new RV-DIFFUSER regulations while shifting CoG forward for sharper turn-in.",
+      "conventional_tradeoff": "Traditional F1 gearboxes place the diff at the rear to simplify the main shaft layout and keep the engine/gearbox unit shorter. We are trading internal gearbox complexity and casing length for massive aerodynamic floor yield.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Predictive Regen-Slip Differential Control",
+      "performance_goal": "Prevent rear axle snapping during the massive 350kW MGU-K regenerative braking phase at corner entry.",
+      "lap_time_mechanism": "Implementing an ultra-fast electro-hydraulic differential that preemptively opens to 0% locking torque exactly 10ms before the MGU-K regen spike hits. By decoupling the rear wheels during the initial braking transient, we prevent the massive negative torque from locking the inside unloaded wheel, allowing the driver to brake 5-10 meters later and carry more trail-braking yaw.",
+      "conventional_tradeoff": "Usually, high differential locking is needed for braking stability, but with massive regen, a locked diff forces the inside wheel to break traction. We trade passive mechanical stability for active, predictive yaw control.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Skeletal Carbon-Titanium Gearbox Carrier",
+      "performance_goal": "Minimize transmission cross-section to increase the volume of high-energy air flowing over the diffuser roof.",
+      "lap_time_mechanism": "Using a 3D-printed titanium inner skeleton wrapped in high-modulus carbon fibre, the gearbox casing is shrunk to the absolute physical limits of the gear clusters. This creates a deeply undercut 'coke-bottle' rear, accelerating flow over the floor edges and increasing base rear downforce in Corner Mode by an estimated 8-10 points.",
+      "conventional_tradeoff": "Gearbox casings normally prioritize large, bulky cross-sections to provide torsional rigidity for the rear suspension pickup points. We are trading manufacturing complexity and extreme material cost to decouple aerodynamic volume from structural stiffness.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Zero-Axial-Friction Driveshaft Plunge Joints",
+      "performance_goal": "Eliminate suspension binding under extreme torque loads to improve low-speed mechanical grip over bumps and kerbs.",
+      "lap_time_mechanism": "Replacing traditional tripod joints with advanced recirculating ball-spline plunge joints. Under the combined 500Nm MGU-K + ICE torque, traditional driveshafts lock axially, acting as infinite-rate parasitic heave springs. Removing this friction restores true damper compliance on corner exit, reducing rear tyre degradation and allowing aggressive kerb strikes.",
+      "conventional_tradeoff": "Teams accept the axial friction of tripod/cross-groove joints because they are lightweight and compact. We are trading a slight increase in unsprung rotating mass for vastly superior suspension compliance under load.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Liquid-Cooled MGU-K Integrated Launch Clutch",
+      "performance_goal": "Achieve perfect, repeatable launches off the line and during safety car restarts regardless of thermal state.",
+      "lap_time_mechanism": "Moving the primary clutch to an oil-cooled multi-plate carbon unit integrated directly into the MGU-K cooling loop. The 350kW electrical deployment off the line generates massive heat. Active liquid cooling stabilizes the friction coefficient, preventing bite-point migration, dropping 0-100km/h times by ~0.15s consistently.",
+      "conventional_tradeoff": "Dry carbon clutches are standard for their incredibly low mass and minimal inertia, but they suffer from severe thermal bite-point drift. We trade rotational inertia for absolute launch consistency and thermal immunity.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "High-Vacuum Gearbox Windage Reduction",
+      "performance_goal": "Recover 5-10 kW of parasitic mechanical loss at high speeds for improved straight-line speed.",
+      "lap_time_mechanism": "Implementing an extreme multi-stage scavenge system that pulls the internal gearbox casing down to a near-vacuum state, utilizing micro-nozzle targeted oil injection directly at the gear meshes rather than splash/bath lubrication. At V-max, removing the aerodynamic drag of the gears spinning through dense oil mist transfers raw power directly to the rear wheels in Straight-Line mode.",
+      "conventional_tradeoff": "Running high vacuum requires highly aggressive scavenge pumps that consume energy, and risks gear surface galling. We trade scavenge pump parasitic loss against much larger high-RPM gear windage losses.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Magneto-Rheological Driveline Torsional Damper",
+      "performance_goal": "Eliminate driveline resonance and protect the tyre contact patch from high-frequency torque oscillations.",
+      "lap_time_mechanism": "With a V6 ICE and a 500Nm MGU-K acting on a single input shaft, torsional resonance can cause micro-slipping at the rear tyres, spiking surface temperatures. An active magneto-rheological damper adjusts its stiffness at 1000Hz to perfectly cancel out engine firing pulses and MGU-K transient ripples, lowering rear tyre surface temps by 2-3\u00b0C over a stint.",
+      "conventional_tradeoff": "Mechanical quill shafts or heavy dual-mass systems are used to damp torsion, costing either weight or precision. We trade electronic complexity and ECU processing power to gain a dynamically perfect, low-mass damping solution.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Epicyclic Mechanical Torque-Vectoring Differential",
+      "performance_goal": "Induce mechanical yaw moment on corner exit without relying on brake-dragging, saving energy and brake temps.",
+      "lap_time_mechanism": "Using an epicyclic gear arrangement controlled by independent hydraulic clutches to actively overdrive the outside rear wheel by up to 3% on corner exit. This physically rotates the car, countering the inherent understeer of the narrower 2026 cars, while fully utilizing the 500Nm electrical torque without wasting energy on inside-wheel brake vectoring.",
+      "conventional_tradeoff": "Torque vectoring is usually achieved via brake-by-wire (dragging the inside brake), which wastes forward kinetic energy and overheats rear calipers. We trade a heavier, wider differential assembly for massive increases in corner exit momentum.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "MGU-K Synchronised Clutchless Downshifting",
+      "performance_goal": "Eliminate ICE fuel consumption during downshift rev-matching and stabilize the rear axle under braking.",
+      "lap_time_mechanism": "Utilizing the ultra-fast response of the MGU-K to spike the gearbox input shaft speed for perfect downshift rev-matching, completely bypassing the ICE. This saves exactly the amount of fuel usually wasted on throttle blips (crucial for the 100 kg/h limit) while providing absolute precision in engine-braking torque, preventing rear-wheel hopping.",
+      "conventional_tradeoff": "Downshifts typically require ICE throttle blips or clutch slipping to match speeds, consuming precious fuel allowance and causing torque disturbances. We trade MGU-K regen duty-cycle bandwidth for fuel efficiency and braking stability.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Saddle-Mounted Charge Air Coolers",
+      "performance_goal": "Clear the sidepod undercuts to maximize clean airflow to the floor edges and rear diffuser.",
+      "lap_time_mechanism": "Relocating the primary charge air coolers and engine oil heat exchangers from the sidepods to a 'saddle' position straddling the upper engine cover/gearbox. This physically removes bulk from the critical lower-forward chassis area, allowing an extreme sidepod undercut that drives high-energy air directly to the floor edge wings, sealing the diffuser.",
+      "conventional_tradeoff": "Placing coolers high up drastically raises the centre of gravity (CoG), hurting low-speed mechanical roll stability. We trade this CoG penalty for an immense gain in high-speed aerodynamic downforce.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Chassis-Integrated Phase-Change Condensers",
+      "performance_goal": "Cool the massive 2026 battery and MGU-K without adding external aerodynamic drag from traditional radiators.",
+      "lap_time_mechanism": "Implementing an evaporative (phase-change) cooling loop specifically for the energy recovery system. The condenser panels are built perfectly flush into the inner carbon walls of the chassis and sidepod skins. The latent heat of vaporization absorbs the massive 350kW duty-cycle heat load while requiring zero dedicated cooling apertures, drastically reducing cooling drag.",
+      "conventional_tradeoff": "Standard water/glycol radiators require ram air, causing internal ducting drag and boundary layer separation. We trade system pressurization complexity and hazardous localized heat zones for pure aerodynamic drag reduction.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "High-Waisted Inboard Sidepods for Beam-Wing Blowing",
+      "performance_goal": "Re-energize the rear wing and beam wing boundary layers to maximize Corner Mode downforce.",
+      "lap_time_mechanism": "Designing the overall bodywork with extremely narrow, inboard-swept 'high-waisted' sidepods that precisely channel high-velocity, low-pressure cooling exit air directly over the lower beam wing. The added thermal energy from the cooling air delays flow separation on the steep beam wing elements, enhancing the extraction rate of the primary diffuser.",
+      "conventional_tradeoff": "Cooling exit air is typically dumped as far outboard or low as possible to prevent it from disrupting rear wing aerodynamics. We trade clean ambient airflow for high-energy thermal blowing, requiring highly precise CFD mapping to avoid stalling the wing.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Cross-Linked Hydraulic Heave Network for Active Ride Height",
+      "performance_goal": "Break the aero-mechanical trade-off by dynamically dropping the car on straights and raising it for corners.",
+      "lap_time_mechanism": "Using a fully cross-linked, continuously variable hydraulic heave suspension system. When the active aero transitions to Straight-Line mode, the heave circuit automatically vents pressure, dropping the car mechanically by 15mm to purposefully stall the diffuser and shed drag. In braking zones, it pumps back up instantly to provide the ideal floor height and mechanical travel for cornering.",
+      "conventional_tradeoff": "Teams normally compromise by running ultra-stiff suspensions to keep the aero platform stable, destroying mechanical grip over bumps. We trade hydraulic system weight and complexity for absolute decoupling of low-speed ride and high-speed aero posture.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Thermally-Valved Wheel Rim Heating Ducts",
+      "performance_goal": "Keep tyre carcass temperatures in the optimal window during Safety Car periods and perfectly prep for race starts.",
+      "lap_time_mechanism": "A smart bi-metallic valved exhaust in the brake duct. During low-speed running (high brake temps, low airflow), the valve routes the ~800\u00b0C carbon brake exhaust entirely internally through hollow spokes in the wheel rim, baking the tyre carcass from the inside out. At racing speeds, ram pressure forces the valve open to atmosphere for aerodynamic out-washing.",
+      "conventional_tradeoff": "Brake cooling is typically fixed: if you tape it for heat retention under safety cars, the brakes catch fire at race pace. We trade unsprung wheel rim complexity and brake duct volume for dynamic thermal tyre management.",
+      "car_area": "other",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Driveshaft internal bore profile",
+      "articles": [
+        "C9.10"
+      ],
+      "observation": "The requirement for a constant diameter internal bore only applies to the middle section of the driveshaft, leaving a 150mm zone at both ends completely unconstrained in internal geometry.",
+      "potential_direction": "Utilize the 150mm zones at the ends of the driveshafts to engineer complex internal tapers, splines, or torsional compliance structures (like tuned mass dampers) to optimize rear tyre contact patch variations over kerbs.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The bore, more than 150mm from the ends, must be of constant diameter.",
+        "At one of the ends, the internal diameter of the final 150mm must be equal to or greater than the diameter of the bore"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Asymmetric secondary shaft packaging",
+      "articles": [
+        "C9.5.1",
+        "C10.3.10"
+      ],
+      "observation": "The secondary (main) shaft of the gearbox is not forced to sit exactly on the car's centreline (Y=0), but can be offset laterally by up to 30mm.",
+      "potential_direction": "Shift the secondary shaft and differential laterally by the maximum 30mm to create an asymmetric gearbox case. This allows asymmetric inboard suspension pick-up points to counter drivetrain torque roll and optimize right-side aerodynamic packaging.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The secondary (main) shaft must lie within 30mm of Y=0, above the Primary Shaft and be parallel to it.",
+        "The axes of the primary and secondary shafts must be between 90mm and 110mm apart."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: MGU-K torque limitation slip-clutch",
+      "articles": [
+        "C5.18.4",
+        "C9.1.2"
+      ],
+      "observation": "While traction control is strictly banned, an explicitly permitted mechanical torque limitation device between the MGU-K and ICE can be used if it acts above 520Nm.",
+      "potential_direction": "Engineer the mechanical compliance and slip characteristics of this MGU-K limitation device to act as a micro-slip traction aid during sudden torque spikes (e.g., curb strikes), circumventing electronic traction control bans.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated in this link",
+        "This device may only act above 520Nm when referred to crankshaft speed."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Torque biasing via differential locking",
+      "articles": [
+        "C9.9.1",
+        "C9.9.2"
+      ],
+      "observation": "The regulations strictly ban transferring torque from a slower wheel to a faster wheel, but do not constrain the aggressiveness or asymmetry of transferring torque from a faster to a slower wheel.",
+      "potential_direction": "Develop a highly aggressive, mechanically actuated limited-slip differential that rapidly locks and transfers torque from the slipping wheel to the gripping wheel using extreme asymmetric ramp angles tuned for specific corner phases.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Any system or device the effect of which is capable of transferring or diverting torque from a slower to a faster rotating wheel is not permitted."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox internal mass distribution",
+      "articles": [
+        "C9.5.2",
+        "C9.6.3"
+      ],
+      "observation": "There is a minimum mass limit for gear pairs (600g) and the total driveline (22kg), but there is no maximum inertia limit specified for the gearset.",
+      "potential_direction": "Intentionally over-build the primary shaft gears to drastically increase the rotational inertia of the driveline. This acts as a secondary mechanical flywheel to smooth out ICE combustion pulses and improve low-speed traction.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Less than 600g in mass (excluding any integral shaft or collar).",
+        "The combined mass of driveline and gear\u2212change components must be at least 22kg."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Clutch mapping non-linearity",
+      "articles": [
+        "C9.2.1",
+        "C9.2.5"
+      ],
+      "observation": "The driver's clutch paddle signal to the ECU is allowed a +/- 5% deviation window from its true physical position.",
+      "potential_direction": "Design a mechanically linear clutch paddle but map the ECU software to exploit the full 10% swing (from -5% to +5%) exactly at the clutch bite point, artificially widening the engagement zone for the driver during race starts.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "paddle percentage calculated by the FIA Standard ECU does not deviated by more than \u00b15% from the physical position",
+        "the clutch torque controller implemented in the FIA Standard ECU must be used."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Gearshift over-rev protection bounce",
+      "articles": [
+        "C9.8.3",
+        "C9.8.4"
+      ],
+      "observation": "A gear change request can be interrupted by over-rev protection, delaying the engagement by up to 50ms without technically failing the shift.",
+      "potential_direction": "Program the ECU to intentionally trigger borderline over-rev protection on specific aggressive downshifts, using the permitted 50ms delay to extend the duration of zero rear-axle torque, allowing the aerodynamic platform to settle.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "If an over\u2212rev protection strategy is used this may only prevent engagement of the target gear, it must not induce a delay greater than 50ms."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: MGU-K Mechanical Transmission placement",
+      "articles": [
+        "C5.18.7",
+        "C5.5.1",
+        "Appendix C4"
+      ],
+      "observation": "The speed reduction gear train for the MGU-K is not forced into a specific location; the rules simply offer different mass limits depending on whether it is packaged in the ERS volume or the ICE volume.",
+      "potential_direction": "Package the entire MGU-K mechanical transmission remotely from the ICE block (inside the ERS volume). This radically narrows the lower-rear ICE geometry, opening up valuable volume for airflow feeding into the floor/diffuser.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "If all of the speed ratio of the MGU-K Mechanical Transmission is located in the RV-PU-ERS the total mass of the ICE must be no less than 130.0kg.",
+        "The MGU-K Mechanical Transmission may be wholly mounted on the ICE or on the MGU-K or partly on both."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Season-split gear ratios",
+      "articles": [
+        "C9.6.2"
+      ],
+      "observation": "An explicit exception exists for the 2026 season allowing teams to completely change their nominated set of forward gear ratios and the final drive once during the year.",
+      "potential_direction": "Homologate a set of extremely short gear ratios optimized purely for high-downforce/low-speed tracks (e.g., Monaco, Singapore) for the first phase of the season, then execute the one-time change to introduce a high-speed optimized set.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "During 2026 only, the nominated set of forward gear ratios may be changed once during the Championship Season and may involve changes to the gear ratio pairs",
+        "and to the final drive."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox Case to Rear Impact Structure tether",
+      "articles": [
+        "C14.4.2",
+        "C13.7.1"
+      ],
+      "observation": "The 600mm safety tether connecting the Rear Impact Structure to the Gearbox Case is mandated to withstand a 24kN load, but its exact routing path is lightly constrained.",
+      "potential_direction": "Route the structural tether in a way that it becomes pre-tensioned under extreme aerodynamic bending loads, acting as a secondary tension member to increase the overall stiffness of the Gearbox Case-to-RIS joint.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The rear impact structure must be attached to the Gearbox Case with a tether with a cross sectional area of at least 20mm2",
+        "The attachment to the Gearbox Case must be ahead of XDIF=300"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Clutch basket fluid dynamics",
+      "articles": [
+        "C5.1.17",
+        "C9.2"
+      ],
+      "observation": "A clutch basket connected directly to the crankshaft is classified as a flywheel, meaning it avoids standard clutch restrictions and doesn't explicitly contribute to the flywheel mass limit.",
+      "potential_direction": "Integrate aerodynamic or oil-scavenging centrifugal impeller features into the external geometry of the clutch basket to actively pump fluids or air within the bellhousing, utilizing its 'flywheel' classification to evade rotating aero device bans.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "The Clutch assembly, including but not limited to friction plates, springs, cover plate, may be fitted to the Flywheel",
+        "A clutch basket connected directly to the rear of the crankshaft will be classified as a flywheel."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Gear tooth chamfering limits",
+      "articles": [
+        "C9.6.3"
+      ],
+      "observation": "The regulations permit up to a 10-degree chamfer and a 2.0mm radius on gear teeth above a strictly defined root boundary.",
+      "potential_direction": "Aggressively maximize the 10-degree chamfer and 2.0mm tip radius across all forward gears to heavily drastically reduce rotating mass at the outermost diameter, decreasing rotational inertia while mathematically passing the 600g mass test.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Above this area each side of the gear teeth may be chamfered by a maximum of 10\u00b0.",
+        "In addition, a chamfer or radius not exceeding 2.0mm may be applied to the sides and the tip of the teeth."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Auxiliary oil accumulation packaging",
+      "articles": [
+        "C16.1.9",
+        "C5.22.6"
+      ],
+      "observation": "While Auxiliary Oil Tanks (AOTs) are forbidden, the regulations explicitly allow oil to accumulate in 'other volumes (such as catch tanks)' provided it is incidental.",
+      "potential_direction": "Design intentionally large internal 'catch tanks' or tortuous return galleries inside the gearbox casing that legally hold significant oil volume under high-G loads, acting as a passive accumulator to allow a smaller, tighter main oil tank.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The use of an Auxiliary Oil Tank, or other forms of oil storage other than the single oil tank defined in C5.22.3 is not permitted.",
+        "Accumulation of oil in other volumes (such as catch tanks) may be deemed acceptable only if incidental."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Driveshaft Fairing structural integration",
+      "articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "observation": "Driveshaft fairings are allowed a 25mm clearance envelope and must be internally sealed, but there is no explicit ban on them contacting the shaft under maximum deflection.",
+      "potential_direction": "Design the driveshaft fairing internal structure to precisely bottom out against the spinning driveshaft at maximum suspension compression, utilizing the fairing as an extreme-travel mechanical bump stop or friction-based heave limiter.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "must lie in its entirety within 25mm of the driveshaft",
+        "Furthermore, this fairing must be internally sealed to prevent any internal airflow."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Engine Separation Load Path",
+      "articles": [
+        "C13.4.9",
+        "C5.4.17"
+      ],
+      "observation": "The survival cell separation test dictates that failure must remain local to the engine mounts when overloaded, preventing damage to the cell itself.",
+      "potential_direction": "Engineer the two optional gearbox-to-ICE studs (at X_PU=480) with specific frangible weak points that fail instantly under crash torsion. This ensures clean separation while allowing the primary mounts to be lighter and stiffer for performance.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "The analysis should be repeated, disconnecting the failed fixing until only two engine fixings remain.",
+        "In all cases, the failure should remain local to the engine mounts"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension rocker bounding",
+      "articles": [
+        "C10.4.1",
+        "C9.5.1"
+      ],
+      "observation": "The definition of an inboard suspension rocker requires it to be rigidly supported on the Sprung Mass (the gearbox case), but does not limit how deeply it can be recessed into that mass.",
+      "potential_direction": "Cast deep, extreme forward-reaching hollow cavities into the rear of the gearbox case to mount the suspension rockers as far internally as possible, completely clearing the external surface of the gearbox for unobstructed aerodynamic flow to the beam wing.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "A rocker is a mechanical device that is rigidly supported on the Sprung Mass and rotates about a fixed axis on the Sprung Mass",
+        "with no other relative degree of freedom."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "ERS-Housed Remote MGU-K Transmission Architecture",
+      "car_area": "packaging",
+      "concept_description": "A radical architectural rethink where the entire MGU-K speed reduction gear train is detached from the ICE block and remotely packaged entirely within the RV-PU-ERS reference volume. Instead of a traditional engine-mounted spur gear cascade, power is transmitted via a high-speed quill shaft to the ERS bay before reduction. This drastically narrows the lower-rear physical footprint of the ICE-to-gearbox junction, opening up vast structural void space directly above the forward floor.",
+      "performance_mechanism": "By removing mechanical transmission bulk from the rear of the ICE, we can begin the upward expansion of the floor's rear diffuser significantly earlier and at a steeper angle. This maximizes the yield of the new RV-DIFFUSER regulations, directly increasing base rear downforce. Additionally, moving the dense gear mass forward helps balance the heavier 2026 battery.",
+      "lay_summary": "We've moved the heavy gears that connect the electric motor to the engine away from the rear of the car and packaged them further forward with the battery. This makes the rear of the engine block much narrower, creating a huge empty space that allows us to make the floor's aerodynamic diffuser much larger.",
+      "enabling_articles": [
+        "C5.18.7",
+        "C5.5.1",
+        "Appendix C4"
+      ],
+      "regulatory_hook": "The regulations provide broad freedom on MGU-K mechanical transmission placement, only stipulating different component mass limits depending on whether it sits in the ICE volume or the ERS volume.",
+      "feasibility_and_risk": "Highly feasible but requires intense vibration analysis. Running a high-speed (60,000rpm) quill shaft between the ICE and ERS volumes introduces severe torsional resonance risks and requires ultra-precise alignment under chassis flex, but the aerodynamic reward of the forward-shifted differential and expanded diffuser volume is immense."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Asymmetric Over-Locking Differential",
+      "car_area": "transmission",
+      "concept_description": "An ultra-aggressive, mechanically actuated limited-slip differential that features highly asymmetric ramp angles tailored for corner exit. While traditional diffs are symmetric, this unit uses rapid, extreme locking to instantly transfer torque away from the faster-spinning (slipping) inside wheel to the slower-spinning (gripping) outside wheel under heavy traction events.",
+      "performance_mechanism": "By aggressively forcing torque to the outside rear wheel the moment the inside wheel begins to slip, the differential generates a potent mechanical yaw moment. This physically rotates the car on corner exit without wasting energy on brake-dragging, perfectly countering the inherent understeer of the 2026 aero platform while utilizing the massive 500Nm electrical torque deployment.",
+      "lay_summary": "We've designed a specialized differential that aggressively shoves power to the outside rear wheel when you accelerate out of a corner. This acts like a tank track, physically helping to turn the car and giving the driver much better traction without relying on the brakes.",
+      "enabling_articles": [
+        "C9.9.1",
+        "C9.9.2"
+      ],
+      "regulatory_hook": "The regulations strictly prohibit transferring torque from a slower wheel to a faster wheel, but conspicuously leave the reverse\u2014rapidly transferring torque from a faster, slipping wheel to a slower, gripping wheel\u2014completely unconstrained.",
+      "feasibility_and_risk": "Mechanically straightforward to manufacture via custom ramp profiles, but risks making the car snappy or unpredictable for the driver if the locking transition is too harsh. Tuning the mechanical engagement to blend seamlessly with the MGU-K torque delivery will be critical."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Internal Driveshaft Torsional Tuned Mass Dampers",
+      "car_area": "transmission",
+      "concept_description": "Utilizing the unconstrained final 150mm at the outer ends of the steel driveshafts, we hollow out the internal bore and integrate miniature, elastomer-suspended tuned mass dampers (TMDs) directly inside the shafts. These rotating internal masses are tuned specifically to the resonance frequencies of the V6 ICE firing pulses and MGU-K electrical ripples.",
+      "performance_mechanism": "The internal TMDs passively absorb and cancel high-frequency torsional oscillations before they reach the wheel hub. This eliminates micro-slipping at the rear tyre contact patch under heavy torque loads, reducing surface overheating by 2-3\u00b0C over a stint and preserving low-speed mechanical grip without adding bulky external damping hardware.",
+      "lay_summary": "We've hidden tiny shock absorbers inside the hollow ends of the metal driveshafts that spin with the wheels. These absorb the harsh vibrations from the engine and electric motor, keeping the rear tyres perfectly planted on the track and stopping them from overheating.",
+      "enabling_articles": [
+        "C9.10"
+      ],
+      "regulatory_hook": "While the middle section of the driveshaft must have a constant internal diameter, Article C9.10 explicitly allows the final 150mm at each end to have completely unrestricted internal geometry, permitting complex damping structures inside.",
+      "feasibility_and_risk": "Highly feasible. The primary challenge is the thermal degradation of the elastomer matrix inside the shaft due to proximity to the extreme heat of the carbon brakes, requiring highly temperature-resistant silicone compounds."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Asymmetric Skeletal Gearbox with Recessed Rockers",
+      "car_area": "suspension",
+      "concept_description": "We offset the secondary gearbox shaft laterally by the maximum allowed 30mm, creating an asymmetrical primary casing. On the side opposite the gear cluster, we cast extremely deep, forward-reaching hollow cavities into the carbon-titanium carrier. The inboard suspension rockers are mounted deep inside these recessed pockets rather than on the external surface.",
+      "performance_mechanism": "By burying the suspension articulation hardware completely inside the Sprung Mass cavities, we remove enormous physical bulk from the external airflow path. This deeply undercut, skeletal geometry accelerates clean, high-energy air over the diffuser roof and directly onto the beam wing, drastically increasing Corner Mode rear downforce.",
+      "lay_summary": "We shifted the internal gears slightly to one side, which let us carve huge hollow pockets into the other side of the gearbox casing. We hid the rear suspension mechanisms inside these pockets so they don't block the air flowing over the back of the car, creating much more downforce.",
+      "enabling_articles": [
+        "C9.5.1",
+        "C10.4.1",
+        "C10.3.10"
+      ],
+      "regulatory_hook": "The regulations allow a 30mm lateral offset for the secondary shaft (C9.5.1), and explicitly define a suspension rocker as being supported on the Sprung Mass (C10.4.1) without restricting how deeply it can be recessed into that mass.",
+      "feasibility_and_risk": "Structurally very difficult. Carving deep cavities into the gearbox casing severely compromises its torsional rigidity, potentially requiring heavier layups of carbon fibre to maintain suspension stiffness, trading weight for immense aerodynamic gain."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Clutch Basket Scavenge Impeller",
+      "car_area": "transmission",
+      "concept_description": "We integrate highly aggressive centrifugal impeller vanes directly into the outer metallic perimeter of the direct-crank-mounted launch clutch basket. As the engine revs to 15,000 RPM, this clutch basket acts as a massive mechanical scavenge pump, pulling the internal volume of the transmission bellhousing down to a near-vacuum state.",
+      "performance_mechanism": "By evacuating the air from the gearbox casing at high speeds, we drastically reduce the aerodynamic drag (windage) of the gear clusters spinning through dense oil mist. This recovers 5-10 kW of parasitic mechanical loss, transferring raw, unfiltered power directly to the rear wheels for superior straight-line speed.",
+      "lay_summary": "We shaped the outside of the main clutch like a jet engine fan. As it spins at 15,000 RPM, it sucks all the air and oil mist out of the gearbox casing. Without that thick air slowing the gears down, the car gains free horsepower at the end of long straights.",
+      "enabling_articles": [
+        "C5.1.17",
+        "C9.2",
+        "C16.1.9"
+      ],
+      "regulatory_hook": "Normally, rotating aero devices are strictly banned, but the regulations explicitly classify a clutch basket connected directly to the crankshaft as a 'flywheel', exempting it from these restrictions and allowing it to move internal fluids.",
+      "feasibility_and_risk": "Requires careful management of the scavenged oil and air mixture, likely needing large internal catch tanks (permitted as incidental accumulation). Risk of gear surface galling if the vacuum prevents adequate lubrication at V-max."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "High-Threshold MGU-K Micro-Slip Clutch",
+      "car_area": "energy_recovery",
+      "concept_description": "A precisely calibrated Belleville spring stack and friction plate assembly installed within the mandated MGU-K torque limitation device. It is tuned to grip solidly under normal 350kW deployment, but micro-slips for milliseconds when the rear wheels strike a kerb and send a massive, sudden torque spike back through the driveline.",
+      "performance_mechanism": "This micro-slip mechanically dissipates shock loads during traction events (like bouncing over a kerb) that would otherwise unsettle the suspension and cause the rear tyres to instantly break traction. It acts as a purely mechanical traction aid, allowing the driver to stay flat on the throttle over rough surfaces without electronic intervention.",
+      "lay_summary": "We built a specialized slip-clutch between the electric motor and the engine. If the car hits a harsh kerb while accelerating, instead of the jolt breaking the rear tyres loose, this clutch slips for a fraction of a second to absorb the shock, giving the driver perfect traction.",
+      "enabling_articles": [
+        "C5.18.4",
+        "C9.1.2"
+      ],
+      "regulatory_hook": "While traction control is illegal, a passive, dissipative energy torque limitation device is explicitly permitted to protect components from dynamic torque overshoots, provided it only acts above 520Nm.",
+      "feasibility_and_risk": "Feasible but requires highly precise metallurgical engineering of the friction plates to ensure the slip threshold remains perfectly consistent across different thermal states, avoiding unwanted slipping during normal straight-line deployment."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Structural Pre-Tensioned RIS Safety Tether",
+      "car_area": "transmission",
+      "concept_description": "To enable an ultra-thin, skeletal gearbox carrier, we route the mandated 600mm Rear Impact Structure safety tether over specific carbon fulcrums on the external casing. Under high-speed aerodynamic load, when the rear wing tries to bend the gearbox upward, the tether pulls taut, acting as a secondary tension-bearing structural truss.",
+      "performance_mechanism": "By using the safety tether to handle the extreme tension loads of aerodynamic bending, we can drastically reduce the carbon wall thickness and overall cross-section of the primary Gearbox Case. This shrinks the 'coke-bottle' rear profile, yielding a massive increase in high-energy airflow over the diffuser.",
+      "lay_summary": "Formula 1 cars must have a strong safety cable attaching the rear crash structure to the gearbox. We route this cable over custom raised points so that when the rear wing pushes down at high speed, the cable pulls tight and adds massive strength to the gearbox, letting us make the gearbox itself much thinner for better aerodynamics.",
+      "enabling_articles": [
+        "C14.4.2",
+        "C13.7.1"
+      ],
+      "regulatory_hook": "The regulations mandate the strength and attachment zones of the RIS tether, but leave its exact routing path lightly constrained, allowing it to be integrated into the structural load-path of the car under normal running.",
+      "feasibility_and_risk": "Moderate risk. The FIA may subject the tether to additional scrutiny if they believe it is serving a primary structural purpose rather than a redundant safety one, but as long as it passes the 24kN static pull test, it complies with the letter of the law."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Driveshaft Fairing Friction Bump-Stops",
+      "car_area": "suspension",
+      "concept_description": "We engineer the internal carbon skeleton of the mandated Driveshaft Fairings to precisely bottom out against the spinning steel driveshafts at maximum suspension compression. The fairings are fitted with sacrificial, low-friction Kevlar-Teflon internal contact pads.",
+      "performance_mechanism": "This creates a progressive, friction-based mechanical heave limiter. On long straights, as aero load compresses the car, the fairings gently rub the shafts, acting as a dampening bump-stop that prevents the car from dropping too low and stalling the diffuser. This allows us to run significantly softer primary rear springs for massive mechanical grip in slow corners.",
+      "lay_summary": "We designed the aerodynamic covers around the rear axles to act as physical stoppers. When the car gets pushed down at high speeds, these covers gently rub against the spinning metal axles, stopping the car from bottoming out while still letting us use soft suspension for better cornering grip.",
+      "enabling_articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "regulatory_hook": "Driveshaft fairings are required to sit within 25mm of the shaft and be internally sealed, but there is no explicit regulation preventing their internal structures from dynamically contacting the shaft under extreme suspension deflection.",
+      "feasibility_and_risk": "High risk of thermal destruction. The friction between a static carbon fairing and a steel shaft spinning at over 2000 RPM will generate extreme heat. The internal contact pads must be highly specialized to survive race distance without catching fire or shattering."
+    }
+  ]
+}

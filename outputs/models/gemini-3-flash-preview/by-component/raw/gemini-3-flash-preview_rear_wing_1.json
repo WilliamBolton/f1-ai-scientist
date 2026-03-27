@@ -1,0 +1,510 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Continuously Variable Camber Rear Wing (CVCRW)",
+      "performance_goal": "Maximize L/D ratio at every point on the velocity curve rather than switching between two binary states.",
+      "lap_time_mechanism": "Instead of a hinged flap, a flexible 'morphing' skin adjusts the airfoil camber in real-time. This eliminates the flow separation associated with the 'slot gap' in high-drag mode and the drag penalty of a thick profile in low-drag mode. Estimated gain: 0.3s per lap via optimized traction and top speed.",
+      "conventional_tradeoff": "Breaks the trade-off between peak downforce (requiring high camber/slot gaps) and minimum drag (requiring thin, flat profiles).",
+      "car_area": "aero_rear_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Exhaust-Energized Beam Wing Interaction",
+      "performance_goal": "Recover rear-end downforce lost due to narrower floor regulations by re-energizing the boundary layer.",
+      "lap_time_mechanism": "Directing the ICE exhaust gases through a flattened nozzle integrated into the beam wing trailing edge. The high-velocity gas acts as a 'fluidic Gurney flap,' increasing suction on the diffuser exit and beam wing underside. This stabilizes the rear during high-speed corner entry. Gain: ~15 points of downforce at low speeds.",
+      "conventional_tradeoff": "Breaks the trade-off between exhaust packaging (weight/heat) and aero efficiency by using waste gas as a performance multiplier.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Active Endplate Vortex Generators",
+      "performance_goal": "Reduce induced drag in straight-line mode without sacrificing the endplate's ability to manage the rear tyre wake in corners.",
+      "lap_time_mechanism": "Small, piezoelectric actuators on the rear wing endplates that vibrate or change orientation to 'trip' the wing-tip vortex. In straight-line mode, they dissipate the vortex to reduce pressure drag; in corner mode, they intensify it to increase the effective span of the wing. Gain: 5-8 km/h top speed boost.",
+      "conventional_tradeoff": "Breaks the trade-off between wing efficiency (span loading) and the drag penalty of strong tip vortices.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Submerged Skin-Friction Heat Exchangers",
+      "performance_goal": "Achieve 100% of MGU-K and Battery cooling with zero cooling-air drag.",
+      "lap_time_mechanism": "Replacing traditional internal radiators with micro-channel heat exchangers embedded directly into the internal carbon fiber surfaces of the sidepods and floor. Heat is rejected via conduction to the air flowing *over* the bodywork rather than air flowing *through* the car. Gain: Massive reduction in Vmax drag (approx. 0.4s on high-speed tracks).",
+      "conventional_tradeoff": "Breaks the trade-off between component cooling requirements and the 'drag tax' of cooling apertures.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Fluidic Boundary Layer Suction (Rear Wing)",
+      "performance_goal": "Allow for extreme rear wing Angles of Attack (AoA) without flow stall.",
+      "lap_time_mechanism": "Using the high-pressure air from the sidepod inlets to feed small suction holes on the rear wing's lower surface (suction side). This 'sucks' the stagnant boundary layer away, keeping the flow attached at much steeper angles than possible with passive aero. Gain: 20% increase in peak rear downforce for low-speed hairpins.",
+      "conventional_tradeoff": "Breaks the 'Stall Limit' trade-off where increasing wing angle eventually leads to a total loss of downforce.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Interconnected Active Diffuser Trailing Edge",
+      "performance_goal": "Sync the floor's expansion ratio with the active rear wing's state to prevent 'balance shift'.",
+      "lap_time_mechanism": "A flexible, secondary 'kick' at the end of the diffuser that adjusts its angle in tandem with the rear wing flap. When the wing goes 'flat' for speed, the diffuser also reduces its expansion to prevent the aero balance from shifting too far forward, maintaining high-speed stability. Gain: Improved driver confidence and more aggressive energy deployment.",
+      "conventional_tradeoff": "Breaks the trade-off between total floor downforce and aero-balance stability during active-aero transitions.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "NACA-Duct Integrated Rear Crash Structure",
+      "performance_goal": "Use the mandatory rear structure as a vacuum-generator for gearbox cooling.",
+      "lap_time_mechanism": "Designing the rear impact structure (RIS) with an internal hollow volume and a NACA-inspired exit. This creates a low-pressure zone at the very rear of the car that 'pulls' cooling air from the gearbox and oil coolers through the rear structure. Gain: Narrower engine cover packaging due to reduced exit-duct volume requirements.",
+      "conventional_tradeoff": "Breaks the trade-off between safety structure volume and aerodynamic blockage/drag.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Unsprung Rear Wing Pylon Mounting",
+      "performance_goal": "Maintain a perfectly constant Rear Wing-to-Ground distance regardless of chassis pitch or heave.",
+      "lap_time_mechanism": "Mounting the rear wing pylons directly to the rear wheel uprights rather than the gearbox/chassis. This means the wing stays at a fixed height relative to the road, maximizing the ground-effect interaction with the beam wing/diffuser regardless of kerb strikes or braking dive. Gain: Massive aero consistency (0.2-0.3s race pace).",
+      "conventional_tradeoff": "Breaks the trade-off between suspension travel (ride quality) and aerodynamic platform stability.",
+      "car_area": "aero_rear_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "MGU-K Harvest-Optimized Drag Loading",
+      "performance_goal": "Maximize energy recovery without overloading the rear tyres under braking.",
+      "lap_time_mechanism": "Automatically deploying maximum 'Corner Mode' (high drag) aero slightly *before* the braking zone to use air resistance for initial deceleration. This allows the MGU-K to harvest at its 350kW peak earlier in the braking phase without exceeding the rear tyre's longitudinal grip limit. Gain: ~10% more energy recovered per lap.",
+      "conventional_tradeoff": "Breaks the trade-off between braking energy recovery and rear-tyre thermal degradation.",
+      "energy_recovery": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Zero-Sidepod 'V-Hull' Packaging Philosophy",
+      "performance_goal": "Minimize the frontal area and maximize the volume of clean air reaching the rear wing and diffuser.",
+      "lap_time_mechanism": "A radical packaging shift where the PU accessories are moved to a vertical stack behind the driver (centerline). The sidepods are virtually eliminated, replaced by a 'V' shaped hull that channels all air inwards toward the car's centerline. Gain: Drastic reduction in total vehicle drag and improved rear wing efficiency.",
+      "conventional_tradeoff": "Breaks the trade-off between center-of-gravity height (bad with vertical stacking) and aerodynamic blockage (bad with wide sidepods).",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Active Rear Brake-Duct 'Air-Brakes'",
+      "performance_goal": "Provide additional yaw-stabilizing drag during corner entry.",
+      "lap_time_mechanism": "Brake ducts with internal vanes that open during the braking phase to create high-drag 'parachutes' located at the wheel hubs. By opening the duct on the inside wheel more than the outside, we can create a passive torque-vectoring effect to help the car rotate. Gain: Sharper turn-in and reduced front-tyre scrubbing.",
+      "conventional_tradeoff": "Breaks the trade-off between brake cooling and aerodynamic drag.",
+      "car_area": "electronics",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Phase-Change Material (PCM) Battery Thermal Buffer",
+      "performance_goal": "Allow for 100% ERS-K deployment for a full qualifying lap without heat-related clipping.",
+      "lap_time_mechanism": "Surrounding the ES (Energy Store) cells with a PCM that absorbs massive heat through latent heat of fusion during the lap. This 'buffers' the temp spike of 350kW discharge, allowing for a smaller, lighter radiator that only needs to dissipate heat on the 'cool-down' lap. Gain: ~10kg weight saving and consistent peak power.",
+      "conventional_tradeoff": "Breaks the trade-off between battery cooling-system weight and peak electrical deployment duration.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Aero-Elastic Rear Wing Endplate 'Fingers'",
+      "performance_goal": "Passively manage the 'tyre squish' wake that interferes with the diffuser.",
+      "lap_time_mechanism": "Flexible carbon fiber extensions at the bottom of the rear wing endplate that deform under load. At high speeds (high load), they move closer to the tyre sidewall to 'seal' the gap and prevent the tyre's wake from spilling into the diffuser tunnel. Gain: Consistent floor downforce during high-speed compression.",
+      "conventional_tradeoff": "Breaks the trade-off between rear wheel clearance and diffuser sealing efficiency.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Asymmetric Rear Wing Deployment (Yaw-Sensitive)",
+      "performance_goal": "Use the active aero to directly counter centrifugal force.",
+      "lap_time_mechanism": "The ECU controls the left and right halves of the rear wing flap independently. In a right-hand corner, the left (outside) flap increases AoA more than the right, creating an aero-induced roll moment that keeps the car flatter, improving the contact patch of all four tyres. Gain: 0.15s in high-speed sweeps.",
+      "conventional_tradeoff": "Breaks the trade-off between mechanical roll-stiffness (which hurts kerb riding) and aero-platform stability.",
+      "car_area": "aero_rear_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Thermal-Sync Gearbox/MGU-K Housing",
+      "performance_goal": "Reduce the mass of the rear end by sharing structural and thermal duties.",
+      "lap_time_mechanism": "A monolithic casting that serves as the gearbox carrier, MGU-K housing, and the primary rear structure, featuring internal liquid-cooling galleries. By integrating the cooling of the gearbox oil and the MGU-K into one circuit within the structure, we eliminate hoses, connectors, and separate sumps. Gain: 5kg reduction at the extreme rear of the car, improving polar moment of inertia.",
+      "conventional_tradeoff": "Breaks the trade-off between component modularity (ease of repair) and absolute packaging/weight efficiency.",
+      "car_area": "transmission",
+      "priority": "high"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: RW Brace Axis of Symmetry",
+      "articles": [
+        "C3.11.3(b)"
+      ],
+      "observation": "Article C3.11.3(b) requires the Rear Wing Brace to have 'at least one axis of symmetry' in any Y-plane, but does not mandate that this axis be vertical or parallel to the car's Z-axis.",
+      "potential_direction": "Orient the axis of symmetry and the 'major axis' at an angle to the Z-axis to generate aerodynamic side-force or local flow-turning, effectively using the brace as a structural vane that complies with symmetry requirements via local coordinate rotation.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have at least one axis of symmetry where the larger one will be called the 'major axis'.",
+        "have no dimension which exceeds 5mm larger than the major axis."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: RW Pylon thickness \u2194 Exhaust Tailpipe Volume",
+      "articles": [
+        "C3.11.4(b)(ii)",
+        "C3.9.2"
+      ],
+      "observation": "The 25mm section thickness limit for the Rear Wing Pylon is explicitly waived for 'regions inside of RV-TAILPIPE'.",
+      "potential_direction": "Maximize pylon thickness and structural width within the tailpipe reference volume to create an integrated 'aerodynamic plug' or flow-shaping body that exceeds standard pylon constraints, using the tailpipe's 175mm maximum exit distance (C5.3.5.e) to influence rear-wing-to-beam-wing interaction.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "have a section thickness less than 25mm when measured in the Y direction, except for regions inside of RV-TAILPIPE."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: SLM/DRS Actuation Transition PWM",
+      "articles": [
+        "C3.11.6(d)"
+      ],
+      "observation": "The regulations mandate a maximum transition time (400ms) but do not specify a minimum time, nor do they prohibit non-linear or oscillating movement during the transition period.",
+      "potential_direction": "Implement a high-frequency Pulse Width Modulation (PWM) style oscillation of the RW Flap during the 400ms window to intentionally trip or re-attach flow over the mainplane, using the 'transition' as a legal state to manipulate boundary layers without landing on a forbidden third fixed position.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "have a maximum transition time between the two fixed positions that does not exceed 400ms."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Multi-Pylon RW Architecture",
+      "articles": [
+        "C3.11.4"
+      ],
+      "observation": "Article C3.11.4 defines the pylon constraints (area, thickness) but does not explicitly restrict the number of pylon elements to one per side or one total.",
+      "potential_direction": "Deploy a bifurcated or 'multi-stalk' pylon design that stays within the cumulative 5000mm\u00b2 area limit (C3.11.4.b.i) but uses multiple thin structures to create a cascade of vortices that condition the flow entering the RW Profiles.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "have a total area no greater than 5000 mm2, except for regions within 30mm of Exhaust Tailpipe."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: RW Separator \u2194 Bearing Surface Definition",
+      "articles": [
+        "C3.11.7(b)(v)"
+      ],
+      "observation": "The 'Rear Wing Separator' must provide a bearing of at least 40mm\u00b2 when the flap is in the closest position. The aero-shape of the rest of the separator is secondary to this functional requirement.",
+      "potential_direction": "Design the separator with a 40mm\u00b2 contact patch that technically satisfies the bearing requirement, while the remainder of the 30mm x 10mm x 30mm volume (RV-RW-SEPARATOR) is optimized as a high-aspect-ratio vortex generator to energize the suction side of the flap.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "be aligned to provide a bearing across at least 40mm2 when the distance between Rear Wing Profiles and RW Flap is at its closest position."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Non-ERS Recovery rate via Ancillaries",
+      "articles": [
+        "C5.2.18"
+      ],
+      "observation": "Energy recovery rate limits for the Power Unit (excluding ERS) allow up to 2kW recovery at 20kJ per lap.",
+      "potential_direction": "Design secondary mechanical systems (e.g., active damping fluid return or hydraulic backpressure) to harvest exactly 2kW of power, using it to run low-draw 'non-control' sensors or local cockpit cooling, effectively 'hiding' energy usage from the 350kW ERS limit.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "With the exception of the ERS, the cumulative amount of energy stored in the Power Unit should not be higher than 300kJ.",
+        "no more than 20kJ can be recovered per lap at a rate greater than 2kW."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: RW Notch Curvature Freedom",
+      "articles": [
+        "C3.11.1(f)"
+      ],
+      "observation": "A specific exception zone (RV-RW-NOTCH) allows surface normals to subtend up to 45\u00b0, compared to 20\u00b0 elsewhere on the profiles.",
+      "potential_direction": "Concentrate maximum wing camber and geometric 'twist' within the Notch volume to drive local downforce, using the 45\u00b0 freedom to create a highly aggressive tip-vortex control surface that would be illegal on the rest of the span.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "contain no normal to any point on the surface that subtends an angle greater than 20\u00b0, or greater than 45\u00b0 for the region within RV-RW-NOTCH."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Engine Cover Efflux \u2194 RW Suction feed",
+      "articles": [
+        "C3.16.11",
+        "C3.16.h"
+      ],
+      "observation": "C3.16.11 allows 150,000mm\u00b2 for Engine Cover louvre cooling with the requirement that it results in 'efflux' relative to the bodywork.",
+      "potential_direction": "Shape internal cooling ducts and louvre orientation to create a high-energy 'sheet' of efflux that emerges just ahead of the RW mainplane, utilizing the cooling air to energize the wing's lower boundary layer and delay stall during low-SLM incidence states.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "only result in flux through the Aperture in the stated direction, when considered relative to the Bodywork."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat Exchanger Orientation and Flow Vaning",
+      "articles": [
+        "C7.4.1"
+      ],
+      "observation": "Regulations define tube wall thickness and area but do not constrain the orientation of the Heat Exchanger Core within the internal bodywork.",
+      "potential_direction": "Mount the core at a specific diagonal angle to the car's axes, using the mandatory fins (C7.4.1.e) and tubes as internal flow-turning vanes to bias internal air towards the 'EC Rocket' aperture (C3.16.13) for optimized rear exit velocity.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Heat Exchanger Core must not be produced using additive manufacturing.",
+        "Heat Exchanger Fins fitted inside the tubes must have a thickness of at least 0.06mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' Load Paths in Pylon Mounts",
+      "articles": [
+        "C9.11"
+      ],
+      "observation": "Additional load paths from the Survival Cell to the Gearbox are prohibited 'unless this is incidental to its principal purpose'.",
+      "potential_direction": "Design the Rear Wing Pylon mounting plate to act as a secondary stiffener for the Gearbox Case. The stiffness increase is 'incidental' to the 'principal purpose' of wing support, allowing structural weight reduction in the TRC gearbox assembly.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "prohibited unless this is incidental to its principal purpose.",
+        "provide no greater structural connection between these pairs of assemblies than is reasonable for the safe and reliable fulfilment of its purposes."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Clutch Paddle Finger-Zone Mapping",
+      "articles": [
+        "C9.2.1(f)",
+        "C9.2.2"
+      ],
+      "observation": "C9.2.2 prohibits 'identifiable points' along the travel, but C9.2.1(f) requires the ECU signal to match physical position only within \u00b15%.",
+      "potential_direction": "Utilize the 5% tolerance window to create a non-linear 'virtual bite point' in the ECU mapping. By slightly mismatching the physical-to-signal curve at the target torque, the driver can 'feel' the bite through a change in expected torque response without a physical stop.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "paddle percentage calculated by the FIA Standard ECU does not deviated by more than \u00b15% from the physical position",
+        "Designs which allow specific points along the travel range of the clutch operating device to be identified by the driver... are not permitted."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Hydraulic Accumulator \u2194 SLM Actuation Speed",
+      "articles": [
+        "C5.11.4",
+        "C3.11.6(e)"
+      ],
+      "observation": "Ancillaries like hydraulic pumps and accumulators may be electrically driven and are part of the PU/ERS perimeter.",
+      "potential_direction": "Package a high-volume hydraulic accumulator adjacent to the SLM actuator. Use the 'electrically driven' freedom to pre-charge the system using harvested energy (C5.2.18) during low-load states, enabling near-instantaneous SLM actuation speeds that exceed standard pump capacity.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Ancillaries (including pumps) may be mechanically or electrically driven",
+        "be driven by a single actuator., which may be electrical or fluidic."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Exhaust Passive Thermal Inertia",
+      "articles": [
+        "C5.8.3"
+      ],
+      "observation": "Article C5.8.3 sets a minimum wall thickness for exhaust pipes (1.0mm) but establishes no maximum.",
+      "potential_direction": "Use additive manufacture or heavy-wall casting (within mass limits) to create extreme thermal inertia in the exhaust primaries. This stores heat energy to stabilize turbine inlet conditions during off-throttle events, providing a passive 'anti-lag' effect for the turbocharger.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "wall thickness of all exhaust pipes... must be a minimum of 1.0mm and will be verified by design."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Redundant' Suspension Member Load Sharing",
+      "articles": [
+        "C10.3.2"
+      ],
+      "observation": "Article C10.3.2 prohibits redundant suspension members but provides no quantitative definition of redundancy or minimum load-carrying requirement.",
+      "potential_direction": "Include a sixth rear suspension member designed with a 1mm structural core that technically carries a nominal load (non-redundant), but which is encased in a large-chord aerodynamic fairing that acts as a primary flow guide for the diffuser efflux.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "There must be six suspension members connecting each suspension upright to the Sprung Mass.",
+        "Redundant suspension members are not permitted."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: BBW Transient Brake Balance Migration",
+      "articles": [
+        "C11.6"
+      ],
+      "observation": "The Rear Brake Control System (BBW) must be controlled by the Standard ECU, but the regulations do not mandate a specific response time or 'linearity' of the driver-demand-to-rear-pressure curve.",
+      "potential_direction": "Program a deliberate 50-100ms lag or a ramped pressure response into the BBW mapping (within ECU limits). This creates a transient forward brake balance shift during the initial 'snap' of pedal application, stabilizing the car's pitch and RW angle-of-attack during the critical corner entry phase.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "The powered system is controlled by the Control Electronics described in Article C8.2.",
+        "It does not exceed 1.2 times the pressure concurrently generated by the driver"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Asymmetric High-Frequency SLM Actuator",
+      "car_area": "aero_rear_wing",
+      "concept_description": "A high-bandwidth hydraulic SLM (Straight Line Mode) actuator system coupled with a dedicated high-pressure accumulator. Unlike standard systems that move the wing flap in a single linear stroke, this system is capable of 'dithering' or Pulse-Width Modulation (PWM) of the wing flap position during the 400ms transition window. The physical design includes independent left/right hydraulic lines and a localized accumulator integrated into the rear wing pylon to allow the flap to oscillate at high frequencies without taxing the main PU hydraulics.",
+      "performance_mechanism": "By oscillating the flap at high frequencies during the legally permitted 400ms transition window (C3.11.6.d), we can 'trip' the flow over the wing mainplane in a way that assists turn-in. By dithering only the inside half of the wing during a transition at corner entry, we create a momentary asymmetric drag/downforce pulse that helps rotate the car, effectively acting as a 'virtual' aerodynamic yaw-vane.",
+      "lay_summary": "This system uses a specialized high-speed motor to vibrate the rear wing flap very quickly as it opens or closes. By doing this slightly differently on each side, it helps the car turn into corners more sharply using air resistance.",
+      "enabling_articles": [
+        "C3.11.6(d)"
+      ],
+      "regulatory_hook": "The regulation specifies a maximum transition time of 400ms but does not define a minimum time or prohibit non-linear/oscillatory movement during that specific window, allowing for active flow manipulation during the state change.",
+      "feasibility_and_risk": "Medium. Requires extremely fast-acting valves and a stiff pylon to avoid mechanical resonance. Risk of the FIA issuing a Technical Directive (TD) if they deem the 'transition' state is being exploited as a third aerodynamic position."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "The 'Exhaust Plug' Pylon",
+      "car_area": "aero_rear_wing",
+      "concept_description": "A structural rear wing pylon that dramatically widens and changes its profile as it passes through the RV-TAILPIPE reference volume. While the pylon is limited to 25mm thickness elsewhere, inside the exhaust volume, it expands into a bulbous, aerodynamic 'plug' located precisely at the center of the 130mm exhaust exit. This plug is shaped as an internal diffuser for the exhaust gases.",
+      "performance_mechanism": "The 'plug' geometry uses the high-energy exhaust efflux to create a Coanda effect, pulling the exhaust gas outward and upward toward the underside of the beam wing. This re-energizes the beam wing's boundary layer and increases suction on the main diffuser exit, recovering downforce lost to the narrower 2026 floor rules. Gain: ~10-12 points of low-speed downforce.",
+      "lay_summary": "We are making the rear wing support post much thicker where it sits inside the exhaust pipe. This thicker part is shaped to guide the hot exhaust gases toward the wing, making it work better at low speeds.",
+      "enabling_articles": [
+        "C3.11.4(b)(ii)",
+        "C3.9.2"
+      ],
+      "regulatory_hook": "Article C3.11.4(b)(ii) explicitly waives the 25mm thickness limit for pylon sections that lie 'inside of RV-TAILPIPE', allowing for significant aerodynamic shaping within the exhaust stream.",
+      "feasibility_and_risk": "High. The pylon must be made of high-temperature alloys (e.g., Inconel) or have advanced thermal coatings to survive direct immersion in 900\u00b0C exhaust gas."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Efflux-Fed Boundary Layer Suction Wing",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The engine cover is designed with high-capacity cooling louvres (per C3.16.11) that feed into an internal plenum. This plenum is connected via a flexible 'umbilical' to the hollow core of the rear wing mainplane. The lower surface of the rear wing features thousands of micro-apertures. The high-energy 'efflux' from the engine cooling is forced through these slots.",
+      "performance_mechanism": "By blowing the cooling air efflux through the suction side of the wing, we energize the boundary layer. This allows the wing to operate at higher angles of attack (AoA) without stalling, particularly when the SLM is in 'Corner Mode'. It also allows for a steeper mainplane profile than would otherwise be possible, maximizing low-speed downforce without the usual separation penalty.",
+      "lay_summary": "We take the hot air that normally just leaves the engine and pipe it through the inside of the rear wing. This air then blows out of tiny holes on the bottom of the wing, which keeps the airflow 'stuck' to the wing even when it's tilted at very steep angles.",
+      "enabling_articles": [
+        "C3.16.11",
+        "C3.16.h"
+      ],
+      "regulatory_hook": "The regulation permits up to 150,000mm\u00b2 of engine cover louvres and only requires that the result is 'efflux' relative to the bodywork; it does not prohibit directing this efflux to other aerodynamic surfaces.",
+      "feasibility_and_risk": "Medium. Internal ducting adds weight and complexity. The thermal expansion of the wing must be managed to ensure the micro-slots don't close up under heat load."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Canted-Axis Aero-Brace",
+      "car_area": "aero_rear_wing",
+      "concept_description": "A Rear Wing Brace (C3.11.3) designed with its axis of symmetry rotated 30-45 degrees relative to the car's vertical Z-axis. The brace is no longer a simple vertical pillar but a 'leaning' structural vane. It maintains the required symmetry along its own major axis but that axis is canted laterally.",
+      "performance_mechanism": "Because the brace acts as a vertical surface in a high-energy flow field, canting the axis of symmetry allows the brace to generate a lateral force (side-force) and local flow-turning. This effectively turns the 'mandatory' brace into a yaw-stabilizing fin that helps the car's rear follow the front during high-speed direction changes, reducing the need for heavy mechanical rear-steer effects.",
+      "lay_summary": "We are tilting the support pillar of the rear wing at an angle. This makes the pillar act like a small rudder, helping to push the back of the car around the corner.",
+      "enabling_articles": [
+        "C3.11.3(b)"
+      ],
+      "regulatory_hook": "Article C3.11.3(b) requires at least one axis of symmetry but does not mandate that the axis be vertical or parallel to the car's principal axes.",
+      "feasibility_and_risk": "High. Easy to manufacture. The primary risk is structural: a canted brace introduces lateral bending moments that must be accounted for in the pylon-to-gearbox mount."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "The 'Vane-Member' 6th Suspension Link",
+      "car_area": "suspension",
+      "concept_description": "F1 cars are mandated to have six suspension members. This design uses a thin, structural titanium rod for the sixth member (to satisfy the 'no redundant members' rule) but encases it in a large-chord, aerodynamically optimized carbon fiber fairing. This fairing is positioned low and wide, near the rear wheel upright.",
+      "performance_mechanism": "The fairing acts as a primary flow-guide for the 'tyre squish' air. As the tyre rotates and deforms, it creates a messy wake; this 6th member is shaped to capture that wake and direct it cleanly over the top of the diffuser exit. This prevents the tyre wake from 'contaminating' the diffuser's low-pressure zone, significantly improving floor efficiency in high-load corners.",
+      "lay_summary": "We are shaping one of the rear suspension bars to look like a wing. This bar guides messy air away from the car's floor, making the floor generate more grip in fast corners.",
+      "enabling_articles": [
+        "C10.3.2"
+      ],
+      "regulatory_hook": "The regulation requires six members and prohibits redundancy, but does not define a minimum load or a maximum aerodynamic chord/shape for those members.",
+      "feasibility_and_risk": "High. Standard manufacturing. Must prove to the FIA that the titanium core is carrying a 'non-negligible' load to avoid a 'redundancy' ruling."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Multi-Stalk Flow-Conditioning Pylon",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Replacing the single or twin heavy pylons with a 'multi-stalk' architecture consisting of four very thin, high-aspect-ratio vertical blades. These blades are arranged in a staggered 'cascade' formation. Their cumulative cross-sectional area remains under the 5000mm\u00b2 limit.",
+      "performance_mechanism": "Each stalk acts as a flow-straightener and vortex generator. By staggering them, we can 'clean' the turbulent air coming off the engine cover and cockpit, ensuring the air hitting the rear wing mainplane is perfectly aligned with the wing's chord. This increases the wing's efficiency and allows it to run a higher AoA before stalling compared to a single pylon design.",
+      "lay_summary": "Instead of one thick post holding up the wing, we use four very thin, blade-like posts. These blades act like small rudders that straighten out the air before it reaches the wing, making the wing work more efficiently.",
+      "enabling_articles": [
+        "C3.11.4"
+      ],
+      "regulatory_hook": "Article C3.11.4 defines pylon constraints by total area and thickness but does not restrict the number of separate structural elements.",
+      "feasibility_and_risk": "Medium. Structural stiffness is the main challenge. Four thin blades may be more prone to vibration (flutter) than one thick pylon."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "The 'High-Notch' Aggressive Tip",
+      "car_area": "aero_rear_wing",
+      "concept_description": "A rear wing profile that utilizes the RV-RW-NOTCH exception zone to its absolute limit. While the rest of the wing's surface normals must be within 20\u00b0, the area within 50mm of the endplate (the Notch) features a radical 'twist' where the camber increases sharply and the surface normals reach 45\u00b0.",
+      "performance_mechanism": "This creates a high-lift 'winglet' at the very extremity of the wing. This local spike in downforce is positioned as far outboard as possible, maximizing the aerodynamic rolling moment. It also allows us to manage the tip-vortex more aggressively, 'rolling' the vortex further outboard to increase the effective span of the wing and reduce induced drag.",
+      "lay_summary": "We are making the very ends of the rear wing much more curved than the middle. This extra curve is only allowed in a small 'notch' zone, and it helps push the car down harder and reduce drag on the straights.",
+      "enabling_articles": [
+        "C3.11.1(f)"
+      ],
+      "regulatory_hook": "Article C3.11.1(f) specifically allows surface normals up to 45\u00b0 within the RV-RW-NOTCH zone, more than double the freedom allowed on the rest of the wing profiles.",
+      "feasibility_and_risk": "High. Requires complex 5-axis carbon tooling but is physically straightforward. The main risk is that the aggressive geometry might be sensitive to crosswinds."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "V-Hull Centerline Cooling Stack",
+      "car_area": "aero_bodywork",
+      "concept_description": "A radical repackaging of the car's internals. All primary heat exchangers (ICE, ERS, Gearbox) are removed from the sidepods and placed in a vertical, longitudinal 'stack' along the car's centerline, directly behind the driver's head. The sidepods are virtually eliminated, creating a 'V-Hull' shape that allows air to flow directly from the front wheels to the rear diffuser.",
+      "performance_mechanism": "By moving cooling to the centerline, the frontal area of the sidepods is reduced by 70%. This massively reduces total vehicle drag. Furthermore, the heat exchangers are mounted at a diagonal (per C7.4.1 freedom), allowing their internal fins to act as vanes that direct internal airflow to exit through the rear 'EC Rocket' aperture at high velocity, further boosting rear-end downforce.",
+      "lay_summary": "We are moving all the car's radiators to a vertical stack right in the middle, behind the driver. This lets us get rid of the bulky sidepods, making the car much narrower and faster on the straights.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.16.11"
+      ],
+      "regulatory_hook": "The regulations define the dimensions of heat exchanger tubes and fins but do not restrict where in the internal bodywork they must be placed or what orientation they must have.",
+      "feasibility_and_risk": "Low/Medium. Very difficult for Center of Gravity (CoG). Raising 15kg of radiators and fluid by 300mm is a huge mechanical penalty that must be offset by the massive aero gain. This is a radical architecture rethink."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Hydraulic SLM 'Snap' Accumulator",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The SLM (active rear wing) is driven by a high-pressure fluidic actuator. We include a large carbon-fiber hydraulic accumulator (1.5L) that is 'pre-charged' by an electrically driven pump. This pump uses the 2kW 'ancillary' energy recovery freedom (C5.2.18) to slowly build pressure during the lap.",
+      "performance_mechanism": "When the driver or ECU triggers the SLM, the stored pressure in the accumulator is released instantly. This allows the rear wing to switch between 'Corner' and 'Straight-Line' modes in under 50ms (well within the 400ms limit). By snapping the wing shut 350ms faster than rivals, we gain roughly 5 meters of high-acceleration distance at the start of every straight.",
+      "lay_summary": "We use a high-pressure tank to store energy that can 'snap' the rear wing open or shut almost instantly. This gives the driver a head-start on every straight because the wing doesn't take time to move slowly.",
+      "enabling_articles": [
+        "C5.11.4",
+        "C3.11.6(e)",
+        "C5.2.18"
+      ],
+      "regulatory_hook": "Article C5.11.4 allows ancillaries like pumps to be electrically driven, and C5.2.18 allows for 2kW of energy recovery outside the primary ERS system, providing a 'legal' power source to pre-charge the system.",
+      "feasibility_and_risk": "High. Accumulator technology is mature. The risk is the weight of the hydraulic fluid and the safety of a high-pressure vessel in the rear impact zone."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Incidental Gearbox-Stiffener Pylon",
+      "car_area": "other",
+      "concept_description": "The rear wing pylon is designed with a massive, spread-foot mounting plate that bolts directly across the main structural split-line of the gearbox casing. The pylon itself is engineered with excessive longitudinal stiffness.",
+      "performance_mechanism": "While its 'principal purpose' is supporting the wing, the pylon's mounting acts as a major structural reinforcement for the gearbox. This allows us to reduce the wall thickness and weight of the gearbox casing itself (saving ~3-4kg) because the pylon is now carrying a portion of the suspension-induced torsion and bending loads. This is an 'incidental' load path.",
+      "lay_summary": "We are designing the rear wing's support post to double as a brace for the gearbox. By doing this, we can make the gearbox itself lighter because the wing post is helping to hold it together.",
+      "enabling_articles": [
+        "C9.11"
+      ],
+      "regulatory_hook": "Article C9.11 permits additional load paths from the survival cell/gearbox if they are 'incidental to its principal purpose' (supporting the wing).",
+      "feasibility_and_risk": "High. Common engineering practice, but we are taking it to the limit. Requires careful FEM analysis to ensure the wing loads don't crack the gearbox casing over its life."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "BBW Transient Balance Migration",
+      "car_area": "other",
+      "concept_description": "A specific software-hydraulic mapping for the Rear Brake Control (BBW) system. When the driver hits the brakes, the BBW is programmed to provide a non-linear pressure ramp\u2014initially providing less rear pressure than demanded for the first 80ms, then over-shooting by 20% for the next 100ms.",
+      "performance_mechanism": "This matches the timing of the active rear wing transition. When the wing moves from Straight-Line to Corner Mode, the aero balance shifts rearward rapidly. By transiently shifting the brake balance forward (less rear pressure) at the exact moment the wing is moving, we prevent rear-axle 'snapping' or locking during the aero-transition, allowing the driver to brake much deeper and more aggressively.",
+      "lay_summary": "We are timing the car's brakes to work in perfect sync with the moving rear wing. As the wing tilts up to provide grip, the brakes adjust their balance to keep the car perfectly stable during that split-second change.",
+      "enabling_articles": [
+        "C11.6"
+      ],
+      "regulatory_hook": "Article C11.6 allows the BBW to be controlled by the Standard ECU and permits rear pressure up to 1.2 times the driver's demand; it does not mandate linearity or response speed.",
+      "feasibility_and_risk": "High. Purely a mapping and valve-timing exercise. No physical hardware changes required beyond the standard BBW unit."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Separator-Vane Hybrid",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The mandatory 'Rear Wing Separators' (C3.11.7.b) are designed as high-aspect-ratio vertical fins. While they must provide a 40mm\u00b2 bearing surface at the wing's closest position, the rest of their 30x10x30mm volume is shaped into a razor-thin aerodynamic vane that extends forward toward the mainplane leading edge.",
+      "performance_mechanism": "These 'separator-vanes' act as flow fences across the top of the wing flap. They prevent the air from migrating sideways (spanwise flow) as the car yaws, keeping the flow perfectly longitudinal. This significantly improves the 'consistency' of the downforce during the steering phase, where a standard wing might lose 5-10% of its grip due to lateral air leakage.",
+      "lay_summary": "The small spacers between the two parts of the rear wing are being reshaped into tiny vertical fins. These fins keep the air moving straight over the wing even when the car is turning, giving the driver more predictable grip.",
+      "enabling_articles": [
+        "C3.11.7(b)(v)"
+      ],
+      "regulatory_hook": "Article C3.11.7(b)(v) mandates the bearing area (40mm\u00b2) but leaves the rest of the separator's geometry within its reference volume (RV-RW-SEPARATOR) free for aerodynamic optimization.",
+      "feasibility_and_risk": "High. Simple to implement. Risk is that the fins are fragile and could be damaged during pit stops or by debris."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "PCM-Hollowed Rear Impact Structure",
+      "car_area": "other",
+      "concept_description": "The Rear Impact Structure (RIS) is manufactured as a hollow carbon-fiber shell (as per crash requirements) but is then filled with a Phase Change Material (PCM) wax. This RIS is then connected to the ERS cooling circuit via a secondary, valved heat-shunting loop.",
+      "performance_mechanism": "During a qualifying lap, when the MGU-K is discharging at a constant 350kW, the battery generates massive heat. Instead of relying on radiators (which cause drag), we 'shunt' the heat into the PCM wax in the rear structure. The wax melts, absorbing huge amounts of energy through latent heat. This allows for zero-clipping power deployment for a full lap. The heat is then 'dumped' slowly through the bodywork during the slow-down lap. This is a radical rethink of thermal mass usage.",
+      "lay_summary": "We are filling the car's rear crash structure with a special wax that absorbs heat. During a fast qualifying lap, we 'hide' the engine's heat in this wax so we don't have to use big, draggy radiators, making the car much faster.",
+      "enabling_articles": [
+        "C5.2.18",
+        "C15"
+      ],
+      "regulatory_hook": "The regulations define the crash performance and materials of the RIS but do not prohibit the use of its internal volume for thermal management or the inclusion of non-structural materials like PCM.",
+      "feasibility_and_risk": "Medium. PCM technology is proven in other industries but new to F1. The main risk is the weight of the wax (approx. 5-7kg) and the complexity of the additional cooling valves. This is a radical packaging move."
+    }
+  ]
+}

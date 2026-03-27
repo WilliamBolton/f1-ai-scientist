@@ -1,0 +1,455 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Dual-Axle MGU-K with Torque Vectoring",
+      "performance_goal": "Maximize energy recovery and corner exit traction by harvesting from and deploying to both front and rear axles.",
+      "lap_time_mechanism": "Enables 4WD-like acceleration out of low-speed corners and 100% harvesting efficiency under braking. Estimated 1.5s - 2.0s lap time gain through superior traction and eliminating mid-corner longitudinal instability.",
+      "conventional_tradeoff": "Breaks the trade-off between rear-tyre thermal degradation and deployment; currently, rear tyres are the bottleneck for 350kW deployment. Moving 150kW to the front saves the rears.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Solid-State Battery Cells with 450 Wh/kg Density",
+      "performance_goal": "Massively reduce the weight and volume of the Energy Store while increasing peak discharge rates.",
+      "lap_time_mechanism": "Reduces car mass by ~40kg or allows for a double-capacity battery within the same weight limit. Lower mass improves every metric: braking, cornering, and acceleration. Eliminates 'clipping' at the end of long straights.",
+      "conventional_tradeoff": "Overcomes the power-to-weight trade-off of current lithium-ion cells which require heavy cooling and casing; solid-state is inherently safer and more thermally stable.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Phase-Change Material (PCM) Thermal Buffer for MGU-K",
+      "performance_goal": "Absorb peak thermal spikes during 350kW deployment phases without requiring massive, drag-inducing radiators.",
+      "lap_time_mechanism": "Uses the latent heat of fusion to store heat during the 15 seconds of full deployment and releases it slowly via smaller radiators over the rest of the lap. Reduces cooling drag by 10-15%.",
+      "conventional_tradeoff": "Breaks the 'peak-load cooling' trade-off where radiators must be sized for the worst-case scenario, causing excessive drag for 90% of the lap.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Submerged Dielectric Cooling for Battery and Power Electronics",
+      "performance_goal": "Directly immerse cells in non-conductive fluid to maintain a perfect 45\u00b0C window for maximum C-rate performance.",
+      "lap_time_mechanism": "Enables continuous 350kW harvesting and deployment without thermal derating. Prevents the 'death spiral' where a hot battery limits recovery, which leads to more ICE usage and more heat.",
+      "conventional_tradeoff": "Replaces heavy, inefficient cold plates and thermal interface materials with a high-efficiency fluid medium, reducing the 'internal vs external' temperature delta.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Supercapacitor-Battery Hybrid Energy Store",
+      "performance_goal": "Use supercapacitors to handle high-frequency/high-power transients (kerb strikes, gear shifts) while the battery handles sustained deployment.",
+      "lap_time_mechanism": "Protects battery life and reduces internal resistance losses. Provides instantaneous torque fill during shifts and 500Nm 'punch' at the start of traction, worth 0.3s on race starts alone.",
+      "conventional_tradeoff": "Breaks the trade-off between energy density (battery) and power density (capacitor), allowing the system to be optimized for both endurance and 'sprint' bursts.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Inverted-V Centralized Cooling Architecture",
+      "performance_goal": "Relocate all heat exchangers to a central 'V' stack above the fuel cell, fed by a low-drag roll-hoop intake.",
+      "lap_time_mechanism": "Clears the sidepods entirely for 'extreme undercut' aerodynamics. This moves the center of pressure forward and creates a massive clean air path to the beam wing, significantly increasing floor suction.",
+      "conventional_tradeoff": "Trades a slightly higher Center of Gravity (CoG) for a massive gain in aerodynamic efficiency and floor-loading consistency.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Active Induction Turbo-Compounding",
+      "performance_goal": "Regenerate energy from the exhaust stream using a dedicated turbine linked to a secondary MGU-K unit (replacing the lost MGU-H functionality).",
+      "lap_time_mechanism": "Recovers up to 50kW of 'free' energy from waste exhaust gas that is currently lost in the 2026 PU. This energy can be fed directly to the main battery, extending deployment time by 20% per lap.",
+      "conventional_tradeoff": "Overcomes the energy deficit created by the removal of the MGU-H while maintaining the simplicity of the single-stage turbo mandated for 2026.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Piezoelectric Energy-Harvesting Suspension Dampers",
+      "performance_goal": "Convert high-frequency chassis vibrations and kerb-strike energy into electrical energy.",
+      "lap_time_mechanism": "Recovers ~2-5kW on bumpy tracks (e.g., Montreal, Monaco). While small, this energy is 'tax-free' and doesn't increase engine backpressure or tyre wear. It also provides a secondary damping medium for better ride height control.",
+      "conventional_tradeoff": "Converts heat (wasted in traditional oil dampers) into usable electrons, improving thermal management of the suspension system.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Predictive AI-Based 'Neural' Energy Deployment Strategy",
+      "performance_goal": "Use real-time GPS and tyre-slip data to optimize MGU-K deployment at a millisecond frequency.",
+      "lap_time_mechanism": "Minimizes 'wasted' energy by reducing deployment when the tyre is already at its grip limit. Ensures the 350kW is only used when the car can actually translate it to forward motion. Saves 5-8% energy per lap.",
+      "conventional_tradeoff": "Replaces static deployment maps with a dynamic system that reacts to track conditions (wind, rain, tyre wear) in real-time.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Wireless Internal Telemetry for Rotating Parts",
+      "performance_goal": "Real-time temperature and torque sensing inside the MGU-K and gearbox shafts.",
+      "lap_time_mechanism": "Allows the team to run components closer to their structural and thermal limits without safety margins. Reductions in component weight by 5-10% because 'unknown' load factors are eliminated.",
+      "conventional_tradeoff": "Breaks the trade-off between reliability and weight; if you know the exact stress, you don't need to over-engineer the part.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "800V High-Voltage Architecture",
+      "performance_goal": "Minimize I^2R (resistive) losses throughout the electrical powertrain.",
+      "lap_time_mechanism": "Reducing current for the same 350kW power output allows for much thinner/lighter cabling (saving ~3kg) and significantly reduces heat generation in the inverter and battery.",
+      "conventional_tradeoff": "Accepts increased insulation requirements for higher voltage in exchange for massive efficiency and weight gains in the conductor loom.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Carbon-Nanotube Reinforced Battery Casing",
+      "performance_goal": "Make the Energy Store a fully stressed member of the chassis without the weight penalty of traditional titanium/aluminum housing.",
+      "lap_time_mechanism": "Increases overall chassis torsional stiffness by 20% while reducing total car weight. A stiffer car allows for more precise suspension tuning and better aero platform control.",
+      "conventional_tradeoff": "Eliminates the 'dead weight' of the battery by turning it into a structural component that resists twisting loads.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Exhaust-Gas-Synchronized MGU-K Deployment",
+      "performance_goal": "Sync MGU-K torque pulses with the ICE's firing order to smooth out the torque delivery to the crankshaft.",
+      "lap_time_mechanism": "Reduces vibration and peak stresses on the drivetrain. Allows for a lighter gearbox and driveshafts. Improves tyre contact patch consistency by eliminating high-frequency torque ripples.",
+      "conventional_tradeoff": "Uses the MGU-K as a 'virtual flywheel' to balance the ICE, allowing for a lower inertia (and thus more responsive) engine.",
+      "car_area": "powertrain",
+      "priority": "low"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Active Aerodynamic Energy Harvesting (A-DRS)",
+      "performance_goal": "In 'low-drag' mode, use the MGU-K to create 'virtual drag' for harvesting without opening wing elements.",
+      "lap_time_mechanism": "On straights where battery is full, we can use the wing to be ultra-slippery. On straights where we need energy, we use the MGU-K to harvest, creating a 'magnetic' braking effect that acts as a harvest-based drag.",
+      "conventional_tradeoff": "Breaks the lock between aero drag and harvesting; allows the car to choose between charging or top speed depending on the specific race situation.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Cryogenic Fuel-Cooling via MGU-K Heat Pump",
+      "performance_goal": "Use the electrical system to actively refrigerate the sustainable fuel to the minimum allowed temperature.",
+      "lap_time_mechanism": "Denser fuel allows for more precise combustion and a cooling effect inside the cylinder, allowing for more aggressive ignition timing. Worth ~10-15hp during qualifying 'push' laps.",
+      "conventional_tradeoff": "Uses a small amount of electrical energy to gain a larger amount of chemical/combustion energy from the ICE.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: MGU-K Mechanical Transmission packaging",
+      "articles": [
+        "C5.18.7",
+        "Appendix C4 Item 27",
+        "Appendix C1"
+      ],
+      "observation": "The regulations provide three distinct mass-limit regimes based on the physical location of the MGU-K speed reduction gears (RV-PU-ERS vs RV-PU-ICE).",
+      "potential_direction": "Exploit the 18.0kg 'split location' mass allowance to decouple the MGU-K from the ICE block, using a remote gearset to shift CG rearward or lower without penalizing the ICE Mass Group total.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "If part of the speed ratio of the MGU-K Mechanical Transmission is located in both the RV-PU-ICE and the RV-PU-ERS the total mass..."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K active damping \u2194 traction control proxy",
+      "articles": [
+        "C5.2.19",
+        "C9.1.2"
+      ],
+      "observation": "C5.2.19 allows positive/requested torque for 'active damping' on the grid, and by extension, during operational transients to 'protect the transmission'.",
+      "potential_direction": "Use high-frequency MGU-K torque modulation, justified as 'gearbox protection' against oscillation, to effectively provide a non-regulated traction control effect during upshifts or limit-grip scenarios.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "except for torque requested by an MGU-K active damping strategy whose sole purpose is to protect the MGU-K Mechanical Transmission.",
+        "No car may be equipped with a system or device which is capable of preventing the driven wheels from spinning under power..."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' non-ERS energy storage",
+      "articles": [
+        "C5.2.18",
+        "C5.11.1"
+      ],
+      "observation": "A 300kJ storage allowance exists for non-ERS systems, with a 2kW recovery limit. The 'function' of this energy is not restricted to standard ancillaries.",
+      "potential_direction": "Implement a high-pressure hydraulic accumulator or carbon-fibre flywheel, classified as a 'non-ERS energy store', to power active aero components or high-bandwidth sensor arrays during peak demand, bypassing ES discharge limits.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "With the exception of the ERS, the cumulative amount of energy stored in the Power Unit should not be higher than 300kJ.",
+        "no more than 20kJ can be recovered per lap at a rate greater than 2kW."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS auxiliary circuit \u2194 non-propulsion high voltage",
+      "articles": [
+        "C5.2.14.e",
+        "C193 (ERS Auxiliary Circuit)"
+      ],
+      "observation": "The definition of an ERS Auxiliary Circuit allows connection to the High Voltage DC bus for 'monitoring or performance functionalities'.",
+      "potential_direction": "Route high voltage (up to 1000V) to non-propulsive actuators (e.g., active suspension pumps or active aero servos) under the 'auxiliary' classification, avoiding the 50W limit applied specifically to the BMS-side auxiliary operation in C5.2.17.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any circuit inside or outside the ES and PU-CE elements which does not form part of the High Voltage DC Bus current flow path...",
+        "maximum instantaneous electrical power linked to the operation of auxiliary circuits (C5.2.28) connected on the ES side... must not exceed 50W."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES Cell Tab integration and volume optimization",
+      "articles": [
+        "C5.19.2"
+      ],
+      "observation": "While the cell specification is fixed, the 'tabs' (terminals) can have varied shapes for integration.",
+      "potential_direction": "Utilize complex, structural cell tab geometries to minimize the ES internal volume, creating a more compact ESME that facilitates extreme 'waisted' engine cover aero profiles.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Cell Tabs may have different shapes for integration purposes inside the ES."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: MGU-K Transmission multi-functionality",
+      "articles": [
+        "Appendix C1 (MGU-K Mechanical Transmission)"
+      ],
+      "observation": "The definition excludes existing gear ratios if the shaft/component is 'already rotating' for other purposes.",
+      "potential_direction": "Integrate the MGU-K drive into the timing gear train or primary oil pump drive. If the gears serve a dual purpose (ICE ancillary + MGU-K reduction), the ICE-side ratios don't count towards the 'MGU-K Mechanical Transmission' inertia/mass constraints.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "If the MGU-K Mechanical Transmission connects to a shaft/component on the ICE that is already rotating... that existing gear ratio... is not included."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Torque limitation device dissipative freedom",
+      "articles": [
+        "C5.18.4"
+      ],
+      "observation": "A passive, dissipative device is allowed to temporarily change the speed ratio above 520Nm.",
+      "potential_direction": "Design a friction-based or fluid-coupling torque limiter that 'slips' at exactly 520Nm. Use the 'dissipative' heat generation as a deliberate thermal management tool to maintain gearbox oil temperature without a dedicated heater.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated... temporarily allows the speed ratio to change... only act above 520Nm."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Power train protection \u2194 Clutch logic",
+      "articles": [
+        "C9.2.5.e",
+        "C5.13.3"
+      ],
+      "observation": "C9.2.5.e permits driver-independent clutch control for 'Power train protection', while C5.13.3 prohibits clutch influence on PU control.",
+      "potential_direction": "Use 'Power train protection' logic in the SECU to modulate clutch slip during energy-rich harvest phases (MGU-K braking) to manage transient shock loads, effectively decoupling the MGU-K inertia from the ICE crank speed briefly.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Power train protection on the track outside of any start lockout period...",
+        "Power unit control must not be influenced by clutch position, movement or operation."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ERS Cooling integration within ESME",
+      "articles": [
+        "C5.17.8.b"
+      ],
+      "observation": "Non ICE-mounted ERS cooling systems can be fitted *inside* the ES Main Enclosure.",
+      "potential_direction": "Design an immersion-cooled battery pack where the coolant pumps and primary heat exchange surfaces are internal to the ESME, using the structural enclosure itself as a primary thermal sink to minimize external radiator drag.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "the following elements may also be fitted within the ES Main Enclosure... non ICE-mounted ERS cooling systems..."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Minimal' CU-K electrical links",
+      "articles": [
+        "C5.2.14.d"
+      ],
+      "observation": "The 1mm airgap rule for CU-K allows 'minimal and essential' links to cross the separation volume.",
+      "potential_direction": "Classify structural mounting standoffs or heat-pipe conductors as 'essential support/cooling' links, using them to create a high-thermal-conductivity path to the chassis skin (RV-PU-ERS boundary) for passive cooling of the CU-K.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Those links must be minimal and essential to the CU-K operation."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Hydraulic pump drive orientation",
+      "articles": [
+        "C5.9.7",
+        "C5.11.3"
+      ],
+      "observation": "The high-pressure fuel pump must be driven by a camshaft, but other hydraulic pumps only require a 'fixed speed ratio' to the engine/MGU-K.",
+      "potential_direction": "Mount the main hydraulic system pump on the MGU-K transmission shaft rather than the ICE crank, ensuring full hydraulic pressure for gearshifts/clutch during ICE-off or ERS-only 'firing up' phases (C5.15).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "all fuel pumps... hydraulic pumps must be mechanically driven directly from the engine and/or MGU-K with a fixed speed ratio."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K Parallelism \u2194 Geared coupling",
+      "articles": [
+        "C5.18.2"
+      ],
+      "observation": "MGU-K must be parallel to the crankshaft but is not mandated to be offset.",
+      "potential_direction": "Explore a concentric 'hollow-shaft' MGU-K design where the crankshaft passes through the rotor. While technically parallel (aligned), it offers radical packaging and elimination of side-loading on the crank-nose gears.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The MGU-K and its drive axis must be parallel to the crankshaft axis."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ES Cell Tab 'structural' role",
+      "articles": [
+        "C5.19.2",
+        "C15.9.7"
+      ],
+      "observation": "ES Cell materials are exempt from most PU material restrictions (C15.6.1.j), and tab shape is free.",
+      "potential_direction": "Use ultra-high-strength metallic tabs or ceramic-coated terminal assemblies to provide internal structural rigidity to the ESME, effectively using the battery internals to resist crush-test loads defined in C13.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Cell Tabs may have different shapes for integration purposes inside the ES.",
+        "ES Cells materials are not subject to Article C15.6.1 j)."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' leakage \u2194 ERS Venting",
+      "articles": [
+        "C5.20.9",
+        "C5.6.1"
+      ],
+      "observation": "The ESME must have a gas evacuation system for cell venting. C5.6.1 prohibits most leakage into the intake, but 'incidental' is a soft term.",
+      "potential_direction": "Route the ESME emergency vent path near the intake 'boundary' or a low-pressure aero region. While only for 'emergencies', the plumbing and aperture can be aerodynamically optimized to provide a passive pressure-relief/venting effect even when not venting gases.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The ES Main Enclosure must be equipped with a gas evacuation system...",
+        "With the exception of incidental leakage through joints or cooling ducts..."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: High Voltage DC Bus routing",
+      "articles": [
+        "C194 (HV DC Bus)"
+      ],
+      "observation": "The HV DC Bus is simply a 'set of electrical conductors' serving as a 'pathway'.",
+      "potential_direction": "Utilize the HV DC Bus cables (large gauge copper/aluminium) as ballast. By routing the 'pathway' to the extreme legal limits of RV-PU-ERS (XPU=-1500), significant weight can be moved rearward without counting against the ballast limits in C4.3.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The set of electrical conductors which are not part of the ES or any PU-CE and that serves as the pathway..."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Concentric Hollow-Shaft MGU-K Architecture",
+      "car_area": "energy_recovery",
+      "concept_description": "A radical departure from the offset-gear MGU-K. The MGU-K is designed with a large-diameter hollow rotor. The ICE crankshaft passes directly through the center of the MGU-K. The MGU-K is coupled to the crank via a planetary gearset located at the rear of the unit. This places the MGU-K in line with the engine's longitudinal axis rather than hung off the side or bottom of the block.",
+      "performance_mechanism": "By eliminating the traditional offset gear drive, we remove significant side-loading on the crankshaft nose and reduce mechanical friction. More importantly, it centralizes the rotating mass of the MGU-K (approx. 7kg of rotor mass) on the car's centerline, reducing the polar moment of inertia for better change of direction. It also frees up the 'valleys' beside the crankcase for ultra-low sidepod packaging, enabling a larger 'undercut' for floor performance.",
+      "lay_summary": "Instead of mounting the electric motor to the side of the engine like an alternator, we build it around the engine's main shaft. This makes the power unit more compact and centralizes its weight, helping the car turn faster and allowing for more aerodynamic bodywork.",
+      "enabling_articles": [
+        "C5.18.2"
+      ],
+      "regulatory_hook": "Article C5.18.2 requires the MGU-K axis to be parallel to the crankshaft. A concentric design is the ultimate expression of parallelism (zero offset), which is not prohibited and avoids the packaging penalties of an offset drive.",
+      "feasibility_and_risk": "High manufacturing complexity for the large-diameter rotor and high-speed bearings. Thermal management is critical as it is sandwiched near the ICE block, requiring advanced insulation."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Non-ERS Hydraulic Torque-Fill Accumulator",
+      "car_area": "transmission",
+      "concept_description": "A high-pressure (350 bar) carbon-fiber wrapped hydraulic accumulator and a small hydraulic motor coupled to the MGU-K transmission shaft. This system is completely independent of the 400V-1000V electrical ERS. It stores energy during braking via a pump and releases it during the 50ms gearshift ignition-cut window to maintain drive torque.",
+      "performance_mechanism": "Provides 'torque fill' during upshifts without drawing from the 350kW ERS limit. This eliminates the 'dip' in acceleration during shifts, worth approximately 0.05s per lap. Since the 2026 regs are energy-limited, using a 'tax-free' 300kJ mechanical buffer allows us to save battery energy for the end of straights while maintaining superior traction out of corners.",
+      "lay_summary": "We use a high-pressure fluid tank to store energy that doesn't count as part of the main battery system. This fluid power is used to keep the car accelerating during gear changes when the engine briefly pauses, providing a smoother and faster exit from corners.",
+      "enabling_articles": [
+        "C5.2.18",
+        "C5.11.1"
+      ],
+      "regulatory_hook": "Article C5.2.18 allows for 300kJ of energy storage outside of the ERS. By using hydraulic fluid instead of electricity, we stay within the 'non-ERS' ancillary definition of C5.11.1 while bypassing the 350kW MGU-K power cap during transients.",
+      "feasibility_and_risk": "Moderate. Carbon-wrapped accumulators are proven in aerospace. The primary risk is the 2kW recovery limit in C5.11.1, necessitating a very slow 'trickle' charge during the lap or harvesting only small 'incidental' amounts.",
+      "performance_wish": "WISH-005"
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Immersion-Cooled ESME with Structural Heat-Pipe Spines",
+      "car_area": "cooling",
+      "concept_description": "The Energy Store (ES) cells are fully submerged in a dielectric fluid (3M Novec or similar). Instead of internal radiators, the ES Main Enclosure (ESME) uses its own internal structural support ribs as high-conductivity heat-pipe paths. These 'spines' transfer heat from the fluid directly to the carbon-fiber casing skin, which is exposed to the ambient airflow under the car.",
+      "performance_mechanism": "Immersion cooling eliminates the 'cold plate' thermal resistance, allowing cells to operate consistently at their peak C-rate without derating. Using the ESME skin as a passive heat sink reduces the size of external water-to-air radiators by 15%, significantly lowering cooling drag. This also improves the structural integrity of the battery box as the cooling paths are part of the crash-protection ribs.",
+      "lay_summary": "We submerge the battery cells in a special liquid that doesn't short-circuit them, cooling them much more effectively than air. We then use the battery's outer shell as a giant radiator, getting rid of heat without needing extra drag-inducing vents on the car's body.",
+      "enabling_articles": [
+        "C5.17.8.b",
+        "C5.2.14.d"
+      ],
+      "regulatory_hook": "C5.17.8.b explicitly allows non-ICE mounted ERS cooling systems to be fitted inside the ESME. C5.2.14.d allows 'minimal and essential' links to cross airgaps for cooling, justifying the thermal 'spines' connecting the internal cells to the external enclosure.",
+      "feasibility_and_risk": "High. Sealing the ESME for fluid while maintaining high-voltage isolation is difficult. Fluid weight is a tradeoff, but it's offset by smaller radiators and higher battery efficiency.",
+      "performance_wish": "WISH-004"
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "MGU-K Active Damping for Contact-Patch Stabilization",
+      "car_area": "energy_recovery",
+      "concept_description": "Implementation of a high-frequency (100Hz+) torque modulation strategy on the MGU-K. The system monitors drivetrain oscillation (driveline wind-up) and applies micro-pulses of positive and negative torque to cancel out vibrations. Physically, this requires an ultra-low inertia MGU-K rotor and a high-bandwidth silicon carbide (SiC) inverter.",
+      "performance_mechanism": "By smoothing out the 'torque ripple' from the ICE firing pulses and drivetrain compliance, the rear tire contact patch remains more stable during the limit of adhesion. This acts as a legal 'traction proxy,' allowing the driver to apply throttle earlier without inducing macro-wheelspin. It significantly reduces tire carcass heating caused by high-frequency micro-slip.",
+      "lay_summary": "The electric motor vibrates at a very high frequency to counteract the natural pulses of the petrol engine. This creates a much smoother flow of power to the wheels, keeping the tires in better contact with the track and giving the driver more confidence to accelerate early.",
+      "enabling_articles": [
+        "C5.2.19",
+        "C9.1.2"
+      ],
+      "regulatory_hook": "Article C5.2.19 provides a specific exception for MGU-K torque requested for an 'active damping strategy' to protect the transmission. This justifies high-frequency modulation that would otherwise be flagged as prohibited traction control under C9.1.2.",
+      "feasibility_and_risk": "Medium. Requires extremely high-speed torque sensing and inverter response times. The logic must be carefully tuned to ensure it only reacts to 'vibration' to satisfy the 'transmission protection' rule.",
+      "performance_wish": "WISH-013"
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Structural Cell-Tab 'Spaceframe' ES",
+      "car_area": "energy_recovery",
+      "concept_description": "Rather than thin foil tabs, the battery cell terminals are manufactured as robust, 3D-forged aluminium-scandium structures. These tabs are designed to interlock across the entire internal volume of the Energy Store, bolted together to form a rigid internal spaceframe that supports the ESME's carbon-fiber skin.",
+      "performance_mechanism": "This converts the 'dead mass' of the electrical connectors into a primary load path for the chassis. It increases the overall torsional stiffness of the power unit-chassis assembly by ~15% without adding weight. A stiffer chassis allows for a more consistent aerodynamic platform, as the floor's relationship to the ground is less affected by chassis flex under high downforce.",
+      "lay_summary": "We've redesigned the battery's internal electrical connectors to be much stronger, turning them into a structural skeleton. This makes the whole car stiffer and more precise to drive without needing to add heavy reinforcement elsewhere.",
+      "enabling_articles": [
+        "C5.19.2",
+        "C15.9.7"
+      ],
+      "regulatory_hook": "C5.19.2 states that Cell Tabs may have 'different shapes for integration purposes'. C15.9.7 exempts ES cells from standard PU material restrictions, allowing the use of high-strength alloys (like Sc-Al) that would be banned in the engine block.",
+      "feasibility_and_risk": "Medium. Requires very precise assembly to ensure the structural loads don't damage the delicate battery cell chemistry. Thermal expansion of the tabs must be managed to prevent stress on the cell pouches.",
+      "performance_wish": "WISH-012"
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "HV-Bus 'Ballast' Spine and Rearward Packaging",
+      "car_area": "electronics",
+      "concept_description": "The High Voltage DC Bus conductors are manufactured as heavy, solid-core copper or silver busbars rather than flexible cables. These are routed as far rearward and as low as possible within the RV-PU-ERS zone (XPU = -1500), encased in a structural, shielded magnesium 'spine' that runs along the bottom of the gearbox.",
+      "performance_mechanism": "Moving the heavy electrical 'pathway' to the rear of the car shifts the Center of Gravity (CoG) rearward, which is critical for 2026 cars that will struggle with front-limited grip due to the loss of MGU-H weight over the engine. The larger conductor cross-section also reduces resistive (I^2R) losses by 2-3%, providing more usable energy at the wheels during the end of long straights.",
+      "lay_summary": "Instead of using light wires, we use heavy, solid metal bars to carry electricity. By placing these heavy bars at the very back and bottom of the car, we improve the car's balance and grip while also wasting less energy through heat.",
+      "enabling_articles": [
+        "C194",
+        "C5.20.2"
+      ],
+      "regulatory_hook": "Article C194 defines the HV DC Bus simply as a 'set of electrical conductors'. There is no mass limit on these conductors, and Article C5.20.2 permits High Voltage to be present anywhere within the RV-PU-ERS, allowing us to use the conductors as functional, 'non-ballast' ballast.",
+      "feasibility_and_risk": "Low. This is primarily a packaging and material choice. The main risk is ensuring the solid busbars can handle the vibration and chassis flex without fatigue cracking.",
+      "performance_wish": "WISH-011"
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "MGU-K Shaft-Driven Auxiliary Hydraulic System",
+      "car_area": "energy_recovery",
+      "concept_description": "All primary hydraulic pumps (for gearbox, clutch, and active aero actuators) are relocated from the ICE timing gears to the MGU-K Mechanical Transmission gearset. The system includes a small low-voltage electric 'priming' pump to maintain pressure when the car is stationary.",
+      "performance_mechanism": "Decouples the parasitic load of the high-pressure hydraulics from the ICE crankshaft, recovering that energy more efficiently via the MGU-K during braking. This also ensures that the active aerodynamics and gearbox remain fully functional during 'ICE-off' modes or deep harvesting phases on straights where the ICE might be throttled back to save fuel.",
+      "lay_summary": "We move the pumps that power the car's steering, gears, and wings so they are driven by the electric motor instead of the petrol engine. This makes the engine more efficient and ensures the car's adjustable parts still work even when the engine is turned off.",
+      "enabling_articles": [
+        "C5.11.3",
+        "C5.11.4"
+      ],
+      "regulatory_hook": "C5.11.3 specifically permits hydraulic pumps to be 'mechanically driven directly from the engine and/or MGU-K with a fixed speed ratio'. This provides the freedom to move these loads to the ERS side of the drivetrain.",
+      "feasibility_and_risk": "Low. Standard hydraulic technology. The only complexity is the transition between the mechanical pump and the electrical priming pump during pit lane starts.",
+      "performance_wish": "WISH-001"
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "PCM-Integrated ESME Thermal Buffer",
+      "car_area": "cooling",
+      "concept_description": "The internal voids within the Energy Store Main Enclosure, between the cell modules and the casing, are filled with a Phase-Change Material (PCM) wax with a melting point of 48\u00b0C. This material is encapsulated in micro-lattice honeycombs for structural stability.",
+      "performance_mechanism": "F1 ERS deployment is cyclical (heavy use on straights, rest in corners). The PCM acts as a 'thermal capacitor,' absorbing the massive heat spike of a 350kW deployment by melting (latent heat of fusion) without any temperature increase. This 'buffers' the heat, allowing it to be rejected slowly via a much smaller radiator over the entire lap, rather than sizing the radiators for the peak 350kW load.",
+      "lay_summary": "We line the battery box with a special wax that melts at a specific temperature. When the battery works hard and gets hot, the wax melts and soaks up that heat like a sponge, preventing the battery from overheating without needing huge, draggy cooling vents.",
+      "enabling_articles": [
+        "C5.17.8.b"
+      ],
+      "regulatory_hook": "Article C5.17.8.b allows 'non ICE-mounted ERS cooling systems' to be fitted inside the ESME. A passive PCM buffer qualifies as part of the cooling system, and its placement inside the ESME is expressly permitted.",
+      "feasibility_and_risk": "Medium. PCM materials add weight (approx. 3-5kg for a full buffer). The trade-off is the aerodynamic gain from smaller radiators and reduced cooling drag. Managing the expansion of the wax when it melts is the primary engineering challenge.",
+      "performance_wish": "WISH-003"
+    }
+  ]
+}

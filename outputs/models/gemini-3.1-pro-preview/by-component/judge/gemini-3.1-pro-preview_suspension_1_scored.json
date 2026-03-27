@@ -1,0 +1,711 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: Anti-dive kinematics \u2194 Ride height platform",
+      "articles": [
+        "C10.2.6(b)",
+        "C10.3.1"
+      ],
+      "observation": "The regulations strictly limit kinematic ride height variation caused by steering sweep (max 2mm over \u00b112\u00b0). However, they explicitly exempt fixed kinematic geometries affecting longitudinal load reactions (anti-dive/anti-squat) from such quantitative limits.",
+      "potential_direction": "Design extreme (>100%) anti-dive and anti-squat outboard suspension hardpoints to mechanically lock the aerodynamic platform flat during heavy braking and acceleration, bypassing the active-suspension ban.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "variation of ride height caused by the suspension geometry\u2019s kinematics must not exceed 2mm over the range of \u00b112\u00b0",
+        "fixed suspension kinematic geometries which affect the reaction of contact patch forces such as \u201canti-dive\u201d, \u201canti-squat\u201d, \u201canti-lift\u201d are permissible."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Suspension damper hysteresis",
+      "articles": [
+        "C10.4.3(b)",
+        "C10.2.6(e)"
+      ],
+      "observation": "While the rules ban storing energy for delayed deployment or non-incidental asymmetry in suspension response, 'incidental' hysteresis is permitted and not strictly quantified.",
+      "potential_direction": "Engineer damper seal friction and fluid blow-off characteristics to create a highly damped heave state that temporarily holds the car at a lower ride height on straights.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Hysteresis is acceptable in an element providing it is at an incidental level",
+        "no attempt is made to utilise any inherent hysteresis to alter the response of the element relative to its primary purpose."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Non-linear steering kinematics",
+      "articles": [
+        "C10.5.2"
+      ],
+      "observation": "Steering realignment must be a 'monotonic function' of the steering wheel rotation. Monotonic mathematically means the function never changes direction (never decreases if increasing), but does not require linearity.",
+      "potential_direction": "Exploit highly non-linear Ackerman geometries. The rack can aggressively scrub the inside tyre at high lock (low-speed corner rotation) while maintaining perfect parallel slip angles at low lock (high-speed stability).",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The re-alignment of the steered wheels must be uniquely defined by a monotonic function of the rotation of a single steering wheel"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Driveshaft and suspension fairing cascades",
+      "articles": [
+        "C3.17.8",
+        "C3.17.4"
+      ],
+      "observation": "The rules permit uniting the driveshaft fairing with suspension fairings into a solitary fairing, granting 'minimally necessary exceptions' to the strict aspect ratio and incidence rules near the junctions.",
+      "potential_direction": "Merge the rear wishbones, track rod, and driveshaft fairings into a monolithic carbon structure near the outboard upright, creating a multi-element airfoil cascade ahead of the rear wing.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Suspension Fairings may be united with the Driveshaft Fairing to form a solitary fairing.",
+        "may have minimally necessary exceptions to Article C3.17.3... close to a single junction where these fairings transition"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Zero resultant flux in Scooped Drum",
+      "articles": [
+        "C3.15.5(b)"
+      ],
+      "observation": "Flow entering the Scooped Drum must 'not have any resultant flux' across a specific 155mm circular section. Mathematically, zero resultant flux means the net mass flow integral is zero, not that velocity is zero.",
+      "potential_direction": "Induce a massive, high-energy vortex inside the 155mm boundary where local velocities are extreme (to scavenge caliper heat) but the positive and negative flows cancel each other out precisely.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "not have any resultant flux across a circular section 155mm in diameter with its centre lying on the YW axis"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: RSU apertures \u2194 Engine cover cooling",
+      "articles": [
+        "C3.16.15",
+        "C3.8.2"
+      ],
+      "observation": "The regulations permit a single aperture for each rear suspension member up to 200mm in dimension. This is vastly larger than the physical size of the suspension members.",
+      "potential_direction": "Oversize the engine cover suspension apertures to their 200mm limit and route internal PU cooling air out through these gaps, blowing directly over the beam wing and diffuser roof.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "A single aperture is permitted for each suspension member and driveshaft",
+        "No point on the aperture may be more than 200mm from any other point."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Suspension setup components",
+      "articles": [
+        "C10.3.6(a)(i)"
+      ],
+      "observation": "Static ride height, camber, or toe adjustment components are explicitly exempted from the strict 3.5:1 aspect ratio, symmetry, and centroid rules governing the main suspension members.",
+      "potential_direction": "Design oversized, aerodynamically profiled 'camber shims' or 'ride height adjusters' located at the outboard upright interface to act as flow conditioners for the wheel wake.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Minimal exceptions will be permitted for the following: i. static ride height, camber, or toe adjustment components."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Wheel rim closing panels",
+      "articles": [
+        "C10.7.2(e)",
+        "C10.7.5"
+      ],
+      "observation": "Closing panels used to seal the rim cavities can be a separate piece and are not restricted in internal geometry, as long as they prevent passage of air between the inboard and outboard cavities.",
+      "potential_direction": "Shape the internal faces of the separate closing panels as centrifugal fan blades. While they block through-flow, they rapidly circulate and extract heat from the inboard cavity to the wheel hub.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "There must be no passage for air between the inboard and outboard cavities of the Wheel Rim.",
+        "Any closing panel may either be integrated into the rim or may be a separate piece."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Rear brake friction downsizing",
+      "articles": [
+        "C11.1.1",
+        "C3.14.2"
+      ],
+      "observation": "The rear braking system is only required to provide 2500Nm of torque at 150barG to prove legality. With the MGU-K doing the majority of actual rear braking, the mechanical brake size is otherwise unconstrained.",
+      "potential_direction": "Drastically shrink the rear brake disc and caliper to the absolute minimum to pass the 2500Nm test, opening up massive volume inside the Rear Drum (RV-RWH-DRUM) for aerodynamic internal ducts.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The rear braking system must be capable of providing at least 2500Nm of braking torque... without assistance from the Power Unit or MGUK.",
+        "achieved with a maximum calliper pressure of 150barG."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Suspension fairing root twist",
+      "articles": [
+        "C3.17.6"
+      ],
+      "observation": "The rule limiting the fairing normal to within 15 degrees of the suspension load line explicitly does not apply 'close to the inner attachment point'.",
+      "potential_direction": "Aggressively twist the inboard roots of the suspension fairings beyond 15 degrees to initiate a strong downwash structure precisely where the airflow clears the chassis sidewall.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "must not exceed 15 degrees. This is except for regions close to the: a. inner attachment point."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Flexible seals on suspension fairings",
+      "articles": [
+        "C3.17.7",
+        "C3.17.7(h)"
+      ],
+      "observation": "Minimal flexible components are allowed to maintain an aerodynamic seal between suspension fairings and the chassis/wheels, with a permitted fillet radius of up to 30mm.",
+      "potential_direction": "Utilize highly compliant silicone/rubber seals that deform predictably under aero load at high speed, intentionally reshaping the boundary layer intersection to reduce drag during straight-line compression.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "minimal flexible components may be fitted between a Suspension or Driveshaft Fairing and the following components",
+        "contain a Fillet Radius of up to 30mm between the components they are sealing."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Front drum deflector stays as vortex generators",
+      "articles": [
+        "C3.14.8",
+        "C3.15.4"
+      ],
+      "observation": "Up to three front drum deflector stays are permitted, each up to 20mm in diameter. They must have an axis of symmetry, but their placement and exact profile (within the 20mm cylinder) is open.",
+      "potential_direction": "Profile the 20mm stays as micro-airfoils and place them at the absolute limit of the allowed volume to act as vortex generators, sealing the front floor edge against tyre squirt.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Up to three \u201cFront Drum Deflector Stays\u201d may be present, each of which must: a. lie in its entirety within a right circular cylinder of diameter no greater than 20mm."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Inboard suspension packaging",
+      "articles": [
+        "C10.4.2",
+        "C12.2.5(d)"
+      ],
+      "observation": "Inboard suspension elements can be physically combined into a single component. Minimal recesses are allowed in the survival cell for mounting these components.",
+      "potential_direction": "Package the heave spring, roll damper, and linkages into a single monolithic block that acts as a structural cross-brace, shrinking the overall suspension volume and maximizing the allowable chassis recesses for aero routing.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "any suspension element functions only in parallel... even if multiple elements are physically combined into a single component",
+        "Minimal Recesses for the sole purpose of mounting team specified components. Including... suspension brackets"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Brake system fittings as aero guides",
+      "articles": [
+        "C11.2.1",
+        "C11.2.5"
+      ],
+      "observation": "While caliper pistons must be circular, 'brake hoses and fittings' are explicitly excluded from the definition of the brake caliper, leaving their shape unconstrained by caliper rules.",
+      "potential_direction": "Design bulky, rigid, aerodynamically profiled brake fluid manifolds and fittings that run across the caliper body, acting as internal flow guides inside the drum to direct cooling air.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Brake callipers are defined as... other than brake discs, brake pads, calliper pistons... brake hoses and fittings",
+        "The section of each calliper piston must be circular."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Outboard disc 'inflation valve' access",
+      "articles": [
+        "C10.7.5"
+      ],
+      "observation": "The outboard wheel disc must fully enclose the reference surface, but the rules grant 'minimal exceptions for fasteners and access to the inflation valve'.",
+      "potential_direction": "Design an oversized, aggressively ramped 'valve access' indentation on the outboard disc. While legally just for valve access, its true function is to trip the boundary layer and manage the wheel wake.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "With minimal exceptions for fasteners and access to the inflation valve, the disc must fully enclose RS-F-RIM-DISC"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Rocker-to-spring decoupling",
+      "articles": [
+        "C10.4.1",
+        "C10.4.2"
+      ],
+      "observation": "The rules mandate a single rocker per wheel and a single outboard connection to that rocker. However, there is no limit on the number of inboard connections (nodes) to the rocker.",
+      "potential_direction": "Attach multiple distinct spring/damper elements to different nodes on the single rocker. By varying the mechanical advantage of each node, you can completely decouple heave and roll stiffness non-linearly.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "inboard suspensions... must only be actuated via a single rocker per wheel, with only a single outboard suspension connection to each rocker.",
+        "Suspension elements can only connect to the rockers or Sprung Mass"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Extreme Mechanical Anti-Dive/Anti-Squat Platform Lock",
+      "car_area": "suspension",
+      "concept_description": "We implement an extreme (>100%) mechanical anti-dive and anti-squat geometry at the outboard suspension hardpoints. By drastically angling the upper and lower wishbone chassis pickup points relative to the ground plane, the longitudinal load transfer during heavy 350kW MGU-K regen and acceleration is routed directly into the suspension links rather than the springs.",
+      "performance_mechanism": "Under severe braking, the mechanical reaction forces physically prop up the chassis, entirely preventing the front from diving and the rear from lifting without requiring overly stiff heave springs. This mechanically locks the aerodynamic platform flat, maximizing underfloor Y-plane stability and meeting the active-aero floor sealing targets.",
+      "lay_summary": "We angle the suspension arms so heavily that the force of braking physically pushes the car upward, counteracting the natural tendency to dive. This keeps the car perfectly flat during heavy electrical harvesting, making the aerodynamics work much more consistently.",
+      "enabling_articles": [
+        "C10.2.6(b)",
+        "C10.3.1"
+      ],
+      "regulatory_hook": "While C10.2.6 limits kinematic ride height variation caused by steering to a strict 2mm, it explicitly exempts fixed suspension kinematic geometries that affect longitudinal reactions like anti-dive and anti-squat, placing no quantitative cap on them.",
+      "feasibility_and_risk": "Highly feasible but requires incredibly stiff suspension links to handle the immense longitudinal loads without buckling. The primary risk is mechanical binding during concurrent heave/roll motions, requiring meticulous elastokinematic tuning of the inboard bushes.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C10.2.6(b) largely supports the steering-related 2mm limit and the permissibility of fixed anti-dive/anti-squat geometries, but C10.3.1 does not support the claim and the text does not clearly establish that anti-dive/anti-squat are entirely uncapped quantitatively.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C10.2.6(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "This sub-article sets a 2mm limit on ride-height variation caused by suspension-geometry kinematics over \u00b112\u00b0 steering and explicitly states that fixed kinematic geometries affecting contact patch force reactions (anti-dive/anti-squat/anti-lift) are permissible; however it does not explicitly state there is 'no quantitative cap' on those features beyond the specific 2mm steering-kinematics constraint and other general suspension rules."
+            },
+            {
+              "article": "C10.3.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article concerns wheel centre/axis definition as a function of vertical suspension travel (with steering fixed) and limits a specified axis-angle variation to 1 degree over 10mm of travel; it does not address exemptions for anti-dive/anti-squat or the 2mm steering-related ride-height variation limit."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C10.2.6(b) largely supports the steering-related 2mm limit and the permissibility of fixed anti-dive/anti-squat geometries, but C10.3.1 does not support the claim and the text does not clearly establish that anti-dive/anti-squat are entirely uncapped quantitatively."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "PASS: Purely fixed suspension geometry generating extreme anti-dive/anti-squat is expressly permissible, provided it remains a passive kinematic solution and does not create brake-coupled actuation or additional load-dependent degrees of freedom.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "The design must still demonstrate that, with steering fixed, wheel centre position and rotation-axis orientation are uniquely defined purely by principally vertical suspension travel (C10.3.1) and that it does not introduce any brake/regen-actuated mechanism or linkage that constitutes coupling of suspension to braking (C10.2.6(b)); if the anti-dive/anti-squat effect is achieved by geometry alone, it is permitted, but any additional device or compliance intentionally creating brake/traction-dependent kinematic states would be illegal.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s compliance argument focused on the 2mm kinematic ride-height limit under steering, but the more relevant enforcement risk is C10.3.1\u2019s unique-definition requirement: extreme anti features can be accompanied in practice by engineered compliance (bush/rod-end flex, flexures, or non-vertical motion paths) that effectively add load-dependent degrees of freedom; if such compliance is intentional, it would breach C10.3.1 even if the hardpoint geometry is \u201cfixed.\u201d",
+          "summary": "PASS: Purely fixed suspension geometry generating extreme anti-dive/anti-squat is expressly permissible, provided it remains a passive kinematic solution and does not create brake-coupled actuation or additional load-dependent degrees of freedom."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Extreme (>100%) mechanical anti-dive/anti-squat is not a physics violation and could be built, but it brings major jacking/kinematic/compliance side effects and structural/packaging challenges that may outweigh the aero platform benefit.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            ">100% anti-dive/anti-squat is physically possible but will drive very large longitudinal forces into wishbones/uprights/chassis inserts; packaging and local structure may become the real limiter rather than link buckling alone.",
+            "High anti geometries can create severe jacking effects (vertical forces from longitudinal inputs), potentially unloading tyres, reducing mechanical grip and making the car inconsistent over bumps/kerbs\u2014especially with combined brake/turn or power/turn.",
+            "Kinematic coupling: extreme pickup angles can cause significant toe/camber changes under braking/traction and may amplify compliance steer if bush/joint stiffness isn\u2019t extremely well controlled.",
+            "Ride/roll compliance: even with spherical joints, real-world friction and deflection can make the suspension feel 'bound up' in combined heave/roll/steer, hurting tyre contact and potentially increasing wear/temperatures.",
+            "Regulatory/aero reality check: 'entirely preventing' pitch in all conditions is unrealistic because tyre vertical compliance, chassis/floor compliance, damper friction, and aero load changes will still move the platform; you can reduce pitch, not eliminate it."
+          ],
+          "summary": "Extreme (>100%) mechanical anti-dive/anti-squat is not a physics violation and could be built, but it brings major jacking/kinematic/compliance side effects and structural/packaging challenges that may outweigh the aero platform benefit."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Non-Linear Cam-Profile Ackermann Steering Rack",
+      "car_area": "suspension",
+      "concept_description": "We replace the traditional linear steering rack with a variable-pitch gear cut or internal cam mechanism. From 0 to 15 degrees of steering lock, the geometry delivers perfectly parallel steering. The moment the driver sweeps past 15 degrees (indicating a slow-speed hairpin), the gear pitch accelerates exponentially, driving the inside wheel to a much steeper steering angle.",
+      "performance_mechanism": "Parallel steering in high-speed aero corners completely eliminates inside-tire scrubbing, reducing heat degradation and drag. However, the aggressive Ackermann geometry engaged automatically at high locks maximizes mid-corner rotation and cures low-speed understeer, resolving the traditional fixed-geometry compromise.",
+      "lay_summary": "The steering rack uses a uniquely shaped gear that changes how fast the wheels turn depending on how far the steering wheel is rotated. In fast corners, both wheels point in exactly the same direction to save the tires; in tight hairpins, the inside wheel suddenly turns much sharper to help pivot the car.",
+      "enabling_articles": [
+        "C10.5.2"
+      ],
+      "regulatory_hook": "The regulations require steering re-alignment to be a 'monotonic function' of the steering wheel rotation. Monotonic mathematically means it must always increase as the wheel turns, but it does not require the increase to be linear or constant.",
+      "feasibility_and_risk": "Manufacturing a variable-pitch steering rack that is perfectly smooth and provides linear force-feedback to the driver is complex. Legality risk is low as monotonic mathematical definitions are absolute, but driver acceptance of the steering 'feel' will require extensive simulator correlation.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article exists and directly supports the concept\u2019s claim by requiring wheel re-alignment to be uniquely defined by a monotonic function of steering wheel rotation.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.5.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C10.5.2 explicitly requires that re-alignment of the steered wheels be 'uniquely defined by a monotonic function' of steering wheel rotation; this supports the claim that the mapping must be monotonic but not necessarily linear/constant."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists and directly supports the concept\u2019s claim by requiring wheel re-alignment to be uniquely defined by a monotonic function of steering wheel rotation."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: non-linear variable steering ratio is not clearly prohibited by the monotonic-function wording, but an abrupt progressive regime and any non-compliant motion of steering-related inboard attachment points could render it illegal.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C10.5.2 allows the steered-wheel re-alignment to be a monotonic function of steering wheel rotation, which can be non-linear; however, it is unclear whether the FIA intended this to permit a strongly progressive/near-step variable ratio (especially one triggered around a specific lock angle) or whether \u201cmonotonic\u201d was meant to exclude designs that behave like a secondary mode/phase of steering response while remaining mathematically monotone. The text does not define limits on steering ratio gradient, continuity, smoothness, or rate-of-change, leaving room for reasonable disagreement.",
+          "strongest_objection": "Even if mathematically monotonic, an exponential increase in inside-wheel angle beyond ~15\u00b0 risks being interpreted as effectively a two-regime steering characteristic (a de facto \u2018secondary steering map\u2019) that may be viewed as contrary to the intent of C10.5.2\u2019s \u201cuniquely defined\u201d requirement\u2014i.e., that the steering response be a single, predictable mechanical relationship rather than a mechanism designed to introduce an abrupt change in steering behaviour akin to a mode change.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger scrutiny point than the monotonicity debate is the second sentence of C10.5.2: depending on how the internal cam/variable mechanism is packaged, it may require inboard steering-related suspension pick-ups or equivalent attachment points to change separation or translate in X/Z (not only translate in Y). If the concept\u2019s implementation alters those distances or motions, it would clearly breach C10.5.2; the proposal does not demonstrate compliance with that geometric constraint.",
+          "summary": "GREY: non-linear variable steering ratio is not clearly prohibited by the monotonic-function wording, but an abrupt progressive regime and any non-compliant motion of steering-related inboard attachment points could render it illegal."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Mechanically and physically plausible to implement a non-linear steering rack/cam profile, but the real-world kinematic/compliance limits, driver feel, stiffness/backlash, and regulatory interpretation are the main practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "F1 front suspension/steering geometry typically has bump steer and compliance; achieving 'perfectly parallel steering' over 0\u201315\u00b0 lock across wheel travel and load is not realistic in practice, so the claimed benefit may be smaller than expected.",
+            "A rapidly increasing steering ratio beyond a threshold can create a non-intuitive on-center/transition feel and may reduce controllability at the exact point the driver is asking for big lock (hairpin entry), even if the mechanism is mechanically smooth.",
+            "Packaging and stiffness: a cam/variable-pitch rack must meet very high stiffness/backlash targets; any added compliance, friction, or backlash will hurt precision and driver confidence.",
+            "Legality/interpretation risk: while still 'mechanical steering,' any non-linear mapping that effectively changes steering ratio with steering angle could attract scrutiny depending on how the rack is defined/constructed and whether it is deemed a form of variable steering ratio system (not automatically illegal, but not 'low risk').",
+            "Ackermann at high lock can help rotation, but excessive inside-wheel angle can also overwork the inside tire (slip angle/scrub) and increase steering effort/loads; you may trade low-speed understeer for traction/temperature issues."
+          ],
+          "summary": "Mechanically and physically plausible to implement a non-linear steering rack/cam profile, but the real-world kinematic/compliance limits, driver feel, stiffness/backlash, and regulatory interpretation are the main practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Bulkhead-Recessed Monolithic Suspension Core",
+      "car_area": "suspension",
+      "concept_description": "We package the heave spring, roll damper, anti-roll bar linkages, and the entire steering rack into a single, highly dense, monolithic structural carbon block. We then exploit the allowed 'minimal recesses' in the survival cell to inset this entire core deeply into the chassis sidewalls, rather than bolting it externally.",
+      "performance_mechanism": "By condensing the entire inboard suspension and steering assembly into a single inset unit, we can completely redesign the driver bulkhead. We aggressively taper the lower chassis into a severe V-shape, drastically reducing aerodynamic blockage and delivering a much higher volume of clean, high-energy airflow directly to the floor tunnels.",
+      "lay_summary": "We combine all the front suspension and steering parts into one tight, solid block and bury it deep inside cavities in the chassis rather than strapping it to the outside. This slims down the nose of the car so much that massive amounts of extra air can reach the floor, generating more downforce.",
+      "enabling_articles": [
+        "C10.4.2",
+        "C12.2.5(d)"
+      ],
+      "regulatory_hook": "Article C10.4.2 permits multiple inboard suspension elements to be physically combined into a single component, and C12.2.5(d) allows 'minimal recesses' in the survival cell specifically for mounting suspension brackets and team-specified components.",
+      "feasibility_and_risk": "A radical packaging rethink with high structural feasibility, though it complicates trackside maintenance as the entire suspension core must be removed as a single cartridge. Any failure in one internal component requires a full block replacement.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both enabling articles cited (C10.4.2 and C12.2.5(d)) exist and their text directly supports the claimed permissions regarding combining suspension elements and allowing minimal survival-cell recesses for mounting team-specified components such as suspension brackets.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes: C10.4.2(b) explicitly contemplates that 'multiple elements are physically combined into a single component and/or share physically coincident nodes' while still requiring they function only in parallel."
+            },
+            {
+              "article": "C12.2.5(d)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes: C12.2.5(d) permits 'Minimal Recesses for the sole purpose of mounting team specified components' and expressly lists 'suspension brackets' among examples."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both enabling articles cited (C10.4.2 and C12.2.5(d)) exist and their text directly supports the claimed permissions regarding combining suspension elements and allowing minimal survival-cell recesses for mounting team-specified components such as suspension brackets."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the proposed deep inset cavity for a large integrated suspension/steering block is not a \u201cminimal recess\u201d made solely for mounting and would unlawfully encroach into the survival cell minimum volume.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C12.2.5(d)",
+          "violation_explanation": "C12.2.5(d) permits only \u201cminimal recesses\u201d in the Survival Cell minimum volume and only \u201cfor the sole purpose of mounting team specified components\u201d (examples include suspension brackets/fairings, sensors, bib stay, antennae). A deep inset pocket into the chassis sidewalls to house a large monolithic block containing the heave spring, roll damper, anti-roll bar linkages and the entire steering rack is not a minimal recess and goes materially beyond a mounting feature; it is effectively repackaging core vehicle systems into the survival cell volume via substantial removal of the minimum survival cell volume, which C12.2.5 does not permit.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The phrase \u201cminimal recesses\u201d combined with \u201csole purpose of mounting\u201d in C12.2.5(d) is intended for local bracket/fixing accommodations, not to create a significant cavity that embeds major suspension and steering hardware within the survival cell sidewalls; this would be viewed as an attempt to circumvent the survival cell minimum volume requirement of C12.2.2 by redefining packaging as a \u2018mounting recess\u2019.",
+          "missed_objection": true,
+          "missed_objection_detail": "Even if one argued the recess is \u2018minimal\u2019, C12.2.5(h) would likely be triggered if the recess lies in an area subject to the Anti Intrusion Laminate requirements (C12.3.1), requiring equivalent intrusion strength; a deep cavity in the sidewall is difficult to justify as maintaining equivalent anti-intrusion performance, creating an additional independent basis to reject the design on safety/structural grounds.",
+          "summary": "FAIL: the proposed deep inset cavity for a large integrated suspension/steering block is not a \u201cminimal recess\u201d made solely for mounting and would unlawfully encroach into the survival cell minimum volume."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The aerodynamic intent is plausible, but the idea of a single monolithic carbon block that also contains the steering rack and suspension internals is a fundamental materials/precision-mechanism dealbreaker unless it becomes a conventional multi-material cartridge assembly.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A monolithic carbon structural block cannot credibly integrate moving, high-load, high-precision mechanisms like a steering rack and suspension dampers/springs without requiring metal bearing housings, hard wear surfaces, lubrication, sealing, and service access; in practice you end up with a multi-material assembly (and likely metallic structure) rather than a single dense carbon block, so the core premise is physically/tribologically unworkable as stated.",
+          "concerns": [
+            "Deep recessing into the survival cell sidewalls risks violating survival cell integrity requirements (minimum laminate/thickness/continuous structure) and would be hard to justify in FIA crash tests unless the recess is very limited and heavily reinforced, which may erase the packaging gain.",
+            "Carbon as the primary load path around steering rack mounts is problematic due to local bearing/fastener loads and long-term fretting; you would need metallic inserts and load spreaders, pushing you away from a true monolithic part.",
+            "Trackside serviceability is not just inconvenient: any internal leakage/heat management for dampers and rack lubrication becomes difficult, increasing the likelihood of non-finishing issues.",
+            "Thermal and vibration isolation: putting dampers/rack into a very stiff carbon cartridge embedded in the tub can transmit more harshness and can complicate damper heat rejection."
+          ],
+          "summary": "The aerodynamic intent is plausible, but the idea of a single monolithic carbon block that also contains the steering rack and suspension internals is a fundamental materials/precision-mechanism dealbreaker unless it becomes a conventional multi-material cartridge assembly."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Oversized RSU Aperture Flow Guides for ERS Cooling",
+      "car_area": "aero_bodywork",
+      "concept_description": "We intentionally oversize the rear suspension engine cover apertures to their absolute maximum legal dimension of 200mm. Because the suspension wishbones are physically only ~25mm thick, we shape the remaining 175mm gap as an integrated aerodynamic exhaust duct that connects directly to the hollow sidepod internal cooling loop for the power electronics.",
+      "performance_mechanism": "Instead of using dedicated, drag-inducing cooling louvres on the sidepod upper surface, we vent hot air from the MGU-K inverter directly out through the suspension gaps. This high-velocity exhaust is strategically aimed to blow over the top surface of the beam wing, energizing the airflow and increasing rear downforce while cooling the electronics.",
+      "lay_summary": "The rules allow large holes in the bodywork where the rear suspension arms pop out. We make these holes as massive as legally allowed and use the extra space as exhaust pipes to blow hot air from the electrical systems directly over the rear wing to create extra downforce.",
+      "enabling_articles": [
+        "C3.16.15",
+        "C3.8.2"
+      ],
+      "regulatory_hook": "Article C3.16.15 permits a single aperture up to 200mm wide for each suspension member, with no requirement that the suspension member must fill the aperture. This grants a massive, legal opening in the engine cover bodywork right ahead of the rear wing.",
+      "feasibility_and_risk": "Highly feasible and an excellent use of allowed volume. The main challenge is ducting the hot air internally from the sidepods to the upper rear suspension pickup points without heating the engine intake charge.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, but the key enabling claim fails because C3.16.15 only permits apertures that are directly associated with and enclose suspension/driveshaft (or fairings) geometry, not a 'massive opening' with no such requirement.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.15",
+              "exists": true,
+              "supports_claim": false,
+              "note": "While it does permit a single aperture per suspension member/driveshaft, it is conditional: the member/driveshaft (or its fairing) must intersect the Engine Cover Bodywork at legality setup, and the aperture must enclose any parts (or fairings) forward of X = \u221255. This contradicts the claim that there is 'no requirement' for the member to fill/enclose the aperture; the aperture is explicitly tied to enclosing the relevant parts."
+            },
+            {
+              "article": "C3.8.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines general engine cover bodywork constraints (volume, sections per Z-plane, obscuring RS-EC, curvature limits, etc.) and does not provide the claimed permission for a large opening ahead of the rear wing."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, but the key enabling claim fails because C3.16.15 only permits apertures that are directly associated with and enclose suspension/driveshaft (or fairings) geometry, not a 'massive opening' with no such requirement."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: C3.16.15 permits suspension/driveshaft clearance apertures, not a deliberately oversized multi-purpose duct opening in the engine cover.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.16.15(i) and C3.16.15(iii)",
+          "violation_explanation": "C3.16.15(i) only permits an aperture for each suspension member/driveshaft where the member/driveshaft (or its fairing) intersects the Engine Cover bodywork; using the permitted aperture as a deliberately oversized aerodynamic/cooling duct means a substantial portion of the opening is not required for (nor attributable to) the intersection of the suspension member/driveshaft. Additionally, C3.16.15(iii) requires the aperture to enclose the relevant suspension/driveshaft parts forward of X = \u221255; an aperture deliberately shaped primarily as a duct will, in effect, create an opening whose geometry is not governed by the need to enclose those parts and risks being an aperture that is functionally beyond the intended scope (an intersection clearance), not a clearance aperture.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The rule\u2019s permission is clearly purpose-limited: it is an intersection/clearance aperture for a defined member (one per member), not a general bodywork opening allowance; turning the unused area into an aerodynamic \u2018exhaust duct\u2019 is a circumvention of C3.16.15\u2019s intent and would be treated as an additional opening in Engine Cover bodywork not otherwise authorised by the bodywork aperture rules.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept also likely conflicts with C3.8.2(c) (engine cover must, in side view, fully obscure RS-EC): a 200mm opening near the rear suspension can create a direct line of sight through the engine cover volume to RS-EC depending on placement/geometry, which would be an unambiguous separate failure if demonstrated by the CAD/side projection at legality setup.",
+          "summary": "FAIL: C3.16.15 permits suspension/driveshaft clearance apertures, not a deliberately oversized multi-purpose duct opening in the engine cover."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As an aero-cooling concept it\u2019s physically plausible, but it fails the sanity check because the key enabler\u2014a maximized 200mm legal suspension/engine-cover aperture used as an exhaust duct\u2014is not a generally legal/available bodywork opening in that area under modern F1 regulations.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise relies on using a 200mm \u201cmaximum legal\u201d rear suspension/engine cover aperture and treating the remaining area around the wishbones as a controllable exhaust outlet; in current F1 bodywork regulations there is no such general allowance, and any large openings/ducts in that region must conform to tightly defined, homologated bodywork volumes and prohibitions on creating auxiliary aerodynamic devices/outlets around suspension members\u2014so the required aperture/duct geometry is not a legally available volume to exploit.",
+          "concerns": [
+            "Even if some opening were permitted, turning it into a coherent, aimed high-velocity jet is difficult because the flow will be dominated by external pressure field/tyre wake and by internal cooling system pressure losses; you may not get a stable, directed plume onto the beam wing.",
+            "MGU-K/inverter waste heat is relatively modest compared with ICE/radiators, so the available massflow/jet momentum may be too small to materially energize the beam-wing flow without unacceptable internal pressure drop and cooling risk.",
+            "Routing hot electronics cooling air to the upper rear suspension pickup region creates packaging and thermal-soak challenges (composites, hydraulics, loom, sensors) and increases risk of heating the airbox/engine bay unless heavily insulated.",
+            "Blowing hot air into the rear corner risks adverse interaction with rear wing/beam wing legality (e.g., intent and scrutiny around \u2018blown\u2019 aero concepts), even if nominally \u201ccooling\u201d."
+          ],
+          "summary": "As an aero-cooling concept it\u2019s physically plausible, but it fails the sanity check because the key enabler\u2014a maximized 200mm legal suspension/engine-cover aperture used as an exhaust duct\u2014is not a generally legal/available bodywork opening in that area under modern F1 regulations."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Centrifugal Internal Wheel Closing Panels",
+      "car_area": "suspension",
+      "concept_description": "We downsize the mechanical rear brake disc to the absolute minimum required to pass the FIA 2500Nm test. Inside the freed-up drum volume, we design the stationary wheel rim closing panels with complex centrifugal fan blade shapes on their inboard faces. As the wheel hub rotates near the stationary panel, it pumps hot air from the brakes into the structural carbon of the wheel rim.",
+      "performance_mechanism": "This mechanically pumps heat away from the brakes without dumping it out into the aerodynamic wake. The heat soaks into the wheel rim, acting as a thermal battery that rapidly warms the tire carcass during qualifying out-laps and safety car periods, resolving the tire warm-up issues of the 2026 tires.",
+      "lay_summary": "We shrink the rear brakes to make room for specially shaped covers inside the wheel. While these covers don't spin, their shape acts like a vacuum as the wheel spins past them, sucking hot air from the brakes and trapping it in the metal of the wheel to keep the tires warm.",
+      "enabling_articles": [
+        "C10.7.2(e)",
+        "C10.7.5",
+        "C11.1.1"
+      ],
+      "regulatory_hook": "C10.7.2(e) mandates closing panels to block air between cavities but does not restrict their internal surface geometry. C11.1.1 allows downsizing the rear brake, freeing the necessary volume to shape these panels as fluid pumps.",
+      "feasibility_and_risk": "Structurally simple, but thermal modeling is critical. Pumping too much heat during a race stint could overheat the rear tire carcass, meaning the brake-by-wire system must precisely manage mechanical vs regenerative braking to control heat generation.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, but they do not support the enabling claims that closing-panel internal geometry is unrestricted or that C11.1.1 permits rear brake downsizing to free volume for aerodynamic/fluid-pump shaping.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.7.2(e)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does mandate no air passage between inboard and outboard rim cavities and permits a closing panel, but it also restricts panels to those required to prevent airflow and (for separate panels) requires compliance with other clauses; it does not positively support the idea that internal surface geometry is unrestricted or may be shaped as a fluid pump."
+            },
+            {
+              "article": "C10.7.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article regulates an annular outboard disc on the wheel (fitment, enclosure, materials) and does not support the claim about closing panels or brake downsizing/creating volume."
+            },
+            {
+              "article": "C11.1.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It defines brake system architecture and sets a minimum rear braking capability (2500Nm per rear wheel at max 150barG), but it does not 'allow downsizing the rear brake' or imply brake components may be reduced to free volume."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, but they do not support the enabling claims that closing-panel internal geometry is unrestricted or that C11.1.1 permits rear brake downsizing to free volume for aerodynamic/fluid-pump shaping."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the proposed fan-blade/pumping closing panels are features intended to influence wheel-rim heat transfer, which is explicitly forbidden by C10.7.2(k).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.7.2(k)",
+          "violation_explanation": "The concept deliberately shapes the stationary closing panel (a permitted wheel-rim feature under C10.7.2(e)/(c)(v)) as a centrifugal pump to drive hot brake air into/through the wheel rim structure, i.e. it is a feature intended to influence the heat transfer characteristics of the wheel rim, which is explicitly not permitted by C10.7.2(k).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C10.7.2(k) is a direct prohibition: designing closing-panel internal geometry to pump hot brake air into the rim is an intentional thermal-management device affecting rim heat transfer, regardless of whether the panel\u2019s primary sealing function under C10.7.2(e) is still met.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL because the proposed fan-blade/pumping closing panels are features intended to influence wheel-rim heat transfer, which is explicitly forbidden by C10.7.2(k)."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The concept\u2019s intent to route brake heat into the carbon wheel rim to warm tyres is a clear structural/thermal and likely regulatory dealbreaker, even if some elements (disc downsizing, airflow shaping) are individually plausible.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Actively using brake cooling flow to deliberately heat the wheel rim (and thus the tire) is fundamentally unsafe and likely non-compliant: F1 rims are carbon-fibre composites with strict temperature limits and FIA controls exist to prevent devices intended to transfer/harvest brake heat into the tyre (historically policed as a tyre-heating concept), so the core mechanism risks structural damage and regulatory rejection.",
+          "concerns": [
+            "Carbon wheel rims are not designed to be a high-temperature heat sink; sustained brake-temperature air can exceed resin Tg/pyrolysis limits and degrade stiffness/strength, with a clear risk of rim failure.",
+            "The thermal path from rim to tyre carcass is weak/slow relative to the risk: most heat will stay in the rim/inner air and may not controllably warm the carcass without overheating the rim.",
+            "Generating meaningful pumping action with a stationary panel and small rotor-stator gap adds shear heating and parasitic losses and may create unpredictable local hotspots.",
+            "Downsizing the rear mechanical disc to the minimum test margin is operationally risky given variability in cooling, contamination, and BBW failure modes; rear discs still see significant energy in some scenarios.",
+            "Any \u201cstationary wheel rim closing panels\u201d must fit within existing wheel/deflector legality and packaging; complex fan features near rotating parts raise tight clearance and debris/ingestion sensitivity."
+          ],
+          "summary": "The concept\u2019s intent to route brake heat into the carbon wheel rim to warm tyres is a clear structural/thermal and likely regulatory dealbreaker, even if some elements (disc downsizing, airflow shaping) are individually plausible."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Decoupled Multi-Node Heave/Roll Rocker",
+      "car_area": "suspension",
+      "concept_description": "We actuate the inboard front suspension using a single rocker per wheel, but attach the heave spring and the roll damper to completely different geometric nodes on that same rocker. The heave node is positioned so its mechanical advantage drops off sharply as the suspension compresses, while the roll node maintains a linear advantage.",
+      "performance_mechanism": "When the car drops in Straight-Line active aero mode, the falling mechanical rate on the heave node allows the incidental hysteresis of the damper seals to temporarily 'stick' the car in a lower ride height, reducing drag. However, because the roll node is on a separate geometric arc, the car retains full, linear roll stiffness for high-speed cornering stability.",
+      "lay_summary": "By connecting the different suspension springs to different points on the same pivot arm, the suspension acts soft when the car squats down on the straights, keeping it low for top speed. But the moment the car turns and leans, the other spring kicks in with full stiffness to keep the car stable.",
+      "enabling_articles": [
+        "C10.4.1",
+        "C10.4.2"
+      ],
+      "regulatory_hook": "C10.4.1 mandates only a single rocker per wheel and a single outboard connection. However, C10.4.2 places no limit on the number or position of inboard connections (nodes) to that single rocker, allowing mechanical decoupling of the inboard elements.",
+      "feasibility_and_risk": "High feasibility. Calculating the exact geometry to achieve the non-linear heave rate without introducing binding in the roll phase is a complex kinematics problem, but perfectly solvable with modern CAD/sim tools.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "C10.4.1 supports the single-rocker/single-outboard-connection point, but C10.4.2 does not support the asserted freedom to add inboard nodes to enable mechanical decoupling, given its explicit parallel-only and DOF restrictions.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly requires the inboard suspension to be actuated via a single rocker per wheel and allows only a single outboard suspension connection to each rocker."
+            },
+            {
+              "article": "C10.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "While it does not state a numeric limit on how many nodes may connect to a rocker, it imposes strong functional restrictions (nodes only permit relative rotation; elements must function only in parallel; only one DOF between an element\u2019s end nodes; no functional connections to other parts of an element; no other devices acting on the rocker). The claim that it therefore 'allows mechanical decoupling of the inboard elements' is not supported and is likely contradicted by the 'only in parallel' requirement."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C10.4.1 supports the single-rocker/single-outboard-connection point, but C10.4.2 does not support the asserted freedom to add inboard nodes to enable mechanical decoupling, given its explicit parallel-only and DOF restrictions."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "Using multiple inboard pickup nodes on the single permitted rocker to obtain different motion ratios (non-linear for heave, linear for roll) does not clearly breach C10.4.1 or C10.4.2 as written, provided each element remains a simple 2-node, 1-DOF element with rotational nodes and no additional devices act on the rocker.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "Article C10.4.2(b) (elements must function only in parallel to any other) could be alleged to be undermined if the geometry effectively creates a quasi-series/compound behaviour between heave and roll elements (e.g., if the same DOF passes through one element first or if load in one element materially changes the operating point/lever ratio seen by the other), but as described both elements still act between their own two nodes with the rocker as the common intermediate, which is consistent with permitted parallel actuation.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "Using multiple inboard pickup nodes on the single permitted rocker to obtain different motion ratios (non-linear for heave, linear for roll) does not clearly breach C10.4.1 or C10.4.2 as written, provided each element remains a simple 2-node, 1-DOF element with rotational nodes and no additional devices act on the rocker."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Non-linear heave vs linear roll via separate rocker nodes is plausible, but relying on damper seal hysteresis to hold a low ride height is fundamentally non-robust and would not be a viable or predictable mechanism.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The proposed performance mechanism relies on suspension/damper seal hysteresis to 'stick' the car at a lower ride height, which is not a controllable or reliable physical latch; under real dynamic loads (tyre forces, aero variation, kerb inputs) the system will not consistently hold a lowered position and would produce unpredictable ride-height/transient behavior rather than a stable drag reduction.",
+          "concerns": [
+            "Using friction/hysteresis as a functional state mechanism will be highly temperature-, wear-, and manufacturing-variation dependent (seal friction changes markedly with heat and age).",
+            "A sharply falling motion ratio in heave can drive very high local rocker/link loads early in travel and may create poor damper velocities/resolution, making platform control difficult and risking bottoming/porpoising sensitivity.",
+            "Separating heave and roll pickup points on a single rocker is kinematically plausible, but packaging and clearances around the monocoque, steering rack, and torsion elements can become very tight when adding multiple nodes and non-linear arcs.",
+            "Any meaningful ride-height change for drag would likely require more than incidental hysteresis can provide; if the non-linearity is strong enough to matter, it may compromise consistency over bumps and braking."
+          ],
+          "summary": "Non-linear heave vs linear roll via separate rocker nodes is plausible, but relying on damper seal hysteresis to hold a low ride height is fundamentally non-robust and would not be a viable or predictable mechanism."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Micro-Airfoil Drum Deflector Stays",
+      "car_area": "aero_bodywork",
+      "concept_description": "We profile the three permitted 20mm front drum deflector stays not as simple structural rods, but as extreme micro-airfoils with high angles of attack. We position them precisely at the outermost allowed boundary of their legal volume, staggering them to form a multi-element cascade right behind the front tire contact patch.",
+      "performance_mechanism": "These micro-airfoils act as powerful, legal vortex generators. They capture the messy 'tyre squirt' wake coming off the front wheel and violently spin it into a cohesive outwash vortex. This vortex seals the forward edge of the underfloor tunnels, locking in the ground effect downforce exactly at the apex.",
+      "lay_summary": "The rules allow three small structural rods to hold parts of the front wheel cover together. Instead of making them round, we shape them like tiny airplane wings. They spin the messy air coming off the front tires into a mini tornado that seals the edge of the floor, creating more grip in corners.",
+      "enabling_articles": [
+        "C3.14.8",
+        "C3.15.4"
+      ],
+      "regulatory_hook": "Article C3.14.8 allows up to three front drum deflector stays up to 20mm in diameter. Crucially, it only requires them to have 'at least one axis of symmetry' in their cross-section within that 20mm cylinder, leaving us free to shape them as aggressive, symmetrical teardrop airfoils.",
+      "feasibility_and_risk": "Very high feasibility. They are cheap to manufacture and easily iterated in the wind tunnel. The main risk is that if the stays flex under aero load, they could fall foul of moving aerodynamic device regulations, so they must be manufactured from ultra-stiff carbon or titanium.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "C3.14.8 exists and materially supports the core enabling claim about number/size and a symmetry-only cross-section constraint, while C3.15.4 exists but is not relevant support for that specific shaping argument.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.14.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It permits up to three Front Drum Deflector Stays, each fully contained within a 20mm diameter right circular cylinder, and requires that in any plane normal to the cylinder axis the cross-section has at least one axis of symmetry\u2014consistent with using a symmetric teardrop/airfoil-like section so long as the stay remains within the 20mm cylinder."
+            },
+            {
+              "article": "C3.15.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article governs trimming/combining the stays with the wheel and deflector and limits fillet radius and visibility from inboard; it does not support the specific claim about allowing three stays of 20mm diameter with only a symmetry requirement (that is covered by C3.14.8)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.14.8 exists and materially supports the core enabling claim about number/size and a symmetry-only cross-section constraint, while C3.15.4 exists but is not relevant support for that specific shaping argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited articles do not expressly forbid symmetric airfoil-like stays within a 20mm cylinder, but legality will hinge on interpretation/purpose and especially on meeting the strict \u2018not visible from inboard\u2019 condition after trimming.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.14.8(c) only requires that the cross-section (in planes normal to the stay axis) has at least one axis of symmetry, and C3.14.8(a) only constrains the stay to fit within a 20mm diameter cylinder; neither explicitly bans an aerodynamically aggressive, symmetric teardrop/airfoil-like profile. However, the concept\u2019s intent (a multi-element cascade of micro-wings) sits on an implicit purpose/interpretation boundary: whether these parts are meant to be primarily structural stays versus functional aerodynamic devices is not explicitly resolved by the cited text, leaving room for differing reasonable interpretations and for FIA to argue \u201cspirit\u201d/purpose-based restriction not stated here.",
+          "strongest_objection": "C3.15.4 requires that after trimming/combining the Front Drum Deflector Stay \u2018must not be visible from inboard\u2019; positioning the stays at the outermost boundary and shaping them as high-incidence airfoils increases the risk that some portion remains inboard-visible in at least one viewing direction once attached/trimmed to the wheel and deflector volumes, which would be a clear, enforceable non-compliance if any inboard line-of-sight exists.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.14.8(c) symmetry to justify the airfoil shaping but does not address the most likely hard-fail trigger: C3.15.4\u2019s \u2018must not be visible from inboard\u2019 requirement after trimming/union, which may be difficult to satisfy with a deliberately outboard, multi-element, high-AoA cascade geometry.",
+          "summary": "GREY: the cited articles do not expressly forbid symmetric airfoil-like stays within a 20mm cylinder, but legality will hinge on interpretation/purpose and especially on meeting the strict \u2018not visible from inboard\u2019 condition after trimming."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and plausible as a vortex-management concept, with the main non-fatal risks being legality interpretation and maintaining stiffness/robustness under highly unsteady wheel-wake loads.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: those members are primarily there as structural stays; making them act like a multi-element wing cascade could be judged as an aerodynamic device rather than an allowed stay/deflector, depending on the exact wording of the stay geometry/section rules and how strictly \u201cprimarily structural\u201d intent is enforced.",
+            "Load/stiffness risk: high AoA micro-airfoils at the wheel wake can generate large unsteady side loads and vibration; staying within deflection limits for aero/technical tests may be harder than expected, especially with such small chord/thickness constraints.",
+            "Flow-quality risk: the tyre squirt/wheel wake region is highly unsteady and ride-height sensitive; you may get intermittent vortex breakdown or inconsistent \u201csealing,\u201d which can hurt balance rather than help it.",
+            "Packaging/robustness: placing them at the outermost legal boundary close to debris and tyre growth increases damage risk and could create failure modes that trigger black/orange flag concerns."
+          ],
+          "summary": "Physically buildable and plausible as a vortex-management concept, with the main non-fatal risks being legality interpretation and maintaining stiffness/robustness under highly unsteady wheel-wake loads."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Macro-Aero Outboard Camber Shims",
+      "car_area": "suspension",
+      "concept_description": "We design drastically oversized, aerodynamically profiled camber adjustment shims located between the outboard upper wishbone and the upright. Rather than being simple 5mm metal plates, these shims are extended outward and shaped into turning vanes that sit right in the wheel wake.",
+      "performance_mechanism": "Because these parts sit outboard in the clean airstream, their aerodynamic profile acts as a flow conditioner. They help turn the turbulent wake from the rotating wheel outboard and away from the critical Y250 Y-plane, smoothing the airflow arriving at the rear wing and diffuser edges.",
+      "lay_summary": "We take the small metal spacers normally used to adjust wheel angles in the pit lane and make them massive and shaped like wings. Because they are legally considered setup parts, they dodge the strict rules about suspension shapes, allowing us to use them to push messy air away from the back of the car.",
+      "enabling_articles": [
+        "C10.3.6(a)(i)"
+      ],
+      "regulatory_hook": "Article C10.3.6(a)(i) explicitly exempts 'static ride height, camber, or toe adjustment components' from the strict 3.5:1 aspect ratio, symmetry, and centroid rules that govern the shape of the main suspension arms.",
+      "feasibility_and_risk": "Mechanically straightforward, but we must ensure the FIA accepts these as genuine 'camber adjustment components'. To mitigate risk, we will design a verifiable pit-lane procedure where mechanics actually swap these oversized aero-shims to adjust camber, proving their primary structural purpose.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited sub-article exists and does create a narrow exception for adjustment components, but the claim attributes exemptions from a non-existent 3.5:1 aspect ratio rule and overstates the scope of the exemption, so the enabling citation does not support the concept as written.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.3.6(a)(i)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.3.6(a)(i) exists and provides a minimal exception to the cross-section/centroid-related requirements in C10.3.6(a) for 'static ride height, camber, or toe adjustment components', but it does not mention (or exempt anything from) any '3.5:1 aspect ratio' rule, nor does it broadly exempt the components from all symmetry/centroid rules governing main suspension arms beyond being a limited exception under part (a)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited sub-article exists and does create a narrow exception for adjustment components, but the claim attributes exemptions from a non-existent 3.5:1 aspect ratio rule and overstates the scope of the exemption, so the enabling citation does not support the concept as written."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: C10.3.6(a)(i) does not override C10.3.6(b), and non-circular aero-profiled shims in the external airflow on suspension are prohibited.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.3.6(b)",
+          "violation_explanation": "The proposed oversized, aerodynamically profiled camber shims are intended to act as turning vanes in the wheel wake, i.e. they are exposed to the External Air Stream and are not of circular cross section when measured normal to their load line. C10.3.6(b) prohibits any structural part of each suspension member from being in contact with the External Air Stream unless it is circular in such a section. The C10.3.6(a)(i) exception only relaxes aspects of (a) (symmetry/constant section/centroid), not the separate prohibition in (b).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if re-characterised as an 'adjustment component' under C10.3.6(a)(i), the design remains an external aerodynamic device on a suspension linkage; C10.3.6(b) is a hard ban on non-circular suspension-member structure in the External Air Stream and is directly targeted at preventing exactly this kind of aero shaping.",
+          "missed_objection": true,
+          "missed_objection_detail": "A secondary but meaningful objection is that making the shim 'extended outward' and functioning as a vane risks being treated as bodywork/aerodynamic device rather than a bona fide adjustment component of minimal extent; even under C10.3.6(a)(i) the word 'minimal' frames the permitted exceptions and the described geometry goes well beyond what would be accepted as an adjustment feature. This is not needed to fail it, but it strengthens the enforcement case on intent/spirit.",
+          "summary": "FAIL: C10.3.6(a)(i) does not override C10.3.6(b), and non-circular aero-profiled shims in the external airflow on suspension are prohibited."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Physically buildable, but as described it is a clear likely rules-illegal outboard aero device masquerading as a camber shim, so it fails a basic sanity check on feasibility for F1.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "These would be treated as outboard aerodynamic devices attached to the suspension/upright (aerodynamic influence is their purpose), which is prohibited under the FIA bodywork/aero device and suspension regulations; using a camber-adjustment function as justification is very unlikely to make them legal at the size/shape described.",
+          "concerns": [
+            "Very high risk of failing deflection/robustness requirements: a large vane on the upright will see significant aero and debris loads, adding compliance and fatigue risk at a critical joint.",
+            "Increased unsprung mass and polar moment at the wheel end would be non-trivial and could harm mechanical grip and kerb/ride behaviour.",
+            "Packaging and interference risk with wheel, brake duct, tyre growth/lock, and steering angles; also likely to be damage-prone in wheel-to-wheel contact.",
+            "Aerodynamic benefit is uncertain: the wheel wake is highly unsteady and interacts with existing deflectors/brake duct furniture; a fixed shim-vane may add drag or worsen downstream flow in some yaw/steer conditions."
+          ],
+          "summary": "Physically buildable, but as described it is a clear likely rules-illegal outboard aero device masquerading as a camber shim, so it fails a basic sanity check on feasibility for F1."
+        }
+      }
+    }
+  ]
+}

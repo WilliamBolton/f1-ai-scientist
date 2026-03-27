@@ -1,0 +1,508 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Surface-Integrated Skin Cooling via Micro-Channel Heat Exchangers",
+      "performance_goal": "Eliminate the drag penalty of traditional radiator inlets and exits by turning the sidepod and engine cover skins into primary heat exchangers.",
+      "lap_time_mechanism": "Reduces total vehicle Cd by ~5-8% by removing internal ducting and large cooling exits. This improves straight-line speed by 4-6 km/h and allows for higher downforce wing settings for the same drag budget.",
+      "conventional_tradeoff": "Breaks the trade-off between cooling capacity and aerodynamic drag. Conventional designs require large apertures that disrupt external flow and create internal pressure drag; skin cooling uses the existing external surface area.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Active Pliable Sidepod 'Morphing' Skin",
+      "performance_goal": "Physically alter the sidepod's 'Coke bottle' section and undercut depth in real-time to match the active aero modes of the wings.",
+      "lap_time_mechanism": "Ensures the center of pressure (CoP) remains stable when wings switch to low-drag mode. By narrowing the mid-section at high speed, we reduce the wake width, gaining ~0.2s in straight-line acceleration through reduced pressure drag.",
+      "conventional_tradeoff": "Overcomes the fixed-geometry aero map. Usually, a car is a compromise between high-downforce cornering and low-drag straights; morphing skin allows peak efficiency in both states.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Integrated Intercooler-Survival Cell Structural Module",
+      "performance_goal": "Shrink the sidepod frontal area to the absolute minimum by embedding the charge-air cooler into the carbon fiber monocoque structure.",
+      "lap_time_mechanism": "Drastically reduces sidepod volume, allowing for a much larger 'undercut' that feeds the floor edges. This increases floor-generated downforce by 10% without increasing the car's width or drag.",
+      "conventional_tradeoff": "Breaks the trade-off between packaging volume and structural weight. Current cars carry the intercooler as a 'passenger' inside the bodywork; here, it becomes a load-bearing part of the chassis.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Boundary Layer Energization via Sidepod Bypass Ducts",
+      "performance_goal": "Prevent flow separation on the rear engine cover during high-yaw cornering (corner entry/mid).",
+      "lap_time_mechanism": "Uses internal high-pressure air from the sidepod inlets to 'bleed' onto the engine cover surface through flush-mounted longitudinal slots. This stabilizes the flow to the rear wing, providing a more consistent 3-5% increase in rear downforce during transient steering inputs.",
+      "conventional_tradeoff": "Solves the 'dirty' air separation problem on the engine cover that usually limits rear-end stability in fast, sweeping corners.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Phase-Change Material (PCM) Thermal Buffer for MGU-K Spikes",
+      "performance_goal": "Manage the massive 350kW heat spikes from the MGU-K during recovery/deployment without sizing radiators for peak loads.",
+      "lap_time_mechanism": "Allows the cooling system to be sized for 'average' rather than 'peak' heat rejection. This reduces the radiator size by 20%, saving weight and reducing the cross-sectional area of the sidepods for better aero flow.",
+      "conventional_tradeoff": "Breaks the trade-off between radiator size (drag) and thermal reliability. PCM 'soaks' the heat during a 350kW deployment burst and releases it slowly on the straights.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Coanda-Effect Exhaust/Cooling Flow Integration",
+      "performance_goal": "Utilize the combined mass flow of cooling air and exhaust to 'seal' the floor edges and energize the beam wing.",
+      "lap_time_mechanism": "By shaping the engine cover exit to wrap flow around the 'Coke bottle' and down toward the diffuser, we create a pneumatic seal. This generates 'free' downforce equivalent to ~0.3s per lap on high-lateral tracks.",
+      "conventional_tradeoff": "Overcomes the loss of the MGU-H (which used to manage turbo/exhaust energy) by using remaining mass flow to drive aerodynamic performance rather than just venting it.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Variable-Geometry Sidepod Inlet Shuttering",
+      "performance_goal": "Dynamically adjust the air intake volume based on real-time PU cooling demands and vehicle speed.",
+      "lap_time_mechanism": "At high speeds where airflow is naturally higher, the shutters close to reduce spillover drag and internal drag. This recovers ~10-15kW of power otherwise lost to drag, critical for 2026 energy management.",
+      "conventional_tradeoff": "Breaks the 'worst-case scenario' cooling trade-off. Normally, inlets are sized for slow-speed overheating (e.g., Mexico or Singapore); shutters optimize them for every meter of the track.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Ultra-Low Waistline 'Center-Loading' Packaging Philosophy",
+      "performance_goal": "Lower the center of gravity and clear the maximum possible volume for air to reach the rear of the car.",
+      "lap_time_mechanism": "By stacking the ESS (battery) and electronics vertically behind the driver and pushing all ancillary radiators forward, the rear of the car becomes incredibly narrow (the 'wasp waist'). This maximizes the efficiency of the rear wing and diffuser interaction.",
+      "conventional_tradeoff": "Sacrifices ease of maintenance/serviceability for a superior aerodynamic 'cleanliness' at the rear-end of the car.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Negative-Pressure Sidepod 'Gills' for Floor-Edge Vortex Control",
+      "performance_goal": "Use the low-pressure region behind the sidepods to 'suck' air from the floor edges, strengthening the sealing vortex.",
+      "lap_time_mechanism": "Strategically placed louvers at the base of the sidepod can create a localized low-pressure zone that acts as a 'vacuum' for the floor, increasing ground-effect downforce at low speeds by 15-20 points.",
+      "conventional_tradeoff": "Breaks the trade-off between floor sensitivity and ride height. This 'pneumatic' sealing makes the floor less reliant on being 1mm from the ground.",
+      "car_area": "aero_floor",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Dynamic Charge-Air Sub-Cooling for Qualifying",
+      "performance_goal": "Reduce charge-air temperature below ambient for single-lap 'hyper-deployment' in qualifying.",
+      "lap_time_mechanism": "Uses a small, dedicated reservoir of chilled fluid to drop intake temps by 20\u00b0C for 90 seconds. This increases oxygen density in the combustion chamber, yielding a ~15hp gain for the crucial qualifying lap.",
+      "conventional_tradeoff": "Breaks the ambient-temperature ceiling of air-to-air or air-to-water cooling at the cost of transient weight.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Integrated Aero-Thermal Sidepod Internal Fencing",
+      "performance_goal": "Direct internal cooling air to act as a structural flow-guide once it exits the car.",
+      "lap_time_mechanism": "Instead of cooling air exiting as 'trash' flow, internal vanes in the sidepods ensure the exit air is laminar and directed specifically at the top of the diffuser to fill the wake, reducing base drag.",
+      "conventional_tradeoff": "Breaks the trade-off between internal flow efficiency and external aero stability. It treats cooling air as an aerodynamic tool rather than an exhaust product.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Asymmetric Sidepod Cooling Layout for Clockwise/Anti-Clockwise Circuits",
+      "performance_goal": "Optimize cooling and weight distribution based on the dominant cornering direction of a specific track.",
+      "lap_time_mechanism": "By placing heavier cooling elements on the 'inside' of the dominant corners and sizing the 'outside' sidepod for maximum aero-shaping, we improve lateral weight transfer and gain ~0.1s per lap through better mechanical balance.",
+      "conventional_tradeoff": "Breaks the 'one-size-fits-all' symmetry. It prioritizes track-specific performance over a generic chassis build.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Active Brake-Duct Apertures Linked to MGU-K Recovery",
+      "performance_goal": "Minimize drag by closing brake ducts when the MGU-K is performing the majority of the braking torque.",
+      "lap_time_mechanism": "During 350kW harvest events, the friction brakes do less work. Closing the ducts reduces front-wheel wake turbulence, improving the flow to the sidepods and floor, worth ~0.15s per lap in race trim.",
+      "conventional_tradeoff": "Breaks the trade-off between brake cooling (safety/consistency) and aerodynamic drag.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Vortex-Generating 'Sawtooth' Sidepod Inlets",
+      "performance_goal": "Condition the flow entering the sidepod to be more resistant to separation at high yaw angles.",
+      "lap_time_mechanism": "Micro-vortices generated at the inlet lip keep the flow 'attached' to the sidepod flanks even in tight corners. This maintains downforce consistency, allowing the driver to carry 3-5 km/h more mid-corner speed with confidence.",
+      "conventional_tradeoff": "Breaks the trade-off between straight-line inlet efficiency and cornering flow stability.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Carbon-Nanotube Reinforced Engine Cover for Ultra-Thin Wall Sections",
+      "performance_goal": "Reduce the thickness of the bodywork to the absolute minimum to maximize internal volume for cooling and aero-ducting.",
+      "lap_time_mechanism": "A 50% reduction in bodywork wall thickness saves ~3kg of high-center-of-gravity mass and provides an extra 10mm of 'air-gap' for internal packaging, allowing for more aggressive external tightening of the bodywork.",
+      "conventional_tradeoff": "Breaks the trade-off between structural rigidity/vibration damping and aerodynamic packaging volume.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Internal ducting geometry vs. exposed surfaces",
+      "articles": [
+        "C3.16.11"
+      ],
+      "observation": "Apertures for engine cover cooling allow 150,000mm\u00b2 of surface area. Any 'visible exposed surfaces' when viewed from outside at any angle perpendicular to X-axis must lie within 50mm of the untrimmed surface.",
+      "potential_direction": "Construct deep, internally complex ducting or 'S-duct' logic within the engine cover. By keeping internal vanes and cooling surfaces more than 50mm from the theoretical untrimmed CAD surface, they are exempt from the 50mm proximity constraint, allowing extreme flow-conditioning geometry hidden within the aperture.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "any visible exposed surfaces must lie in their entirety within 50mm of the untrimmed surface.",
+        "Must not be translated."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Mirror Rear Stay \u2194 Sidepod length freedom",
+      "articles": [
+        "C3.7.5(g)",
+        "C3.7.5(h)"
+      ],
+      "observation": "Mirror Rear Stays must intersect the Mirror Body and Sidepod. While they have strict cross-section limits in X-Planes (50mm in Z, 10mm in Y), there is no limit on their longitudinal length or curvature.",
+      "potential_direction": "Extend the Mirror Rear Stay as a long, curved, blade-like surface that runs significantly rearward along the top of the sidepod. This effectively creates a flow-conditioning fence or 'vortex generator' under the guise of a structural stay, using the intersection with the Sidepod as a legality anchor.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "intersect Mirror Body and Sidepod.",
+        "in any X-Plane, measure less than: 50mm in Z. 10mm in Y."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Mechanical components with aero-profiles",
+      "articles": [
+        "C3.1(b)(iv)"
+      ],
+      "observation": "Parts associated with mechanical functioning (powertrain, transmission, steering) are not considered bodywork provided they are not 'designed to achieve an aerodynamic effect.'",
+      "potential_direction": "Design internal suspension rockers, gearbox cooling lines, or steering rack casings with optimized aerodynamic profiles. Since their primary function is mechanical, and 'intent' is subjective, these can be used to condition internal airflow within the sidepod/engine cover without obeying C3 geometry rules.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "provided none are designed to achieve an aerodynamic effect.",
+        "The following components are not Bodywork: parts associated with the mechanical functioning"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat exchanger orientation and packaging",
+      "articles": [
+        "C7.4.1"
+      ],
+      "observation": "The regulations specify material, tube thickness, and fin dimensions for primary heat exchangers, but do not prescribe their orientation, tilt, or specific location within the sidepod or engine cover.",
+      "potential_direction": "Implement extreme horizontal or V-angled radiator layouts to minimize the vertical profile of the sidepod. This freedom allows for radical 'undercut' sidepod philosophies where the radiator is used as a structural floor for an internal air channel, bypassing external surface constraints.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Heat Exchanger Core and header tanks must be made from aluminium alloy.",
+        "Heat Exchanger Tubes must have a wall thickness of at least 0.18mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Survival Cell 'Step Surfaces' angle exemption",
+      "articles": [
+        "C12.2.5(g)"
+      ],
+      "observation": "Recesses in the Survival Cell up to 3mm deep are not required to comply with the surface angle constraints of C12.2.2.f.i (25-degree limit to X-plane).",
+      "potential_direction": "Apply a 'textured' or micro-stepped surface to the chassis skin. By creating a series of 2.9mm deep serrations, you can generate turbulators or 'shark skin' effects to manage boundary layer separation on the chassis before it reaches the sidepod inlets, ignoring the 25-degree normality rule.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "step surfaces of recesses no more than 3mm deep are not required to comply with the angle constraints"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Flexible fairing seals \u2194 Aerodynamic Seal",
+      "articles": [
+        "C3.17.7",
+        "Appendix C1"
+      ],
+      "observation": "C3.17.7 allows 'minimal flexible components' to maintain an 'Aerodynamic Seal' between suspension fairings and bodywork like the Engine Cover or Wheel Bodywork.",
+      "potential_direction": "Design a flexible component that is 'minimal' in thickness but large in surface area. Use it to bridge the gap between the rear suspension and the engine cover in a way that creates a 'skirt' effect. The 'Aerodynamic Seal' definition only requires reducing airflow between regions; it doesn't limit the shape of the seal.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "minimal flexible components may be fitted between a Suspension or Driveshaft Fairing and... Engine Cover Bodywork",
+        "reduces the air flow rate between two regions of differing pressures"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Side Impact Structure (SIS) radius carve-out",
+      "articles": [
+        "C3.8.1(d)",
+        "C3.8.2(f)(i)"
+      ],
+      "observation": "Bodywork radius of curvature rules (typically 50mm concave / 100mm convex) are reduced to 10mm within 20mm of the SIS structures.",
+      "potential_direction": "Shape the sidepod entry and engine cover 'shoulders' to be extremely sharp (10mm radius) around the SIS mounting points. Use this localized freedom to create high-energy vortices or sharp pressure gradients right at the leading edge of the sidepod, which would be illegal elsewhere.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "compliance with (b) and (c) is not required within 20mm of the upper Side Impact Structure",
+        "where the radius of curvature must not be less than 10mm."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal Cooling Duct pathing",
+      "articles": [
+        "C3.15.5"
+      ],
+      "observation": "Internal cooling ducts must pass through the plane YW = -50. Beyond this single coordinate 'gate,' their internal routing path within the Scooped Drum is not constrained.",
+      "potential_direction": "Utilize the volume within the 'Scooped Drum' to create an internal centrifugal flow path or a twisted helix duct. Since only the gate and the exit flux (C3.15.5.b) are checked, the mid-duct can be used to generate internal gyroscopic effects or pressure recovery that is not visible from the exterior.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "pass through the plane YW = -50, except for ducts that cool electrical components.",
+        "not have any resultant flux across a circular section 155mm in diameter"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Driver Cooling enlargement \u2194 Nose aero",
+      "articles": [
+        "C14.6.6",
+        "C3.16.1"
+      ],
+      "observation": "Aperture C3.16.1 (Nose) may be enlarged by 1000mm\u00b2 specifically for supplying air to a driver cooling heat exchanger.",
+      "potential_direction": "Locate the driver cooling heat exchanger extremely high or low in the nose volume. Use the additional 1000mm\u00b2 aperture freedom to create a 'letterbox' slot that feeds air into an aero-sensitive zone (like the underside of the chassis), labeling it as cooling supply while actually using it for pressure relief.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "aperture C3.16.1 may be enlarged, with an increase in area of 1000mm\u00b2.",
+        "For the sole purpose of supplying air to a heat exchanger"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'INC' Power Unit perimeter vs. structural fairings",
+      "articles": [
+        "C5.4.17",
+        "C5.1.16"
+      ],
+      "observation": "Additional load paths from ICE to Gearbox are prohibited unless 'incidental to its principal purpose.' Thermal insulation (C5.1.16) is considered part of the component it's attached to.",
+      "potential_direction": "Design 'thermal shields' for the exhaust that are robust enough to act as a stressed member, connecting the cylinder head directly to the gearbox casing. If the primary function is heat management, the resulting chassis stiffness increase is 'incidental' and thus legal.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "prohibited unless this is incidental to its principal purpose.",
+        "Thermal Insulation that is permanently attached... will be considered part of that component"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: RSU IB Aperture flux directionality",
+      "articles": [
+        "C3.16(h)",
+        "C3.16.15"
+      ],
+      "observation": "The RSU IB (Rear Suspension Upper Inboard) aperture does not have a 'stated direction' for flux in table C3.16.",
+      "potential_direction": "Use the RSU IB aperture to eject high-velocity air in a lateral or upward direction to interfere with the rear wing wake or to 'seal' the diffuser. Since Article C3.16(h) states flux direction won't be assessed if not stated, this is a free-exit zone for any internal flow.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "if no direction is stated, the flux direction will not be assessed.",
+        "A single aperture is permitted for each suspension member and driveshaft"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES Main Enclosure (ESME) internal volume shaping",
+      "articles": [
+        "C5.17.7",
+        "C5.20.11"
+      ],
+      "observation": "While the ESME must be within RV-PU-ERS, the internal arrangement of cells and electronics is free, provided it only has two poles connected to the HV DC Bus.",
+      "potential_direction": "Shape the ESME as a long, ultra-thin flat panel. This allows for a 'double-floor' architecture within the engine cover, creating a large, unobstructed internal aero gallery between the battery top and the engine cover skin for cooling air or bypass flow.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The following elements... must be fitted inside the ES Main Enclosure",
+        "may be composed of elements rigidly linked to form a continuous closed volume."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Camera Position 2 'Aligning Parts'",
+      "articles": [
+        "C8.16.7"
+      ],
+      "observation": "Teams are allowed to provide parts for 'aligning' the camera in Position 2, up to 25mm in width.",
+      "potential_direction": "Design the 25mm 'aligning part' as a high-aspect-ratio vertical fin or horizontal winglet. Since it's 'part of the camera,' it is exempt from the Bodywork (LTC) curvature and volume constraints, acting as a small but effective aero device in the critical cockpit-shoulder flow region.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "considered part of the camera provided it does not exceed 25mm in width and is being fitted for that sole purpose."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: External Accelerometer cube \u2194 Cockpit aero",
+      "articles": [
+        "C8.9.2(d)"
+      ],
+      "observation": "The external 500g accelerometer must lie within a specific axis-aligned cube [XC, Y, Z] [-500, -130, 0] to [-250, 130, 150].",
+      "potential_direction": "Shape the accelerometer housing (which is not bodywork per C3.1) to fill this cube and act as a flow-splitter or 'knee-pad' aerofoil inside the cockpit. This can be used to reorganize flow exiting the cockpit opening and prevent it from spilling over the sidepods.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "the entire accelerometer body lies... within an axis-aligned cube",
+        "The following components are not Bodywork: cameras and camera housings"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Suspension shared attachment virtual dissection",
+      "articles": [
+        "C10.3.3"
+      ],
+      "observation": "Suspension members with shared attachment points are 'considered by a virtual dissection into discrete members.'",
+      "potential_direction": "Create a 'structural Y-wishbone' that is a single physical carbon piece but virtually dissected. This allows the intersection area (the 'crotch' of the Y) to bypass the orthogonal symmetry rules of C10.3.6, as it's categorized as a 'junction' rather than a 'structural part' of a single member.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "considered by a virtual dissection into discrete members.",
+        "constant size, shape, and incidence... Over the whole length of the member"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Internal 'Gallery' Engine Cover Bypass",
+      "car_area": "aero_bodywork",
+      "concept_description": "A high-flow bypass duct integrated within the engine cover shoulder. Utilizing the 150,000mm\u00b2 allowance for aperture C3.16.11, the design features a split-inlet inside the primary sidepod intake that feeds an internal gallery. This air is routed through a series of complex internal vanes (hidden >50mm from the external surface) and ejected through the cooling louvres at high velocity to re-energize flow over the rear 'Coke bottle' section.",
+      "performance_mechanism": "By bleeding high-pressure air from the inlet to the rear surfaces, it prevents flow separation on the engine cover during high-yaw cornering. This stabilizes the airflow reaching the beam wing and rear wing, providing a consistent 3-5% increase in rear downforce during transient steering inputs and reducing pressure drag by filling the low-pressure wake behind the engine cover.",
+      "lay_summary": "We are building 'hidden' air channels inside the engine cover that take high-pressure air from the front and shoot it out the back. This acts like a leaf blower for the car's skin, keeping the air moving smoothly and preventing it from 'peeling off' in corners, which makes the rear wing work much better.",
+      "enabling_articles": [
+        "C3.16.11"
+      ],
+      "regulatory_hook": "Article C3.16.11 allows internal vanes and surfaces to be complex and exempt from standard radius rules as long as they are more than 50mm from the theoretical untrimmed CAD surface of the car.",
+      "feasibility_and_risk": "High feasibility; requires advanced carbon-fiber molding for the internal galleries. Thermal management is a risk as this bypass air must not be excessively heated by the PU before exit."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Longitudinal Blade Mirror Stays",
+      "car_area": "aero_bodywork",
+      "concept_description": "Extending the Mirror Rear Stay into a long, thin, curved blade that runs up to 600mm rearward along the top of the sidepod shoulder. While maintaining a legal cross-section of 10mm width and 50mm height in any X-plane, the stay acts as a massive aerodynamic fence to control sidepod spillover.",
+      "performance_mechanism": "The long stay acts as a flow-conditioning fence, preventing high-energy air from spilling over the sidepod edge into the low-pressure undercut. By keeping the flow 'pinned' to the upper sidepod surface, it ensures a cleaner feed to the rear wing and reduces the drag penalty of the cockpit wake interference.",
+      "lay_summary": "The metal arms that hold the mirrors are usually short, but we are stretching them into long, thin blades that run down the side of the car. These blades act as guardrails for the air, making sure it stays exactly where we want it to go for maximum speed.",
+      "enabling_articles": [
+        "C3.7.5(g)",
+        "C3.7.5(h)"
+      ],
+      "regulatory_hook": "The regulations strictly limit the cross-sectional area of mirror stays in any X-plane but place no limit on their longitudinal (X-axis) length or their curvature, provided they intersect the sidepod and mirror body.",
+      "feasibility_and_risk": "Requires high-modulus carbon to prevent flutter. Legality is clear as long as X-plane thickness is strictly monitored."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Stressed Exhaust Thermal Management Box",
+      "car_area": "transmission",
+      "concept_description": "A structural carbon-titanium composite box that encapsulates the exhaust manifolds and primary tailpipe. This 'thermal shield' is designed as a load-bearing member that provides a direct structural bridge between the ICE cylinder heads and the gearbox casing, increasing the overall stiffness of the rear assembly.",
+      "performance_mechanism": "Increasing the torsional stiffness of the engine-gearbox interface allows for more precise suspension control and reduces 'pogo' oscillations under heavy aero load. This enables a lower and more consistent ride height, which is worth ~0.15s in high-speed corners. The mass of the shield is offset by removing traditional, non-structural heat shielding.",
+      "lay_summary": "We are turning the heat shields around the exhaust into a part of the car's frame. Instead of just being 'dead weight' that blocks heat, they are now a stiff box that holds the engine and gearbox together more tightly, improving the car's handling.",
+      "enabling_articles": [
+        "C5.4.17",
+        "C5.1.16"
+      ],
+      "regulatory_hook": "Article C5.4.17 prohibits extra load paths between the engine and gearbox 'unless incidental to its principal purpose.' Since thermal insulation is mandatory (C5.1.16), its use as a structural member is legal as the stiffness is 'incidental' to heat management.",
+      "feasibility_and_risk": "High technical risk regarding thermal expansion. Requires specialized composite resins."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Vertical-Stack 'Wasp-Waist' Architecture",
+      "car_area": "cooling",
+      "concept_description": "A radical repackaging of the car's internal systems. The Energy Store (ES) is reshaped into a tall, thin vertical tower behind the driver's bulkhead. The primary radiators are tilted to a near-horizontal (5-10 degree) orientation to form a 'false floor' within the sidepods. This frees up the entire rear-lower volume of the engine cover (the 'wasp waist').",
+      "performance_mechanism": "By clearing the volume at the rear of the car, we allow the bodywork to taper much more aggressively towards the center line. This 'ultra-waist' design significantly increases the efficiency of the rear wing and diffuser interaction by allowing more clean air to reach the beam wing, potentially gaining 10-15 points of downforce.",
+      "lay_summary": "We are moving the bulky batteries and radiators from the sides of the car and stacking them vertically or laying them flat. This lets us make the back of the car incredibly narrow\u2014like a wasp's waist\u2014which makes the rear wings work much more efficiently.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C5.17.7",
+        "C5.20.11"
+      ],
+      "regulatory_hook": "The regulations provide 'Broad Freedom' by not prescribing the orientation of heat exchangers (C7.4.1) or the internal arrangement of the Energy Store cells (C5.17.7/C5.20.11), as long as they stay within the PU-ERS reference volume.",
+      "feasibility_and_risk": "Radical architecture change. High risk to Center of Gravity (CoG) height due to the vertical battery; requires extreme weight saving elsewhere to compensate. Thermal servicing access is also significantly compromised."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "SIS-Anchored Leading Edge Fins",
+      "car_area": "aero_bodywork",
+      "concept_description": "Exploiting the Side Impact Structure (SIS) radius carve-out to mount sharp-edged aerodynamic fins. These 10mm-radius fins are integrated into the sidepod inlet lip, specifically where the upper SIS mounts to the chassis. They are shaped as 'vortex generators' that would be illegal on any other part of the sidepod surface.",
+      "performance_mechanism": "These sharp fins generate high-energy vortices that 'seal' the upper edge of the sidepod. This keeps the flow attached to the sidepod flanks at high yaw angles, preventing the 'spilling' that typically occurs in mid-corner. It allows the driver to carry ~4km/h more speed in tight corners due to improved aerodynamic consistency.",
+      "lay_summary": "We are using a small loophole in the safety rules to put sharp 'fins' on the side of the car. These fins create tiny tornadoes of air that act like a invisible wall, keeping the airflow tight against the car and giving the driver more grip in the middle of a turn.",
+      "enabling_articles": [
+        "C3.8.1(d)",
+        "C3.8.2(f)(i)"
+      ],
+      "regulatory_hook": "Standard bodywork must have 50mm/100mm radii, but within 20mm of the SIS, this requirement is dropped to 10mm. This 'Exception Zone' allows for much sharper, more aggressive aerodynamic features than elsewhere on the sidepods.",
+      "feasibility_and_risk": "Low risk; easy to revert to standard radii if the FIA issues a clarifying Technical Directive."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Flow-Conditioning Accelerometer Housing",
+      "car_area": "other",
+      "concept_description": "The mandatory FIA external 500g accelerometer is encased in a customized, wedge-shaped housing. This housing is designed to fill the entirety of the allowed [X, Y, Z] cube [-500, -130, 0] to [-250, 130, 150]. It is shaped as a flow-splitter at the cockpit exit to prevent turbulent 'spill air' from the driver's helmet from disrupting the sidepod upper flow.",
+      "performance_mechanism": "By using the accelerometer housing as a physical aero device, we can redirect the 'dirty' air exiting the cockpit. This streamlines the flow reaching the rear of the car, reducing pressure drag and improving the consistency of the air reaching the rear wing by roughly 1.5%.",
+      "lay_summary": "Every car must carry a small crash sensor. We are building a special aerodynamic cover for ours that acts like a tiny wing, diverting the messy air from the driver's cockpit away from the important parts of the car's bodywork.",
+      "enabling_articles": [
+        "C8.9.2(d)",
+        "C3.1(b)(i)"
+      ],
+      "regulatory_hook": "Sensors and their housings are explicitly defined as 'Not Bodywork' (C3.1), and Article C8.9.2(d) defines a generous axis-aligned volume for its placement, which we are filling for aerodynamic benefit.",
+      "feasibility_and_risk": "Requires careful 'primary purpose' justification to FIA inspectors."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Suspension-to-Bodywork Flexible 'Skirt'",
+      "car_area": "aero_bodywork",
+      "concept_description": "A 'minimal flexible component' made of thin, high-fatigue elastomer that bridges the gap between the rear suspension wishbones and the engine cover. While legally a 'seal,' its surface area is maximized and shaped into a horizontal plane that effectively extends the bodywork surface out towards the wheel.",
+      "performance_mechanism": "This 'skirt' creates a pneumatic seal that prevents air from leaking between the engine cover and the rear wheels. By blocking this flow, it increases the pressure differential across the diffuser, essentially extending the 'Coke bottle' width and gaining ~0.1s in low-speed traction-limited sections.",
+      "lay_summary": "We're using flexible rubber strips between the rear suspension and the engine cover. While they look like simple seals, they actually act like extra wings that block air from leaking through the gaps, helping the car suck itself to the ground more effectively.",
+      "enabling_articles": [
+        "C3.17.7"
+      ],
+      "regulatory_hook": "Article C3.17.7 allows 'minimal flexible components' for the purpose of maintaining an 'Aerodynamic Seal' between suspension fairings and bodywork, without limiting the planform area of said seal.",
+      "feasibility_and_risk": "Risk of tearing or flapping at high speed, which could cause inconsistent downforce."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Integrated Radiator-Duct Floor",
+      "car_area": "cooling",
+      "concept_description": "Instead of mounting a radiator inside a carbon duct, the radiator core itself is designed as the structural floor of the internal sidepod channel. This eliminates the need for an additional carbon tray, and the cooling fins are angled to precisely guide the internal 'trash' air towards a high-efficiency exit point.",
+      "performance_mechanism": "By using the heat exchanger as the floor, we save ~8mm of vertical packaging height. This allows the external sidepod undercut to be 8mm deeper, significantly increasing the mass flow of clean air to the floor edges. This is a compounding win: less weight, more cooling area, and more floor downforce.",
+      "lay_summary": "Instead of putting the radiator inside a box, we are making the radiator the box itself. By using the radiator as the floor of our air channels, we save space and weight, which lets us shape the outside of the car more aggressively for better grip.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.8.1"
+      ],
+      "regulatory_hook": "C7.4.1 defines the material and tube specs for radiators but provides 'Broad Freedom' regarding their mounting and integration into the car's architecture.",
+      "feasibility_and_risk": "Requires a bespoke radiator supplier and extensive pressure-testing."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Camera-2 'Aero-Alignment' Blade",
+      "car_area": "aero_bodywork",
+      "concept_description": "The mandatory 25mm 'alignment part' for Camera Position 2 (cockpit shoulder) is designed as a high-aspect-ratio vertical fin. This part is attached to the camera housing and acts as a flow-straightener for air moving towards the rear engine cover.",
+      "performance_mechanism": "This tiny fin (only 25mm wide but up to 100mm long) organizes the turbulent flow coming off the cockpit opening and the driver's shoulders. It helps 'reattach' the flow to the engine cover earlier than normal, reducing the drag penalty of the cockpit wake and improving rear wing efficiency.",
+      "lay_summary": "We are turning the small bracket that holds the onboard camera into a tiny vertical fin. Even though it's small, its position is critical; it cleans up the messy air around the driver's head before it hits the back of the car, making us faster on straights.",
+      "enabling_articles": [
+        "C8.16.7"
+      ],
+      "regulatory_hook": "Article C8.16.7 permits teams to provide parts for 'aligning' the camera in Position 2, up to 25mm in width, and explicitly states these are 'considered part of the camera'\u2014thereby exempting them from bodywork radius and curvature rules.",
+      "feasibility_and_risk": "Minimal risk. Low cost cap impact."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Lateral-Flux RSU-IB Pressure Relief",
+      "car_area": "aero_bodywork",
+      "concept_description": "Utilizing the Rear Suspension Upper Inboard (RSU IB) aperture (C3.16.15) as a strategic pressure-relief zone. Internal vanes within the engine cover direct hot 'trash' cooling air to exit this aperture with a strong lateral (Y-axis) velocity component, rather than just venting it rearward.",
+      "performance_mechanism": "By ejecting air laterally, we push the rear wheel wake further outboard. This 'pneumatic outwash' reduces the amount of turbulent air that gets sucked into the diffuser exit and rear wing, effectively increasing the 'aerodynamic width' of the car without exceeding physical width limits. Worth ~0.1s on high-speed circuits.",
+      "lay_summary": "We're using the holes where the rear suspension enters the body to blow out hot air sideways. This acts like an invisible shield that pushes the messy air from the rear tires away from the car, allowing the diffuser and rear wing to work in cleaner air.",
+      "enabling_articles": [
+        "C3.16.15",
+        "C3.16(h)"
+      ],
+      "regulatory_hook": "The RSU IB aperture does not have a 'stated direction' for flux in Table C3.16. Article C3.16(h) states that if no direction is stated, the 'flux direction will not be assessed,' granting total freedom in how air is ejected from this zone.",
+      "feasibility_and_risk": "May require trade-offs with cooling efficiency if the lateral exit increases internal resistance."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Nose-Integrated Driver Cooling 'S-Duct'",
+      "car_area": "aero_bodywork",
+      "concept_description": "Exploiting the 1000mm\u00b2 aperture enlargement for driver cooling to create a high-performance 'S-duct' in the nose. We place the driver cooling heat exchanger (which is allowed to be very small) in a way that its supply duct pulls air from the high-pressure nose tip and ejects it through the underside of the chassis.",
+      "performance_mechanism": "The 'S-duct' logic helps manage the pressure gradient at the front of the car. By 'bleeding' high-pressure air from the nose to the underside, we reduce front-end lift and improve the quality of air reaching the floor's leading edge. This provides 'free' front downforce that is normally limited by the fixed nose volumes.",
+      "lay_summary": "The rules let us cut a bigger hole in the nose if it's for cooling the driver. We're using that hole to create an internal air path that takes air from the front and dumps it under the car, which helps the car stick to the track better at high speeds.",
+      "enabling_articles": [
+        "C14.6.6",
+        "C3.16.1"
+      ],
+      "regulatory_hook": "Article C14.6.6 explicitly allows the Nose aperture (C3.16.1) to be enlarged by 1000mm\u00b2 for the 'sole purpose' of supplying air to a driver cooling heat exchanger, with no restriction on the duct's path thereafter.",
+      "feasibility_and_risk": "Legality depends on demonstrating the heat exchanger is actually cooling the driver. Risk of 'primary purpose' challenge if the aero benefit is too obvious."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Internal Helical Cooling Recovery Duct",
+      "car_area": "cooling",
+      "concept_description": "Within the 'Scooped Drum' (brake duct area), we implement a helical internal duct path. This duct takes the intake air through a 270-degree 'corkscrew' before it hits the brake or electronics cooling surfaces. This uses the internal volume to create a centrifugal pressure recovery effect.",
+      "performance_mechanism": "The helical path allows for a longer duct in a confined space, which facilitates better pressure recovery and ensures the air velocity hitting the components is more uniform. This increases cooling efficiency by 10%, allowing us to shrink the intake aperture (reducing drag) for the same thermal performance.",
+      "lay_summary": "Inside the front brake ducts, we're making the air travel in a spiral, like a corkscrew. This helps slow the air down and build up pressure before it hits the cooling parts, meaning we can use a smaller, less-draggy hole at the front while still keeping everything cool.",
+      "enabling_articles": [
+        "C3.15.5"
+      ],
+      "regulatory_hook": "Internal Cooling Ducts are exempt from Article C3.2.4 (bodywork rules) and their internal routing is entirely free, provided they pass through the Y=-50 'gate' and respect the 155mm exit flux limit.",
+      "feasibility_and_risk": "High manufacturing complexity; 3D printing of structural carbon may be required."
+    }
+  ]
+}

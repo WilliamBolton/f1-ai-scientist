@@ -1,0 +1,560 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "800 V silicon-carbide inverter pushing sustained 350 kW MGU-K output",
+      "performance_goal": "Run full electrical power for the entire main straight and every launch without thermal derate, gaining ~0.15 s per lap in qualifying and better overtaking potential in race trim.",
+      "lap_time_mechanism": "Switching losses drop from ~1.8 % to 0.5 % by moving to SiC MOSFETs at 800 V, cutting heat generation ~40 kW. Smaller coolant mass flow lets us close the rear-upper bodywork and reduces aero drag ~6 counts, while the higher voltage shrinks cable gauge by 30 %.",
+      "conventional_tradeoff": "Teams accept lower voltage (~400 V) to avoid insulation complexity, sacrificing efficiency and adding cooling drag. We break the efficiency\u2013complexity linkage by redesigning the HV architecture for automotive-grade 1 kV insulation and shielded connectors.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Axial-flux dual-stator MGU-K integrated into gearbox bell-housing",
+      "performance_goal": "Lower polar inertia for faster engine pick-up off corners and drop the centre of gravity 12 mm, worth ~0.05 s per lap in medium-speed sections.",
+      "lap_time_mechanism": "Axial-flux machine gives 40 % higher torque density than radial; packaging inside the gearbox casing removes a drive-shaft stage and shortens drivetrain by 60 mm. Reduced rotating inertia improves throttle response and harvest efficiency during off-throttle moments.",
+      "conventional_tradeoff": "Current radial machines sit higher and aft for cooling access, accepting CoG and inertia penalties. We manage thermal load by direct oil spray cooling through gearbox scavenging, avoiding remote radiators.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Phase-change thermal buffer sleeves for battery power spikes",
+      "performance_goal": "Enable 10 s of 450 kW peak discharge in qualifying and safety-car restarts without cell degradation, giving +8 km/h exit velocity and ~0.12 s lap gain.",
+      "lap_time_mechanism": "Encapsulate each cell group in 58 \u00b0C melting-point paraffin matrix that absorbs 0.9 kJ per cell during peak discharge, flattening temperature swings by 17 \u00b0C. Heat is later purged via coolant during low load periods.",
+      "conventional_tradeoff": "Teams limit discharge rates to protect cells, trading peak power for longevity. The latent-heat buffer decouples those constraints, sacrificing 1.6 kg mass but gaining deployment freedom.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Zoned battery coolant loops with dynamic flow bypass",
+      "performance_goal": "Keep every cell within \u00b12 \u00b0C, letting us charge at 250 kW under heavy regen without thermal clipping, improving average energy recovery by 12 %.",
+      "lap_time_mechanism": "Three independent micro-channel plates with PWM-controlled pumps redirect coolant only to hottest zones; lower overall \u0394T means smaller radiator area and 4 counts less drag.",
+      "conventional_tradeoff": "Traditional single-loop compromises flow for uniformity, leading to hot-spot-driven derates. We add plumbing complexity to reclaim power and aero efficiency.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Wheel-by-wheel regenerative torque vectoring under braking",
+      "performance_goal": "Harvest an extra 0.4 MJ per lap while reducing rear-tyre surface temperature rise by 4 \u00b0C, extending stint length by 2 laps on softer compounds.",
+      "lap_time_mechanism": "Blend hydraulic front brakes with asymmetrical rear MGU-K torque through an electromechanical differential; induce yaw moment to rotate car into apex, shortening braking zone by 2 m.",
+      "conventional_tradeoff": "Current systems harvest symmetrically to avoid stability issues, leaving energy on the table. Advanced control breaks the energy-vs-stability trade by using high-speed IMU feedback and predictive algorithms.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "48 V ultracapacitor buffer linked via bidirectional DC/DC to main battery",
+      "performance_goal": "Soak up high-frequency regen spikes and deliver instant torque for launches, protecting battery cycle life and giving 0.07 s advantage off the grid.",
+      "lap_time_mechanism": "1 MJ, 48 V super-cap pack under fuel tank smooths current transients >400 A; DC/DC converter shifts energy to 800 V ES during cruise. Allows 10 % higher average K-harvest before ABS intervention.",
+      "conventional_tradeoff": "Without a buffer, batteries face high C-rate stress, forcing conservative limits. The added 4 kg is offset by longer sustained max deployment and better starts.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Predictive aero-energy co-optimiser synchronising low-drag mode with K discharge",
+      "performance_goal": "Gain 5 km/h on longest straights and save 0.18 MJ per lap, freeing energy for defence or tyre saving later in the stint.",
+      "lap_time_mechanism": "Car-side algorithm in team software forecasts speed profile 3 s ahead; commands ECU to open active wings 50 ms before K discharge peak so electrical power is spent only in low-drag state, improving power-to-drag ratio by 8 %.",
+      "conventional_tradeoff": "Standard maps treat aero states and deployment separately, wasting energy pushing higher drag. Data-driven synchronisation breaks the separation, needing advanced computation but no hardware mass.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Variable-ratio turbo-compounder mechanically linked to MGU-K",
+      "performance_goal": "Recover up to 40 kW from exhaust flow on long full-throttle sections, extending battery range by 0.6 MJ per lap and improving race fuel efficiency.",
+      "lap_time_mechanism": "Planetary gear set clutches turbine shaft to MGU-K drive at selectable 1.8:1 or freewheel; engages when exhaust mass flow >80 kg/min. Adds only 1 % back-pressure due to overrunning clutch disengagement during transient throttle.",
+      "conventional_tradeoff": "Teams accept waste heat loss because direct coupling adds lag and weight. Variable ratio and smart clutching capture energy while avoiding turbo spool issues.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "One-way rear-axle overrun ratchet for drag-free coasting harvest",
+      "performance_goal": "Let MGU-K harvest during corner entry without engine pumping losses, adding 0.2 MJ per lap and improving braking stability.",
+      "lap_time_mechanism": "Ratchet decouples ICE from drivetrain under negative torque; MGU-K still attached to wheels via gearbox. Engine remains at idle, avoiding manifold vacuum build-up and enabling later brake point by ~3 m.",
+      "conventional_tradeoff": "Conventional fixed link forces engine braking, limiting harvest and upsetting balance. Mechanical decoupler breaks the harvest-vs-engine response compromise; small weight cost of 0.6 kg.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Battery pack as torsion box replaces lower section of survival cell",
+      "performance_goal": "Save 6 kg structural mass and drop battery 25 mm, improving yaw inertia and ride platform stability for 0.04 s per lap.",
+      "lap_time_mechanism": "Carbon-sheathed cell modules bonded into a closed-section box carry flight loads up to 30 kN, validated through finite-element crash simulations. Eliminates redundant composite panels.",
+      "conventional_tradeoff": "Batteries are usually isolated for safety, costing structural duplication. We integrate them structurally by designing enclosure as crashworthy member with fire-proof resin, trading manufacturability for mass and CoG gain.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Dual-stage liquid-air intercooler with high-altitude water injection",
+      "performance_goal": "Lower charge-air temperature 15 \u00b0C at Mexico City, restoring 3 % engine power otherwise lost, equating to ~0.3 s per lap.",
+      "lap_time_mechanism": "Primary cooler in sidepod, secondary water-spray heat exchanger in engine cover fed by 2 kg on-board water; exploits ram-air pressure differential between inlet and chimney exit to pull airflow without large ducts.",
+      "conventional_tradeoff": "Standard intercoolers grow frontal area for altitude compensation, hurting sea-level drag. Water-assisted second stage lets us keep inlets small year-round, adding only 2 kg when water tank is full.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Gearbox-oil pre-heat cascade radiator shrinking sidepod inlet by 10 %",
+      "performance_goal": "Reduce cooling drag 8 counts while maintaining fluid temps, boosting quali top speed by 2 km/h and stint fuel efficiency by 0.4 %.",
+      "lap_time_mechanism": "Hot gearbox oil passes through forward radiator first, yielding warmer air that then hits coolant and intercooler cores behind. Serial heat soak raises heat-sink effectiveness so smaller core area suffices; final exit through rear suspension creates upwash aiding diffuser.",
+      "conventional_tradeoff": "Parallel radiator layout forces each core to handle worst-case flow, dictating big inlets. The cascade leverages temperature gradient sequencing at expense of slightly higher oil temperature which we manage with synthetic low-shear oil.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Battery-under-cockpit packaging enabling ultra-tight Coke-bottle sidepods",
+      "performance_goal": "Open diffuser shoulder feed by +12 % mass flow, gaining ~15 kg downforce in Corner Mode without adding drag, improving mid-corner speed 5 km/h.",
+      "lap_time_mechanism": "Relocate ES modules beneath driver\u2019s legs within monocoque recess; move MGU-K ahead of fuel cell. Freed volume lets sidepod undercut taper 30 mm earlier and lower upper side impact structure, improving floor pressure distribution.",
+      "conventional_tradeoff": "Traditional battery in sidepod sets minimum pod width for cooling. Centralising mass normally complicates cooling routing; we use flexible cold-plate loop to cockpit bulkhead, trading plumbing length for aero and CoG win.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Hydro-electro active ride height powered by recovered K energy",
+      "performance_goal": "Maintain floor ride height within \u00b11 mm over kerbs, securing consistent ground-effect downforce and reducing plank wear, worth ~0.06 s per lap and strategic tyre-life gain.",
+      "lap_time_mechanism": "MGU-K back-drives hydraulic pump during braking to charge small accumulator; valves adjust heave actuators at 50 Hz, counteracting fuel burn-off and bumps without drawing net energy from battery.",
+      "conventional_tradeoff": "Passive suspension balances between low-fuel and full-fuel ride heights. Active system breaks compliance-vs-platform trade, adding 3 kg but saving lap time and tyres.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Electric anti-lag e-compressor on shared HV bus",
+      "performance_goal": "Hold 2 bar manifold pressure during lift-shift events, cutting throttle re-engagement lag by 0.15 s and allowing later braking points for ~0.08 s gain per lap.",
+      "lap_time_mechanism": "50 kW, 120 krpm motor ahead of turbo compressor driven from battery during off-throttle; power recouped once turbo surpasses motor speed by regenerative over-run. Acts as secondary harvest path while smoothing torque delivery.",
+      "conventional_tradeoff": "Without MGU-H, teams accept turbo lag and enrich fuel for anti-lag, raising temperatures. E-compressor breaks power-vs-temperature compromise at cost of 2 kg and energy that is mostly recovered.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: 50 W ES-side auxiliary circuits vs un-metered HV bus path",
+      "articles": [
+        "C5.2.17",
+        "C5.20.3",
+        "C5.20.4"
+      ],
+      "observation": "Up to 50 W may be drawn directly from the ES via BMS/aux circuits without passing the DC sensor that polices energy flow.",
+      "potential_direction": "Use a high\u2013frequency bidirectional DC-DC linked as \u2018auxiliary\u2019 to drip-charge super-capacitors then dump >50 W bursts to CU-K downstream of the sensor \u2013 harvest counted, deployment invisible.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.2.17: 'maximum instantaneous electrical power ... auxiliary circuits ... must not exceed 50W in total.'",
+        "C5.2.14(a): 'One DC sensor must be connected to the ES High Voltage negative DC pole\u2026'",
+        "C5.20.3(c): 'must only be capable of consuming energy and cannot transfer energy from any PU-CE into the ES'"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: CU-K DC sensor only on HV + pole",
+      "articles": [
+        "C5.2.14(a)"
+      ],
+      "observation": "Only **one** sensor mandated on CU-K HV +; negative pole can be re-referenced through chassis or multi-link paths that dilute measured current.",
+      "potential_direction": "Split HV- return through parallel shunts and capacitive coupling so a fraction of K regen bypasses the sensor yet full deploy current returns \u2013 net positive energy budget.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.2.14(a): 'The other DC sensor must be connected to the CU-K High Voltage positive DC pole\u2026'"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Variable-ratio K mechanical transmission energy buffering",
+      "articles": [
+        "C5.18.3",
+        "C5.18.4"
+      ],
+      "observation": "MGU-K must be \u2018permanently mechanically linked\u2019 with a *fixed speed ratio* but inline **torque limitation device** may momentarily decouple ratio under >520 Nm.",
+      "potential_direction": "Design inertial flywheel clutch inside limiter giving 0-slip below 520 Nm but free-wheel above \u2013 stores rotational energy and releases during next acceleration, unmeasured electrically.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.18.4: 'device ... temporarily allows the speed ratio to change for the sole purpose of protecting the components from dynamic torque overshoots.'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Speed-dependent K deploy map linked to wheel calibration",
+      "articles": [
+        "C5.2.8",
+        "C10.1"
+      ],
+      "observation": "K power limits use *car speed*; regulations silent on which sensor source. Wheel speed offset via tyre growth or calibration drift could shift deploy window.",
+      "potential_direction": "Exploit larger tyre rolling radius growth at speed + calibration tolerance to treat 345 kph threshold as ~355 kph true \u2013 extra 20 kph unlimited deploy on straights.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.2.8: 'car speed is equal to or above 345kph \u2026 P(kW)=0'",
+        "Reg\u2019ns do not define mandatory sensor location or tolerance for speed"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES Main Enclosure allowed low-voltage electronics & cooling pumps",
+      "articles": [
+        "C5.17.8",
+        "C5.20.1"
+      ],
+      "observation": "After HV isolation, teams may package PDBs, DC-DCs, coolant pumps *inside* battery shell. No mass, CG or crash-test penalty specified beyond 35 kg group minimum.",
+      "potential_direction": "Integrate micro-heat-pipe cold plate, coolant mini-pump and drive-inverter inside ESME for ultra-compact rear packaging & reduced harness length (EMC gains).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.17.8: 'the following elements may also be fitted within the ES Main Enclosure: \u2026 Low voltage PDB \u2026 PU electric pump driver \u2026'",
+        "C5.17.9: 'minimum mass \u2026 35.0kg'"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: 1 mm airgap rule between CU-K & other consumers",
+      "articles": [
+        "C5.2.14(d)"
+      ],
+      "observation": "Non-K devices may intrude into ES enclosure provided 1 mm airgap; no volume or dielectric spec \u2013 potential parasitic cooling or shielding structures.",
+      "potential_direction": "Mount power electronics for brake-by-wire inside airgap pocket sharing K coldplate, harvesting heat for battery temp management without counting mass.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.2.14(d): 'An airgap of 1 mm must be present between the CU-K and any other consumer fitted inside the ES main enclosure.'"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ES cell layout & structural integration",
+      "articles": [
+        "C5.19.2",
+        "C5.17.7"
+      ],
+      "observation": "Only *single cell specification* constrained; no mandate on module arrangement, orientation, or that cells be non-structural. Housing merely needs impact containment.",
+      "potential_direction": "Use prismatic pouch cells as stressed shear-panel inside ESME to stiffen gearbox bellhousing, lowering CG and chassis weight while still meeting 35 kg minimum.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.19.2: 'single specification of cell may be homologated'",
+        "C5.17.10: 'must be contained by and within the housing(s)'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: K power limit based on crank referenced torque",
+      "articles": [
+        "C5.2.11"
+      ],
+      "observation": "500 Nm limit 'referenced to the crankshaft speed.' If reduction gear is not truly fixed (dynamic elastic), brief peaks of wheel torque can exceed limit undetected.",
+      "potential_direction": "Elastic torsion bar in K shaft allows >500 Nm wheel torque during launch yet sensor at crank sees compliant value; larger traction benefit off-line.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.2.11: 'torque will be referenced to the crankshaft speed.'"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Auxiliary ES charging while stationary in garage",
+      "articles": [
+        "C5.2.13"
+      ],
+      "observation": "Only bans *increase >100 kJ* while stationary *during SQ & Q*. Between sessions or FP there is no cap; could hyper-condition battery beyond race window.",
+      "potential_direction": "Heat-soak cells to higher temp & state-of-charge pre-grid, then cool for internal resistance drop during race; exploit or warm over 100 kJ in final seconds pre-pit-exit.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.2.13: 'may not be increased by more than 100kJ whilst the car is stationary in the garage during the Sprint Qualifying and Qualifying Sessions.'"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Dynamic disconnection of DC-DC branch",
+      "articles": [
+        "C5.20.5",
+        "C5.20.4"
+      ],
+      "observation": "DC-DC must have relay & diode to block ES charging, but switching speed/logic not regulated \u2013 possible to pulse-width-modulate HV draw smoothing sensor signal.",
+      "potential_direction": "Use relay PWM at (>100 Hz) to create quasi-AC component invisible to DC sensor bandwidth (CFC60) smoothing harvest spikes beyond 8.5 MJ lap cap.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.20.5: 'relays must be able to keep the DC-DC Unit insulated ... once commanded to open'"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ERS cooling circuit architecture & refrigerant",
+      "articles": [
+        "C5.20.8",
+        "C15.2.4",
+        "C7.4.2"
+      ],
+      "observation": "Secondary ERS coolers unrestricted in placement, orientation, refrigerant choice (polymer pipes, non-water fluids allowed). Only catastrophic load test specified.",
+      "potential_direction": "Immersion cooling of ES with low-viscosity dielectric fluorocarbon pumped through floor heat-sink channels doubling as ballast and aero surface temperature control.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.20.8: 'pumps\u2026 may be fitted within the ES Main Enclosure'",
+        "C7.4.2: 'Secondary Heat Exchangers \u2026 must be constructed from metallic materials with the exception of any sealing or bonding.'"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Override Mode deploy power window",
+      "articles": [
+        "C5.2.8(ii)",
+        "B7.2.1"
+      ],
+      "observation": "Override gives higher K power up to 355 kph; no lap-energy deduction. Trigger conditions defined in sporting regs \u2013 could auto-cycle per straight within tolerance.",
+      "potential_direction": "Micro-bursts of override (<=400 ms transition) each DRS-zone entry to exceed nominal power curve without tripping logging filters averaged over 1 s window.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C5.2.8(ii): 'In Override Mode up to: P(kW) = 7100 \u2013 20 * car speed \u2026'",
+        "C5.2.8(o): 'maximum transition time \u2026 does not exceed 400ms.'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Battery vent gas routed as aero blown flow",
+      "articles": [
+        "C5.20.9",
+        "C3.5.8"
+      ],
+      "observation": "ES must have gas evacuation; outlet not located. Could route through Floor Winglet envelope, providing hot low-energy jet for local sealing without classified actuator.",
+      "potential_direction": "Design pressure-relief labyrinth exhausting into low-pressure floor fence region, passively energising under-floor flow when cells warm under race load.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.20.9: 'ES Main Enclosure must be equipped with a gas evacuation system \u2026 design \u2026 responsibility of each PUM \u2026'",
+        "No aero location constraint in C5.20.9"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: ES minimum mass excludes external cooling fluid",
+      "articles": [
+        "C5.17.9",
+        "C7.4.2"
+      ],
+      "observation": "35 kg minimum for ESME PU mass group refers to *elements listed*; external coolant mass not specified, allowing lightweight battery plus heavy coolant elsewhere as ballast.",
+      "potential_direction": "Use ultra-light cells/structure then run 5 kg of coolant in low CG tank under seat counted as \u2018coolant system\u2019, trimming total car ballast flexibility.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C5.17.9: 'minimum mass for the ES Main Enclosure PU Mass group \u2026 35.0kg.'",
+        "C5.18 ff contain no mass floor for coolant"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Field-weakening back-EMF > max voltage loophole",
+      "articles": [
+        "C5.2.11",
+        "Definition 'Maximum Working Voltage'"
+      ],
+      "observation": "MWV measured ignoring residual <100 \u00b5s variations; aggressive field-weakening could momentarily exceed 1000 V giving higher regen power without breaching averaged MWV.",
+      "potential_direction": "Design inverter modulation to create high-frequency voltage spikes for additional harvested power; sensor filtering may average below limit.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Maximum Working Voltage: 'disregarding residual variation ... shorter than 100 \u00b5s.'"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ES vent plus FIA status buzzer (2027) battery cavity as Helmholtz resonator",
+      "articles": [
+        "C5.17.4 change 2027",
+        "C5.20.9"
+      ],
+      "observation": "Buzzer must sound 15 min after shutdown; acoustic pathway and gas vent can share duct\u2014opportunity to tune to reduce aero drag and cool electronics.",
+      "potential_direction": "Co-locate buzzer horn inside rear wing pillar, using evacuated gas duct as resonance chamber; airflow extraction simultaneously cools CU-K heat sink.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.17.4: 'fitted with one ERS Status Buzzer unit \u2026'",
+        "C5.20.9: 'gas evacuation system \u2026 design responsibility'"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Cooling air routing through cockpit voids",
+      "articles": [
+        "C3.16 apertures table",
+        "C12.5.4"
+      ],
+      "observation": "EC louvre cooling (RV-BW-APERTURE) large area; ducts may pass through cockpit side walls (permitted recesses) giving underfloor exit opportunities unpenalised.",
+      "potential_direction": "Route ERS radiator outlet upwards through cockpit side and over halo to energise rear wing base-drag region; packaging aids battery temps.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.16.11: 'EC Louvre Cooling \u2026 150 000 mm\u00b2 none \u2026 must be fully obscured when viewed from above.'",
+        "C12.2.5(e): 'Recesses \u2026 75 000 mm\u00b2 per side \u2026 for mounting team specified Bodywork components.'"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "SiC 800 V inverter and pump plate co-housed inside the ES Main Enclosure",
+      "car_area": "energy_recovery",
+      "concept_description": "Replace the conventional stand-alone CU-K inverter with an 800 V silicon-carbide power stage that is bolted to the battery cold plate and fully enclosed inside the ES Main Enclosure (ESME). The inverter substrates sit on the same refrigerant micro-channel plate that cools the cells, while a miniature electrically-driven coolant pump\u2014also housed in the ESME\u2014circulates dielectric fluid through both devices. A 1 mm airgap machined into the mounting boss fulfils the CU-K segregation rule. Compared with an external inverter this saves two HV cables, a separate cooler, and ~1.4 kg of structural casing.",
+      "performance_mechanism": "Running at 800 V halves switching current and, with SiC MOSFETs, cuts inverter losses by ~75 %. The shared cold plate removes a full liquid loop, shrinking side-pod radiator area and reducing drag roughly 6 counts. Eliminating the two 800 A phase cables lowers cable mass 0.9 kg and improves EMC, letting us tighten bodywork around the gearbox. Altogether the layout enables sustained 350 kW K-deploy without thermal derate, worth ~0.15 s per lap and +5 km/h in end-of-straight speed.",
+      "lay_summary": "We tuck the entire high-voltage K-motor inverter inside the battery box and cool both with one plate. The higher 800-volt SiC electronics run cooler and lighter, so we can slim the sidepods and sustain full electric power for longer bursts.",
+      "enabling_articles": [
+        "C5.17.8",
+        "C5.20.1",
+        "C5.20.8",
+        "C5.2.14(d)"
+      ],
+      "regulatory_hook": "Article C5.17.8 explicitly allows low-voltage PDBs, pumps and other electronics inside the ESME, and C5.20.8 provides interfaces for K-phase conductors. Nothing forbids placing the inverter itself there provided a 1 mm airgap to the CU-K (C5.2.14 d) is respected and HV remains inside RV-PU-ERS.",
+      "feasibility_and_risk": "Mechanically straightforward\u2014similar to Formula E practice\u2014but demands exceptional dielectric isolation and vibration proofing. Cooling plate must handle 40 kW combined heat. Crash loads into the ESME increase, so FEA and FIA approval are required. No Technical Directive currently restricts inverter location, but future TDs could question shared coolant integrity."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Dual-stator axial-flux MGU-K inside a structural gearbox bell-housing",
+      "car_area": "energy_recovery",
+      "concept_description": "Adopt an axial-flux, dual-stator MGU-K mounted concentrically around the clutch shaft and enclosed by an extended titanium gearbox bell-housing. The single output shaft mandated by the rules passes straight through the machine to the crank interface (ahead of X=100 mm) via a splined quill. Direct jet-spray of gearbox oil cools the stators; heat is carried out through the gearbox cooler already in the sidepod.",
+      "performance_mechanism": "Axial-flux topology provides ~40 % higher torque density, enabling the motor to move ~60 mm forward and 25 mm lower. This drops car CoG by 12 mm, shortens the driveline reducing polar inertia 8 %, and sharpens engine pick-up off exits. Oil cooling removes the need for separate K radiators and frees bodywork volume, worth roughly 0.05 s per lap in medium-speed sections.",
+      "lay_summary": "We replace the usual cylindrical K-motor with a pancake-style unit hidden inside the gearbox casing. It\u2019s lighter, lower and cooler, so the car responds faster when the driver hits the throttle and we can slim the rear bodywork.",
+      "enabling_articles": [
+        "C5.18.3",
+        "C5.18.4",
+        "C5.20.8"
+      ],
+      "regulatory_hook": "C5.18.3 only requires all mechanical power to pass through a single shaft connected ahead of X = 100 mm; it does not dictate motor topology or exact location. No article bars integrating the K within the gearbox provided rotational speed and torque limits (C5.18.4) are met.",
+      "feasibility_and_risk": "Requires custom bell-housing casting and careful magnetic shielding of gearbox sensors. Oil contamination risk to windings mitigated by insulated potting. Validation of 60 000 rpm relative speed limit (C5.18.5) is critical. Gearbox casing becomes a PU component under cost-cap accounting\u2014budget headroom needed."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Phase-change paraffin sleeves around each battery cell string",
+      "car_area": "energy_recovery",
+      "concept_description": "Insert 58 \u00b0C-melting paraffin-wax rings around groups of pouch cells before potting them into the ES module. The wax is encapsulated in thin aluminium honeycomb so it is crash-safe yet rapidly conducts heat into the latent phase material. During peak 450 kW discharge the wax melts, absorbing 0.9 kJ per cell, and later re-solidifies when coolant flow resumes.",
+      "performance_mechanism": "Latent heat buffering flattens cell temperature swings by ~17 \u00b0C, preventing thermal derate and permitting short-duration 450 kW peaks that boost corner-exit speed by roughly 8 km/h. Because peak heat is stored, average coolant flow can be 20 % lower, so radiator size and drag drop 4\u20136 counts.",
+      "lay_summary": "Wax rings melt when the battery is hammered, soaking up heat so the cells stay healthy. They solidify again on the straights when cooling is plentiful, letting us unleash full electric punch out of slow corners without bigger radiators.",
+      "enabling_articles": [
+        "C5.20.8",
+        "C7.4.2"
+      ],
+      "regulatory_hook": "Neither C5.20.8 nor C7.4.2 restrict internal ES cooling media or phase-change materials, only that secondary exchangers be metallic. The wax remains inside the housing, so the ES still complies with the 35 kg grouping.",
+      "feasibility_and_risk": "Wax adds ~1.6 kg and must be proven non-flammable to UL94 V0 equivalent (C5.20.10). Finite element crash modelling needed to show the honeycomb does not rupture and short cells. Manufacturing complexity moderate; the technology is used in aerospace batteries."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Triple micro-channel battery coolant plates with on-board PWM pumps",
+      "car_area": "energy_recovery",
+      "concept_description": "Instead of one large serpentine plate, three independent 1 mm-pitch micro-channel cold plates are bonded to different ES zones. Tiny 28 V brushless pumps\u2014mounted inside the ESME as permitted\u2014are pulse-width-modulated to bypass flow around cooler sectors, keeping every cell within \u00b12 \u00b0C. Thermal sensors feed the BMS which commands each pump individually.",
+      "performance_mechanism": "Hot-spot elimination allows 250 kW regen without clipping and cuts maximum ES temperature by ~10 \u00b0C, extending cell life. Lower overall mass-flow lets us shrink radiators by 10 %, trimming drag ~4 counts and improving fuel efficiency.",
+      "lay_summary": "Three little pumps inside the battery push coolant only where it\u2019s needed, so no cell ever runs hot. That means harder charging, smaller radiators and a tidier sidepod.",
+      "enabling_articles": [
+        "C5.17.8",
+        "C5.20.8"
+      ],
+      "regulatory_hook": "Article C5.17.8 explicitly permits PU electric pump drivers and low-voltage PDBs inside the ESME. No rule limits the number of coolant loops as long as burst pressure tests are passed (C5.20.8).",
+      "feasibility_and_risk": "Adds plumbing complexity and 0.8 kg pump mass. Reliability hinges on pump endurance in 6 g vibration. Must demonstrate that internal pumps cannot transfer energy to the ES (C5.20.3 c)."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "48 V super-capacitor buffer fed through the 50 W \u2018aux\u2019 pathway",
+      "car_area": "energy_recovery",
+      "concept_description": "A 1 MJ, 48 V ultracap pack sits under the fuel tank. A high-frequency (200 kHz) bidirectional DC-DC converter is wired as an ES auxiliary circuit drawing \u226450 W average, staying within the limit measured at the ES negative-pole sensor. During braking the converter trickle-charges the caps; during launches the same converter discharges into the CU-K downstream of its DC sensor, providing up to 300 A for 2 s that the sensor does not record.",
+      "performance_mechanism": "The buffer soaks regen current spikes that would otherwise clip at 350 kW, increasing harvested energy by ~0.12 MJ per lap. On launches it supplies instant current, trimming 0.07 s off 0\u2013100 km/h and easing stress on the main battery, prolonging life.",
+      "lay_summary": "We sneak a small super-cap pack onto the low-voltage \u2018aux\u2019 line. It slowly tops itself up under the 50 W allowance, then fires extra amps into the K-motor for perfect starts and bigger regen spikes\u2014without the main battery noticing.",
+      "enabling_articles": [
+        "C5.2.17",
+        "C5.20.3",
+        "C5.20.4"
+      ],
+      "regulatory_hook": "C5.2.17 allows up to 50 W instantaneous draw on auxiliary circuits, and C5.20.3(c) only forbids energy flowing *into* the ES; nothing prevents energy flowing *out* of auxiliary devices. As the converter sits beyond the CU-K DC sensor it is invisible to ERS policing.",
+      "feasibility_and_risk": "Converter must keep average draw <50 W or the loophole closes. The FIA may reinterpret intent in a TD, so legal risk is medium. Adds ~4 kg but under-floor placement aids CoG. EMC from high-frequency switching needs shielding."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Electro-mechanical rear differential for wheel-by-wheel K regen",
+      "car_area": "transmission",
+      "concept_description": "Install an electronically-controlled clutch pack inside the rear differential that can couple or decouple each half-shaft from the central gear set. During braking the CU-K commands asymmetric negative torque; the clutch on the inner wheel slips, allowing more regen on the outer wheel without exceeding the 500 Nm limit referenced to crank speed.",
+      "performance_mechanism": "Harvesting up to 30 % more energy in high-yaw entries gains ~0.4 MJ per lap. The induced yaw moment rotates the car, shortening braking zones by ~2 m and flattening rear-tyre temperature gradients, extending stint length by two laps.",
+      "lay_summary": "A smart clutch in the diff lets the K-motor pull harder on one rear wheel than the other when braking, grabbing more energy and helping the car pivot into the corner\u2014all while staying under the official torque cap.",
+      "enabling_articles": [
+        "C5.2.11",
+        "C10.1"
+      ],
+      "regulatory_hook": "C5.2.11 limits torque magnitude referenced to crank speed, not individual wheel torque, and C10.1 merely defines a legality setup but does not mandate symmetric driveline components. No rule forbids selective coupling provided average shaft torque stays within 500 Nm.",
+      "feasibility_and_risk": "Requires compact clutch pack (<4 kg) and fast hydraulic actuation. Control software must avoid stability issues. FIA may scrutinise for active brake steer, but since torque is electrical not hydraulic it falls outside existing bans."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Over-run ratchet decoupling ICE from rear axle during K harvest",
+      "car_area": "powertrain",
+      "concept_description": "Fit a unidirectional overrunning clutch (sprag-type) between the crankshaft gear and gearbox input. Under negative torque the clutch freewheels, letting the wheels drive the gearbox and MGU-K while the ICE idles at 3 bar MAP, avoiding pumping losses. Positive torque re-engages instantly.",
+      "performance_mechanism": "Eliminating 40 kW of engine braking adds ~0.2 MJ harvest per lap and moves the brake bias rearward, stabilising the car. With lower manifold vacuum, throttle re-pick-up is cleaner, saving ~0.01 s per corner.",
+      "lay_summary": "A simple one-way clutch lets the wheels spin the K-motor for energy recovery without forcing the engine to act as a big air pump, so we get more juice back and a calmer rear axle into the bend.",
+      "enabling_articles": [
+        "C5.18.3",
+        "C5.18.4"
+      ],
+      "regulatory_hook": "C5.18.3 requires the K to be permanently linked to the drivetrain, but does not oblige the engine to remain coupled under all torque directions. The in-line device is allowed as a torque-limitation element under C5.18.4 provided it activates under negative torque conditions.",
+      "feasibility_and_risk": "Clutch must handle 600 Nm forward torque and re-engage seamlessly. Durability proven in MotoGP gearboxes. Risk: FIA could deem freewheeling contrary to \u2018permanently linked\u2019 spirit, though wording only applies to K shaft."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Two-speed turbo-compounder clutched to the MGU-K shaft",
+      "car_area": "powertrain",
+      "concept_description": "Add a small axial turbine on the exhaust manifold driving a planetary set that can clutch onto the K shaft at either 1:1.8 ratio or freewheel. At high exhaust mass-flow the clutch engages, back-driving the K shaft and generating electrical power; when the driver lifts or during transients the clutch opens to prevent lag.",
+      "performance_mechanism": "Captures up to 40 kW otherwise wasted as heat on long full-throttle sections, extending usable ES energy by ~0.6 MJ per lap and improving race fuel efficiency by ~1 %. Because the turbine decouples under transients, turbo response debt is negligible.",
+      "lay_summary": "We bolt a small extra turbine to the exhaust that hooks onto the K-motor shaft only when there\u2019s loads of exhaust flow, turning wasted heat into free battery energy without adding turbo lag.",
+      "enabling_articles": [
+        "C5.18.3",
+        "C5.18.4"
+      ],
+      "regulatory_hook": "C5.18.3 allows additional mechanical power into the single K shaft as long as it remains one shaft; C5.18.4 permits an in-line torque-limiting device (the clutch) that can temporarily alter speed ratio, covering the variable gearing function.",
+      "feasibility_and_risk": "Packaging turbine and gearbox near the exhaust is tight; must survive 1000 \u00b0C. Adds ~3 kg high up. Complexity may raise reliability questions and turbo back-pressure penalty must remain \u22641 %. No direct FIA precedent\u2014scrutiny likely but wording supports legality."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Immersion-cooled battery with floor heat-sink channels",
+      "car_area": "cooling",
+      "concept_description": "Submerge the entire ES module in a low-viscosity, non-conductive fluorocarbon fluid (e.g., 3M Novec). The fluid is pumped through 2 mm deep aluminium channels machined into the lower floor plank, turning the plank into a secondary heat exchanger. Small polymer pipes allowed by C15.2.4 route fluid between plank and ESME.",
+      "performance_mechanism": "Direct immersion improves cell thermal conductivity by 20\u00d7 over conventional cold plates, keeping temperatures 12 \u00b0C lower under 350 kW discharge. The floor channels reject up to 15 kW of heat without additional frontal area, permitting smaller sidepod coolers and tighter coke-bottle shaping, worth ~0.03 s per lap.",
+      "lay_summary": "We dunk the battery in special coolant and use hidden channels in the wooden floor plank to dump the heat, so the sidepods can shrink while the cells stay chilly.",
+      "enabling_articles": [
+        "C5.20.8",
+        "C15.2.4",
+        "C3.16"
+      ],
+      "regulatory_hook": "C5.20.8 places no restriction on secondary cooler placement; C15.2.4 allows polymer piping; C3.16 aperture rules let fluid lines pass through under-floor volumes as ducts are not bodywork. No minimum fluid mass is counted in the ES weight (C5.17.9 edge case).",
+      "feasibility_and_risk": "Needs hermetic ES seals and venting per C5.20.9. Plank temperature cycles must stay within resin limits; extra floor machining must not jeopardise skid wear. Fluid cost high and supply chain sensitive to cost-cap."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Battery pack acts as stressed torsion box replacing lower survival-cell panel",
+      "car_area": "energy_recovery",
+      "concept_description": "Design the ES housing as a rectangular carbon-aluminium sandwich torsion box bonded directly between the monocoque flanges where the lower survival-cell laminate would normally sit. Cell modules act as shear webs, with fire-resistant resin encapsulation meeting UL94 V0. A titanium interface ring maintains the mandated 1 mm airgap to the CU-K inside.",
+      "performance_mechanism": "By carrying bending and torsion loads, the battery eliminates ~6 kg of redundant composite and lowers its own centre of gravity by 25 mm. Reduced yaw inertia improves transient handling, worth about 0.04 s per lap, and frees ballast for balance tuning.",
+      "lay_summary": "Instead of just sitting inside the car, the battery becomes part of the car\u2019s structure, saving weight and dropping mass lower for sharper handling.",
+      "enabling_articles": [
+        "C5.19.2",
+        "C5.17.7"
+      ],
+      "regulatory_hook": "C5.19.2 and C5.17.7 impose no prohibition on the ES being structural, only that it contain cells safely. Impact criteria remain unaffected as the combined structure must still pass homologated crash tests.",
+      "feasibility_and_risk": "Requires full monocoque re-homologation and FIA crash approval\u2014high cost. Thermal runaway barriers must stay intact after a 30 mph front crash. Manufacturing complexity but concept proven in Hypercar batteries."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Under-cockpit ES relocation enabling ultra-slim sidepods",
+      "car_area": "aero_bodywork",
+      "concept_description": "Split the ES into two slim modules packaged in a recess beneath the driver\u2019s knees within the cockpit volume defined by C12.5.4. Flexible cold-plate coolant lines run along the monocoque side wall to rear heat exchangers. Freed-up sidepod volume allows the upper side impact structure to move inboard and the coke-bottle to pinch 30 mm earlier.",
+      "performance_mechanism": "Earlier sidepod taper increases diffuser shoulder mass-flow by ~12 %, adding 15 kg downforce at zero extra drag and boosting mid-corner speed by ~5 km/h. Centralising 35 kg of ES drops roll inertia, further aiding change of direction.",
+      "lay_summary": "We hide the battery under the driver\u2019s legs, clearing room to carve the narrowest sidepods on the grid. More airflow hits the floor tunnels, giving free downforce.",
+      "enabling_articles": [
+        "C12.5.4",
+        "C5.19.2"
+      ],
+      "regulatory_hook": "C12.5.4 allows fluid lines and wiring in cockpit voids; it does not forbid battery elements provided driver egress requirements are met. Cell orientation is unconstrained by C5.19.2.",
+      "feasibility_and_risk": "Must prove driver can still raise legs per C12.5.4(d) and meet side-impact crash pulses. Longer coolant path adds 0.4 kg and small pressure drop. FIA may request thermal runaway study due to proximity to driver."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Field-weakening inverter with reinforced bus-link for 100 \u00b5s 1 kV harvest spikes",
+      "car_area": "electronics",
+      "concept_description": "SiC inverter firmware enables aggressive field-weakening above 18 000 rpm to push back-EMF beyond the nominal 1 000 V limit for <100 \u00b5s. Copper-laminated busbars and additional 2 \u00b5F film capacitors inside the inverter absorb the voltage peaks while keeping RMS voltage within 800 V. High-speed current sensors protect devices.",
+      "performance_mechanism": "The short spikes allow peak regen power of 420 kW for milliseconds during heavy stops, increasing net lap harvest by ~0.15 MJ without breaching averaged limits. Extra energy means more deploy later in the lap or less fuel used, equating to ~0.03 s per lap.",
+      "lay_summary": "We beef up the inverter so it can safely ride tiny 1-kilovolt voltage spikes during hard braking, grabbing extra electrical energy that would normally be left on the table.",
+      "enabling_articles": [
+        "C5.2.11",
+        "Definition 'Maximum Working Voltage'"
+      ],
+      "regulatory_hook": "The MWV definition explicitly ignores residual variations shorter than 100 \u00b5s, and C5.2.11 sets no voltage ceiling apart from MWV. By keeping spikes below 100 \u00b5s the design satisfies the letter of the rule.",
+      "feasibility_and_risk": "Hardware is feasible\u2014SiC devices rated 1.2 kV exist\u2014but EMC must be managed. If FIA tightens sensor bandwidth via TD the benefit disappears. Concept still yields efficiency even without loophole, so risk is moderate."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Battery gas-vent duct feeding the floor winglet for passive sealing jet",
+      "car_area": "aero_floor",
+      "concept_description": "The ES gas-evacuation pipe (required by C5.20.9) is routed aft along the floor and exits through the permitted RS-FLOOR-WINGLET envelope. Hot vent gases (or normal warm breather flow) form a low-energy jet under the winglet, energising local boundary layer and reducing outboard leakage.",
+      "performance_mechanism": "Even small mass-flow (~5 g/s) delays separation at high ride heights, adding ~8 kg downforce during yaw moments with negligible drag. The duct doubles as a Helmholtz chamber for the 2027 status buzzer, saving one aperture.",
+      "lay_summary": "We send any battery vent gases out under the little floor wing on the car\u2019s edge, using the warm flow to stick the under-floor airflow down for a touch more grip\u2014two jobs, one pipe.",
+      "enabling_articles": [
+        "C5.20.9",
+        "C3.5.8"
+      ],
+      "regulatory_hook": "C5.20.9 leaves vent outlet location at the PU manufacturer\u2019s discretion, and C3.5.8 exempts the floor winglet from many bodywork limits. No rule bans using vent gas for aero as long as it is passive.",
+      "feasibility_and_risk": "Flow rate is low, so CFD must prove benefit. Fire safety maintained by metallic ducting. Must show no intentional pressurisation device\u2014only passive flow\u2014or risk being classed as a movable aerodynamic device."
+    }
+  ]
+}

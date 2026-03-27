@@ -1,0 +1,514 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Camber-Morphing Front Wing Active Flap",
+      "performance_goal": "Maximize Z-mode downforce while achieving absolute minimum X-mode drag without boundary layer separation",
+      "lap_time_mechanism": "An actuation linkage combined with an aeroelastic internal spar that physically flattens the flap's camber (reducing curvature by ~30%) when transitioning to X-mode, rather than just rotating a rigid shape.",
+      "conventional_tradeoff": "Breaks the tradeoff between a highly-cambered flap required for corner entry downforce and the massive profile drag/flow separation that occurs when laying a curved flap flat for straight-line speed.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Predictive Front-to-Rear Active Aero Staggering",
+      "performance_goal": "Eliminate aerodynamic pitch instability during the transition from Straight-Line (X) to Corner (Z) mode in heavy braking zones",
+      "lap_time_mechanism": "Actuating the front wing flap exactly 40-60ms before the rear wing triggers during trail braking. This pins the front axle down instantly, increasing turn-in bite and pre-loading the front tyres before the rearward Center of Pressure shift fully stabilizes.",
+      "conventional_tradeoff": "Breaks the tradeoff between simultaneous deployment (which causes severe aero balance transients) and delayed overall deployment (which costs absolute downforce in the braking zone).",
+      "car_area": "electronics",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Hydraulic-Integrated Nosecone Actuation Packaging",
+      "performance_goal": "Shrink the front wing central section blockages to maximize clean airflow to the floor tunnels and keel",
+      "lap_time_mechanism": "Moving the active flap actuators entirely inside the carbon structure of the nosecone tip, driving the flaps via internal torsional tubes. This removes ~400 square centimeters of aerodynamic blockage (external fairings/pushrods) from the highly sensitive Y-0 region.",
+      "conventional_tradeoff": "Breaks the tradeoff between housing robust, high-force aero actuation hardware and maintaining aerodynamically transparent central wing sections.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Mode-Dependent Tyre Wake Outwash Channeling",
+      "performance_goal": "Reduce straight-line drag heavily by redirecting the front tyre wake only when the active aero is in X-mode",
+      "lap_time_mechanism": "Designing the FW active flap so that in X-mode, its lowered trailing edge perfectly aligns with a bypass slot in the endplate. This blasts a high-energy jet outward to push the front tyre wake wider, shielding the narrower 2026 sidepods from dirty air on the straights.",
+      "conventional_tradeoff": "Breaks the tradeoff between cornering outwash (needed to seal the floor) and straight-line drag (where wide front wakes hit the rear suspension and bodywork).",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Keel-Mounted MGU-K Phase-Change Heat Sink",
+      "performance_goal": "Absorb massive 350kW MGU-K transient heat spikes without enlarging conventional sidepod radiators, cutting aero drag",
+      "lap_time_mechanism": "Packaging a latent-heat phase-change material (PCM) reservoir low in the chassis keel. It rapidly absorbs peak thermal loads during heavy 350kW deployment/harvesting via melting, then slowly bleeds that heat into the primary liquid cooling loop during straights.",
+      "conventional_tradeoff": "Breaks the tradeoff between sizing radiators for peak transient thermal loads (causing high drag) versus sizing them for average loads (causing thermal derating of electrical energy).",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Spine-Routed Charge Air Cooling Exit",
+      "performance_goal": "Reduce charge air temperature by 15\u00b0C at high altitude/ambient tracks without disrupting floor aerodynamics",
+      "lap_time_mechanism": "Locating the charge air cooler horizontally above the ICE and routing its cooling exit air up and out through a louvre array along the engine cover spine. This exploits the low-pressure zone over the rear wing to aggressively pull mass-flow through the cooler.",
+      "conventional_tradeoff": "Breaks the tradeoff between dense internal sidepod packaging (which restricts cooling airflow) and using drag-inducing, bulky sidepod exits that ruin flow to the beam wing.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Downwash-Inverted 'Canyon' Sidepod Architecture",
+      "performance_goal": "Maximize rear-wing efficiency in Z-mode while providing robust cooling mass-flow in a narrower car chassis",
+      "lap_time_mechanism": "Packaging the radiators entirely flat against the floor and using deep upper 'canyons' on the top of the sidepods to channel high-energy, clean air over the top of the rear suspension and onto the beam wing, entirely ignoring the traditional deep sidepod undercut.",
+      "conventional_tradeoff": "Breaks the tradeoff between maximizing floor edge air volume (via massive undercuts) and physically finding space for heat exchangers within the narrower 2026 bodywork without choking the upper aero structures.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Transient Y250-Style Vortex Generation during Actuation",
+      "performance_goal": "Seal the floor edges specifically during the critical trail-braking / corner-entry ride height changes",
+      "lap_time_mechanism": "Shaping the inboard tip of the FW active flap such that mid-actuation (the ~100ms between X and Z mode), it aggressively sheds a high-energy longitudinal vortex. This vortex travels down the floor edge to prevent tyre squirt from destabilizing the diffuser exactly when the car is pitching heavily.",
+      "conventional_tradeoff": "Breaks the tradeoff between static vortex generation (which costs straight-line drag in all phases) and the dynamic floor sealing needs that peak only during corner entry.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Active FW-Linked Front Brake Duct Vanes",
+      "performance_goal": "Manage front tyre temperatures dynamically between high-speed straights and heavy braking zones",
+      "lap_time_mechanism": "Coupling internal airflow diverters within the front brake duct assembly mechanically or electronically to the FW actuation state. In X-mode, airflow bypasses the brake disc to reduce cooling drag; in Z-mode, flow is rammed directly into the caliper and disc for peak cooling.",
+      "conventional_tradeoff": "Breaks the tradeoff between overcooling brakes on straights (costing drag and losing optimal tyre carcass temp) and overheating them during heavy, repeated braking.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Pitch-Heave Coupled FW Actuation Targets",
+      "performance_goal": "Maintain a perfectly stable aerodynamic center of pressure regardless of fuel load or braking intensity",
+      "lap_time_mechanism": "Feeding continuous front heave damper displacement data into the FW ECU actuator logic, micro-adjusting the FW flap angle in Z-mode by +/- 1.5 degrees dynamically to perfectly offset the aero load loss/gain caused by mechanical pitch changes over bumps and braking.",
+      "conventional_tradeoff": "Breaks the tradeoff between running an ultra-stiff front suspension (hurting mechanical grip) and suffering massive aero platform migrations during dynamic braking and cornering.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "MGU-K Harvesting Synchronized with FW Actuation Drag",
+      "performance_goal": "Maximize electrical energy recovery without compromising terminal straight-line speed before braking",
+      "lap_time_mechanism": "Delaying the FW transition from X-mode to Z-mode by exactly 0.2 seconds at the end of a straight, and using that window to apply massive MGU-K regenerative torque (500Nm) while the car is still aerodynamically slick, harvesting kinetic energy before aero drag spikes and slows the car naturally.",
+      "conventional_tradeoff": "Breaks the tradeoff between aerodynamic braking (which recovers zero electrical energy) and purely mechanical/electrical braking.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "FW Flap Trailing-Edge Gurney Retraction Mechanism",
+      "performance_goal": "Maximize cornering downforce without paying the massive straight-line drag penalty of a Gurney flap",
+      "lap_time_mechanism": "A slotted track mechanism where the FW flap's trailing edge Gurney physically slides underneath or inside the main flap structure as it rotates into X-mode, completely removing its bluff-body profile from the straight-line airflow.",
+      "conventional_tradeoff": "Breaks the tradeoff between running a Gurney flap to guarantee flow attachment and maximum downforce in Z-mode versus removing it entirely to hit top speed targets in X-mode.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Launch-Optimized Transient FW Asymmetry",
+      "performance_goal": "Eliminate off-the-line wheelspin caused by torque-steer or asymmetric track grip on the grid",
+      "lap_time_mechanism": "Utilizing independent L/R FW actuation to dial in 1-2 degrees of asymmetric flap angle solely for the first 3 seconds of a race start. This vectors aerodynamic load diagonally across the front axle to physically counteract ICE/MGU-K driveline torque twist.",
+      "conventional_tradeoff": "Breaks the tradeoff between a static, symmetric aero setup and the inherently asymmetric mechanical torque transfer that occurs during a brutal 350kW+ electrical launch.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Smart-Texture Flow Trippers on FW Flap",
+      "performance_goal": "Prevent flow separation on the FW flap during X-mode (low angle of attack) without adding drag in Z-mode",
+      "lap_time_mechanism": "Integrating passive pressure-sensitive micro-dimples on the flap's top surface. In high-load Z-mode, high aerodynamic pressure keeps them compressed and flat. In low-load X-mode, they protrude passively by 1mm, acting as boundary layer trips to keep flow attached across the flattened profile.",
+      "conventional_tradeoff": "Breaks the tradeoff between optimizing flap curvature for high-downforce and avoiding massive drag penalties from laminar flow separation when the wing is opened.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Spray-Deflecting FW X-Mode Profile",
+      "performance_goal": "Maintain driver visibility and reduce aero-fouling from spray when following in wet conditions",
+      "lap_time_mechanism": "Engineering the underside of the FW active flap with hidden micro-strakes that are only exposed to the airstream when deployed in X-mode. These strakes induce a targeted downwash that flattens the front tyre wake spray plume, keeping it under the floor rather than rising into the driver's eyeline.",
+      "conventional_tradeoff": "Breaks the tradeoff between efficient low-drag straight-line profiles and the massive visibility/spray ingestion issues caused by unmanaged high-velocity tyre wakes in the rain.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: FW SLM transition kinematics",
+      "articles": [
+        "C3.10.10.n",
+        "C3.10.10.o",
+        "C3.10.10.t"
+      ],
+      "observation": "The regulations cap the SLM transition time at 400ms and restrict FW Flap positions solely to the two fixed states, but explicitly exempt the transition phase itself from positional constraints.",
+      "potential_direction": "Program the hydraulic/electric actuator to intentionally pause or flutter the flap at an optimal intermediate stall-inducing angle for ~390ms before completing the transition.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have a maximum transition time between the two fixed positions that does not exceed 400ms.",
+        "Except for a failure... or during the transition... FW Primary Flap and FW Secondary Flap can only have the two positions defined in (n)."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Asymmetric FW setup",
+      "articles": [
+        "C3.2.3",
+        "C3.10.10.r"
+      ],
+      "observation": "While the SLM actuator must act symmetrically under ECU control, manual pit-stop adjustments to the FW flaps are explicitly exempted from the car's symmetry rules.",
+      "potential_direction": "Set up the car with deliberately asymmetric baseline flap angles to heavily optimise aerodynamic balance and yaw response for circuits with predominantly one cornering direction.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Minimal exceptions to the requirement of symmetry... will be accepted for... asymmetrical angle adjustment of the FW Primary and Secondary Flap",
+        "provided this adjustment is not controlled by the FIA Standard ECU."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FWEP flexibility vs Laminate anisotropy",
+      "articles": [
+        "C3.18.4",
+        "C15.5.2.b.i",
+        "C15.2.3.b"
+      ],
+      "observation": "The Front Wing Endplate passes a static, linear 60N deflection test (max 7mm), but the allowed Aramid/Zylon composite materials can be highly anisotropic.",
+      "potential_direction": "Engineer the endplate layup with heavily off-axis ply orientations so it easily passes the vertical 60N static pull but structurally washes out/twists under multi-axis high-speed aero loads.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The Front Wing Endplate may deflect no more 7mm when a 60N load is applied vertically downwards anywhere on its periphery.",
+        "Laminate Type A \u2013 a laminate where more than 50% by weight of the reinforcing is: aramid, poly(p\u2212phenylene benzobisoxazole) (e.g. 'Zylon')"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Steering kinematics vs Ride height drop",
+      "articles": [
+        "C10.2.6.b",
+        "C10.5.2"
+      ],
+      "observation": "Ride height changes driven by steering geometry (jacking) are tightly limited to 2mm, but this measurement is strictly bounded to a steering angle range of \u00b112\u00b0.",
+      "potential_direction": "Design a non-linear steering rack or extreme Ackermann geometry that drops the front wing significantly (well beyond 2mm) exclusively at steering angles above 12\u00b0 for slow corners.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "any variation of ride height caused by the suspension geometry\u2019s kinematics must not exceed 2mm over the range of \u00b112\u00b0",
+        "measured between the principal axis of rotation of the front wheel and an X\u2212plane."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Driver cooling bypass duct",
+      "articles": [
+        "C3.16.2",
+        "C12.2.4.b",
+        "C14.6.5"
+      ],
+      "observation": "A 1500mm2 cooling aperture is allowed in the nose, and the air must cool the driver. However, the exit routing of this air from the cockpit is completely unconstrained.",
+      "potential_direction": "Utilise the driver cooling system as an internal bypass duct, exhausting the high-energy flow out of the upper cockpit opening to actively re-energize boundary layers over the sidepods.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Be for the sole purpose of cooling the driver... the area of any such duct or opening may not exceed 3000mm2.",
+        "C3.16.2 Driver Cooling [20, 100, 20] 1500 Front Influx"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Oversized FW SLM actuator fairing",
+      "articles": [
+        "C3.10.11.e",
+        "C3.10.10.p"
+      ],
+      "observation": "The SLM Mid Fairing can be up to 250x50x100mm to 'enclose the actuator', but the rules do not mandate the fairing size must strictly conform to the actuator's actual dimensions.",
+      "potential_direction": "Package a micro-actuator inside the maximum allowed bounding box, creating a massive, structurally legal fairing that acts primarily as a downwash/vortex-generating aero device.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "A single 'FW SLM Mid Fairing', that may only be fitted to enclose the actuator defined in Article C3.10.10 (p)",
+        "lie in its entirety within both an axis aligned cuboid of the following dimensions [X, Y, Z] = [250, 50, 100]"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Diveplane structural compliance",
+      "articles": [
+        "C3.10.5",
+        "C3.18"
+      ],
+      "observation": "Rigorous static load tests define the allowable flexibility of the FW profiles and the FW Endplate, but the Endplate Diveplane itself has no mandated deflection test in C3.18.",
+      "potential_direction": "Construct the diveplane from highly compliant material to intentionally fold flat or shed its angle of attack at high dynamic pressure, passively shedding drag.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "The Front Wing Endplate may deflect no more 7mm when a 60N load is applied vertically downwards anywhere on its periphery."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Suspension fairing incidence range",
+      "articles": [
+        "C3.17.3.e",
+        "C10.3.6"
+      ],
+      "observation": "Front suspension fairings are granted a broad 10-degree incidence window (nose down to 0), unlinked to the local oncoming airflow vector from the front wing.",
+      "potential_direction": "Set the fairing incidences to extreme limits (e.g. max nose down) to act as rigid cascade vanes, aggressively conditioning FW wake and driving it under the floor leading edge.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "have an incidence... which lies within the following ranges: For Front Suspension Fairings, between 10deg (nose down) and 0deg."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Gurney flap profile micro-structures",
+      "articles": [
+        "C3.10.1",
+        "C3.10.10.c"
+      ],
+      "observation": "Gurneys are deemed part of the Front Wing Profiles but are explicitly exempted from the standard radius and tangent normal constraints applied to the wing elements.",
+      "potential_direction": "Exploit the exemption from standard curvature limits to cut aggressive serrations, notches, or slits into the 10mm Gurney profile to tailor trailing edge vortex shedding.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "These Gurneys are considered to be part of the Front Wing Profiles and must satisfy the provisions of this Article except for (g) and (h)",
+        "Gurneys up to 10mm in height may be fitted to the trailing edge of the upper surface of the rearmost section."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Drum deflector stays as aero vanes",
+      "articles": [
+        "C3.14.8"
+      ],
+      "observation": "Up to three 20mm cylindrical drum deflector stays are permitted with an axis of symmetry, but there is no rule governing their angle of attack to the freestream.",
+      "potential_direction": "Orient the three 20mm cylinders at steep, non-structural angles to function as an aerodynamic cascade of vortex generators feeding the front brake scoop.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Up to three \u201cFront Drum Deflector Stays\u201d may be present... lie in its entirety within a right circular cylinder of diameter no greater than 20mm.",
+        "in any plane normal to the axis of the right circular cylinder defined in (a), have at least one axis of symmetry."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal wheel cooling duct routing",
+      "articles": [
+        "C3.15.5",
+        "C11.5"
+      ],
+      "observation": "Internal cooling flow must pass through the Yw=-50 plane, but the geometry and internal routing from the Scoop Inlet to the Scoop Outlet is largely unconstrained.",
+      "potential_direction": "Create an internal bypass duct that technically cools the caliper but is aggressively shaped to dump high-energy exhaust air out of the Scoop Outlet to seal the front tyre wake.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "any flow linking the Scoop Inlet to the Scoop Outlet must: pass through the plane YW = -50"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat Exchanger packaging orientation",
+      "articles": [
+        "C7.4.1",
+        "C3.8.1"
+      ],
+      "observation": "The regulations strictly define radiator material and tube/fin geometries, but grant absolute freedom over their spatial orientation and placement within the sidepod volumes.",
+      "potential_direction": "Package the primary heat exchangers completely horizontally or transversely above the ICE to maximize the sidepod undercut volume and clear the flow path over the floor board.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Heat Exchanger Core and header tanks must be made from aluminium alloy.",
+        "Primary Heat Exchanger: a Heat Exchanger that uses the air flowing over or through the car to cool a fluid"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS-K deployment sync with SLM",
+      "articles": [
+        "C5.12.8",
+        "C3.10.10.m"
+      ],
+      "observation": "ERS-K power must clip aggressively above 340kph. Simultaneously, the FW SLM mode is commanded to reduce downforce/drag.",
+      "potential_direction": "Map the automated drop in ERS-K electrical torque to perfectly coincide with the physical transition timing of the FW SLM, masking the aero-balance shift as powertrain torque drops.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "P(kW) = 6900 \u2013 20 * car speed (kph) when the car speed is equal to or above 340kph and below 345kph",
+        "Any adjustment of Front Wing Profiles controlled by the FIA Standard ECU must: when commanded, switch to one of two fixed positions"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox / RIS translation",
+      "articles": [
+        "C9.4",
+        "C13.7.1"
+      ],
+      "observation": "The entire gearbox case and driveline can be translated in X as a single group during an upgrade without requiring a completely new homologation cycle.",
+      "potential_direction": "Homologate a highly compact baseline driveline, then translate the entire gearbox rearward mid-season to drastically shift weight distribution or free up forward underfloor volume.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The Gearbox Case may be modified provided that the layout of the Driveline Components... is unchanged, except for a translation, as a group, in X."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW slot gap maximum divergence",
+      "articles": [
+        "C3.10.1.l"
+      ],
+      "observation": "The regulation strictly bounds the *minimum* distance between adjacent FW volumes (5mm-15mm) via a spherical gauge, but does not constrain the maximum distance or divergence angle.",
+      "potential_direction": "Design overlapping flap sections where the entry gap is 5mm (passing the gauge test) but the internal channel rapidly diverges into a massive slot, creating an expanding nozzle effect.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "At all points along the span, the minimum distance between adjacent Front Wing Profiles volumes must be between 5mm and 15mm"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Chassis/Nose joint step",
+      "articles": [
+        "C12.2.2.h",
+        "C3.7.1"
+      ],
+      "observation": "The structural mating between the Survival Cell (at Xa=0) and the Front Impact Structure explicitly allows up to a 7mm geometric mismatch in their enclosing polygons.",
+      "potential_direction": "Exploit the 7mm tolerance to create an intentional, sharp step or groove completely around the nose-to-chassis joint to act as a trip-wire forcing boundary layer transition.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The minimum convex polygon enclosing the structural parts of the Survival Cell at XA=0 and... front impact structure at XA=0 must be within 7mm"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Strain gauge bulges on fairings",
+      "articles": [
+        "C10.3.6.a.vi",
+        "C3.17.3"
+      ],
+      "observation": "The strict uniform cross-section and 5mm centroid offset rules for suspension fairings contain a carve-out specifically for the installation of strain gauge systems.",
+      "potential_direction": "Design heavily pronounced, asymmetrical bulges onto the inboard upper wishbone fairing, officially housing strain gauges, but aerodynamically shaped to direct flow into the sidepod.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Minimal exceptions will be permitted for the following: ... vi. installation of strain gauge systems.",
+        "the centroid may not be more than 5mm from the load line with the exception of front suspension elements locally"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Tyre temperature fairing aero influence",
+      "articles": [
+        "C3.10.11.i"
+      ],
+      "observation": "The tyre temperature fairing has a large bounding box (RV-FW-SENSOR) and only requires intersecting the FW, but lacks any curvature or tangency constraints.",
+      "potential_direction": "Shape the camera fairing and its mounting arm as an aggressive vortex generator to reshape the Y250 vortex off the front wing inner tips.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "A single \u201cTyre Temperature Fairing\u201d which must: lie in its entirety within an individual, freely positioned instance of RV-FW-SENSOR."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Fuel system passive cooling",
+      "articles": [
+        "C6.4.3",
+        "C5.9.3",
+        "C3.16"
+      ],
+      "observation": "Active heating/chilling devices for fuel are banned, but the routing of ambient cooling air through chassis apertures near the tank is highly flexible.",
+      "potential_direction": "Route ambient air ducts from the front chassis right alongside the fuel collector and FFM to maximize passive thermal transfer without triggering the active 'device' ban.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The use of any device on board the car to increase or decrease the temperature of the fuel is forbidden.",
+        "Any intentional heating or chilling of the Fuel Flow Meter is forbidden."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Fishplate overlap shaping",
+      "articles": [
+        "C3.10.11.a"
+      ],
+      "observation": "FW Fishplates seal the gap of the adjustable SLM flaps. They can overlap up to 20mm and must be within 3mm of the rotation surface, but their edge profiles are unconstrained.",
+      "potential_direction": "Shape the trailing and outer edges of the overlapping fishplates with sawtooth geometries to aggressively shed vortices when the flap is in Corner Mode.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "lie in its entirety within 3mm of a Primary or Secondary Rotation Surface.",
+        "not exceed the size necessary to allow 20mm of overlap between the adjustable and non-adjustable parts of Front Wing Fishplates"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "De-Coupled Nosecone SLM Actuation Architecture",
+      "car_area": "aero_front_wing",
+      "concept_description": "Physically separating the heavy SLM hydraulic actuators from the 'FW SLM Mid Fairing'. The main hydraulic rams are housed entirely inside the structural carbon nosecone. The permitted 250x50x100mm SLM Mid Fairing is hollowed out, containing only a tiny linear position sensor to legally 'enclose the actuator', while acting structurally as a bridge to the flap.",
+      "performance_mechanism": "Removes nearly 400 square centimeters of physical hardware blockage from the highly sensitive central Y-0 region. This massively increases the volume and quality of unobstructed mass flow reaching the underfloor leading edge, while simultaneously shifting component mass inboard to reduce yaw inertia.",
+      "lay_summary": "The rules allow a large aerodynamic cover to hide the front wing motor. We put the heavy motor inside the nose of the car to clear up airflow, and leave the cover mostly empty so air can flow around it more efficiently to the floor.",
+      "enabling_articles": [
+        "C3.10.11.e",
+        "C3.10.10.p"
+      ],
+      "regulatory_hook": "Article C3.10.11.e permits a 250x50x100mm fairing to 'enclose the actuator', but does not mandate the fairing must strictly shrink-wrap the hardware; enclosing a micro-sensor component of the system satisfies the wording while the driver sits inboard.",
+      "feasibility_and_risk": "Highly feasible but requires complex torsional linkages running from the nose core to the flap pivots. Legality relies on the FIA accepting that a sensor constitutes part of the 'actuator' being enclosed."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Diverging Slot-Gap Expansion Nozzle",
+      "car_area": "aero_front_wing",
+      "concept_description": "The gap between the primary and secondary FW flaps is engineered to measure exactly 5mm at the leading entry point, but the internal channel walls immediately and sharply diverge. This creates a massive, expanding internal volume between the overlapping carbon elements.",
+      "performance_mechanism": "Functions as an expanding fluid nozzle between the elements. The rapid volumetric expansion forces a localized pressure drop, effectively multiplying the pressure differential (and thus downforce) across the elements without requiring a larger physical chord or extreme external curvature.",
+      "lay_summary": "We design the gap between the front wing flaps to be tiny at the front but huge on the inside. This creates a vacuum effect between the flaps, sucking the car down into the track without adding drag-inducing surface area.",
+      "enabling_articles": [
+        "C3.10.1.l"
+      ],
+      "regulatory_hook": "The regulations rigidly define the minimum distance between adjacent FW volumes (5mm) via a spherical gauge to prevent closed slots, but completely omit any constraint on the maximum distance or internal divergence angle.",
+      "feasibility_and_risk": "Manufacturing the hollow, diverging internal carbon profiles while maintaining structural stiffness under high aero loads will be challenging and may require internal titanium stiffening ribs."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Steering-Coupled Low-Speed Ground Effect Drop",
+      "car_area": "suspension",
+      "concept_description": "A highly non-linear steering rack utilizing extreme Ackermann geometry. For all high-speed steering inputs (0\u00b0 to 11.9\u00b0), mechanical jacking is near zero. Once steering exceeds 12\u00b0 (encountered exclusively in slow-speed corners), the geometry heavily drops the front chassis by over 8mm.",
+      "performance_mechanism": "Physically lowers the entire front wing assembly closer to the track surface specifically in slow-speed corners where aerodynamic load is naturally lowest. This multiplies the ground-effect suction of the front wing, pinning the front axle for turn-in without inducing instability at high speeds.",
+      "lay_summary": "The steering is designed so that when the driver turns the wheel sharply in slow corners, the front of the car physically drops. This puts the front wing closer to the ground, grabbing more grip exactly when the car needs it most.",
+      "enabling_articles": [
+        "C10.2.6.b",
+        "C10.5.2"
+      ],
+      "regulatory_hook": "Kinematic ride height changes from steering are strictly capped at 2mm, but C10.2.6.b explicitly restricts this compliance check strictly to the \u00b112\u00b0 steering range, leaving jacking completely unrestricted at higher steering lock.",
+      "feasibility_and_risk": "Mechanically straightforward to machine the rack, but drivers may find the sudden non-linear drop in ride height and shift in aero balance difficult to predict mid-corner."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "SLM-Synchronized ERS-K Torque Masking",
+      "car_area": "electronics",
+      "concept_description": "The powertrain deployment map is calibrated so the mandatory ERS-K electrical power clipping (which must occur above 340kph) exactly triggers the mechanical FW SLM actuation from high-downforce Z-mode to low-drag X-mode.",
+      "performance_mechanism": "As electrical thrust legally cuts out, causing a longitudinal deceleration shock, the front wing simultaneously drops its drag profile. The two force transients cancel out, keeping the car's dynamic pitch perfectly flat, preventing platform oscillation, and maximizing terminal velocity.",
+      "lay_summary": "The rules force the electric motor to stop pushing at top speed, which normally causes the car to suddenly pitch forward. We time the front wing's drag-reduction opening to happen at exactly the same moment, smoothing out the transition.",
+      "enabling_articles": [
+        "C5.12.8",
+        "C3.10.10.m"
+      ],
+      "regulatory_hook": "The regulations mandate ERS-K power reduction above 340kph and require the FW SLM to move to fixed positions upon ECU command, allowing the control logic to seamlessly couple the timing of both independent systems.",
+      "feasibility_and_risk": "Zero physical weight penalty as it is entirely software mapping within standard ECU constraints. Risk is minimal, though it requires precise electro-hydraulic calibration to match the mechanical actuation delay to the electrical torque drop."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Programmatic 390ms Intermediate Actuation Hold",
+      "car_area": "aero_front_wing",
+      "concept_description": "The SLM actuator control valve is tuned to rip the flap away from Z-mode, but intentionally pause and hold the flap at a mathematically optimal half-way angle for roughly 350-390ms, before snapping into the final X-mode position just before the regulatory timeout.",
+      "performance_mechanism": "By lingering in an unoptimized, partially-open state, the inboard tip of the flap stalls and violently sheds a high-energy longitudinal vortex down the floor edge. This seals the underfloor dynamically during heavy trail braking.",
+      "lay_summary": "When the front wing opens to reduce drag, we program the motor to intentionally stutter halfway through the movement for a fraction of a second. This temporary shape spins up a mini tornado that seals the floor right as the driver hits the brakes.",
+      "enabling_articles": [
+        "C3.10.10.n",
+        "C3.10.10.o",
+        "C3.10.10.t"
+      ],
+      "regulatory_hook": "The rules rigidly define the start and end positions of the active flaps and cap the transition at 400ms, but explicitly exempt the transition phase itself from any positional constraints, permitting deliberate flutter or holds.",
+      "feasibility_and_risk": "Requires highly advanced hydraulic valving to achieve a precise pause-and-snap movement within a strict 400ms window. If the actuator degrades and misses the 400ms window, the car instantly fails legality checks."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Nose-Down Cascading Suspension Fairings",
+      "car_area": "suspension",
+      "concept_description": "The upper and lower front outboard wishbone carbon fairings are locked at the maximum permitted 10-degree nose-down incidence, aggressively mismatched to the local upward airflow vector coming off the front wing.",
+      "performance_mechanism": "Rather than minimizing profile drag, these fairings function as rigid aerodynamic cascade vanes. They forcefully turn the turbulent wake and front tyre squirt downward, feeding higher-energy air under the leading edge of the floor tunnels.",
+      "lay_summary": "We angle the aerodynamic covers on the front suspension arms steeply downward, ignoring normal low-drag shapes. This turns them into a secondary set of wings that physically force messy air from the front tires under the floor.",
+      "enabling_articles": [
+        "C3.17.3.e",
+        "C10.3.6"
+      ],
+      "regulatory_hook": "Suspension fairings are granted a broad, fixed incidence window (between 10 degrees nose-down and 0 degrees) relative to the ground plane, entirely unlinked to the actual local oncoming airflow angle.",
+      "feasibility_and_risk": "Very easy to manufacture. The primary trade-off is a localized increase in drag on the suspension arms, which must be offset by the mass-flow increase to the floor tunnels."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Chassis-Joint Kinetic Trip-Wire",
+      "car_area": "aero_front_wing",
+      "concept_description": "Exploiting the allowed geometric mismatch between the nose and chassis, we design a sharp, intentional 7mm step completely circumscribing the lower half of the nose-to-chassis mating plane at the Xa=0 bulkhead.",
+      "performance_mechanism": "The physical step acts as a massive transverse boundary layer trip. It forces the air travelling under the nose into a highly kinetic, turbulent state, which aggressively resists separation as the airflow expands toward the sensitive keel and floor inlets.",
+      "lay_summary": "We deliberately build a small, sharp ridge where the front nose connects to the main chassis. This ridge acts like a speed bump for the air, making it sticky so it stays glued to the underside of the car all the way to the floor tunnels.",
+      "enabling_articles": [
+        "C12.2.2.h",
+        "C3.7.1"
+      ],
+      "regulatory_hook": "The regulations strictly govern nose surface curvature to prevent aggressive aero shapes, but explicitly permit up to a 7mm planar mismatch at the structural joint between the Survival Cell and Front Impact Structure.",
+      "feasibility_and_risk": "Trivial to manufacture as it only requires slightly undersizing the rear of the nosecone relative to the chassis bulkhead. Zero weight penalty."
+    }
+  ]
+}

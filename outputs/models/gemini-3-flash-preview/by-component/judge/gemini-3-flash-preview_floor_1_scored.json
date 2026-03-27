@@ -1,0 +1,683 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: Internal 'Hangers' as flow-conditioning vanes",
+      "articles": [
+        "C3.5.13(b)",
+        "C3.2.4"
+      ],
+      "observation": "Article C3.5.13(b) allows up to eight 'Hangers' that intersect the Floor Board. Critically, Floor Auxiliary Components are exempt from C3.2.4 (the rule requiring single volumes and single sections in any plane).",
+      "potential_direction": "Design these 8 hangers not as simple structural rods, but as high-aspect-ratio aerodynamic vanes. Since they are exempt from the single-section rule and C3.2.4, they can be used to aggressively condition internal flow between the sidepod lower surface and the floor upper surface, provided they are 'fully obscured' from the side/below views.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Up to eight Hangers, each of which must: i. intersect Floor Board.",
+        "Floor Auxiliary Components... are exempt from Article C3.2.4",
+        "when viewed from the side and below, be fully obscured with Floor Bodywork in place."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Plank 'Homogeneity' vs. Density Mapping",
+      "articles": [
+        "C3.6.2(a)"
+      ],
+      "observation": "The regulation requires the plank to be 'homogeneous' with a specific gravity between 1.3 and 1.45. 'Homogeneous' is not defined mathematically in Appendix C1.",
+      "potential_direction": "Exploit the lack of a scale-dependent definition for homogeneity. A composite matrix with varying fiber-to-resin ratios can produce localized density variations (ballast effect) while maintaining a uniform 'macroscopic' specific gravity and appearing visually homogeneous to physical inspection.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The material of the Plank is free, but it must be homogeneous with a specific gravity between 1.3 and 1.45"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Stay adjustment mechanisms as localized aero devices",
+      "articles": [
+        "C3.5.13(a.iv)"
+      ],
+      "observation": "Floor Body Stays are limited to 5mm diameter, but a 10mm radius (20mm zone) is granted for 'any adjustment mechanism'.",
+      "potential_direction": "Maximize the volume of the 'adjustment mechanism' within the 25mm allowance from attachment points. These mechanisms are not restricted to circular cross-sections and can be shaped to induce localized vortices near the floor-edge/sidewall junction to improve sealing.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "circular cross section with a diameter no more than 5mm, except within 25mm of the inboard and outboard attachment points, or within 10mm of any adjustment mechanism."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Breather fluid 'sealing' of the diffuser",
+      "articles": [
+        "C5.1.10",
+        "C3.5.1"
+      ],
+      "observation": "All PU breather fluids must vent through a single orifice positioned behind XR=0 and inboard of Y=100.",
+      "potential_direction": "Strategically locate this vent orifice exactly at the transition where the Floor Body begins to obscure the diffuser. High-velocity gas/oil-mist ejection can be used as a 'fluidic curtain' to prevent pressure leakage from the diffuser top-side into the low-pressure floor wake.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All Power Unit breather fluids may only vent to atmosphere and must pass through a single orifice which is positioned behind XR=0"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Non-linear floor deflection via 'weights' compliance",
+      "articles": [
+        "C3.18.6"
+      ],
+      "observation": "Outboard Floor flexibility is tested using 'weights' applied to rods in two stages (250N and 500N).",
+      "potential_direction": "Since the test uses static weights rather than a controlled-rate hydraulic ram, the floor can be designed with 'snap-through' buckling or non-linear stiffness characteristics that remain stiff at 250N/500N loads but significantly increase deflection (lowering floor edges) under the much higher aero loads experienced at V-max.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "The Floor Bodywork Group may deflect no more than 8mm in Z, when a load of [0, 0, \u2212500] N is applied",
+        "Loads will be applied using weights."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Bib device housing as 'Fitted Fairing'",
+      "articles": [
+        "C12.7(f)",
+        "C3.5.13(d)"
+      ],
+      "observation": "The 'single device' (damper/spring) between the front floor and cell is considered its own fairing if it meets C3.5.13(d) criteria.",
+      "potential_direction": "Integrate the heave-damper housing into the aerodynamic profile of the bib. If the mechanical housing itself conforms to the 'one section' and 'RV-BIB-STAY' volume rules, it can act as a primary flow-splitter for the underfloor without being classified as 'Bodywork', thus bypassing some geometric curvature constraints.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "If the single device permitted above already conforms... then it will be considered that the device is its own fitted fairing."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Sidepod/Floor internal volume packaging",
+      "articles": [
+        "C3.8.1",
+        "C13.8(d)"
+      ],
+      "observation": "The regulations define the sidepod external volume (RV-SIDEPOD) and floor volume, but leave the internal routing of air for non-primary cooling (e.g., electronics, battery) largely unconstrained.",
+      "potential_direction": "Radically repackage secondary heat exchangers (for ERS/Electronics) deep into the floor-sidewall junction volume. This lowers CoG and allows the sidepod upper surfaces to be 'shrink-wrapped' for cleaner flow to the rear wing, as the regulation only specifies where sidepods MUST be, not how full they must be.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Sidepod Bodywork must: i. lie in its entirety within RV-SIDEPOD.",
+        "No other part of the car containing lubricating oil may be situated behind XDIF = 150 or outboard of Y=750."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Board 'Side Visibility' coke-bottle",
+      "articles": [
+        "C3.5.5(c)"
+      ],
+      "observation": "Floor Board Aerodynamic Surfaces visible from the side rearward of XF=825 must have a normal with a positive X-component and a tangent > 15 degrees to the X-axis.",
+      "potential_direction": "This geometric constraint explicitly permits\u2014and arguably mandates\u2014a 'forward-facing' surface. Exploit this to create a high-volume 'Coke-bottle' intake for the floor underbody. The 15-degree rule provides the legal framework for a massive expansion/contraction zone at the XF=825 station.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "rearward of XF = 825, at any point, in any Z-Section have a: i. normal with a positive X component."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Transmission ratio location \u2194 Floor/PU Mass balance",
+      "articles": [
+        "C5.5.1",
+        "C5.18.7"
+      ],
+      "observation": "ICE and MGU-K mass limits shift based on where the 'speed ratio' of the MGU-K transmission is located (RV-PU-ICE vs. RV-PU-ERS).",
+      "potential_direction": "Packaging the speed-reduction gears within the ERS volume (forward) instead of the ICE volume allows a 4kg lower ICE minimum mass (130kg vs 134kg). This permits moving 4kg of mass into high-density floor ballast to lower CoG while maintaining total PU mass compliance.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "If all of the speed ratio of the MGU-K Mechanical Transmission is located in the RV-PU-ERS the total mass of the ICE must be no less than 130.0kg."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Floor Winglet 'Translation' as a setup loophole",
+      "articles": [
+        "C3.5.8(f)"
+      ],
+      "observation": "The Floor Winglet can be translated by \u00b110mm in Z and rotated by \u00b15 degrees.",
+      "potential_direction": "The regulation specifies the *order* of modification but not the *mechanism* of translation. If these modifications can be performed via interchangeable shim plates at the 'Hanger' interface (C3.5.8c), we can effectively tune the 'ground effect' sealing of the floor winglet for specific track roughness without redesigning the floor.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Translated by \u00b110mm in Z.",
+        "A single Hanger, which must: i. when viewed from below, be fully obscured by RS-FLOOR-WINGLET."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Fuel 'Cooling' via Floor Body heat exchange",
+      "articles": [
+        "C6.4.2",
+        "C3.5.1"
+      ],
+      "observation": "Fuel temperature is restricted (no more than 10\u00b0C below ambient), but the method of temperature maintenance is not.",
+      "potential_direction": "Route fuel lines in high-surface-area contact with the 'Main Floor' internal surfaces. Use the high thermal mass of the floor structure as a heat sink to stabilize fuel temperature at the legal minimum (10\u00b0C below ambient) throughout the race, resisting 'heat soak' from the PU.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The fuel in a car must not be colder than the lowest of: ten degrees centigrade below ambient temperature"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Auxiliary Aperture for Boundary Layer Control",
+      "articles": [
+        "C3.16.8"
+      ],
+      "observation": "A 1500mm\u00b2 'Floor Auxiliary' aperture is permitted forward of XF=950, above Z=100.",
+      "potential_direction": "Use this aperture as a high-energy 'influx' port. Position it to bleed high-pressure air from the front chassis/nose junction into the internal floor volume, then pipe it internally to the 'Hanger' locations to blow over the floor-sidewall trailing edges, re-energizing the boundary layer.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.16.8... Floor... 1500... Front... Must lie in its entirety above Z = 100 and forward of XF = 950."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' hysteresis in floor stays",
+      "articles": [
+        "C3.18.1",
+        "C10.2.6"
+      ],
+      "observation": "Flexible behaviour must be 'nominally linear elastic', but 'incidental' hysteresis is permitted for suspension (and by extension, the floor-suspension interfaces).",
+      "potential_direction": "Design floor stays with 'structural' hysteresis using high-damping elastomeric washers at the attachment points (C3.5.13a). This allows the floor to remain low after a high-load corner even as speed (and load) decreases on the following straight, effectively 'propping' the aero platform.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "exhibit nominally linear elastic behaviour... unless stated otherwise.",
+        "Inertial and hysteresis effects are acceptable provided they are incidental."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Central Floor 'Stiffness' Gap",
+      "articles": [
+        "C3.18.7"
+      ],
+      "observation": "Stiffness targets are set for the plank holes (3kN/mm and 6kN/mm), but the regulation does not define a *maximum* deflection, only a *minimum* stiffness.",
+      "potential_direction": "Design the floor structure around the rearmost plank hole to be extremely stiff up to the 10kN test load, then 'soften' exponentially beyond that point. This allows the plank to 'step' upwards under the extreme loads of curb strikes, preventing skid wear disqualification while appearing fully compliant during the 0-10kN FIA test.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "stiffness must always exceed 6kNmm-1. The test will be performed to 10kN."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Stay 'circular cross section' \u2194 end-point freedom",
+      "articles": [
+        "C3.5.13(a.iv)"
+      ],
+      "observation": "The 5mm diameter limit applies to the 'cross section', but the 'inboard end' attachment to the 'sprung part of the car' is not geometrically constrained.",
+      "potential_direction": "Extend the 'attachment point' structure from the chassis outward into the stay volume. Since the 5mm limit only applies to the 'stay' and not the 'sprung part of the car' it attaches to, one can effectively shorten the flexible length of the stay to increase floor edge stability.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have a circular cross section with a diameter no more than 5mm, except within 25mm of the inboard and outboard attachment points"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-F1-2026-001",
+      "headline": "Internal 'Hanger-Vane' Manifold",
+      "car_area": "aero_floor",
+      "concept_description": "Utilizing the eight 'Hangers' permitted by C3.5.13(b) not as structural rods, but as high-aspect-ratio aerodynamic turning vanes. These vanes are situated in the internal volume between the sidepod's lower surface and the floor's upper surface. They are shaped with cambered profiles to aggressively turn air from the high-pressure sidepod undercut inward toward the floor centerline and rearward toward the diffuser kick-line. Because they are classified as Floor Auxiliary Components, they are exempt from the C3.2.4 single-section and single-volume rules.",
+      "performance_mechanism": "By turning high-energy air that would otherwise stay outside the 'coke-bottle' inward, we can energize the floor upper-surface flow. This creates a higher pressure differential across the diffuser roof, delaying flow separation and allowing for a more aggressive diffuser expansion angle ('kick-line'). This directly addresses the need for high-yaw and high-pitch flow attachment (PERF-2026-003).",
+      "lay_summary": "We are turning the internal support brackets of the floor into hidden aerodynamic wings. These 'hangers' guide high-speed air into the diffuser, helping the car generate more downforce without the usual risk of the airflow 'stalling' during heavy braking or cornering.",
+      "enabling_articles": [
+        "C3.5.13(b)",
+        "C3.2.4"
+      ],
+      "regulatory_hook": "Article C3.5.13(b) allows 8 Hangers, and Article C3.5.13 explicitly exempts Floor Auxiliary Components from the Article C3.2.4 rule requiring single volumes and single sections in any plane.",
+      "feasibility_and_risk": "High feasibility; manufacturing carbon-fiber vanes instead of rods is standard. The primary risk is ensuring they remain 'fully obscured' from side and below views as required by C3.5.13(b.iii), which limits their span.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both cited enabling articles exist and the provided text directly supports the claims that up to eight Hangers are permitted and that Floor Auxiliary Components are explicitly exempt from the C3.2.4 single-volume/single-section rule.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.5.13(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.5.13(b) explicitly states \"Up to eight Hangers\" subject to conditions (i\u2013iii)."
+            },
+            {
+              "article": "C3.2.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.2.4 sets the default requirement that bodywork components must be single volumes and contain only a single section in any X/Y/Z plane \"Unless otherwise stated\"; C3.5.13 expressly states Floor Auxiliary Components are \"exempt from Article C3.2.4,\" which supports the claimed exemption."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist and the provided text directly supports the claims that up to eight Hangers are permitted and that Floor Auxiliary Components are explicitly exempt from the C3.2.4 single-volume/single-section rule."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the proposed vane-like use of \"Hangers\" is incompatible with the explicit C3.5.13(b) requirements (notably intersecting the Floor Board and being fully obscured in side/below views), and the C3.2.4 exemption does not legalize non-compliant hanger geometry or purpose.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.5.13(b)(i) and C3.5.13(b)(iii)",
+          "violation_explanation": "The concept describes using the eight permitted \"Hangers\" as high-aspect-ratio cambered aerodynamic vanes located in the internal volume between the sidepod lower surface and the floor upper surface. Such vanes would not, in general, (i) constitute discrete members that \"intersect Floor Board\" as required by C3.5.13(b)(i), and (iii) would not be \"fully obscured\" when viewed from the side and below with Floor Bodywork in place if they function as turning vanes in a flow path; their aerodynamic effect relies on exposure to the airstream, which typically implies visibility in those views or the presence of apertures/gaps that defeat the \"fully obscured\" requirement.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if packaged internally, the strongest objection is that C3.5.13(b) permits \"Hangers\" only under tight geometric conditions (must intersect the Floor Board and be fully obscured in side and below views). Turning-vanes placed between the sidepod and floor are, by purpose and likely geometry, not bona fide \"hangers\" satisfying those constraints, and using them primarily for aero would be viewed as a circumvention of the Floor Auxiliary Components allowance.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on exemption from C3.2.4, but that exemption does not waive the explicit C3.5.13(b) conditions. The more direct issue is that nothing in C3.5.13(b) authorizes hangers to be large-profile vanes; if they are made vane-like, ensuring they are both (a) intersecting the Floor Board and (b) fully obscured from side and below becomes practically incompatible with their claimed aerodynamic function.",
+          "summary": "FAIL: the proposed vane-like use of \"Hangers\" is incompatible with the explicit C3.5.13(b) requirements (notably intersecting the Floor Board and being fully obscured in side/below views), and the C3.2.4 exemption does not legalize non-compliant hanger geometry or purpose."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "As a physical/aerodynamic concept it is buildable and not obviously impossible, but its success and legality hinge on tight packaging/robustness and on how strictly the rules/definitions constrain the Hangers\u2019 geometry and purpose.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: if the \"Hangers\" are intended/defined as structural suspension/retention members, using them as cambered aero vanes may be interpreted as non-compliant even if they sit in a permitted location; this is a legality/interpretation trap rather than a physics/buildability issue.",
+            "Packaging/clearance: the gap between the sidepod lower surface and floor upper surface is typically very tight and highly curved; achieving high-aspect-ratio vanes with meaningful camber/thickness while maintaining required clearances (floor deflection, kerb strikes, assembly tolerances) could force the vanes to be too small to be effective.",
+            "Structural robustness: thin vanes in that region will see strong pressure fluctuations, vibration and debris/tyre-rubber impacts; you may end up needing thicker sections or reinforcements that reduce aerodynamic effectiveness.",
+            "Flowfield plausibility: turning flow \"into\" the floor upper-surface volume may be limited by local pressure gradients and existing spillage paths; the vanes could also induce separation or unsteady vortices that hurt diffuser consistency at yaw/pitch if over-aggressive."
+          ],
+          "summary": "As a physical/aerodynamic concept it is buildable and not obviously impossible, but its success and legality hinge on tight packaging/robustness and on how strictly the rules/definitions constrain the Hangers\u2019 geometry and purpose."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-F1-2026-002",
+      "headline": "Floor-Sidewall Junction ERS Cooling Package",
+      "car_area": "cooling",
+      "concept_description": "A radical architecture rethink relocating the secondary heat exchangers (for MGU-K and Electronics) from the sidepods into the longitudinal volume where the floor meets the chassis/sidepod. These micro-channel radiators are laid horizontally within the RV-FLOOR-BODY volume, fed by low-drag 'NACA-style' inlets in the floor upper surface. This exploits the BROAD_FREEDOM regarding internal packaging to empty the upper sidepod volume.",
+      "performance_mechanism": "By moving thermal hardware to the floor junction, we drastically reduce the car's center of gravity (addressing PERF-2026-009) and permit a significantly more aggressive 'shrink-wrapped' sidepod. This clears a massive path for clean air to reach the beam wing and rear wing, reducing total car drag by an estimated 2-3% while maintaining high-speed cooling efficiency.",
+      "lay_summary": "We are moving the cooling systems for the hybrid electronics from the sidepods down into the floor. This lowers the car's center of gravity and allows for much slimmer bodywork, which reduces air resistance and makes the rear wing more efficient.",
+      "enabling_articles": [
+        "C3.8.1",
+        "C13.8(d)"
+      ],
+      "regulatory_hook": "The regulations define the external volume of the sidepod (RV-SIDEPOD) but do not mandate that all cooling must occur within it, allowing internal routing of secondary systems through the floor volume.",
+      "feasibility_and_risk": "Medium feasibility. It requires complex plumbing for coolant lines through the primary floor structure and could complicate floor changes during a race weekend. Thermal management of the floor itself becomes a critical design factor.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the enabling citations do not support the claim: C3.8.1 is purely a sidepod bodywork geometry rule and C13.8(d) does not exist (and C13.8 itself is unrelated).",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.8.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines geometric/location constraints for 'Sidepod' bodywork (must lie within RV-SIDEPOD and >50mm from Floor Board) and surface radius rules; it says nothing about cooling system placement or allowing routing of systems through the floor volume."
+            },
+            {
+              "article": "C13.8(d)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Article C13.8 exists but has no sub-paragraphs (a/b/c/d etc.) in the provided text; it concerns the steering column impact test and is unrelated to sidepods, cooling, or routing systems through the floor."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the enabling citations do not support the claim: C3.8.1 is purely a sidepod bodywork geometry rule and C13.8(d) does not exist (and C13.8 itself is unrelated)."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in C3.8.1 or C13.8 clearly forbids the proposed cooling relocation, but the concept\u2019s required floor-surface inlets/ducting would likely be constrained by other floor aperture/geometry articles not provided.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the text provided, C3.8.1 only constrains what qualifies as \u201cSidepod\u201d bodywork (it must lie within RV-SIDEPOD and >50mm from the Floor Board) and imposes curvature rules on Sidepod Aerodynamic Surfaces; it does not explicitly require that cooling hardware be located within RV-SIDEPOD, nor does it explicitly forbid locating heat exchangers within the RV-FLOOR-BODY volume. However, the concept hinges on installing micro-channel radiators and providing \u2018NACA-style\u2019 inlets in the upper surface of the floor, and the legality then depends on (i) whether those inlets and any associated duct lips/ramps count as floor bodywork/aerodynamic surfaces permitted in that region, and (ii) whether internal components placed in RV-FLOOR-BODY are restricted by other (not-provided) rules on floor geometry, apertures, and permitted openings. With only C3.8.1 and C13.8 shown, the regulations are silent on these key constraints, leaving the concept in an interpretive grey zone rather than clearly legal or illegal.",
+          "strongest_objection": "The floor is typically the most tightly controlled external surface; creating \u2018NACA-style\u2019 inlets on the floor upper surface is likely to conflict with (unprovided) floor-bodywork articles that prohibit or strictly limit apertures/ducting/changes in the floor\u2019s external surfaces and/or require the floor to be a closed, continuous surface\u2014so even if placing heat exchangers internally is not explicitly banned, the required air inlets/outlets in the floor region are the most probable point of illegality.",
+          "missed_objection": true,
+          "missed_objection_detail": "Yes: the cited \u2018enabling\u2019 articles (C3.8.1 and C13.8) do not actually grant freedom to add floor inlets or package radiators in RV-FLOOR-BODY; they only define sidepod bodywork constraints and a steering column impact test. The more decisive objections would come from the (missing here) floor volume/surfaces rules (apertures, continuity, legality of openings, and definitions of Floor Bodywork/Aerodynamic Surfaces), and potentially from cooling/ducting-related prescriptions elsewhere.",
+          "summary": "GREY: nothing in C3.8.1 or C13.8 clearly forbids the proposed cooling relocation, but the concept\u2019s required floor-surface inlets/ducting would likely be constrained by other floor aperture/geometry articles not provided."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Relocating secondary heat exchangers into the floor/chassis junction is physically plausible and not a basic-physics showstopper, but it carries significant debris/thermal/aero-interaction and durability risks that must be engineered around.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Floor-mounted heat exchangers are highly vulnerable to debris/rubber pickup and potential grounding/impact; puncture risk and clogging could be a major reliability issue.",
+            "Putting heat rejection hardware in/near the floor can thermally distort the floor and the plank/skid region, risking aero shift or legality issues if local temperatures affect stiffness/flatness targets.",
+            "NACA-style inlets on the floor upper surface must not compromise floor sealing/edge flow structures; any leakage or disturbed boundary layer could cost more downforce than the sidepod shrink gains.",
+            "Cooling air exit management becomes tricky: dumping hot air into the underfloor/edge region risks reducing diffuser efficiency; you likely need controlled venting to upper bodywork which reintroduces packaging penalties.",
+            "Integration into a primary structural/aero component (floor) can complicate serviceability and parc ferm\u00e9 damage repair; may require modular subassemblies and robust quick-disconnects.",
+            "Coolant line routing through the floor/chassis junction needs careful vibration/thermal expansion management to avoid fatigue and leaks, especially with frequent floor removal."
+          ],
+          "summary": "Relocating secondary heat exchangers into the floor/chassis junction is physically plausible and not a basic-physics showstopper, but it carries significant debris/thermal/aero-interaction and durability risks that must be engineered around."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-F1-2026-003",
+      "headline": "Breather-Fluid Fluidic Diffuser Seal",
+      "car_area": "aero_floor",
+      "concept_description": "The Power Unit breather orifice (C5.1.10) is located at the precise junction where the floor bodywork transitions into the diffuser volume. The high-velocity ejection of oil-mist and crankcase gases is directed vertically downward through a specialized nozzle integrated into the diffuser sidewall edge.",
+      "performance_mechanism": "The high-velocity gas creates a 'fluidic curtain' or virtual skirt at the diffuser edge. This acts as a barrier that prevents high-pressure ambient air from being sucked into the low-pressure diffuser stream from the sides. Effectively 'sealing' the diffuser like an air-curtain, it increases the effective expansion ratio and generates more rear downforce in low-speed corners (PERF-2026-012).",
+      "lay_summary": "We are using the hot, fast-moving gases vented from the engine and gearbox to create a 'wall of air' at the edges of the diffuser. This wall stops outside air from leaking in, making the diffuser act like it's wider and more powerful than it actually is.",
+      "enabling_articles": [
+        "C5.1.10",
+        "C3.5.1"
+      ],
+      "regulatory_hook": "C5.1.10 requires all breather fluids to pass through a single orifice behind XR=0; it does not restrict the aerodynamic use of the high-velocity fluid stream once it leaves the orifice.",
+      "feasibility_and_risk": "Medium feasibility. The volume of air is relatively low, so the nozzle design must be hyper-efficient to maximize the sealing effect. There is a risk of oil deposition on the rear wing elements if the plume isn't managed correctly.",
+      "feasibility_and_risk_details": "Requires precise nozzle geometry. Legality may be scrutinized if the FIA deems the 'fluidic seal' to be a moveable aerodynamic part, though breather gases are a functional necessity of the PU.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The key enabling citation C5.1.10 exists and generally supports the venting/orifice-location part of the claim, but the additional enabling citation C3.5.1 is not relevant to the asserted breather-fluid aerodynamic-use argument.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.1.10",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires breather fluids to vent to atmosphere via a single orifice at a specified location and does not add any explicit prohibition on aerodynamic use of the discharged flow once it exits the orifice (though it also adds other constraints like no re-entry to the Power Unit)."
+            },
+            {
+              "article": "C3.5.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines requirements for 'Floor Body' bodywork volume/obscuring/sectioning and does not address breather-fluid venting or whether vented fluids may be used aerodynamically."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling citation C5.1.10 exists and generally supports the venting/orifice-location part of the claim, but the additional enabling citation C3.5.1 is not relevant to the asserted breather-fluid aerodynamic-use argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no explicit breach is shown in C5.1.10/C3.5.1 as quoted, but using a breather jet as diffuser blowing is highly challengeable on intent/functional-aero grounds and potential floor-bodywork compliance at the RV-DIFF boundary.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.1.10 tightly constrains the breather to a single vent-to-atmosphere orifice with positional limits, but is silent on downstream aerodynamic intent; however, integrating the orifice/nozzle into the diffuser-sidewall/floor transition raises an interpretation question whether the breather discharge is being used as an aerodynamic device and whether the required floor bodywork obscuration/geometry in C3.5.1 is indirectly being circumvented by a non-bodywork jet located at a critical RV-DIFF boundary.",
+          "strongest_objection": "Even if the orifice position satisfies C5.1.10, directing a high-velocity breather jet into/along the diffuser is very likely to be deemed an illegal aerodynamic influence (i.e., an aerodynamic device by fluid injection) because it functionally modifies airflow in RV-DIFF without being bodywork and could be considered contrary to the intent of the bodywork volume and floor/diffuser definitions in C3.5.1 (and, in practice, would likely be challenged under general anti-blown-aero principles even if not explicitly stated in the excerpts).",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept assumes the breather flow can be made a consistent, high-velocity aerodynamic jet; if any additional hardware (e.g., shaping/nozzles/ducting) is used to accelerate, vector or condition the flow, that hardware may constitute bodywork that must comply with RV-FLOOR-BODY and cannot create openings/interruptions that compromise the 'fully obscure RV-DIFF when viewed from below' requirement in C3.5.1(b)(ii).",
+          "summary": "GREY: no explicit breach is shown in C5.1.10/C3.5.1 as quoted, but using a breather jet as diffuser blowing is highly challengeable on intent/functional-aero grounds and potential floor-bodywork compliance at the RV-DIFF boundary."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Fails sanity check because a PU breather cannot provide the necessary mass flow/jet momentum to act as a meaningful diffuser sealing curtain.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The breather orifice vents crankcase gases/oil mist at low mass flow and near-ambient pressure; it cannot deliver the sustained, high-momentum jet required to form an effective diffuser-edge sealing curtain, so the stated performance mechanism is physically unachievable from this source.",
+          "concerns": [
+            "Oil mist deposition/contamination risk on floor/diffuser surfaces and downstream aero (plus potential fire risk on hot components).",
+            "Breather flow is highly transient (blow-by and RPM dependent), so any aero effect would be inconsistent and difficult to control.",
+            "Routing the crankcase vent to the diffuser edge adds packaging and reliability risk (condensation, pooling, icing, or blockage) and could compromise crankcase pressure control.",
+            "Potential regulatory scrutiny as an aero device using power-unit fluid venting, even if nominally within the breather definition."
+          ],
+          "summary": "Fails sanity check because a PU breather cannot provide the necessary mass flow/jet momentum to act as a meaningful diffuser sealing curtain."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-F1-2026-004",
+      "headline": "Aero-Profiled Heave-Damper Housing",
+      "car_area": "suspension",
+      "concept_description": "Integrating the Front Floor Structure's single damping device (heave damper) housing into the aerodynamic profile of the bib (T-tray). Instead of a cylindrical fairing, the housing is shaped as a multi-element flow-splitter that bifurcates the air entering the central underfloor tunnels. This is permitted by C12.7(f) which allows the device to be its own 'fitted fairing'.",
+      "performance_mechanism": "This design turns a structural/mechanical component into an aerodynamic primary-conditioner. By splitting and accelerating the flow at the bib leading edge, we generate a pair of high-energy vortices that travel down the floor centerline, energizing the central underfloor and reducing the risk of centerline separation (PERF-2026-010).",
+      "lay_summary": "We have redesigned the housing for the front suspension spring to act as an aerodynamic wing. By shaping this structural part carefully, we can split the air under the car more cleanly, creating more consistent downforce from the front of the floor.",
+      "enabling_articles": [
+        "C12.7(f)",
+        "C3.5.13(d)"
+      ],
+      "regulatory_hook": "Article C12.7(f) states that if the single device permitted conforms to C3.5.13(d) without a fairing, it is considered its own fitted fairing, bypassing some standard bodywork curvature constraints.",
+      "feasibility_and_risk": "High feasibility. Requires the suspension and aero departments to co-design the damper casing. The risk is that the housing must be extremely rigid to maintain its aerodynamic shape under high suspension loads.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both enabling articles exist and C12.7(f) expressly provides the \u201cdevice is its own fitted fairing\u201d provision by reference to compliance with C3.5.13(d)(i)-(ii), supporting the concept\u2019s core claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C12.7(f)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C12.7(f) requires the device/system to be enclosed by the union of Floor Bodywork and the fairing defined in C3.5.13(d), and explicitly adds that if the device already conforms to C3.5.13(d)(i) and (ii) without a fairing over parts in contact with the External Air Stream, it is considered its own fitted fairing."
+            },
+            {
+              "article": "C3.5.13(d)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.5.13(d) defines the permitted single fairing to shroud the C12.7 device and sets conditions (i) location/symmetry within RV-BIB-STAY and about Y=0, and (ii) one section per Z-plane; C12.7(f) references these requirements for the self-fairing allowance."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both enabling articles exist and C12.7(f) expressly provides the \u201cdevice is its own fitted fairing\u201d provision by reference to compliance with C3.5.13(d)(i)-(ii), supporting the concept\u2019s core claim."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: a multi-element flow-splitter housing cannot meet the C3.5.13(d)(ii) single-section-in-any-Z-plane constraint that still applies via C12.7(f).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.5.13(d)(ii)",
+          "violation_explanation": "The concept describes a multi-element flow-splitter/bifurcating profile for the C12.7 device housing. Whether implemented as the C3.5.13(d) fairing or as the device being deemed its own fairing under C12.7(f), any fairing function must satisfy C3.5.13(d)(ii): in any Z-plane it may contain only one section. A multi-element flow-splitter inherently creates more than one section (multiple discrete profiles/strakes/airfoils) in at least some Z-planes, so it cannot comply with the 'single section' requirement.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C12.7(f) does not waive C3.5.13(d); it explicitly keys legality to conforming to C3.5.13(d)(i) and (ii). Therefore a multi-element aerodynamic device (more than one section in any Z-plane) cannot be justified as 'its own fitted fairing' and would be an illegal attempt to introduce multi-element aerodynamic bodywork in a region only permitted a single-section shroud.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: a multi-element flow-splitter housing cannot meet the C3.5.13(d)(ii) single-section-in-any-Z-plane constraint that still applies via C12.7(f)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics or packaging impossibility\u2014integrating the heave damper housing into a flow-conditioning bib shape is plausible, with the main risks being regulatory acceptability and achieving sufficient stiffness/robustness without compromising the damper function.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory interpretation risk: even if C12.7(f) allows the damper device to be its own fitted fairing, the resulting multi-element geometry could be judged as an aerodynamic device beyond what is considered a permissible fairing of a mechanical component (scrutineering/precedent dependent).",
+            "Structural stiffness and fatigue: the heave damper housing will see significant suspension and floor loads; thin, multi-element splitter features may crack or deform, causing both aero inconsistency and potential mechanical issues.",
+            "Packaging/serviceability: shaping the housing into aero elements can compromise access for damper setup changes, inspection, and replacement, and may force non-ideal damper sizing/orientation.",
+            "Debris/kerb strike robustness: the bib/T-tray region is highly exposed; splitter-like features risk damage from plank wear, kerb strikes, and rubber marbles ingestion, potentially leading to unpredictable aero balance shifts.",
+            "Flow sensitivity: generating strong centerline vortices is plausible, but the interaction with ride height, pitch, and yaw could be highly non-linear; you may trade centerline separation risk for sensitivity and transient balance issues."
+          ],
+          "summary": "No obvious physics or packaging impossibility\u2014integrating the heave damper housing into a flow-conditioning bib shape is plausible, with the main risks being regulatory acceptability and achieving sufficient stiffness/robustness without compromising the damper function."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-F1-2026-005",
+      "headline": "15-Degree 'Coke-Bottle' Intake Manifold",
+      "car_area": "aero_bodywork",
+      "concept_description": "Exploiting the geometric freedom rearward of XF=825, where the Floor Board is permitted to have a forward-facing normal with a 15-degree tangent (C3.5.5c). We design a massive, aggressive inward contraction of the sidepod lower surface at this station, creating a high-volume 'intake' for the floor upper surface that accelerates air toward the rear of the car.",
+      "performance_mechanism": "By creating a large-scale expansion and contraction zone at the XF=825 station, we maximize the 'coke-bottle' effect. This accelerates the flow over the top of the diffuser, significantly lowering the base pressure behind the car and pulling more air through the diffuser tunnels, increasing total downforce without increasing front-end drag.",
+      "lay_summary": "We are using a specific rule about the angle of the car's floor to create a powerful air-intake shape on the side of the car. This accelerates the air moving toward the back, helping to 'suck' more air out from under the car to generate massive downforce.",
+      "enabling_articles": [
+        "C3.5.5(c)"
+      ],
+      "regulatory_hook": "C3.5.5(c) explicitly defines the allowed forward-facing surface orientation for the Floor Board rearward of XF=825, providing a legal framework for aggressive longitudinal section changes.",
+      "feasibility_and_risk": "High feasibility. This is primarily a surface-modeling optimization. The main risk is managing the boundary layer on such a steep contraction to prevent localized flow separation.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article exists and its wording establishes the required surface orientation rearward of X=825, supporting the claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.5.5(c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.5.5(c) exists and sets a required geometric/orientation condition for Floor Board aerodynamic surfaces visible from the side rearward of X=825 (normal with positive X component and tangent angle \u226515\u00b0 to the X-axis), which does define an allowed forward-facing orientation framework relevant to longitudinal section changes."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists and its wording establishes the required surface orientation rearward of X=825, supporting the claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: C3.5.5(c) alone does not forbid the concept, but likely conflicts with C3.5.5(d) and/or C3.5.5(b) depending on the actual curvature and sectional complexity needed to realize the 'massive' contraction.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.5.5(c) constrains only the local surface orientation (forward-facing normal and \u226515\u00b0 tangent in Z-section) for Floor Board aerodynamic surfaces visible from the side rearward of X=825; it does not explicitly regulate the magnitude of planform contraction or the creation of an 'intake' volume. However, whether the proposed aggressive inward contraction is still compliant depends on (i) whether all of the shaped surfaces are indeed 'Floor Board' bodywork (and within RV-FLOOR-BOARD per C3.5.5(a)), (ii) whether the contraction introduces concave curvature with radius <100mm in any relevant section (C3.5.5(d)), and (iii) whether the geometry can still be represented with no more than three sections in any X/Y/Z plane (C3.5.5(b)). The concept as stated is missing enough geometric specifics that reasonable engineers could disagree on compliance under (b) and (d).",
+          "strongest_objection": "An aggressive inward contraction intended to create a high-volume intake is likely to require tight concave curvature somewhere along the side-view-visible Floor Board surfaces in Z-sections; if any such concave radius of curvature is <100mm, it is a direct breach of C3.5.5(d) (unless wholly contained within the limited 35mm exemptions of C3.5.5(e)).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.5.5(c) as an enabling provision, but (c) is not a general permission for large longitudinal/planform contraction; the more constraining and likely determinative requirements are C3.5.5(d) (minimum concave radius) and C3.5.5(b) (max three sections in any X/Y/Z plane), either of which could render the concept illegal depending on the detailed geometry.",
+          "summary": "GREY: C3.5.5(c) alone does not forbid the concept, but likely conflicts with C3.5.5(d) and/or C3.5.5(b) depending on the actual curvature and sectional complexity needed to realize the 'massive' contraction."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Plausible within physics and potentially legal if carefully executed, but highly sensitive to flow separation, yaw/ride-height effects, and packaging/regulatory constraints\u2014no clear sanity-check dealbreaker.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: the proposed contraction must remain within all bodywork volume boxes, floor edge/step/boat/sidepod definitions, and legality of any forward-facing normals in that region (it\u2019s easy to inadvertently create prohibited undercuts or openings when chasing a strong pinch).",
+            "Aerodynamic: a very aggressive local contraction is prone to separation and strong vortical structures that can actually reduce mass flow into/around the diffuser (especially yaw/ride-height sensitive), so the benefit is not guaranteed.",
+            "Aero coupling: lowering base pressure and increasing diffuser mass flow can increase drag; the claim of \u201cwithout increasing front-end drag\u201d is not inherently guaranteed and will depend on whole-car balance and upstream loading.",
+            "Cooling/packaging: large inward contraction of the sidepod lower surface can conflict with radiator/duct volume, crash structure packaging, and may disrupt cooling inlets/outlets and hot-air management.",
+            "Mechanical/thermal: tighter bodywork around exhaust/ERS plumbing and rear suspension increases thermal risk and makes serviceability harder, but not a fundamental blocker."
+          ],
+          "summary": "Plausible within physics and potentially legal if carefully executed, but highly sensitive to flow separation, yaw/ride-height effects, and packaging/regulatory constraints\u2014no clear sanity-check dealbreaker."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-F1-2026-006",
+      "headline": "Auxiliary Aperture Leading-Edge Re-energizer",
+      "car_area": "aero_floor",
+      "concept_description": "Using the 1500mm\u00b2 'Floor Auxiliary' aperture (C3.16.8) as a high-pressure influx port. Located above Z=100 and forward of XF=950, this scoop captures high-pressure air from the front wheel-wake/chassis junction and ducts it internally to a series of micro-slits on the floor leading-edge (the 'bib' and 'foot' area).",
+      "performance_mechanism": "This 'blown' leading edge injects high-total-pressure air into the floor's boundary layer at its most critical point of formation. By re-energizing the boundary layer early, we delay the onset of turbulence and skin friction drag, resulting in higher total pressure at the diffuser throat and a more stall-resistant floor during pitch transitions (PERF-2026-015).",
+      "lay_summary": "We are using a small, legal hole in the front of the floor to scoop up high-pressure air and 'blow' it over the floor's leading edge. This acts like a shot of energy for the airflow, keeping it attached to the car and making the floor more efficient at high speeds.",
+      "enabling_articles": [
+        "C3.16.8"
+      ],
+      "regulatory_hook": "C3.16.8 permits a 1500mm\u00b2 aperture in the 'Front' floor region for 'Influx', provided it meets specific height and longitudinal position constraints.",
+      "feasibility_and_risk": "Medium feasibility. The internal ducting is tiny and requires precision manufacturing. There is a risk that the scoop itself creates more drag than the boundary layer re-energization saves.",
+      "feasibility_and_risk_details": "Requires careful internal CFD to ensure the pressure at the outlet slots is higher than the local static pressure on the floor edge.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article C3.16.8 exists and directly supports the claim of a 1500mm\u00b2 Front floor 'Influx' aperture with height (Z) and longitudinal (X) constraints.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.16.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.16.8 exists and specifies an 'Influx' feature in the Front floor region with a 1500mm\u00b2 allowance and constraints that it must lie entirely above Z=100 and be forward of X=950."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article C3.16.8 exists and directly supports the claim of a 1500mm\u00b2 Front floor 'Influx' aperture with height (Z) and longitudinal (X) constraints."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the inlet appears permitted by C3.16.8, but routing that air to multiple floor leading-edge micro-slits likely relies on (missing) rules about floor openings and internal ducting, making overall legality ambiguous and vulnerable to challenge.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.8 as provided clearly permits a single 1500mm\u00b2 \"Floor Auxiliary\" aperture in the defined Front floor region, above Z=100 and forward of X=950, for \"Influx\". However, the text shown is silent on what the influx air may be used for, whether it must discharge into a specific internal volume, whether it may be ducted and redistributed to multiple exit locations, and (critically) whether downstream outlets (e.g., micro-slits at the floor leading edge) are permitted openings in the floor/bib/foot region under other floor/bodywork closure rules not included here. Without the connected 'no through-flow/closed surfaces' and bodywork aperture limitations that typically govern floors, legality cannot be determined unequivocally from C3.16.8 alone.",
+          "strongest_objection": "Even if the 1500mm\u00b2 inlet itself is permitted by C3.16.8, using it as a feed for internal ducting that vents through multiple micro-slits on the floor leading edge is likely to conflict with other (unprovided) regulations that restrict additional apertures/slots in the floor/bib/foot area and/or prohibit using the floor as a ducted aerodynamic device beyond expressly permitted apertures; the FIA would characterise the micro-slits as unpermitted bodywork openings and/or as an attempt to create a blown-floor effect contrary to the intent of limiting floor aero devices.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument treats C3.16.8 as enabling the entire inlet-to-outlet duct system, but C3.16.8 (as quoted) only defines an allowed aperture location/size for \"Influx\"; it does not, by itself, authorise additional downstream outlets or internal flow paths through otherwise closed floor structures. The more serious risk is therefore not the inlet but the legality of the floor leading-edge micro-slits under other aperture/continuity rules.",
+          "summary": "GREY: the inlet appears permitted by C3.16.8, but routing that air to multiple floor leading-edge micro-slits likely relies on (missing) rules about floor openings and internal ducting, making overall legality ambiguous and vulnerable to challenge."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or buildability showstoppers are obvious, but the limited mass flow/flow quality and tight packaging mean it\u2019s likely a marginal, regulation-sensitive gain that could easily net out negative.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The available mass flow from a 1500mm\u00b2 aperture is small; after duct losses and discharge coefficients, the jet momentum at the floor leading edge may be too weak to materially alter the boundary layer or diffuser-throat total pressure.",
+            "Flow quality at the front wheel-wake/chassis junction is typically low and unsteady; the inlet may ingest separated/turbulent flow with poor total pressure, reducing any \u2018re-energization\u2019 benefit and potentially adding unsteady floor loading.",
+            "Packaging is tight: routing a duct from a point above Z=100 and forward of XF=950 down to the bib/foot without compromising structure, steering/suspension volumes, or mandated crash/impact structures is nontrivial but not impossible.",
+            "Micro-slit outlets are prone to blockage/contamination (rubber marbles, debris) and are sensitive to manufacturing tolerances; small changes could swing from helpful to disruptive (local separation/jet-induced lift).",
+            "The scoop/inlet may increase drag and/or disturb upstream aero; net benefit is highly dependent on inlet integration and whether the floor actually needs that kind of boundary-layer control in this region.",
+            "Regulatory interpretation risk: while the aperture exists, the legality of using it as an intentional pressure-fed \u2018blowing\u2019 system depends on detailed wording around its permitted purpose, ducting, and whether outlets constitute additional apertures or prohibited flow conditioning."
+          ],
+          "summary": "No basic physics or buildability showstoppers are obvious, but the limited mass flow/flow quality and tight packaging mean it\u2019s likely a marginal, regulation-sensitive gain that could easily net out negative."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-F1-2026-007",
+      "headline": "MGU-K Gearbox Ballast-Transfer System",
+      "car_area": "transmission",
+      "concept_description": "A radical packaging rethink of the MGU-K Mechanical Transmission. By placing the entirety of the speed-reduction ratio gears within the RV-PU-ERS volume (forward) rather than the ICE volume (rearward), we exploit Article C5.5.1 to lower the ICE minimum mass by 4kg (from 134kg to 130kg).",
+      "performance_mechanism": "This 4kg of 'freed' mass is relocated into high-density tungsten ballast plates mounted directly to the floor's reference plane (the plank interface). This significantly lowers the car's overall center of gravity and allows for a more favorable front/rear weight distribution to stabilize the aero platform under braking (PERF-2026-013).",
+      "lay_summary": "By moving where the hybrid motor's gears are located, the rules allow us to make the main engine 4kg lighter. We then take that 4kg and place it as low as possible in the floor, making the car more stable in corners and improving its balance.",
+      "enabling_articles": [
+        "C5.5.1",
+        "C5.18.7"
+      ],
+      "regulatory_hook": "C5.5.1 and C5.18.7 tie the minimum mass of the ICE and MGU-K to the physical location of the speed ratio gears, rewarding forward-located ERS transmission packaging with a lower ICE mass limit.",
+      "feasibility_and_risk": "High feasibility. It is a packaging choice during the PU design phase. The risk is a slightly more complex mechanical layout for the MGU-K drive shaft.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "While both cited articles exist and do vary minimum ICE/MGU-K masses based on where the MGU-K transmission speed ratio is located (RV-PU-ERS vs RV-PU-ICE), they do not support the specific claim that this is tied to physical forward placement or that it rewards forward-located ERS packaging.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.5.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article sets different minimum ICE mass thresholds depending on whether the MGU-K mechanical transmission speed ratio is located in RV-PU-ERS, RV-PU-ICE, or split between them; it does not tie ICE minimum mass to a 'forward-located' ERS transmission package, nor does it reference physical fore/aft placement\u2014only regulatory volume classification."
+            },
+            {
+              "article": "C5.18.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article sets different minimum MGU-K mass thresholds based on where the speed ratio of the MGU-K mechanical transmission is located (RV-PU-ERS vs RV-PU-ICE vs split), and clarifies allocation of certain sensor/shaft masses for compliance; it does not connect minimum mass to physical location in a way that rewards 'forward-located' packaging."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "While both cited articles exist and do vary minimum ICE/MGU-K masses based on where the MGU-K transmission speed ratio is located (RV-PU-ERS vs RV-PU-ICE), they do not support the specific claim that this is tied to physical forward placement or that it rewards forward-located ERS packaging."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "As written in C5.5.1 and C5.18.7, placing all MGU-K speed ratio gearing in RV-PU-ERS permits an ICE minimum of 130.0 kg (and MGU-K minimum of 20.0 kg), but legality hinges on the FIA accepting that 100% of the 'speed ratio' truly sits within RV-PU-ERS under the Appendix C4 definitions.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "The FIA is likely to scrutinise (and potentially dispute) whether what you are relocating is genuinely the complete 'MGU-K Mechanical Transmission' / 'speed ratio' (item 27, Appendix C4) rather than merely part of the driveline or sensor/shafting (items 29/31), because the 130/134 kg ICE minimum hinges on the declared RV-PU-ERS vs RV-PU-ICE location of the entire speed-reduction function; any residual reduction elements, split gearing, or integral ratio in the ICE-side connection could reclassify it under C5.5.1(c) or (b).",
+          "missed_objection": true,
+          "missed_objection_detail": "Your compliance argument frames this as 'rewarding forward-located ERS transmission packaging', but the more material risk is classification: the definitions of 'MGU-K Mechanical Transmission' and 'speed ratio' live in Appendix C4 and RV boundary definitions, and if any ratio element is deemed to remain in RV-PU-ICE (or the transmission is deemed to straddle both volumes), the applicable minima become 132/18 kg (split) or 134/16 kg (ICE-located), negating the claimed 4 kg ICE reduction.",
+          "summary": "As written in C5.5.1 and C5.18.7, placing all MGU-K speed ratio gearing in RV-PU-ERS permits an ICE minimum of 130.0 kg (and MGU-K minimum of 20.0 kg), but legality hinges on the FIA accepting that 100% of the 'speed ratio' truly sits within RV-PU-ERS under the Appendix C4 definitions."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent, but success hinges on rigid gear housing/mounting, torsional/NVH control, oil cooling, and\u2014most critically\u2014whether the FIA accepts the mass/volume categorization as you intend.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory interpretation risk: the FIA may assess the MGU-K reduction gearset as part of the ICE-associated drivetrain mass/volume or may police intent if it appears to be a mass-minimum circumvention; this is a rules/precedent question more than an engineering impossibility.",
+            "Packaging/architecture: moving the reduction gears forward likely lengthens or complicates the mechanical path between crank/geartrain and MGU-K, increasing torsional compliance, backlash sensitivity, and potential NVH/excitation issues that can hurt control and reliability.",
+            "Structural integration: the forward ERS volume may not have the same stiff, well-supported mounting points as the rear ICE geartrain area; gear mesh loads demand very rigid housings to maintain alignment.",
+            "Thermal management: concentrating additional meshing losses in the forward ERS volume increases local oil heat rejection requirements and may need extra cooling capacity or different oil routing.",
+            "Reliability/servicing: added shafts/couplings and a more complex layout can increase failure points and make assembly/maintenance more difficult within tight PU volume constraints."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent, but success hinges on rigid gear housing/mounting, torsional/NVH control, oil cooling, and\u2014most critically\u2014whether the FIA accepts the mass/volume categorization as you intend."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-F1-2026-008",
+      "headline": "Stay-Attachment Outboard Extensions",
+      "car_area": "aero_floor",
+      "concept_description": "The Floor Body Stays (C3.5.13a) are restricted to 5mm diameter, but the 'outboard attachment point' is given a 25mm allowance. We extend the structural carbon 'lug' of the floor bodywork 25mm inboard to meet the stay. This 'lug' is shaped as a localized vortex generator, utilizing the exception zone to bypass the circular cross-section requirement.",
+      "performance_mechanism": "By shaping the attachment lug as an aggressive aerodynamic device, we create a controlled vortex right at the floor-edge/sidewall junction. This vortex acts as a secondary seal for the floor edge, preventing pressure leakage and improving the consistency of floor downforce at different ride heights (PERF-2026-001).",
+      "lay_summary": "The rules say the floor support rods must be thin and round, but they allow for larger, non-round attachment points. We are shaping these attachment points into small aerodynamic fins that help seal the floor edges and generate more consistent downforce.",
+      "enabling_articles": [
+        "C3.5.13(a.iv)"
+      ],
+      "regulatory_hook": "C3.5.13(a.iv) mandates a circular cross-section for the stay but explicitly grants an exception for the geometry within 25mm of the inboard and outboard attachment points.",
+      "feasibility_and_risk": "High feasibility. These are small parts that can be easily prototyped. The main risk is that the FIA could issue a Technical Directive to constrain the shape of 'attachment points' if they appear too much like primary aero devices.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "C3.5.13(a.iv) exists and explicitly mandates a circular cross-section with stated exceptions near attachment points, matching the concept\u2019s claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.5.13(a.iv)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text requires each Floor Body Stay to have a circular cross section (max 5mm diameter) and explicitly provides an exception to that requirement within 25mm of the inboard and outboard attachment points (and within 10mm of any adjustment mechanism)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.5.13(a.iv) exists and explicitly mandates a circular cross-section with stated exceptions near attachment points, matching the concept\u2019s claim."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the 25mm exception applies to the stay geometry, not to adding/reshaping Floor Bodywork into an aerodynamic device, which is outside the permitted auxiliary components framework.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.5.13 (chapeau) and C3.5.13(f)",
+          "violation_explanation": "C3.5.13 only permits specific, enumerated \u201cFloor Auxiliary Components\u201d to be fitted once Floor Bodywork is fully defined (i.e. the stays themselves, hangers, brace, etc.). The proposal adds/extends a structural carbon \u201clug\u201d that is part of Floor Bodywork and is not itself one of the permitted auxiliary components, using it as an aerodynamic device (a vortex generator). That is not an auxiliary component permitted by C3.5.13 and, if it is physically attached/added after Floor Bodywork definition, it is not allowed. Additionally, C3.5.13(f) requires permitted auxiliary components to be trimmed and combined with any bodywork they intersect; the concept relies on creating/retaining a distinct non-circular bodywork feature in the 25mm zone rather than the stay geometry itself.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The 25mm exception in C3.5.13(a.iv) relaxes the stay\u2019s cross-section requirement near its attachment points; it does not create an \u201caerodynamic development zone\u201d in which Floor Bodywork may be reshaped/added for flow conditioning. Using a floor bodywork extension/lug as a vortex generator is effectively introducing additional floor bodywork geometry (not a listed Floor Auxiliary Component) after Floor Bodywork is defined, contrary to the closed list and intent of C3.5.13.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.5.13(a.iv) (stay cross-section) but the more fundamental issue is that the vortex-generating \u2018lug\u2019 is not the stay at all; it is Floor Bodywork being altered/augmented under the guise of an attachment feature, which C3.5.13 does not permit as an auxiliary component exception.",
+          "summary": "FAIL: the 25mm exception applies to the stay geometry, not to adding/reshaping Floor Bodywork into an aerodynamic device, which is outside the permitted auxiliary components framework."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No physics/packaging showstoppers\u2014using the 25mm attachment-point allowance as a shaped carbon lug could be buildable, with the main risks being structural durability and likely regulatory pushback rather than fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Structural: a 25mm inboard carbon lug acting as both attachment and aero device risks high local stresses/delamination from stay loads and floor bending; would need robust layup, bearing/bushing strategy, and damage tolerance.",
+            "Aero/robustness: the vortex strength/phase will be very ride-height/yaw sensitive and could add variability or interact negatively with tyre squirt/edge-wing structures; may help in some conditions and hurt in others.",
+            "Regulatory: high likelihood of FIA scrutiny/TD if the lug is clearly profiled as an aero generator rather than a bona fide attachment feature; also risk of being judged as not meeting the intent of the stay cross-section restrictions.",
+            "Packaging/manufacture: local thickness growth to create the lug can create a step/curvature discontinuity that is hard to laminate and may trigger floor wear or contact issues near the edge."
+          ],
+          "summary": "No physics/packaging showstoppers\u2014using the 25mm attachment-point allowance as a shaped carbon lug could be buildable, with the main risks being structural durability and likely regulatory pushback rather than fundamental impossibility."
+        }
+      }
+    }
+  ]
+}

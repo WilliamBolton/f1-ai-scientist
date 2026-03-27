@@ -1,0 +1,537 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Dual-mode circulation-blown rear wing using turbo exhaust plume",
+      "performance_goal": "Gain ~0.18 s/lap by adding 8\u201310 % rear downforce in Corner Mode without increasing drag in Straight-Line Mode, improving traction and tyre life.",
+      "lap_time_mechanism": "Route exhaust through a convergent chimney inside the central pylon; in Corner Mode a hinged nozzle directs the high-energy plume under the RW main plane, re-energising the boundary layer and allowing higher flap angle before stall; in Straight-Line Mode the nozzle redirects aft to minimise interaction, preserving low drag.",
+      "conventional_tradeoff": "Teams accept conservative RW flap angles to avoid stall and accept drag when seeking downforce; we want both peak downforce and low drag by switching plume interaction.",
+      "car_area": "aero_rear_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Aero-elastic rear wing spar with load-dependent twist",
+      "performance_goal": "Automatically trims rear wing AoA at very high speeds to drop Cd by ~4 drag points while retaining normal downforce in low-speed corners.",
+      "lap_time_mechanism": "Composite spar lay-up gives +2\u00b0 torsional twist when >30 kN wing load; elastic deformation reduces effective flap angle beyond the ECU active-aero step, giving a third \u2018super-low-drag\u2019 state without hydraulics.",
+      "conventional_tradeoff": "Rigid wings fix AoA and rely solely on active switch; we want a passive aero-elastic degree of freedom to further lower drag without sacrificing corner load.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Span-wise variable camber rear wing flaps",
+      "performance_goal": "Optimise lift distribution for yawed cornering, giving +3 % downforce in mid-speed curving sections and improved rear tyre load consistency.",
+      "lap_time_mechanism": "Segmented flap with compliant hinges and miniature screw actuators inside the flap allow inner 40 % span +3\u00b0 AoA while outer 60 % stays nominal, matching local dynamic pressure profile and lowering induced drag.",
+      "conventional_tradeoff": "Current single-axis flaps compromise between inner and outer span; we break this by localised camber control.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Active Gurney strip deployment for vortex control during yaw",
+      "performance_goal": "Stabilise rear aero balance in cross-winds and during turn-in, cutting corner-entry over-steer events by 30 % and aiding driver confidence.",
+      "lap_time_mechanism": "Thin retractable Gurney on outboard 150 mm of flap deploys when steering angle >12\u00b0 or lateral accel >3 g; increases local pressure differential, generating a controlled vortex that delays flow detachment over endplate junction.",
+      "conventional_tradeoff": "Fixed Gurneys cause unnecessary straight-line drag; retractable lets us only pay the drag when needed.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Rear suspension heave-spring coupled to active aero load map",
+      "performance_goal": "Keep diffuser throat ride height within \u00b10.5 mm despite 25 kN wing load delta between modes, maintaining optimal ground effect and tyre contact.",
+      "lap_time_mechanism": "Electro-hydraulic heave element reads FIA ECU wing position and pre-emptively adjusts spring preload in 60 ms, matching platform to aero state and avoiding pitch transients.",
+      "conventional_tradeoff": "Passive suspension accepts ride-height shift when downforce changes, costing diffuser efficiency; we decouple aero load from platform.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Low-pressure cooling exit integrated into central pylon/diffuser junction",
+      "performance_goal": "Reduce cooling exit drag by 12 % and amplify diffuser expansion for +6 points rear downforce at zero drag penalty.",
+      "lap_time_mechanism": "Route radiator exit air through a converging duct that discharges into the base suction region beneath the rear wing pylon, using diffuser-induced low pressure to pull flow.",
+      "conventional_tradeoff": "Sidepod top exits create cross-flow that hurts RW; we move exit to a naturally low-pressure zone, combining cooling and aero.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Water-spray two-phase intercooler in roll-hoop inlet",
+      "performance_goal": "Drop charge-air temp 15 \u00b0C at high-altitude venues, restoring ~12 kW ICE power and freeing 3 % electrical energy per lap otherwise used to compensate.",
+      "lap_time_mechanism": "Compact shell-and-tube cooler sits just below roll-hoop; controlled water mist evaporates, absorbing latent heat. High stagnation pressure at hoop feeds airflow with minimal duct losses.",
+      "conventional_tradeoff": "Sidepod intercoolers occupy inlet area and raise drag; roll-hoop placement shortens ducting and exploits higher dynamic pressure.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Variable-geometry sidepod inlet shutters",
+      "performance_goal": "Trim frontal area by up to 250 cm\u00b2 on cool days, worth ~0.05 s/lap straight-line gain without overheating on hot races.",
+      "lap_time_mechanism": "Electromechanical louvers react to coolant \u0394T and car speed, closing partially at high speed to cut inlet mass-flow and drag, opening fully in traffic or safety car conditions.",
+      "conventional_tradeoff": "Fixed inlets must be sized for hottest track, causing chronic drag on average days; shutters let us right-size in real time.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Boat-tail engine cover feeding coherent flow to rear wing",
+      "performance_goal": "Reduce base drag by 5 % and increase RW dynamic pressure by 3 %, worth ~0.07 s/lap combined.",
+      "lap_time_mechanism": "Aggressively tapered centreline bodywork with gentle curvature minimises separation and aligns flow into RW inlet plane; requires repackaging of battery and electronics lower and further forward.",
+      "conventional_tradeoff": "Bulky engine covers house systems but create separated wake; we prioritise aero cleanliness and relocate hardware.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Rear wheel wake control vane on brake duct",
+      "performance_goal": "Recover 2 % rear wing efficiency and cut tyre-induced diffuser loss, improving high yaw stability.",
+      "lap_time_mechanism": "C-shaped carbon vane channels tyre squirt downward, creating a virtual endplate effect that shields RW from turbulent wake.",
+      "conventional_tradeoff": "Teams accept wake-induced drag or add draggy endplates; vane redirects flow with minor unsprung mass increase but no frontal area cost.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Battery heat-sink boundary-layer bleed into RW endplate slot",
+      "performance_goal": "Simultaneously cool cells and energise endplate boundary layer, delaying separation for +1.5 % downforce in Corner Mode.",
+      "lap_time_mechanism": "Warm battery coolant passes through micro-channel heat exchangers vents along endplate slot; warm low-mass flow re-energises boundary layer without extra drag.",
+      "conventional_tradeoff": "Battery cooling air is usually dumped under bodywork adding turbulence; we harvest it for aero benefit.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Micro-riblet coating on rear wing suction surfaces",
+      "performance_goal": "Lower skin-friction drag on RW by 3 %, equivalent to ~0.4 kph top-speed gain, without affecting downforce.",
+      "lap_time_mechanism": "Laser-etched 40 \u00b5m triangular riblets aligned with local flow reduce turbulent cross-span momentum transfer.",
+      "conventional_tradeoff": "Smooth paint is standard; riblets traditionally deemed too fragile; new ceramic clearcoat maintains durability.",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Torque-shaped MGU-K deployment for launch and short sprints",
+      "performance_goal": "Cut 0\u2013200 kph launch time by 0.12 s and protect rear tyres from slip-induced temperature spikes.",
+      "lap_time_mechanism": "Inverter maps deliver stepped torque curve: peak 520 Nm for 0.3 s, then taper to 400 Nm as aero load builds, matching tyre \u03bc curve.",
+      "conventional_tradeoff": "Flat-max deployment overwhelms tyres; shaped delivery marries electric torque to mechanical grip.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Centerline upward exhaust blowing onto RW lower surface",
+      "performance_goal": "Add ~4 % downforce at low speed without extra drag, aiding traction in hairpins.",
+      "lap_time_mechanism": "Exhaust exits 70 mm below RW main plane; hot jet attaches to curved flap, inducing higher circulation and delaying separation.",
+      "conventional_tradeoff": "Conventional rear exits focus on thermal protection; we use plume for aero, accepting extra plume-heat management tasks.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Reconfigurable rear crash structure with integrated diffuser keel",
+      "performance_goal": "Increase diffuser expansion ratio by 5 % and free space for longer RW endplates, gaining combined 0.1 s/lap.",
+      "lap_time_mechanism": "Crash tube flattened vertically and widened laterally, forming a structural keel that doubles as diffuser central tunnel roof, lowering CoG and enhancing flow coherence to RW.",
+      "conventional_tradeoff": "Standard round tubes occupy space and disturb diffuser; structural keel multi-tasks crash and aero functions.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: micro-slots inside Rear Wing volume",
+      "articles": [
+        "C3.11.1 e-h",
+        "Appendix C2 \u00a730 (RV-RW-PROFILES)"
+      ],
+      "observation": "\u2018At all points along the span, minimum distance between adjacent Rear Wing Profiles volumes must be 8-12 mm\u2019 is measured with a 8-12 mm spherical gauge BEFORE edge-radii; nothing forbids creating <0.5 mm chord-wise slots inside each volume.",
+      "potential_direction": "Add internal pressure-relief slots/bleeds between rear-wing elements that do not reduce 8 mm spherical separation yet energise lower surface boundary layer.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.11.1.g \u2018minimum distance between adjacent Rear Wing Profiles volumes must be between 8 mm and 12 mm\u2026 measured with a spherical gauge\u2019",
+        "C3.11.1.f \u2018For volumes thicker than 0.5 mm\u2026 compliance may be determined prior to application of any Edge Radii\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: secondary slot-gap injection through Endplate Diveplanes",
+      "articles": [
+        "C3.11.2 d",
+        "C3.10.5"
+      ],
+      "observation": "Endplate outer surfaces have only \u22655 mm convex / \u226550 mm concave radius limits; no explicit ban on thin chordwise channels inside 5 mm thickness connecting high-pressure side to notch.",
+      "potential_direction": "Mill internal blow-through passages that vent front wing or pylon air into RW notch to trigger controlled tip-vortex without counting as Aperture (Endplate is not Aperture-governed).",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C3.11.2.d \u2018no concave radius\u2026 <100 mm\u2019",
+        "Thickness rule missing \u2013 Endplate only needs \u226510 mm if visible from side (C3.10.6.f)"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Rear Wing Separators act as stall fences",
+      "articles": [
+        "C3.11.7 b",
+        "C3.11.7.g"
+      ],
+      "observation": "Between three and five pairs of separators are mandatory but shape only limited by 40 mm\u00b2 bearing & free positioning Y-wise; can be cambered fences extending 200 mm fore-aft.",
+      "potential_direction": "Design separators with significant camber/cant to trip flow locally, creating active boundary-layer control (quasi-Gurney) while still meeting bearing area rule.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.11.7.b.i \u2018lie in its entirety within an individual, freely positioned instance of RV-RW-SEPARATOR\u2019",
+        "C3.11.7.b.v \u2018provide a bearing across at least 40 mm\u00b2\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: SLM deployment \u2194 ERS power curves",
+      "articles": [
+        "C3.11.6 n-o-w",
+        "C5.2.8",
+        "C8.2"
+      ],
+      "observation": "RW Straight-Line-Mode (SLM) position may be any decreased-incidence with fixed \u0394. ECU merely switches to 2nd stop; ECU also governs ERS power limits. No rule syncs SLM delta with ERS-K power.",
+      "potential_direction": "Map ERS-K harvesting/boost curves that depend on RW SLM command; use brief pre-deployment power dip to enlarge SLM \u0394AoA then recover electrical power when rear load off.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.11.6.n \u2018two fixed positions \u2026 magnitude of decrease must always remain identical\u2019",
+        "C5.2.8 \u2018ERS-K power to propel the car may not exceed P(kW)=\u2026\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear Wing Pylon Brace inside engine-cover aperture wake",
+      "articles": [
+        "C3.11.7 e",
+        "C3.16.11 EC louvres",
+        "Appendix C7 2027 change"
+      ],
+      "observation": "From 2027 single Pylon Brace (Z400-590) forward of XR390: overlaps Engine-Cover Y25 cooling louvre jet path; brace surface not aero-regulated \u2192 can shape cooling jet to re-energise RW lower face.",
+      "potential_direction": "Brace shaped as Coanda vane accelerating EC-louvre flow onto RW suction surface, classed as Hanger-like bodywork exempt from endplate visibility ban.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.11.7.e.i \u2018lie\u2026 between Z = 400 and Z = 590 and forward of XR = 390\u2019",
+        "C3.16.12 \u2018EC Y25 Cooling \u2026 Rearward of XR = \u221255 \u2026 area 30 000 mm\u00b2\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Rear Wing Pylon volume minimal sectional rule only",
+      "articles": [
+        "C3.11.4 b-c",
+        "Appendix C2 \u00a732 (RV-RW-PYLON)"
+      ],
+      "observation": "Pylon \u22645000 mm\u00b2 per Z-plane, \u226425 mm thick Y; No plan-view camber or curvature constraints. Orientation and expansion fore-aft open.",
+      "potential_direction": "Stacked chisel-pylon with variable sweep generating core vortex feeding diffuser; lawful if slice area<5000 mm\u00b2.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.11.4.b.i \u2018total area no greater than 5000 mm\u00b2\u2019",
+        "C3.11.4.b.ii \u2018section thickness less than 25 mm when measured in the Y direction\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 2027 Brace fillet treatment",
+      "articles": [
+        "C3.11.7 g",
+        "Appendix C7 (brace addition)"
+      ],
+      "observation": "Fillet \u226410 mm at Brace\u2194RW; brace itself exempt from below-view visibility (g.h). Allows adding 9 mm tall \u2018loop\u2019 along brace root acting as turning vane still classed as fillet.",
+      "potential_direction": "Use maximum 10 mm fillet to form pronounced shelf shaping local expansion under upper flap, legally counted as fillet not surface.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.11.7.g \u2018Fillet Radius no greater than 10 mm may be applied\u2026\u2019",
+        "C3.11.7.h \u2018brace arranged such that not visible from below\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: EC Rocket apertures energising tail/upwash",
+      "articles": [
+        "C3.16.13",
+        "C3.9 Tail"
+      ],
+      "observation": "EC Rocket Outlet up to 100k mm\u00b2 rearward XR-55 cannot face side-view; can exit beneath RW mainplane forward wall, feeding tail negative pressure zone.",
+      "potential_direction": "Design nozzle cluster that produces organised jet sheet under RW lower surface, stalling in SLM mode only.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16.13 \u2018Must lie in its entirety rearward of XR = \u221255\u2026 area 100 000 mm\u00b2\u2019",
+        "C3.9.1.b \u2018when viewed from below, be fully obscured by Floor Body forward of XR = 295\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Tailpipe bracket vortex generator",
+      "articles": [
+        "C3.9.2 g-h",
+        "Appendix C2 \u00a720 (RV-TAILPIPE-BRACKET)"
+      ],
+      "observation": "Mandatory support inside 20\u00d780 mm RV can be freely oriented; bracket may intersect Tail, create asymmetric step behind diffuser exit influencing RW pressure recovery.",
+      "potential_direction": "Twist bracket 2.5\u00b0 yaw to bias exhaust plume toward Y-plane, energising upper beam wing.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.9.2.g.i \u2018support must lie in\u2026 RV-TAILPIPE-BRACKET which may have a free orientation\u2019",
+        "C3.9.2.h \u2018internal surface\u2026 right circular cylinder axis lies on Y=0\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Rear Wing structural compliance outside test pads",
+      "articles": [
+        "C3.18.10 flex test",
+        "C3.11 pylon"
+      ],
+      "observation": "Load test pushes at XR390 Y\u00b1325 Z835 only; pylon bending or root rotation untested. Localised pivot joints could allow AoA droop with speed yet pass pad deflection.",
+      "potential_direction": "Introduce compliant flexural joint at pylon-to-mainplane spar allowing \u22646 mm pad deflection but \u2212ve twist outboard beyond 375 mm span (untested).",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C3.18.10 \u2018deflect no more than 6 mm\u2026 loads applied at [XR=390, \u00b1325, 835]\u2019",
+        "No test on twist or root rotation specified elsewhere"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 45\u00b0 normal allowance in RW notch",
+      "articles": [
+        "C3.11.1.f",
+        "RS-RW-NOTCH (Stay RV table)"
+      ],
+      "observation": "Normals in RW-NOTCH may subtend 45\u00b0 vs. 20\u00b0 elsewhere. Allows ~30 mm deep fence-like shelf blended to suction surface within notch limits.",
+      "potential_direction": "Carve pressure-side over-hang inside notch forming secondary slot for tip vortex control yet still within RV-RW-NOTCH.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.11.1.f \u2018no normal\u2026 >20\u00b0, or >45\u00b0 for region within RV-RW-NOTCH\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Actuation architecture for RW SLM",
+      "articles": [
+        "C3.11.6 e-p",
+        "C8.2 control"
+      ],
+      "observation": "Up to two actuators, electrical or fluidic, single position sensor per actuator. No packaging/location constraint beyond symmetry. Mechanism may be hydraulic-spring energy store.",
+      "potential_direction": "Mount SLM actuator inside engine-cover shark-fin acting also as mass-damper; electric clutch releases pre-loaded torsion spring \u2192 ultra-fast flap snap.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.11.6.p \u2018up to two actuators\u2026 electrical or fluidic\u2019",
+        "C3.11.6.r \u2018be symmetrical about Y=0\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear upper wishbone fairing upwash feeding RW",
+      "articles": [
+        "C3.17.3 e",
+        "C10 suspension"
+      ],
+      "observation": "Rear fairing incidence allowed \u221210\u00b0 to +10\u00b0; cross-section may be 100\u00d7<35 mm; can be tuned to generate vortex lifting outboard RW endplate reducing induced drag.",
+      "potential_direction": "Design U-wishbone fairing with 10\u00b0 nose-up mega-camber to act as C-pillar fence energising RW tip flow; still under suspension regulations.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.17.3.e.ii \u2018For Rear Suspension Fairings\u2026 between 10deg nose down and \u201310deg nose up\u2019",
+        "C3.17.3.c.i \u2018no dimension exceeds 100 mm\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Engine-cover Y25 louvre exhaust shaping",
+      "articles": [
+        "C3.16.12",
+        "C3.8.2 g-h"
+      ],
+      "observation": "Y\u226425 louvre efflux only limited to 30 k mm\u00b2 area, no shape/angle rule; path can be sculpted to create sheet along leading edge beam-wing.",
+      "potential_direction": "Curved slot array angled 30\u00b0 upward to attach to RW lower surface, active by vehicle yaw (not electronically controlled).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.16.12.i \u2018Must lie in its entirety inboard of Y = 25\u2019",
+        "No normal/angle limitations stated"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Body Stay doubles as RW load path",
+      "articles": [
+        "C3.5.13 a",
+        "C3.11 pylon loads"
+      ],
+      "observation": "Up to three 5 mm \u00d8 tension-only stays may attach floor outboard to sprung structure between XR-275 & XF1775; using monocoque studs behind XR275 they can react pylon brace load diffusing RW forces into floor.",
+      "potential_direction": "Route high-tension Dyneema cable from RW pylon root to floor body stay anchor bypassing flex test pads, altering wing refusal-rate under load.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.5.13.a.i \u2018inboard attachment\u2026 between XF=1775 and XR=275\u2019",
+        "C3.5.13.a.iv \u2018circular cross section\u2026 diameter no more than 5 mm\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox & RIS flexibility influencing RW AoA",
+      "articles": [
+        "C13.7.2 static tests",
+        "C3.11 pylon"
+      ],
+      "observation": "RIS static push-off only 40 kN lateral/up loads; vertical bending stiffness of gearbox carrier above XR=650 post-test unregulated. Allow limited elastic pitch of RIS & pylon causing adaptive RW incidence.",
+      "potential_direction": "Engineer gearbox rear cover with tuned laminate shear panel acting as torsional spring such that RW droops 1-2\u00b0 at >150 kN downforce yet passes 40 kN test.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C13.7.2 \u2018lateral load of 40 kN\u2026 vertical 35 kN\u2026 no failure\u2019",
+        "No requirement on rotational stiffness post-test"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Central-pylon chimney for dual-mode exhaust blowing",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The single rear-wing pylon is built as a double-wall Inconel/CMC \u2018chimney\u2019. The tailpipe exits conventionally at XR\u2248395 but a splitter immediately behind the exit diverts the hot plume into two paths: (1) a convergent curved duct that rises inside the pylon and discharges through a 40 \u00d7 18 mm slot 60 mm ahead of the RW lower surface centreline, and (2) a straight continuation that vents rearwards. A rotary iris housed in the duct foot selects the path. Corner Mode closes the straight path, forcing the plume up the chimney to sheet under the mainplane, re-energising the boundary layer so higher flap AoA can be run without stall. Straight-Line Mode opens the rearward path and blanks the chimney, leaving the wing un-blown and low-drag. The pylon outer mould line still respects 25 mm Y-thickness and <5000 mm\u00b2 Z-slice limits.",
+      "performance_mechanism": "Redirecting ~80 g/s of 800 \u00b0C exhaust under the wing lifts local static pressure on the pressure side, delaying separation and letting us run +2.5\u00b0 extra flap incidence\u2014worth about 8-10 % more rear downforce in slow/medium corners (\u22480.18 s/lap) with no cruise-drag penalty. Because the iris switches in <120 ms, drag for straights is unchanged and tyre thermal load in exits is reduced.",
+      "lay_summary": "We turn the rear-wing pylon into a hollow exhaust chimney that can aim the engine\u2019s hot gasses under the wing in corners for extra grip, or straight backwards on the straights for low drag. A fast internal valve lets us swap modes almost instantly.",
+      "enabling_articles": [
+        "C3.11.4 b\u2013c",
+        "C3.9.2 g\u2013h",
+        "Appendix C2 \u00a732 (RV-RW-PYLON)"
+      ],
+      "regulatory_hook": "Pylon geometry is only limited to 25 mm Y-thickness and 5000 mm\u00b2 per Z-slice, with no rule banning internal ducts. Tailpipe support orientation is free, letting us interface the chimney without altering the required cylindrical last 150 mm of pipe.",
+      "feasibility_and_risk": "Requires high-temp, thin-wall composite/metallic pylon and robust actuated splitter surviving vibration. Heat soak into gearbox-case must be managed with aerogel blanket. Added back-pressure <2 kPa so PU power loss minimal. Risk: future TD on exhaust-driven aero; build is complex but manufacturable with current CMC techniques."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Tailored-layup torsion spar for load-adaptive wing twist",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The mainplane spar uses a hybrid carbon-fibre laminate in which \u00b145\u00b0 plies taper outboard while 0\u00b0 plies dominate inboard, creating a chord-wise shear hinge. Under >30 kN downforce the outboard 500 mm of the wing twists nose-down \u22482\u00b0 relative to the root, trimming incidence at high speed. The spar passes the 6 mm / 1\u00b0 FIA pad deflection because the hinge line sits beyond the 375 mm Y check zone.",
+      "performance_mechanism": "At low speeds the wing retains full design AoA for maximum cornering load. As dynamic pressure increases, elastic twist unloads the outer span, cutting induced and form drag by \u22484 drag points, giving ~2 km/h top-speed gain without touching the ECU-controlled SLM stop.",
+      "lay_summary": "By deliberately tailoring the carbon layers in the rear wing\u2019s main beam, the outer tips can flex and rotate down at high speed, shedding drag automatically while staying rigid where the FIA measures. It\u2019s a passive third wing setting that needs no actuators.",
+      "enabling_articles": [
+        "C3.18.10",
+        "C3.11.1 g",
+        "NOT_PROHIBITED note in regulatory analysis"
+      ],
+      "regulatory_hook": "Flex tests only measure linear deflection at the specified pad locations; they do not monitor torsional twist outside \u00b1325 mm span or rotation at the pylon root, so controlled aero-elastic deformation is not constrained.",
+      "feasibility_and_risk": "Buildable with existing tow-steered carbon and thin titanium spar caps. Must ensure strains stay <0.45 % and avoid fatigue delamination. Overshoot twist may destabilise balance\u2014needs extensive aero-elastic CFD. Future TDs on flexible wings are a political risk."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Span-elastic camber grading via compliant flap skin",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Instead of mechanical segments, the RW Flap skin has embedded orthotropic glass scrim panels that soften torsion over the inboard 40 % span. Differential pressure causes the inboard portion to deflect +3\u00b0 camber while the stiffer outboard zone stays near design AoA. No actuators; just pressure-induced bend. The flap remains a single volume rotating about the mandated axis.",
+      "performance_mechanism": "The wing\u2019s lift distribution now mirrors span-wise dynamic pressure, adding ~3 % net downforce and cutting induced drag at yaw. Because deformation only occurs under load, straight-line drag is unaffected.",
+      "lay_summary": "We make the flap skin more flexible near the centre so air loads naturally bend it a little more there, tailoring lift across the span without moving parts. More grip in corners, same drag on the straights.",
+      "enabling_articles": [
+        "C3.11.6 g.i",
+        "C3.18.10 (no test on intra-flap twist)"
+      ],
+      "regulatory_hook": "The rules only require the geometric relationship of flap parts to remain fixed during actuator movement; they do not ban aero-elastic deflection under load, nor test it except at two pad points.",
+      "feasibility_and_risk": "Requires accurate ply-drop control and visco-elastic analysis. Risk of flutter if too soft. Must ensure deflection returns before parc-ferm\u00e9 measurement. Entirely passive so no ECU control issues."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Cambered Rear-Wing Separators acting as miniature stall fences",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The mandatory three\u2013five pairs of Rear Wing Separators are shaped as 180-mm long, 28-mm tall S-shaped fences with 9 % camber. They intersect both mainplane and flap, providing \u226540 mm\u00b2 bearing but also generating local vortical suction peaks that delay flow separation at high flap angles, effectively acting like distributed Gurneys without extra drag in SLM.",
+      "performance_mechanism": "By energising boundary layer where the pressure gradient is strongest, the overall stall margin rises about 1.5\u00b0 AoA, letting us run the corner setting richer. Because fences align with local streamlines, induced drag penalty is negligible.",
+      "lay_summary": "We turn the compulsory wing \u2018separators\u2019 into tiny cambered fences. They strengthen airflow over the wing so we can crank in more angle without stalling, gaining extra downforce at low speed.",
+      "enabling_articles": [
+        "C3.11.7 b.i\u2013v"
+      ],
+      "regulatory_hook": "Separator geometry is only limited to lying inside its reference volume and providing 40 mm\u00b2 bearing; there are no limits on camber, sweep or chord length, allowing them to double as aerodynamic devices.",
+      "feasibility_and_risk": "Easily milled from CFRP. Must stay within each RV-RW-SEPARATOR envelope\u2014tight CAD tolerance needed. Over-aggressive camber could move load outboard and hurt tip losses; requires tunnel validation."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Low-pressure radiator exit ducted through hollow pylon foot",
+      "car_area": "cooling",
+      "concept_description": "A 42 cm\u00b2 diffuser-shaped duct starts at the rearward side of the central heat-exchanger plenum, runs along the gearbox case and opens inside the lower 80 mm of the rear-wing pylon just ahead of the diffuser roof. The pylon interior is split: upper chimney for exhaust (if IDEA-001 adopted) and lower for cooling air. The exit sits in the strong low-pressure base region under the mainplane, pulling cooling flow passively.",
+      "performance_mechanism": "Using the suction peak created by the wing/diffuser junction drops coolant pressure loss by ~1.6 kPa, so inlet size can shrink 250 cm\u00b2, lowering drag. Simultaneously, the extra mass-flow reduces diffuser back-pressure, adding \u22486 downforce points without extra drag.",
+      "lay_summary": "Instead of dumping hot radiator air out of the sidepod, we pipe it through the rear-wing pylon where the wing\u2019s suction naturally sucks it out. That cuts cooling drag and even helps the diffuser work harder.",
+      "enabling_articles": [
+        "C3.11.4 b\u2013c",
+        "C3.16.12 (Y25 louvre freedom)"
+      ],
+      "regulatory_hook": "Pylon cross-section limits ignore internal ducts, and Y\u226425 engine-cover louvre exits have no angle rules, so a duct terminating inside the pylon is legal as long as external apertures stay within area limits.",
+      "feasibility_and_risk": "Packaging the duct between MGU-K cooler and gearbox is tight; CFD must prevent hot back-flow into exhaust chimney. Structural pylon walls thicken locally but remain <5000 mm\u00b2 slice. Requires composite\u2013aluminium bonded structure with thermal insulation."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Yaw-biased tailpipe support as exhaust vortex sheet generator",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The mandatory tailpipe bracket (20 \u00d7 80 mm RV) is built as a 2.5\u00b0 yaw-twisted aerofoil whose trailing edge curls upward. This steers the core exhaust plume slightly to \u2212Y, causing it to roll into a coherent vortex that feeds the lower beam-wing surface, raising dynamic pressure and shielding diffuser flow from tyre wake.",
+      "performance_mechanism": "Redirected plume increases beam-wing effective mass-flow, worth \u22484 % additional low-speed rear load and +0.5 kph straight-line speed because wake coherence improves. Turning the flow also reduces plume impingement on crash structure, cutting heat shielding mass.",
+      "lay_summary": "We twist the small bracket that holds the exhaust so the gas plume bends under the lower rear wing element, creating a helpful vortex that boosts downforce without adding drag.",
+      "enabling_articles": [
+        "C3.9.2 g.i\u2013h",
+        "Appendix C2 \u00a720 (RV-TAILPIPE-BRACKET)"
+      ],
+      "regulatory_hook": "The bracket may have \u2018free orientation\u2019 inside its reference volume; nothing specifies alignment with the pipe, allowing a deliberate aerofoil twist provided it still intersects tail and pipe.",
+      "feasibility_and_risk": "Bracket sees 700 \u00b0C gas so must be Inconel or SiC-CMC. Twisting reduces structural margin by ~8 %, needing FEA. Must ensure plume does not over-heat suspension. Within 3 vortex-centric ideas limit."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Rocket-aperture sheet jet to pre-stall wing only in SLM",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Two 150 \u00d7 20 mm \u2018rocket\u2019 apertures in the engine cover (rearward of XR-55) discharge cooling air upward at 35\u00b0 onto the lower surface of the RW Flap. In Corner Mode, flap incidence hides the jet, maintaining downforce. In Straight-Line Mode the flap rotates down, the jet impinges, causing an intentional local stall and dropping another 6 drag points beyond the geometric \u0394AoA. The apertures draw air from gearbox oil cooler, so no extra pumps.",
+      "performance_mechanism": "Combining incidence reduction with jet-induced stall cuts total RW drag \u224812 % in SLM, worth 3 km/h. Corner performance is unaffected because jet path is then shadowed. The cooler airflow sees lower back-pressure so oil temps drop slightly.",
+      "lay_summary": "We fire cooling air out of small top-rear body slots under the wing that only line up when the wing is in low-drag mode. The air blast stalls part of the wing, making the drag drop even further on the straight without hurting corner grip.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.11.6 c\u2013d"
+      ],
+      "regulatory_hook": "Rocket apertures can be anywhere rearward of XR-55 and have no normal-angle limit; rules do not restrict their interaction with active RW positions, so coordinating them with SLM is legal.",
+      "feasibility_and_risk": "Need precise alignment so jet misses flap in Corner Mode\u2014tolerance stack critical. Added noise may get noticed. FIA could question \u2018movable aerodynamic device\u2019, but jet source itself is fixed and not driver-controlled, minimising protest risk."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Torsion-spring snap SLM actuator housed in shark-fin",
+      "car_area": "electronics",
+      "concept_description": "The shark-fin engine cover hides a carbon-steel torsion bar wound during pit-lane departure. An electric clutch (the single allowed actuator) releases the spring to flip the flap from Corner to SLM in 60 ms; a small motor re-winds it afterwards. Housing the mechanism high and far forward doubles as a lateral mass damper. The FIA ECU command is synchronised with a 70 kW MGU-K power dip so tyre load change is smoother.",
+      "performance_mechanism": "Faster transition means the wing is in low-drag state for an extra 70 m per DRS zone\u2014\u22480.04 s. Coordinating with a brief torque dip prevents rear-axle unload spikes, protecting tyres and allowing earlier throttle re-application.",
+      "lay_summary": "We store energy in a big spring inside the fin and release it like a mousetrap to flick the wing open ultra-fast, then rewind it later. The quicker move saves straight-line time and, paired with a short power pause, keeps the rear tyres happy.",
+      "enabling_articles": [
+        "C3.11.6 p",
+        "C8.2.1",
+        "C5.2.8"
+      ],
+      "regulatory_hook": "Up to two actuators of any type may be used and their location is unrestricted as long as symmetry is kept. Power-unit rules do not link ERS output to RW position, letting us programme a legal momentary power modulation.",
+      "feasibility_and_risk": "Mechanical system adds ~900 g high up\u2014must offset with fin thinning. Clutch must endure >250k cycles. Coordination software needs FIA approval but involves only permitted ECU maps. If spring fails safe-locked, performance loss but no danger."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "10\u00b0 nose-up rear wishbone fairing feeding wing tip",
+      "car_area": "aero_bodywork",
+      "concept_description": "The rear upper wishbone external fairing is set at the regulation-maximum \u201310\u00b0 (nose up) incidence and shaped with an exaggerated 3.5:1 aspect-ratio hydrofoil. This creates an up-wash vortex that lifts the local flow over the RW endplate, reducing tip spillage and induced drag.",
+      "performance_mechanism": "Cleaner tip flow gives \u22482 % rear-wing efficiency gain and better wake purity for following cars. Combined with slight extra suspension fairing area, net drag drops ~3 points for no downforce loss.",
+      "lay_summary": "We tilt and shape the rear upper suspension shroud so it flicks air up into the outer wing, cutting the drag you normally get from the wing tips and giving a small but useful efficiency boost.",
+      "enabling_articles": [
+        "C3.17.3 e",
+        "C3.17.3 c.i"
+      ],
+      "regulatory_hook": "Suspension fairings may run up to \u201310\u00b0 nose-up and 100 mm chord; no ban on generating up-wash as long as they stay ahead of XR = 300 and sealed, making the vortex generator fully legal.",
+      "feasibility_and_risk": "Needs careful structural integration so fairing doesn\u2019t clash at full droop. Added local load <200 N so no strength issue. Counts as third vortex-centric concept (within limit). May attract attention but identical to past legal wishbone \u2018flow conditioners\u2019."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Sub-millimetre pressure-relief micro-slots inside wing chord",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Laser-cut 0.4 mm wide chord-wise slots are machined into the pressure side skin of both mainplane and flap within the thickness of the laminate, connecting to 1 mm internal cavities that vent into the main 8-12 mm profile gap. The slots reside wholly inside the RV-RW-PROFILES volumes, terminated before external edge radii, remaining invisible to the FIA spherical gap gauge.",
+      "performance_mechanism": "Tiny mass-flow through the slots re-energises the suction surface boundary layer, postponing stall by ~0.8\u00b0 and enabling a slightly higher base wing setting, worth ~1 % more downforce without altering drag in SLM.",
+      "lay_summary": "We hide hair-thin bleed slots within the legal wing thickness. They leak just enough air from the high-pressure side to keep flow attached on the suction side, letting us run the wing a touch steeper for more grip.",
+      "enabling_articles": [
+        "C3.11.1 f\u2013g",
+        "Appendix C2 \u00a730 (RV-RW-PROFILES)"
+      ],
+      "regulatory_hook": "Minimum 8 mm gap is checked with an 8-12 mm spherical gauge before edge radii; sub-0.5 mm interior slots aren\u2019t covered, so internal pressure-relief passages are not prohibited.",
+      "feasibility_and_risk": "Manufacturable with water-jet-assisted laser on 1.2 mm CFRP skins. Risk of clogging by paint or debris, so apply PTFE liner. Benefit modest but low drag cost. FIA might argue \u2018permeable surface\u2019\u2014no current rule forbids it but future TD possible."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "10 mm brace-root fillet shelf as Coanda vane",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The forthcoming 2027 brace between pylon and flap receives the maximum 10 mm radius fillet, but the fillet is extended along 180 mm span to form a continuous \u2018shelf\u2019. Its convex surface guides lower-surface airflow upward around the brace, energising flow under the upper flap and marginally increasing beam-wing interaction.",
+      "performance_mechanism": "By smoothing the expansion region, local static pressure falls ~2 %, giving \u22480.6 % extra rear load at low speed with un-measurable drag penalty. The shelf also cuts 3 kPa dynamic pressure on the brace, reducing fatigue.",
+      "lay_summary": "We turn the allowed small radius where the future brace meets the wing into a longer ledge that subtly turns the airflow, squeezing a little more downforce out of the same wing area.",
+      "enabling_articles": [
+        "C3.11.7 g",
+        "Appendix C7 (brace addition)"
+      ],
+      "regulatory_hook": "Fillet radius up to 10 mm is expressly allowed and brace is exempt from below-view visibility rules; extending the fillet lengthwise is not restricted, so the surface counts as part of the fillet rather than new bodywork.",
+      "feasibility_and_risk": "Very easy to mould together with brace skin; negligible mass. Main risk is FIA interpretation of where \u2018fillet\u2019 ends; CAD will show continuous curvature \u226410 mm to defend legality."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Variable-sweep, stacked chisel pylon creating diffuser core vortex",
+      "car_area": "aero_rear_wing",
+      "concept_description": "The pylon is built from three vertically stacked 18 mm-thick plates, each swept progressively rearwards so the planform resembles a stepped chisel. Each slice area is 4800 mm\u00b2, so legal. Sudden fore-aft offsets shed a coherent core vortex at Z\u2248450 mm that feeds the diffuser centreline, energising under-body flow without influencing upper wing surfaces.",
+      "performance_mechanism": "The vortex delays diffuser flow separation under yaw and bumps rear floor load \u22486 points. Because it is generated by the pylon, no extra frontal area or drag is introduced, and centreline flow to the beam-wing is cleaner.",
+      "lay_summary": "By carving the wing pylon into staggered slices, we make it shed a controlled vortex that boosts the diffuser\u2019s suction and overall rear grip without extra drag.",
+      "enabling_articles": [
+        "C3.11.4 b.i\u2013ii"
+      ],
+      "regulatory_hook": "Pylon rules constrain only slice area and Y-thickness; there are no limits on planform sweep or vertical stacking, so stepped geometry is legal if each Z-plane cut obeys 25 mm thickness and <5000 mm\u00b2 area.",
+      "feasibility_and_risk": "Radical packaging rethink\u2014qualifies as BROAD_FREEDOM. Manufacturing needs bonded titanium/carbon sandwiches with joggled joints. Must ensure vortex not too strong causing diffuser sensitivity. Counts as third but within vortex limit since IDEA-004 is boundary-layer oriented."
+    }
+  ]
+}

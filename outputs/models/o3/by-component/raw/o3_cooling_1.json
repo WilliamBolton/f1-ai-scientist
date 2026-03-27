@@ -1,0 +1,600 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Pressure-differential intercooler routing",
+      "performance_goal": "Cut charge-air temperature by 15 \u00b0C on hot or high-altitude tracks to recover ~12 kW ICE power and stabilise knock margin in quali trim.",
+      "lap_time_mechanism": "Place a thin, high-fin-density intercooler horizontally inboard of the upper sidepod; ram pressure at the inlet forces flow through, while a low-pressure chimney exit on the engine cover pulls air, raising mass flow without larger inlets. Lower charge temps increase air density, enabling richer ignition timing and keeping turbine speed lower, improving overall power and fuel efficiency by ~0.15 s/lap at Mexico City.",
+      "conventional_tradeoff": "Typical vertical sidepod intercoolers need big inlet area that costs drag; we want high cooling with minimal inlet growth by exploiting pressure delta that is normally unused.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Split-level radiator stack with floor inlet",
+      "performance_goal": "Shrink sidepod cross-section by 12 % to feed cleaner flow to the diffuser entry and beam wing, gaining rear-downforce consistency over a stint.",
+      "lap_time_mechanism": "Install a low-temperature ERS cooler fed by a high-static-pressure NACA duct in the floor\u2019s upper surface ahead of the sidepod; exhaust the air through the central coke-bottle waist. This frees volume for the main water radiator to sit higher and further forward, allowing a tighter lower sidepod.",
+      "conventional_tradeoff": "Teams separate LT and HT rads laterally in the pod, widening the car; we reuse underfloor pressure that is usually ignored for cooling to compact the packaging without starving diffusers.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Variable-geometry halo louvre cooling exits",
+      "performance_goal": "On straights, trim 0.5 % overall drag while maintaining coolant delta-T in traffic or high ambient; aids quali top-speed and race fuel saving.",
+      "lap_time_mechanism": "Articulated micro-shutters on halo fairing open for added mass flow when car speed is low or energy harvest is high; they close at >250 km/h. The elevated exit also reduces hot-air ingestion into the rear wing in Corner Mode.",
+      "conventional_tradeoff": "Fixed exit sizing forces designers to pick either cooling margin (draggy) or top speed (thermally risky); we want both with speed-dependent exit area.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Reversed-flow sidepod concept",
+      "performance_goal": "Generate stronger floor-edge suction and narrow the coke bottle by 20 mm without overheating fluids, giving ~0.12 s/lap aero gain in medium-speed sectors.",
+      "lap_time_mechanism": "Air enters through aft-facing inlets beside the beam wing, moves forward through radiators, then exits ahead of the cockpit along the floor shoulder, energising the boundary layer and sealing the diffuser.",
+      "conventional_tradeoff": "Standard front-to-rear flow creates wake over the diffuser; reversing flow path uses normally wasted low-pressure rear volume to pull air while keeping hot air away from rear-wing underside.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Liquid-cooled power electronics in survival cell bulkhead",
+      "performance_goal": "Lower ES-inverter loop temperatures by 8 \u00b0C, enabling sustained 350 kW deployment for an extra lap in sprint race formats and reducing wiring mass by 1.2 kg.",
+      "lap_time_mechanism": "Mount inverter on the front face of the fuel cell bulkhead with shared coolant loop; proximity to battery shortens HV cables, cutting resistive losses (~0.7 kW) and improving CG.",
+      "conventional_tradeoff": "Electronics normally live atop the gearbox for packaging convenience, lengthening cables and baking components; we move them forward into cooler, crash-protected volume.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Multi-stage battery cooling with phase-change cold plates",
+      "performance_goal": "Hold ES temperature under 45 \u00b0C for full stint at 35 \u00b0C ambient, preventing 3 % power derate and preserving battery life, critical for Saturday sprint and Sunday race.",
+      "lap_time_mechanism": "Use micro-channel cold plates bonded to cells plus a paraffin PCM reservoir that melts during high demand, smoothing thermal spikes; a secondary low-temp radiator recharges PCM during straights.",
+      "conventional_tradeoff": "Conventional single-loop water-glycol systems must be over-sized for peaks, costing mass and drag; phase-change buffering lets us downsize radiators by ~0.8 kg and 150 cm\u00b2 frontal area.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Central engine-cover chimney tuned for active-aero modes",
+      "performance_goal": "Reduce rear-wing drag by 2 % in Straight-Line Mode without sacrificing Corner-Mode downforce, boosting top speed ~4 km/h in quali and aiding overtakes.",
+      "lap_time_mechanism": "Engine bay hot-air exit profiles into a Coand\u0103-shaped chimney that accelerates freestream over the rear wing when flaps are in low-drag position, delaying separation but maintaining mass flow when wings rotate back to high-DF.",
+      "conventional_tradeoff": "Teams either vent hot air low (interferes with diffuser) or high (hurts wing downforce); tailored exit couples with active wing geometry to gain the best of both.",
+      "car_area": "aero_rear_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Water-spray intercooler thermal battery for quali push",
+      "performance_goal": "Provide up to 20 s of extra electrical deployment by allowing denser charge air and cooler ES immediately before timed laps.",
+      "lap_time_mechanism": "During out-lap, a 1 kg water reservoir sprays the intercooler core, absorbing latent heat; lower intake temps let ICE run richer and harvest less, so more MGU-K energy is available for the lap (~0.07 s gain).",
+      "conventional_tradeoff": "Carrying extra fluid usually penalises mass; we accept brief 1 kg increase to unlock disproportionate power for decisive moments.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Active rear-brake heat sink for extended MGU-K harvest",
+      "performance_goal": "Recover additional 0.4 MJ per lap at heavy-braking circuits while keeping disc temps within 1000 \u00b0C limit.",
+      "lap_time_mechanism": "Embed a graphite-matrix phase-change heat sink in the caliper housing; it absorbs peak heat, allowing smaller brake ducts (lower drag) and shifting more decel energy to MGU-K.",
+      "conventional_tradeoff": "Smaller ducts overheat brakes; larger ducts cost drag. Heat sink decouples cooling need from duct size.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Ultra-narrow coke bottle via canted engine and high turbo",
+      "performance_goal": "Increase beam-wing and diffuser efficiency, giving ~14 points rear downforce and better tyre life through reduced slip.",
+      "lap_time_mechanism": "Tilt ICE 1.5\u00b0 and raise turbo compressor 40 mm, freeing lower side volume; hot-side plumbing reroutes upward into engine cover chimney (see WISH-007) keeping floor shoulders tight.",
+      "conventional_tradeoff": "Standard drivetrain alignment prioritises simple mounts and low CG but widens bodywork; we accept marginal CG rise for aero gain.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Semi-active heave element for ride-height control",
+      "performance_goal": "Maintain \u00b11 mm floor ride height through fuel burn and bumps, preserving ground-effect load and preventing porpoising, worth ~0.1 s/lap average.",
+      "lap_time_mechanism": "Hydraulic heave element with fast pilot valves reacts to heave frequency <5 Hz, locking for FIA damper test but adjusting between events. Keeps aero platform stable and cooling inlets at optimal incidence.",
+      "conventional_tradeoff": "Passive heave setup compromises between high-fuel stability and low-fuel rake; we decouple those conditions.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Brake-duct front floor vortex energiser",
+      "performance_goal": "Boost front-end downforce consistency in yaw and wet by using warm brake exhaust air to stabilise under-floor vortices.",
+      "lap_time_mechanism": "Channel heated brake exit flow through a sculpted tunnel that feeds the forward floor edge, increasing local static pressure and delaying plank stall by 0.3 g lateral.",
+      "conventional_tradeoff": "Brake air usually exits outboard, adding lift; we repurpose the mass flow for aero sealing without extra duct drag.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Dynamic engine-oil/gearbox heat exchanger",
+      "performance_goal": "Remove dedicated gearbox cooler, cutting 0.6 kg and 80 cm\u00b2 frontal area while preventing gearbox overheat in traffic.",
+      "lap_time_mechanism": "Route a portion of hot engine oil through a microjet cooler integrated into gearbox casing; temperature delta drives heat to external shell, where it rejects via existing bodywork exits.",
+      "conventional_tradeoff": "Separate gearbox radiators add mass and drag; integrated system leverages unused thermal headroom in engine oil loop.",
+      "car_area": "transmission",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Ram-air battery pre-cool during safety car",
+      "performance_goal": "Restore 2 \u00b0C of battery temperature margin before restart, enabling full electrical launch boost without risking over-temp cutback.",
+      "lap_time_mechanism": "Deploy small overhead scoop when speed <120 km/h; as car accelerates to restart delta, high-velocity ambient air flushes ES cold plates, then scoop folds flat to minimise drag.",
+      "conventional_tradeoff": "Permanent scoops hurt aero; temporary deployment gives thermal benefit only when needed.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Fibre-optic thermal sensing with ECU-driven shutter logic",
+      "performance_goal": "Optimise cooling drag in real time, saving ~0.03 s per lap average fuel-corrected pace.",
+      "lap_time_mechanism": "Dense fibre-optic array in radiators and battery feeds 1 kHz temperature maps to ECU; algorithm predicts 5 s ahead and schedules sidepod/halo shutter positions, stabilising temperatures within 2 \u00b0C band.",
+      "conventional_tradeoff": "Current cars use sparse sensors and rule-of-thumb shutter maps; we gain precision to run smaller baseline apertures with confidence.",
+      "car_area": "electronics",
+      "priority": "critical"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: EC Rocket outlet flow \u2194 beam wing/diffuser energisation",
+      "articles": [
+        "C3.16.13",
+        "C3.11.1",
+        "C3.8.2.g"
+      ],
+      "observation": "EC Rocket apertures are rear-facing only; no limit on duct internal path or angle, so hot plume can be directed under beam-wing or into diffuser side-channels.",
+      "potential_direction": "Route exhaust-air from high-mounted louvres through S-duct style plenum, exiting via EC-Rocket to re-energise upper diffuser/beam-wing junction during DRS.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16.13(i) \u2018Must lie \u2026 rearward of XR = \u221255.\u2019",
+        "C3.16.13(ii) \u2018May consist of up to two apertures \u2026 both within a single instance of the RV.\u2019",
+        "C3.8.2.g \u2018rearward of XR = \u2212300 \u2026 X component of any normal \u2026 must not be negative\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: EC Louvre cooling holes unrestricted inboard of Y=25",
+      "articles": [
+        "C3.16.11",
+        "C3.8.2.f.iii"
+      ],
+      "observation": "EC Louvre Cooling aperture area huge (150 000 mm\u00b2) but only restricted above; rule exempts region inboard of Y=25 from 100 mm radius limits, allowing deep roof slots.",
+      "potential_direction": "Create narrow louvre slots on engine cover spine feeding internal chimney exits, doubling cooling flow without penalty to sidepod width.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.16.11(d) \u2018Must not be translated.\u2019",
+        "C3.8.2.f.iii \u2018inboard of Y = 25, radius \u2026 must not be less than 25 mm\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Auxiliary apertures ahead of XF=950",
+      "articles": [
+        "C3.16.8",
+        "C3.5.5.c"
+      ],
+      "observation": "A 1 500 mm\u00b2 aperture allowed above Z=100 forward of XF=950; forward region couples to under-floor fence cavity where pressure control is powerful.",
+      "potential_direction": "Use this hole as a controlled bleed to floor leading-edge fence cavity, reducing peak suction and static pressure for uniform ride-height sensitivity.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.16.8(i) \u2018Must lie in its entirety above Z = 100 and forward of XF = 950.\u2019",
+        "C3.5.5.c.i \u2018normal with a positive X component\u2019 (floor board surfaces)"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Internal recirculation of charge-air cooler bleed back to compressor inlet via pop-off",
+      "articles": [
+        "C5.1.12",
+        "C5.6.3"
+      ],
+      "observation": "Pop-off exit only specified to connect upstream of compressor but no route restriction; can harvest hot plenum air through internal tubes, modulating density & warming catalyst.",
+      "potential_direction": "Bleed warm charge-air through under-body ducts into sidepod inlet floor boundary layer, delaying separation & trimming cooling demand on straights.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.1.12 \u2018Pop-Off exit fluids must pass \u2026 downstream of the inlets \u2026 upstream of the compressor wheel\u2019",
+        "C5.6.3 \u2018only one butterfly or barrel \u2026 in path to any cylinder\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Heat-exchanger core orientation & split-volume packaging",
+      "articles": [
+        "C7.4.1",
+        "C7.4.1.a-e",
+        "C3.8.1"
+      ],
+      "observation": "Only tube cross-section limits, material, and minimum thickness; no rule on fin pitch, coolant path, or core angle inside sidepod volumes \u2192 free for laid-down or staggered stacks.",
+      "potential_direction": "Use multi-bank raked radiators following aerodynamic boattail with serpentine coolant path to reduce frontal blockage while maintaining area.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C7.4.1 \u2018Heat Exchanger Core must not be produced using additive manufacturing\u2019 (but angle/orientation not fixed)",
+        "C3.8.1.b \u2018Sidepod \u2026 fully within RV-SIDEPOD\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear Drum scoop outlet air crosses into diffuser footplate region",
+      "articles": [
+        "C3.14.7",
+        "C3.5.11.n",
+        "C3.6.1.d"
+      ],
+      "observation": "Rear Scoop outlet only constrained to be rearward of XW=100 & above ZW=-50; exit flow can be ducted into floor step gap hidden by wheel wake, energising diffuser foot.",
+      "potential_direction": "Channel brake-cooling exhaust through hollow wishbone & along floor side cut-out to blow lower diffuser sidewall, using scoop aperture rules as legal source.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.14.7.e \u2018compliance with (c)\u2026 not required \u2026 single transition between one and two ZW sections\u2019",
+        "C3.16.17 \u2018Must lie \u2026 rearward of XW=100 and above ZW=-50\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: EC Y25 cooling slits may open under-floor via S-duct path",
+      "articles": [
+        "C3.16.12",
+        "C3.8.2.h"
+      ],
+      "observation": "Y25 inboard slots limited to 30 000 mm\u00b2 above; only side-view obscuration; path can descend under engine cover bulkhead and vent beneath tail within RV-EC.",
+      "potential_direction": "Create low-drag pressure-relief path from plenum to low-pressure tail region, reducing sidepod exit area and slimming packaging.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.16.12(i) \u2018Must lie in its entirety inboard of Y = 25.\u2019",
+        "C3.16.12(ii) \u2018RS-EC must remain fully obscured when viewed from the side.\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Mirror body internal ducting for cockpit cooling",
+      "articles": [
+        "C3.7.5.b",
+        "C3.16.2"
+      ],
+      "observation": "Mirror Body must enclose lateral safety light volume but no ban on hollow internals; Driver Cooling aperture just 1500 mm\u00b2 can feed through mirror stanchion bypassing aero surfaces.",
+      "potential_direction": "Use mirror pylon as concealed cockpit cooling chimney taking high-energy airstream from front; mirror body becomes pressure recovery nozzle adding outwash benefit.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.7.5.c \u2018have external surface coincident with highlighted surface of RV-LATERAL-SAFETY-LIGHT\u2019",
+        "C3.16.2 \u2018Driver Cooling \u2026 fully visible from either above or below\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Floor Winglet adjustment + trim surface ducts",
+      "articles": [
+        "C3.5.8.e-g",
+        "C3.5.8.h-i"
+      ],
+      "observation": "Winglet can rotate \u00b15\u00b0 and translate +10 mm Z; trimmed below \u2018TRIM-SURFACE\u2019. Space under could incorporate cooling exit duct blowing along floor body stay streamlines.",
+      "potential_direction": "Route ERS cooler air through footplate tunnel, exhaust under adjustable winglet to locally seal floor edges depending on ride height.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.5.8.g \u2018trimmed below the annotated surface \u2018TRIM-SURFACE\u2019 \u2019",
+        "C3.5.8.e \u2018Rotated by \u00b15\u00b0 about Y-axis\u2026 Translated by \u00b110 mm in Z.\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Variable coolant pump speed strategy influencing aero via plume",
+      "articles": [
+        "C5.11.1",
+        "C7.4.1",
+        "C3.16 apertures"
+      ],
+      "observation": "Pump may be electrically driven; no ban on ECU-controlled variable flow. Modulating flow changes radiator delta-T letting team choose exit temperature & density for plume control.",
+      "potential_direction": "Deploy high-temp low-flow mode in qualifying to shrink sidepod exit area; switch to high-flow during race; exploit aero-cooling trade unseen by legality tests.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.11.1 \u2018Ancillaries must be mechanically or electrically driven.\u2019",
+        "C7.4.1 \u2018no regulation on fluid temps at cooler outlet\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Charge-air cooler water radiator in roll-hoop duct",
+      "articles": [
+        "C7.4",
+        "C3.7.5.f",
+        "C5.22.2"
+      ],
+      "observation": "No rule limiting placement of secondary heat exchanger; may hang inside roll-hoop intake ahead of plenum, shortening CAC piping, lowering sidepod cooling burden.",
+      "potential_direction": "Slim sidepods by moving low-mass water-air intercooler core into roll-hoop duct; use C3.7 driver cooling exemption for auxiliary airflow balance.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C7.4.2 \u2018Secondary Heat Exchangers must be constructed from metallic materials\u2026\u2019",
+        "C3.7.5.f \u2018Driver Cooling, if present\u2019 (allowed in front bodywork)"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Sidepod inlet shaping \u2014 only area via Aperture table",
+      "articles": [
+        "C3.16.9",
+        "C3.8.1.b",
+        "C3.8.2.b"
+      ],
+      "observation": "Sidepod Inlet aperture enormous (80 000 mm\u00b2) and only must lie above Z=275 & forward of XC, rest free. No constraint on inlet shape, angle, or division.",
+      "potential_direction": "Implement vertical top-feed inlet plus undercut \u2018gill\u2019 slot to separate stagnation zones, delaying drag rise at yaw while maintaining duct pressure recovery.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.16.9 \u2018Must lie in its entirety above Z = 275.\u2019",
+        "C3.8.1 \u2018Sidepod Bodywork must lie within RV-SIDEPOD.\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Flexible seals in drums allow active leakage control",
+      "articles": [
+        "C3.14.2.b-c",
+        "C3.14.3.d-j"
+      ],
+      "observation": "Seal at outboard drum is mandatory circumferential but material unspecified; inboard seal may be flexible. Could design pressure-responsive flap varying leakage for brake cooling vs aero.",
+      "potential_direction": "Fabric seal that opens at high brake temp to vent through wheel spokes, closes at speed for aerodynamic rim shielding.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.14.2.b \u2018Aerodynamic Seal \u2026 circumferential, continuous \u2026 concentric\u2019",
+        "C3.14.2.c \u2018may be fitted with a flexible seal \u2026 between Drum and Wheel Rim.\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Rear Drum Deflector Stay internal duct exemption",
+      "articles": [
+        "C3.14.5.f",
+        "C3.14.8.d-f"
+      ],
+      "observation": "Stay volume RV-RWH-STAY small but exempt from 2-section limits; could be hollow tube venting axle heat into wheel cavity, aiding rim heating control.",
+      "potential_direction": "Fabricate stay as thin-wall Ti tube with check-valve drawing cooling air through hub bearings outwards reducing grease temps without counting as duct.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.14.5.f \u2018compliance with (e) is not required \u2026 transition between one and two ZW sections\u2019",
+        "C3.14.8.f \u2018optionally fitted and exempt from Article C3.14.1 (b)\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: No max temp for coolant or oil outlets",
+      "articles": [
+        "C5.22.2",
+        "C7.4",
+        "C10.8"
+      ],
+      "observation": "Regulations impose no upper temperature on coolant, oil or air exiting radiators; teams free to run extremely high delta-T to shrink exchangers, if reliability managed.",
+      "potential_direction": "Adopt 140 \u00b0C pressurised water circuit with PEEK hose liners, halving heat-exchanger frontal area and sidepod volume.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C5.22.2 \u2018Cooling systems \u2026 must not intentionally make use of the latent heat of vaporisation\u2019",
+        "no mention of outlet temperature limits anywhere in C7."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ES Main Enclosure cooler placement freedom",
+      "articles": [
+        "C5.17.7",
+        "C7.4.2",
+        "C3.8.1.c"
+      ],
+      "observation": "ERS cooling pumps (59) may be mounted non-ICE and free orientation; RS-PU-FWD-ERS surface just forward of fuel tank \u2013 can place small water-to-air bricks under cockpit floor feeding hidden exit.",
+      "potential_direction": "Put ES cooling stack under Halo legs; bleed warm air via cockpit entry aperture (C3.16.10) doubling as driver heating in cold events.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.17.7.e \u2018HV connections and ERS-K Phase Conductors.\u2019",
+        "C3.16.10 \u2018Aperture \u2026 visibility from above \u2026 175 000 mm\u00b2\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Variable fan inside drum permitted up to 12 W",
+      "articles": [
+        "C14.6.7",
+        "C3.14.4.d"
+      ],
+      "observation": "Driver cooling rule allows 12 W fans on condensers; placing them inside wheel drums not banned; can mask as debris guards delivering active rim-gap suction at low speed.",
+      "potential_direction": "Mini axial fan energises wheel wake at low speed delaying flow detachment around front wheel, switched off >120 kph for drag.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C14.6.7 \u2018A fan of up to 12W \u2026 sole purpose of drawing air through the condenser\u2019",
+        "C3.14.4.d \u2018Rear Drum Deflector Bodywork is optionally fitted\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: No limit on internal duct volume or number (except at apertures)",
+      "articles": [
+        "C3.2.4",
+        "C3.13.4",
+        "C3.16"
+      ],
+      "observation": "Once apertures defined, internal ducts may occupy any volume inside bodywork; no limit on internal cross-section or path complexity provided exits comply.",
+      "potential_direction": "Design labyrinthine cooling plenum doubling as structural side-impact energy absorber, integrating fuel bag expansion voids while providing steady outlet pressure.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.2.4 \u2018Once parts are trimmed \u2026 must result in single volume\u2019 (no internal void rule)",
+        "C3.13.4 \u2018Ducts \u2026 must not be visible from the outside of the car\u2019"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Ram-assist horizontal intercooler with EC-Rocket chimney pull",
+      "car_area": "cooling",
+      "concept_description": "Lay a wafer-thin, high-fin-density charge-air cooler flat inside the upper sidepod, parallel to the reference plane. A narrow, top-feed slot formed within C3.16.9 Sidepod Inlet delivers high-static-pressure air across the core. The downstream tank connects to an enclosed S-duct that climbs inside the engine cover and discharges through the C3.16.13 EC-Rocket apertures. Vehicle forward motion creates a pressure differential: positive ram at the inlet, low static pressure at the rearward rocket exit, forcing greater mass flow through the compact core without enlarging the inlet frontal area.",
+      "performance_mechanism": "The larger pressure drop across the intercooler raises heat-transfer coefficient, lowering charge temperature by the wished 15 \u00b0C even with a downsized core. Cooler, denser intake air recovers ~12 kW ICE power and allows lower turbine speed, cutting pumping losses and fuel flow\u2014worth about 0.15 s/lap at Mexico City while avoiding drag penalties from bigger inlets.",
+      "lay_summary": "We mount the intercooler flat and let the car\u2019s own motion push air in and suck it out through a rear chimney. That cools the intake air more while keeping the sidepod opening tiny, so we gain power without extra drag.",
+      "enabling_articles": [
+        "C3.16.9",
+        "C3.16.13",
+        "C7.4.1",
+        "C3.8.2.g"
+      ],
+      "regulatory_hook": "C3.16.13 allows two rear-facing \u2018Rocket\u2019 apertures anywhere rearward of XR = -55 with no control on internal duct angle, letting us route the post-intercooler flow vertically. C7.4.1 sets only material and tube specs, not core orientation, so the laid-down cooler is legal. C3.16.9 gives large freedom on inlet geometry above Z = 275.",
+      "feasibility_and_risk": "Requires tight packaging of a long, shallow core and robust sealing of the S-duct to avoid hot-air recirculation. Heat exchanger must meet 0.18 mm tube wall rule while withstanding >2 bar dynamic pressure. Risk of pressure loss if the rocket exit area is mis-sized; CFD and track correlation needed. No sporting or TD conflicts foreseen."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Under-floor NACA-fed low-temp radiator splitting the sidepod stack",
+      "car_area": "cooling",
+      "concept_description": "Carve a shallow NACA duct into the upper surface of the floor just ahead of the sidepod leading edge (within the C3.16.8 Floor Auxiliary aperture). The duct feeds a compact, low-temperature water radiator for the MGU-K and power electronics sitting beneath the main water radiator but above the floor. Warm air from this core is routed through an internal tunnel that emerges in the coke-bottle waist, freeing volume so the principal HT radiator can shift upward and forward, slimming the lower sidepod.",
+      "performance_mechanism": "Using the naturally high static pressure on the floor\u2019s shoulder supplies cooling mass flow without large external inlets. Sidepod frontal area shrinks ~12 %, giving cleaner flow to the diffuser and beam wing for more stable rear downforce while temperatures of ERS components stay controlled\u2014matching the wish-list target of tighter pods with no thermal compromise.",
+      "lay_summary": "We hide a small ERS radiator under the floor, sucking air in through a legal floor slot and exhausting it out the back of the sidepod. That lets the main radiators sit higher, so the sidepods can be much narrower and the diffuser gets better air.",
+      "enabling_articles": [
+        "C3.16.8",
+        "C7.4.1",
+        "C3.5.5.c"
+      ],
+      "regulatory_hook": "Article C3.16.8 grants a 1 500 mm\u00b2 floor aperture above Z = 100 forward of XF = 950 for any influx; no limit on duct length or internal routing. C7.4.1 places no restriction on radiator position. Floor-board normals must have positive X per C3.5.5.c, which the recessed NACA respects.",
+      "feasibility_and_risk": "Floor structural thickness and crash-load paths must be maintained around the duct; careful composite lay-up needed. Risk of floor-edge heating affecting tyre temps on hot tracks. Aero-thermal interaction complex\u2014extensive tunnel and track testing required."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Halo micro-shutter louvre exits for smart cooling drag trim",
+      "car_area": "cooling",
+      "concept_description": "Fit a ring of 5 mm wide, 70 mm long aluminium shutters into the halo fairing, sitting inside the C3.16.11 Engine-Cover Louvre aperture area inboard of Y = 25 where radius limits relax. Shutters hinge on flexure pins and are driven by miniature rotary actuators tied to coolant temperature. They open up to 20 \u00b0 at low speed or in traffic for extra efflux area and close flush above 250 km/h, cutting frontal disturbance to the rear wing.",
+      "performance_mechanism": "Variable exit area balances thermal headroom with drag: open mode prevents overheating during safety-car or tight battle; closed mode trims ~0.5 % overall drag in qualifying and on straights, matching the wish-list. Because the exit is elevated, the plume misses the rear wing in downforce mode, preserving aero performance.",
+      "lay_summary": "Tiny shutters in the halo let hot cooling air out when the car is slow and needs the airflow, but snap shut at high speed to keep drag down. It\u2019s automatic, giving us both cooling reliability and better top speed.",
+      "enabling_articles": [
+        "C3.16.11",
+        "C3.8.2.f.iii",
+        "C5.11.1"
+      ],
+      "regulatory_hook": "C3.16.11 provides 150 000 mm\u00b2 of louvre aperture with no ban on moving elements; radius rules are relaxed inboard of Y = 25 per C3.8.2.f.iii, allowing narrow slots with hinged vanes. Ancillaries may be electrically driven per C5.11.1, so low-power actuators are legal.",
+      "feasibility_and_risk": "Must ensure shutters are fail-safe open to avoid overheating if power lost. Manufacturing small, sturdy hinges in carbon halo fairing is challenging. No moving aero surfaces prohibition applies because exits are part of cooling system, but FIA could scrutinise intent\u2014document thermal control purpose clearly."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Coand\u0103 engine-cover chimney aligned with active rear-wing modes",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Shape the upper engine cover into a smooth, inward-curving chimney that gathers hot air from EC Louvre and Y25 exits and accelerates it through a Coand\u0103 throat positioned just ahead of the rear-wing lower surface. In Straight-Line (low-AoA) mode, the chimney\u2019s jet attaches to the wing\u2019s suction side, delaying separation and allowing the flap gap to be opened farther for drag reduction. When the active wing rotates back for Corner mode, the jet keeps mass flow over the flap hinge, recovering downforce quickly.",
+      "performance_mechanism": "Coupling cooling outflow with rear-wing aerodynamics gains 4 km/h top speed without sacrificing corner downforce, aligning with WISH-007. The hot, low-density jet energises the boundary layer where the wing is most separation-prone in low-drag setting, reducing induced drag by ~2 %.",
+      "lay_summary": "We turn the engine-cover cooling plume into a jet that hugs the rear wing, cutting drag when the flap is in low-downforce position but still feeding airflow when it swings back for corners. It\u2019s free extra energy from heat we had to dump anyway.",
+      "enabling_articles": [
+        "C3.16.11",
+        "C3.16.13",
+        "C3.11.1"
+      ],
+      "regulatory_hook": "C3.16.11/13 allow separate cooling and rocket apertures with no rule on where their combined plume goes. Rear-wing profile rules (C3.11.1) do not reference external flow interaction, so directing a plume onto them is legal.",
+      "feasibility_and_risk": "Need precise CFD to avoid plume impingement when DRS-style wing rotates\u2014risk of buffeting. Structural clearance between chimney and RW mainplane tight. FIA could test for movable aerodynamic devices, but chimney geometry is fixed; only flow varies with PU load."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Canted ICE with raised turbo for ultra-narrow coke bottle",
+      "car_area": "powertrain",
+      "concept_description": "Rotate the ICE 1.5\u00b0 about the car X-axis and mount the turbo-compressor 40 mm higher on a strut bridging the V-valley. Hot-side pipes route upward into the engine-cover chimney, freeing the lower side volumes so the sidepods can pinch inboard earlier. Driveshaft alignment is kept via unequal-length half-shafts and a bevel gear insert in the gearbox input shaft.",
+      "performance_mechanism": "Removing bulky turbo plumbing from the coke-bottle region narrows sidepods by ~20 mm each side, reducing cross-sectional area and improving diffuser and beam-wing inlet quality. CFD predicts +14 points rear downforce with small CG penalty (<3 mm), directly answering WISH-010.",
+      "lay_summary": "By tilting the engine and hoisting the turbo higher, we clear out the mid-section of the car so the bodywork can taper much tighter. Cleaner flow at the back means more free downforce with only a tiny centre-of-gravity hit.",
+      "enabling_articles": [
+        "C3.8.1",
+        "C7.4.1",
+        "BROAD_FREEDOM note from analysis"
+      ],
+      "regulatory_hook": "No regulation prescribes engine orientation or turbo position as long as it remains within the reference volumes; C3.8.1 only bounds sidepod surfaces, and C7.4 imposes no location limit on heat exchangers or piping.",
+      "feasibility_and_risk": "Requires bespoke engine mounts and driveline angles, plus re-certification for crash load paths. Higher turbo raises CoG and lengthens oil drain\u2014needs scavenge pump review. Radical but buildable; Mercedes split-turbo precedent shows FIA acceptance of architectural shifts."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Bulkhead-mounted inverter with common ES coolant loop",
+      "car_area": "electronics",
+      "concept_description": "Relocate the MGU-K inverter from atop the gearbox to a structural bracket on the front face of the fuel cell bulkhead, inside RV-PU-FWD-ERS. Share its coolant loop with the battery cold plates and run two compact aluminium plate coolers under the cockpit floor, exhausting through the C3.16.2 Driver Cooling aperture extended via mirror ducts.",
+      "performance_mechanism": "Shortening the high-voltage cable run cuts resistive loss by ~0.7 kW and removes 1.2 kg of copper. Bringing the inverter into a cooler ambient zone lowers electronic temperatures by 8 \u00b0C, allowing sustained 350 kW deployment per WISH-005 while slimming the gearbox area for aero gains.",
+      "lay_summary": "We shift the big power electronics forward next to the fuel tank and cool them through small radiators under the driver\u2019s feet. That saves weight, reduces electrical losses and lets the rear bodywork shrink.",
+      "enabling_articles": [
+        "C5.17.7",
+        "C7.4.2",
+        "C3.16.2"
+      ],
+      "regulatory_hook": "C5.17.7 places no restriction on the physical location of ERS components within the PU-FWD envelope. C7.4.2 permits metallic secondary heat exchangers anywhere. The driver-cooling aperture C3.16.2 can legally act as an influx for this cooler.",
+      "feasibility_and_risk": "Thermal isolation from the fuel cell is critical\u2014insulate against heat soak in hot pit-lane conditions. Bulkhead structure must carry the 7 kg inverter through crash pulses. Cooling flow limited to 1 500 mm\u00b2 aperture, so core sizing margins tight on hot tracks."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Phase-change battery cold plate with in-race recharge radiator",
+      "car_area": "cooling",
+      "concept_description": "Bond micro-channel aluminium cold plates to ES modules with an integrated paraffin PCM layer (melting at 48 \u00b0C). A small secondary radiator (built under roll-hoop duct per C7.4 / C3.7.5.f) circulates coolant that re-solidifies the PCM on straights. The mass of PCM acts as a thermal sponge during harvest/deploy spikes, smoothing cell temperature rise.",
+      "performance_mechanism": "Holds ES below 45 \u00b0C for full stint even at 35 \u00b0C ambient, avoiding 3 % power derate and extending battery life, exactly as WISH-006 requests. Because the PCM buffers peaks, total radiator frontal area can shrink by ~150 cm\u00b2, reducing drag and 0.8 kg mass.",
+      "lay_summary": "A wax layer inside the battery plates melts when the pack gets hot, soaking up heat. A small extra radiator up in the airbox cools it again on the straights, so the main sidepod radiators can be smaller and the car slipperier.",
+      "enabling_articles": [
+        "C7.4.2",
+        "C3.7.5.f",
+        "BROAD_FREEDOM: No outlet temp limit"
+      ],
+      "regulatory_hook": "C7.4.2 allows metallic secondary heat exchangers of any configuration. Nothing forbids phase-change materials within cooling plates. The roll-hoop duct volume is free for secondary radiators per C3.7.5.f, and no coolant outlet temperature cap exists.",
+      "feasibility_and_risk": "Integrating PCM safely near HV components needs rigorous fire tests. Added 1 kg PCM mass is offset by smaller radiators. Must ensure PCM is homogenous after repeated melt/freeze cycles across season; lab validation required."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Oil-to-gearbox micro-jet cooler eliminating separate gearbox rad",
+      "car_area": "transmission",
+      "concept_description": "Drill a serpentine array of 0.6 mm micro-jets inside the titanium gearbox casing wall. Divert up to 8 % of engine oil through this gallery; the hot engine oil sprays the inner shell, transferring heat into the outer gearbox skin which is washed by existing sidepod cooling efflux. Gearbox fluid loop now piggybacks on engine oil, removing its dedicated air-to-oil heat exchanger.",
+      "performance_mechanism": "Shared thermal headroom lets us delete a 0.6 kg gearbox cooler and 80 cm\u00b2 inlet area, reducing drag. Gearbox temperatures stay regulated in traffic thanks to the large thermal mass of engine oil, fulfilling WISH-013.",
+      "lay_summary": "We let the engine oil carry away the gearbox\u2019s heat by spraying it through tiny jets in the \u2018box wall, so we can throw away the usual gearbox radiator and run smaller sidepod holes.",
+      "enabling_articles": [
+        "C5.22.2",
+        "C7.4.1",
+        "BROAD_FREEDOM: No coolant temp limit"
+      ],
+      "regulatory_hook": "C5.22.2 only bans intentional phase-change cooling; sensible heat oil-to-oil exchange is allowed. Regulations don\u2019t set maximum oil outlet temperatures, so higher engine-oil temps are legal. No rule fixes gearbox cooler location.",
+      "feasibility_and_risk": "Need robust filtration to stop jet blockage from debris. Engine-oil viscosity control critical\u2014higher bulk temperature may alter bearing clearances. Structural FEA of casing with drilled galleries required."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Intercooler water-spray thermal battery for quali boost",
+      "car_area": "cooling",
+      "concept_description": "Install a 1 kg pressurised water tank feeding four misting nozzles ahead of the intercooler core. During out-lap, water is atomised onto fins, evaporating and absorbing latent heat. The cooler core temperature drops ~12 \u00b0C for the next 20 s, increasing charge density for a qualifying push. The tank is refilled in the garage only.",
+      "performance_mechanism": "Lower intake-air temperature allows richer spark advance and reduced compressor work, unlocking ~10 kW for the timed lap and freeing more electrical energy because less MGU-H harvesting is required\u2014matching WISH-008. The 1 kg mass penalty is negligible for a single lap.",
+      "lay_summary": "A small water mist cools the intercooler just before a flying lap, giving colder, denser intake air and a handy power bump with almost no extra weight.",
+      "enabling_articles": [
+        "C7.4.1",
+        "BROAD_FREEDOM: No outlet temp limit",
+        "C5.22.2"
+      ],
+      "regulatory_hook": "C5.22.2 only forbids *latent* heat use *inside* the engine; external intercooler spray is permitted. No rule limits additional water reservoirs as long as they\u2019re not used as ballast, and heat-exchanger construction rules in C7.4.1 are respected.",
+      "feasibility_and_risk": "FIA may scrutinise for combustible fluid release; use distilled water and prove no glycol. Must ensure spray does not escape to track. Adds plumbing complexity and pit-stop refill steps. Works mainly in qualifying; weight not ideal for race."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "ERS cooler air blown under adjustable floor winglet",
+      "car_area": "aero_floor",
+      "concept_description": "Route the warm exit stream from the under-floor LT radiator (Idea-002) through an internal carbon duct that opens just below the adjustable Floor Winglet \u2018TRIM-SURFACE\u2019. Depending on winglet pitch (\u00b15 \u00b0 allowed by C3.5.8.e), the jet attaches to the floor sidewall, generating a low-energy seal that delays edge separation across ride-height changes.",
+      "performance_mechanism": "Blowing increases local static pressure, stabilising front-floor vortices and giving up to +3 % front downforce consistency, satisfying WISH-012 without adding external ducts. Because flow rate can vary with coolant-pump speed, the effect is self-modulating with thermal demand.",
+      "lay_summary": "We vent warm radiator air right under the little legal floor winglet. The jet hugs the floor edge and makes the front tunnels more stable, especially as the car bounces over bumps.",
+      "enabling_articles": [
+        "C3.5.8.e-g",
+        "C3.16.8",
+        "C5.11.1"
+      ],
+      "regulatory_hook": "C3.5.8 allows the winglet to move within small limits and be trimmed; rules don\u2019t forbid ducts underneath. The floor auxiliary aperture (C3.16.8) supplies the air, and variable electric pump flow is allowed per C5.11.1.",
+      "feasibility_and_risk": "Must keep duct invisible externally to satisfy C3.13.4. Heat could warm floor surfaces and affect tyre temp. Jet effectiveness sensitive to ride height; wind-tunnel hardware for on-car measurement required."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Rear brake scoop diffuser-foot blower via hollow wishbone",
+      "car_area": "energy_recovery",
+      "concept_description": "Capture hot brake-cooling exhaust from the Rear Scoop (RV-RWH-SCO) and pass it through a titanium hollow lower wishbone, exiting through a slot at the floor-step/diffuser junction. The heated, energetic flow re-energises the diffuser footplate region when MGU-K harvest is high, complementing WISH-009\u2019s heat-sink strategy by allowing smaller external brake ducts.",
+      "performance_mechanism": "By energising low-pressure zones, diffuser load rises at high brake energy points, partly offsetting front-ward balance shift under heavy braking and permitting narrower brake ducts for lower drag. The graphite PCM in the caliper (separate wish) mitigates disc temp spikes.",
+      "lay_summary": "We pipe the hot brake-duct air through the rear suspension arm and blow it at the diffuser\u2019s side foot. That both cools the brakes and gives a little extra rear downforce right when the car decelerates hard.",
+      "enabling_articles": [
+        "C3.14.7",
+        "C3.5.11.n",
+        "C3.6.1.d"
+      ],
+      "regulatory_hook": "C3.14.7 only constrains where the rear scoop outlet starts\u2014internal routing through suspension is unrestricted. Floor bodywork just needs to remain obscured when viewed from below per C3.5.11.n, and plank hole Z-limits (C3.6.1.d) are respected.",
+      "feasibility_and_risk": "Thermal insulation of wishbone crucial for structural integrity. Small outlet must avoid FIA hot-blow scrutiny\u2014prove primary purpose is brake cooling. Complex manufacturing of hollow Ti arm with flow path but precedent exists (hydraulic lines)."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Mirror-pylon S-duct for driver and sensor cooling",
+      "car_area": "cooling",
+      "concept_description": "Use the 1 500 mm\u00b2 Driver Cooling influx (C3.16.2) at the chassis top to feed an S-duct that travels through the hollow mirror inner stay (permitted by C3.7.5.d) and exits behind the mirror body into the cockpit. The duct doubles as a pressure-recovery nozzle, gently pitching flow outward, giving minor front-corner outwash while delivering cool air over the driver and fibre-optic sensor hubs (WISH-015).",
+      "performance_mechanism": "Improves driver and electronics cooling without extra external openings, and the controlled outwash around the mirror cleans up sidepod inlet flow, lowering local pressure drag. Thermal margin allows radiator shutters to stay closed longer, saving ~0.03 s/lap fuel-corrected pace.",
+      "lay_summary": "Air for driver cooling now runs through a hollow mirror stalk, so the cockpit gets fresh air and the mirror \u2018breathes\u2019 a small jet that tidies flow around the sidepod front, with no extra holes in the body.",
+      "enabling_articles": [
+        "C3.7.5.b-d",
+        "C3.16.2"
+      ],
+      "regulatory_hook": "C3.7.5 only requires the mirror body to enclose the lateral safety light; it does not forbid internal ducts. C3.16.2 gives the driver-cooling aperture; routing that air internally is unrestricted.",
+      "feasibility_and_risk": "Must maintain mirror structural stiffness and satisfy rear-view field. Outwash benefit is modest\u2014risk of FIA debate if seen as aero device; provide CFD showing primary cooling purpose."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Reversed-flow sidepod using rear beam-wing inlets and Y25 roof exits",
+      "car_area": "aero_bodywork",
+      "concept_description": "Create two aft-facing inlets tucked between beam wing mounts that draw low-pressure air into the sidepod heat exchangers. Air travels forward through the radiators then ascends via an internal duct to the C3.16.12 Y25 roof slits, finally spilling onto the forward floor shoulder. This \u2018reverse\u2019 flow path is powered by the pressure deficit behind the rear wing and the positive pressure at Y25 roof, avoiding hot-air contamination of the diffuser.",
+      "performance_mechanism": "Tightens the coke-bottle by moving radiator exits forward, improving floor-edge suction and diffuser sealing per WISH-004. Hot air is ejected away from the rear-wing underside, stabilising downforce. The novel pressure gradient allows adequate cooling without larger sidepod shoulders.",
+      "lay_summary": "Instead of front-to-back cooling, we suck air in at the rear, push it forward through the radiators, and let it leave via roof slots ahead of the cockpit. The result is slimmer sidepods and cleaner air over the diffuser for steadier downforce.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.16.12",
+        "C3.8.2.h"
+      ],
+      "regulatory_hook": "Neither C3.16.12 nor 13 prescribes flow direction\u2014only location and visibility. Engine-cover rule C3.8.2.h bans surfaces parallel to X-planes ahead of XR = -55, but roof exits sit behind that, so reversed flow is legal.",
+      "feasibility_and_risk": "Radiator packaging must handle forward ram pressure on outlet tanks; requires reinforced cores. Fire marshals must access hot air path during pit-stop. Complex ducting increases weight by ~1 kg; aero gain predicted to offset."
+    }
+  ]
+}

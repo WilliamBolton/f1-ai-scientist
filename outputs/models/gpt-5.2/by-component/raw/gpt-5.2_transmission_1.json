@@ -1,0 +1,665 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Torque-fill shifting with MGU-K-synchronised dog engagement",
+      "performance_goal": "Eliminate longitudinal acceleration drop during upshifts and stabilise rear axle torque through corner exits to improve qualifying and race pace while reducing rear tyre thermal spikes.",
+      "lap_time_mechanism": "Use MGU-K to actively shape crankshaft torque during the shift event: pre-unload dogs, match shaft speeds, then reapply torque with a controlled ramp. Target: cut shift time/torque hole by ~30\u201360 ms per shift and reduce peak rear slip ratio on 3rd\u20136th gear exits, improving traction and energy efficiency.",
+      "conventional_tradeoff": "Fast dog shifts typically create torque interruptions and driveline oscillations that hurt traction and rear tyre life; smoothing shifts usually costs time and/or adds rotating inertia.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Ultra-low inertia drivetrain: hollow shafts + high-stiffness CVs + lightweight final drive",
+      "performance_goal": "Improve transient response (throttle on/off) and MGU-K recovery/deployment effectiveness, especially in chicanes and low-speed traction zones.",
+      "lap_time_mechanism": "Reduce polar inertia of rotating components between crank and wheel (gear clusters, layshafts, diff internals, driveshafts, tripod/CV cores). Gains come as quicker wheel torque rise/fall and improved ability to hit optimal slip during traction control-by-calibration (no traction control allowed, but we can control torque delivery). Target: measurable delta in 0\u2013200 km/h and improved corner-exit time-to-90% wheel torque.",
+      "conventional_tradeoff": "Teams accept heavier, more robust driveline parts to manage durability and torsional vibration; low inertia solutions can increase NVH, fatigue risk, and sensitivity to kerb impacts.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Variable torsional compliance element (tuned driveline \u2018spring\u2019) to stabilise traction",
+      "performance_goal": "Make rear axle torque delivery more controllable at the tyre contact patch across compounds and grip levels (dry, damp, wet), improving launch, slow-corner exits, and tyre degradation.",
+      "lap_time_mechanism": "Introduce a controlled compliance element (e.g., tuned intermediate shaft or torsional damper architecture) that filters high-frequency torque oscillations from ICE combustion and MGU-K switching while preserving low-frequency response. This reduces micro-slip and peak tyre energy input, improving traction consistency and lowering rear surface temp spikes over a stint.",
+      "conventional_tradeoff": "Stiff drivetrains maximise response but excite wheel-hop and torque ripple; adding damping/compliance typically blunts response and adds mass/packaging volume.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Corner-exit \u2018diff-on-demand\u2019: multi-map differential with temperature-aware locking control",
+      "performance_goal": "Maximise traction while preserving rotation: strong drive off slow corners in quali without overheating rear tyres in race stints.",
+      "lap_time_mechanism": "Use a differential architecture and control philosophy (preload/ramps/actuation as applicable) that increases locking only when slip energy would otherwise spike, and backs off as soon as yaw demand rises. Feed-forward based on gear, throttle rate, steering angle, rear tyre temp model, and MGU-K torque schedule. Target: reduce inside-rear slip events and traction-limited time loss; improve tyre life by lowering peak tread temperature.",
+      "conventional_tradeoff": "Aggressive locking improves traction but induces understeer/overheat; open diff improves rotation but wastes torque and overheats inside tyre during deployment phases.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Launch + restart drivetrain mode: clutch bite control with preloaded shafts and ES burst strategy",
+      "performance_goal": "Win starts and safety car restarts by improving first-30 m traction and first-200 m acceleration without excessive rear tyre slip or clutch thermal overload.",
+      "lap_time_mechanism": "Integrate clutch control, engine torque, and MGU-K torque into a single launch state machine: pre-tension driveline (anti-backlash), target slip ratio, and manage ES burst within tyre grip. Include adaptive learning from practice starts. Target: reduce launch variability and improve 0\u2013100 km/h by tenths over season, plus restart advantage from better tyre temp exploitation.",
+      "conventional_tradeoff": "Conventional launch setups choose between aggressive slip (fast but inconsistent/clutch wear) and conservative slip (consistent but slower).",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Rear brake-by-wire + MGU-K blending tuned to driveline and diff behaviour",
+      "performance_goal": "Improve braking stability, corner entry rotation, and energy harvest repeatability while protecting rear tyres and preventing rear lock in low grip.",
+      "lap_time_mechanism": "Make BBW blending explicitly aware of gear, diff locking state, and driveshaft torque dynamics so regen doesn\u2019t destabilise the rear axle. Use predictive blending to keep rear slip near optimum while maximising harvest in high-speed stops. Benefits: more harvest without rear instability; shorter braking distances and better entry confidence.",
+      "conventional_tradeoff": "Max harvest often compromises stability (rear axle over-braking) and forces conservative maps; stability-focused maps leave energy on the table and limit deployment later on straights.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Transmission oil thermal circuit that decouples viscosity control from cooling drag",
+      "performance_goal": "Maintain optimal gearbox/diff efficiency across a stint and across ambient conditions without opening bodywork or overcooling (which costs friction).",
+      "lap_time_mechanism": "Use a tightly controlled oil temperature window (via targeted heat exchange, bypass, and local heat pickup) to keep viscosity near the minimum-loss point while preventing bearing/gear thermal runaway. Lower churning and mesh losses improve straight-line speed and reduce fuel/energy consumption, enabling more aggressive deployment.",
+      "conventional_tradeoff": "Teams often accept either high drag from opening cooling or high friction from running oil too cool/hot to stay safe across extremes.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Gear ratio set optimised for active-aero mode switches and 350 kW deployment windows",
+      "performance_goal": "Exploit the new Corner/Straight aero states by ensuring the engine+MGU-K operate near best efficiency/power during each mode, improving both quali peak and race energy management.",
+      "lap_time_mechanism": "Choose ratios and shift points so Straight-Line Mode aligns with high electrical deployment + lower drag (maximising net acceleration), while Corner Mode aligns with smoother torque delivery and better traction. Reduce time spent in inefficient operating points and cut unnecessary shifts near mode thresholds.",
+      "conventional_tradeoff": "Traditional ratio choices optimise for average lap without considering discrete aero-state transitions and the much larger electric power contribution; this can create \u2018dead zones\u2019 where shifts or torque limits coincide with aero switching.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Integrated powertrain torsional model for real-time torque shaping (ICE+MGU-K+gearbox)",
+      "performance_goal": "Increase drivability and tyre management by preventing torque oscillations that cause micro-slip, while keeping peak response for qualifying.",
+      "lap_time_mechanism": "Run a real-time estimator of shaft torques/speeds (crank, MGU-K shaft, layshaft, diff, wheel speeds) to actively damp torsional modes via small, fast MGU-K torque corrections. This reduces wheel-hop propensity and improves consistency on kerbs/wet exits.",
+      "conventional_tradeoff": "Without an integrated model, teams rely on conservative torque ramps and diff settings, sacrificing peak traction and responsiveness to avoid oscillation-induced instability.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "MGU-K + turbo transient coordination to replace lost MGU-H \u2018anti-lag\u2019 effect",
+      "performance_goal": "Recover throttle response and corner-exit boost control despite no MGU-H, improving low-speed lap time and wet drivability.",
+      "lap_time_mechanism": "Coordinate wastegate strategy, ignition/airpath transient control, and MGU-K torque to keep turbine/compressor operating in a favourable region during off-throttle and reapplication. Use MGU-K torque to mask boost lag and reduce the need for aggressive combustion strategies that overheat exhaust/turbo.",
+      "conventional_tradeoff": "Without MGU-H, teams typically accept either lag (slow) or aggressive anti-lag-like combustion (hot, inefficient, reliability risk, tyre overheating from torque steps).",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Compact rear-end packaging: gearbox casing as aerodynamic structure with ultra-tight coke-bottle",
+      "performance_goal": "Reduce rear blockage and improve diffuser/beam-wing feeding (Corner Mode downforce consistency) while lowering mass and improving serviceability.",
+      "lap_time_mechanism": "Repackage transmission, diff, hydraulic/e-actuation, and rear crash structure interfaces so the rear volume is narrower and cleaner for flow attachment, especially at yaw. Target: more consistent rear load across ride heights and less sensitivity to kerbs, enabling lower minimum ride height for more floor performance.",
+      "conventional_tradeoff": "Conventional gearbox packaging prioritises accessibility and conservative stiffness margins, often creating bulky rear bodywork and compromised aero; extreme packaging can increase thermal density and maintenance complexity.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Charge-air cooling architecture with short ducting and high-pressure recovery (sidepod-to-engine cover exit)",
+      "performance_goal": "Increase power and consistency at high ambient/high altitude while reducing cooling drag and protecting tyre temps (less hot air spill to rear tyres).",
+      "lap_time_mechanism": "Place intercooler/charge-air heat exchanger to minimise duct length/volume (faster boost transients) and exploit pressure differential from sidepod inlet to a controlled engine-cover exit. Target: reduce charge temp by ~10\u201320\u00b0C in worst conditions with less inlet area, improving ICE knock margin and allowing more aggressive torque delivery without thermal derate.",
+      "conventional_tradeoff": "Big cooling inlets reduce temps but add drag and disturb external aero; tight bodywork reduces drag but forces heat soak and power drop-off in traffic/race stints.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Transmission + ERS power electronics \u2018shared coolant spine\u2019 with zoned heat rejection",
+      "performance_goal": "Keep gearbox, MGU-K inverter, and battery within optimal temperature windows with minimal external aperture, improving race robustness and enabling more sustained electrical deployment.",
+      "lap_time_mechanism": "Create a central coolant manifold (spine) that allows selective heat rejection: high-grade heat (power electronics) routed to most effective exchangers, low-grade heat (gear oil via oil-to-water) routed to smaller surfaces. Control with valves to avoid overcooling on safety car and prevent heat soak in traffic. This maintains efficiency and prevents derates.",
+      "conventional_tradeoff": "Separate cooling loops are simpler but require larger total heat exchanger area and apertures; combined systems risk thermal cross-coupling and harder control.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Driveshaft and rear upright geometry optimised for CV plunge control and tyre contact stability",
+      "performance_goal": "Improve mechanical grip and consistency over kerbs and during combined lateral/longitudinal load, reducing traction loss events and rear tyre wear.",
+      "lap_time_mechanism": "Optimise halfshaft length, joint angles, plunge characteristics, and compliance to minimise torque steer effects and reduce friction losses in CVs under high articulation. Improves traction repeatability and reduces heat generation in joints, aiding long-run performance.",
+      "conventional_tradeoff": "Packaging and suspension kinematics often force suboptimal joint angles, increasing friction and introducing torque disturbances; fixing it can cost aero volume or suspension freedom.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Wet-mode driveline calibration suite: torque gradient limits tied to water depth estimation",
+      "performance_goal": "Reduce snap wheelspin and aquaplaning-trigger events in wet/intermediate conditions while preserving acceleration and confidence.",
+      "lap_time_mechanism": "Estimate available \u03bc using wheel-speed differentials, IMU, steering, and throttle response, and constrain torque gradients (ICE + MGU-K) accordingly\u2014while keeping average torque high. Integrate with diff locking targets and BBW regen to avoid rear instability. Result: faster, safer lap time in variable wet without excessive conservatism.",
+      "conventional_tradeoff": "Wet calibrations often rely on very conservative global torque limits, sacrificing significant time when grip is locally good; aggressive maps are fast but inconsistent and high-risk.",
+      "car_area": "electronics",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: Gearbox internal architecture largely unconstrained beyond 2 shaft lines and final drive window",
+      "articles": [
+        "C9.5.1",
+        "Appendix C1 (Gearbox, Driveline Components, Gear-Change Components)",
+        "Appendix C6 (3G, 3K)"
+      ],
+      "observation": "C9.5.1 pins only high-level layout: primary shaft concentric with crank, secondary near Y=0 above it, barrel above secondary, and a final drive axis window. No explicit constraints on differential type/placement within case (other than final drive axis) or on bearings, casing wall shapes (subject to bodywork volumes elsewhere), oiling, or internal aero/venting (except general principles like no bodywork bridging to ground).",
+      "potential_direction": "Exploit freedom to optimize geartrain/diff packaging for rear floor and diffuser clearance: e.g., vertically compact diff housing plus high-mounted gear cluster within the 175mm gear-face span rule; integrate diff actuator/cooling and structural wing mounts while keeping final drive axis in window.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cThe primary (lay) shaft must be concentric with the PU crankshaft centreline\u2026\u201d",
+        "\u201cThe secondary (main) shaft must lie within 30mm of Y=0, above the Primary Shaft\u2026\u201d",
+        "\u201cThe axis of the final drive (at XDIF=0) must be between XR=\u221260 and XR=60, between Z=260 and Z=280.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Gearbox Case' as structural hub vs 'no additional load path' reasonableness standard",
+      "articles": [
+        "Appendix C1 (Gearbox Case definition)",
+        "C9.11",
+        "C5.4.17"
+      ],
+      "observation": "Gearbox Case is explicitly defined as carrying rear suspension loads and rear wing aero loads and transferring them to the PU through studs. Yet C9.11 and C5.4.17 prohibit 'additional load paths' unless incidental and 'reasonable'. This creates an edge case: you are allowed (indeed required) to transmit substantial loads, but only through certain interfaces and within a vague 'reasonable' standard.",
+      "potential_direction": "Design multi-function structures (e.g., rear wing pylon base, suspension pick-ups, ERS cooling mounts) that intentionally route loads into the Gearbox Case and then into the PU studs, while arguing the load path is primary to Gearbox Case\u2019s defined purpose (not 'additional').",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cGearbox Case\u2026 takes all rear suspension loads\u2026 and aerodynamic loads from the rear wing and transfers them to the Power Unit through the studs\u2026\u201d",
+        "\u201cAny part which provides an additional load path\u2026 from the Survival Cell to the Gearbox Case is prohibited unless\u2026 incidental\u2026\u201d",
+        "\u201cAny part which provides additional load path\u2026 from the Survival Cell to the ICE\u2026 is prohibited unless\u2026 incidental to its principal purpose.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Final drive axis (XDIF) definition \u2194 tail/diffuser/floor legality reference surfaces",
+      "articles": [
+        "C2.2(f)",
+        "C3.16.18",
+        "Appendix C2 (RV-TAIL, RV-TAILPIPE, RV-TAIL-RIS, RV-DIFF)",
+        "C9.5.1"
+      ],
+      "observation": "XDIF plane is defined by final drive axis. Several tail/floor aperture constraints are located using XDIF (e.g., RIS outlet RV placement references XDIF=760). Therefore, small permitted variations in final drive axis location (within C9.5.1 windows and integration tolerances) can shift the coordinate anchor for downstream legality features and openings.",
+      "potential_direction": "Use allowable packaging freedom to select final drive axis position within XR and Z windows to bias downstream tail geometry and the permitted RIS outlet aperture (C3.16.18) placement for drag/beam-wing interaction, while staying compliant with RV-TAIL and RIS constraints.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe plane XDIF = 0 is defined as the X\u2212Plane containing the axis of rotation of the final drive\u2026\u201d",
+        "\u201cThe axis of the final drive (at XDIF=0) must be between XR=\u221260 and XR=60, between Z=260 and Z=280\u2026\u201d",
+        "\u201cRIS Outlet\u2026 RV must lie with its rearmost face at XDIF = 760\u2026\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: MGU-K mechanical transmission split across RV-PU-ICE and RV-PU-ERS changes minimum ICE/MGU-K mass floors",
+      "articles": [
+        "C5.5.1",
+        "C5.18.7",
+        "Appendix C1 (MGU-K Mechanical Transmission)",
+        "Appendix C4 items 27, 28"
+      ],
+      "observation": "Minimum ICE mass depends on where 'all of the speed ratio' of the MGU-K Mechanical Transmission is located (ICE vs ERS vs split). Likewise MGU-K minimum mass changes. The definition excludes any pre-existing ICE gear ratios used for other purposes from the MGU-K transmission. This creates a classification/packaging game: where you locate ratio elements and how you argue what counts as 'MGU-K transmission' shifts mass minima.",
+      "potential_direction": "Architect the speed reduction so that the ratio elements are argued to be (a) entirely in ERS RV, or (b) partly 'existing ICE ratio for other purposes' and thus excluded, to choose the most favourable ICE vs MGU-K minimum mass combination and CoG placement flexibility.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cIf all of the speed ratio\u2026 is located in the RV-PU-ERS the total mass of the ICE must be no less than 130.0kg.\u201d",
+        "\u201cIf all of the speed ratio\u2026 is located in the RV-PU-ICE the total mass of the ICE must be no less than 134.0kg.\u201d",
+        "\u201cIf\u2026 connects to a shaft\u2026 already rotating\u2026 for other purposes, that existing gear ratio\u2026 is not included in the MGU-K transmission.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Passive 'dissipative torque limitation device' (MGU-K link) as a dynamic compliance element",
+      "articles": [
+        "C5.18.4",
+        "C5.2.11"
+      ],
+      "observation": "A passive, dissipative torque limitation device may temporarily allow speed ratio change above a torque threshold. Rules constrain 'sole purpose protecting components' and actuation above 520Nm (crank-referenced), but do not define dynamics, hysteresis, frequency response, or how it interacts with driveline torsionals and traction control prohibitions.",
+      "potential_direction": "Develop a passive nonlinear torsional element (e.g., frictional or magnetic eddy dissipation) that shapes torque spikes during gearshifts/kerb hits to improve drivability and tire slip control without software, while arguing it is purely protection and only active above 520Nm.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cAn in-line, passive, dissipative energy torque limitation device\u2026 temporarily allows the speed ratio to change\u2026\u201d",
+        "\u201cThis device may only act above 520Nm when referred to crankshaft speed.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: 'Fixed inertia by design' (turbo + MGU-K) \u2194 allowances for temporary ratio change and torque sensor allocations",
+      "articles": [
+        "C5.3.1",
+        "C5.18.8",
+        "C5.18.4",
+        "C5.18.7 (mass allocation note)",
+        "Appendix C4 items 29, 31"
+      ],
+      "observation": "Turbo and MGU-K rotating parts must have fixed inertia by design, yet the MGU-K link may temporarily change speed ratio (C5.18.4) and the torque sensor shaft mass may be allocated between ICE and MGU-K for minimum mass compliance. The interplay creates room to move inertia-like effects into permitted compliance zones (ratio-change device and sensor shaft) while still claiming fixed inertia of rotating parts themselves.",
+      "potential_direction": "Concentrate compliance/energy dissipation in the permitted torque limitation device and/or non-rotor parts of the transmission, and use sensor-shaft mass allocation to balance minimum masses while keeping rotors 'fixed inertia' on paper.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201call rotating parts of the Turbo Charger must have a fixed inertia by design.\u201d",
+        "\u201cAll rotating parts of the MGU-K and its mechanical transmission must have a fixed inertia by design.\u201d",
+        "\u201cThe total mass of item 29\u2026 and item 31\u2026 must be allocated to either the MGU-K or the ICE\u2026\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Differential type/control not explicitly prescribed; only torque-transfer prohibitions constrain behavior",
+      "articles": [
+        "C9.9.1",
+        "C9.9.2",
+        "Appendix C1 (Driveline Components includes differential and rotating parts of differential control mechanism)"
+      ],
+      "observation": "Regulations ban torque transfer from slower to faster rotating driven wheel and any torque transfer between front wheels. They do not mandate open/locked/LSD architecture, nor do they explicitly define what constitutes 'capable of transferring' in transient conditions (e.g., preload, cam ramps, viscous coupling, e-diff actuator dynamics).",
+      "potential_direction": "Use a mechanically self-actuating diff (ramps, preload, or non-linear friction) tuned to maximize traction while ensuring it cannot be interpreted as transferring torque from slower to faster wheel (e.g., always bias from faster to slower, or only resist speed difference).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cAny system\u2026 capable of transferring or diverting torque from a slower to a faster rotating wheel is not permitted.\u201d",
+        "\u201cDriveline Components\u2026 includes\u2026 differential and rotating parts of the differential control mechanism.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Traction control prohibition focuses on 'capable' and 'compensating'\u2014scope for passive driveline shaping",
+      "articles": [
+        "C9.1.2",
+        "C5.12 (driver torque demand constraints)",
+        "C5.18.4"
+      ],
+      "observation": "C9.1.2 prohibits systems capable of preventing driven wheel spin or compensating for excessive driver torque demand. It does not explicitly address passive driveline compliance, inertial tuning, or mechanical torque shaping (except where it might be interpreted as 'capable'). Combined with tight ECU torque demand rules, this pushes performance into mechanical/analog domains that may evade 'control system' framing.",
+      "potential_direction": "Engineer passive compliance and torque rate limiting in driveline (clutch torsional elements, dog engagement compliance, MGU-K link protection device) to reduce wheelspin propensity without active modulation, staying outside 'system or device' intended to prevent spin.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cNo car may be equipped with a system or device\u2026 capable of preventing the driven wheels from spinning\u2026\u201d",
+        "\u201cAt any given engine speed the driver torque demand map must be monotonically increasing\u2026\u201d",
+        "\u201cpassive\u2026 torque limitation device\u2026 sole purpose\u2026 protecting the components\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox homologation allows case mods with group translation in X \u2194 aero legality positional tolerance and tail packaging",
+      "articles": [
+        "C9.4",
+        "C3.3.2(c) (positional tolerance groups incl. floor behind XR=-335, tail)",
+        "C3.12 (final assembly)",
+        "Appendix C1 (Gearbox Case)"
+      ],
+      "observation": "Gearbox internals layout frozen, but Gearbox Case may be modified if internal layout unchanged except translation as a group in X. This can enable shifting gearbox packaging fore/aft (within studs constraints and driveshaft alignment) to bias rear volume usage, interact with tail/RW assemblies, and exploit FIA \u00b12mm positional tolerances for some bodywork groups while keeping gearbox as TRC/homologated.",
+      "potential_direction": "Design initial gearbox architecture to permit later X-translation (within allowed homologation rule) to tune rear weight distribution, diffuser/beam-wing spacing, and tail/RIS outlet interaction\u2014arguing internal layout unchanged.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe Gearbox Case may be modified\u2026 unchanged, except for a translation, as a group, in X.\u201d",
+        "\u201cA positional tolerance of \u00b12mm\u2026 Floor Bodywork behind XR=\u2212335, and Tail.\u201d",
+        "\u201cGearbox Case\u2026 mounts\u2026 rear impact structure\u2026 and aerodynamic loads from the rear wing\u2026\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Driveshaft fairing legality axis within 25mm of driveshaft enables biased aero/packaging around rear axle",
+      "articles": [
+        "C3.17.5",
+        "C9.10",
+        "C10.3.10"
+      ],
+      "observation": "Driveshaft fairing cross-section constraints reference a 'single nominated legality axis' that must lie within 25mm of the driveshaft over its length. This permits choosing an axis not exactly coincident with the shaft, creating leeway to shape fairing envelope and clear gearbox/suspension while staying within aero fairing rules. Rear suspension members cannot attach to PU, but driveshaft and its fairing are separate and can interface with gearbox/upright.",
+      "potential_direction": "Nominate a legality axis offset to accommodate aggressive CV joint/bell packaging, allowing a 'straighter' fairing orientation for aero and sealing interfaces, while mechanical shaft snakes within 25mm allowance.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cnormal to a single nominated legality axis\u2026 must lie\u2026 within 25mm of the driveshaft\u2026\u201d",
+        "\u201cDriveshafts\u2026 bore\u2026 must be of constant diameter\u2026\u201d",
+        "\u201cNo rear suspension member may be attached to the Power Unit.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Gear ratio change allowances in 2026 + customer ratio alignment rule creates strategic 'baseline' choice",
+      "articles": [
+        "C9.6.2",
+        "C5.12 power-limited behavior (interaction via ratios)",
+        "C5.2.8 speed-based ERS prop power limit"
+      ],
+      "observation": "In 2026 only, nominated forward ratios may be changed once during the season and may include final drive. ERS prop power limit is speed-based; gear ratios influence engine speed at a given car speed and therefore the split between ICE/ERS usage strategies. While not a 'loophole', it is a one-time strategic architecture lever with outsized performance/cooling impacts.",
+      "potential_direction": "Select initial ratios biased for early-season efficiency/harvestability and later switch (one permitted) to ratios optimized for high-speed power-limited circuits and ERS speed cap interactions, with final drive included.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cDuring 2026 only, the nominated set of forward gear ratios may be changed once\u2026\u201d",
+        "\u201cmay involve changes\u2026 and to the final drive.\u201d",
+        "\u201celectrical DC power\u2026 used to propel\u2026 may not exceed\u2026 function of car speed (kph).\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Clutch torque controller mapping + torque sensor policing creates driveline compliance 'window'",
+      "articles": [
+        "C9.2.5",
+        "C5.13.7",
+        "Appendix C4 item 21 (clutch shaft torque sensor)"
+      ],
+      "observation": "Clutch engagement expressed in SECU as rear axle torque using fixed gain (5200Nm/90% between 5\u201395%). Control error band \u00b1150Nm after initial 70ms of launch step. Policing uses PU output shaft torque sensor and clutch shaft sensor exists as SSC. There is an inherent compliance band and transient window, enabling mechanical system tuning to shape torque delivery without breaching control rules.",
+      "potential_direction": "Use clutch compliance and driveline torsionals to exploit the 70ms launch exception and \u00b1150Nm band by shaping measured torque vs actual traction torque (e.g., through elastic energy storage/release), while staying within mechanical-only allowances.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cgain of 5200Nm / 90% to the clutch paddle position between 5% and 95%.\u201d",
+        "\u201cExcept for the first 70ms\u2026 control error\u2026 must be contained in a band of \u00b1150Nm\u2026\u201d",
+        "\u201cRegulatory torque sensors\u2026 PU torque output\u2026 MGU-K torque output\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Gearbox' boundary excludes driveshafts; driveshafts are OSC and steel-only\u2014scope for compliant couplings at joints",
+      "articles": [
+        "Appendix C1 (Gearbox definition)",
+        "C9.10",
+        "Appendix C6 (3L driveshaft OSC)"
+      ],
+      "observation": "Gearbox defined up to but not including driveshafts; driveshafts must be steel with constant bore section constraints. However, joint/bearing/trigger wheel inclusion in driveshaft assembly allows design space at ends (within 150mm) for compliant features, inertia tuning, and sensor features, while keeping the 'driveshaft' legal and outside gearbox homologation constraints.",
+      "potential_direction": "Optimize inboard/outboard joint housings and end geometries to provide torsional compliance or inertia smoothing (still steel, and respecting bore rule) that benefits traction and shift shock, while remaining classified as OSC driveshaft assembly.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cGearbox\u2026 transfer torque\u2026 to the drive shafts (the drive shafts being defined as\u2026 Sprung Mass to Unsprung Mass).\u201d",
+        "\u201cDriveshafts must be made from steel. The bore, more than 150mm from the ends, must be of constant diameter.\u201d",
+        "\u201cDriveshaft\u2026 joints, bearings\u2026 trigger wheels if present.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Rear wing pylon can be thicker/area exception near exhaust tailpipe; gearbox/RIS defines packaging to exploit",
+      "articles": [
+        "C3.11.4(b)(i-ii)",
+        "C3.9.2 (tailpipe geometry)",
+        "Appendix C1 (Gearbox Case takes rear wing loads)"
+      ],
+      "observation": "RW Pylon area/thickness limits have explicit exception for regions within 30mm of Exhaust Tailpipe / inside RV-TAILPIPE. Tailpipe has strict exit location and internal cylinder constraints. Since gearbox case transmits RW loads, there is an opportunity to co-package tailpipe support and RW pylon structure within the allowed exception band (and potentially shield/duct).",
+      "potential_direction": "Route primary rear wing support structure and pylon cross-section expansions into the tailpipe-adjacent exception zone (within 30mm / inside RV-TAILPIPE) using tailpipe bracket freedoms (RV-TAILPIPE-BRACKET free orientation) to create a stiffer or more aero-efficient pylon without breaking nominal limits elsewhere.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cRear Wing Pylon\u2026 total area no greater than 5000mm\u00b2, except for regions within 30mm of Exhaust Tailpipe.\u201d",
+        "\u201cthickness less than 25mm\u2026 except for regions inside of RV-TAILPIPE.\u201d",
+        "\u201cTailpipe\u2026 support must lie\u2026 within\u2026 RV-TAILPIPE-BRACKET\u2026 may have a free orientation in space\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear suspension cannot attach to PU, but PU studs and gearbox case definition allow indirect load routing",
+      "articles": [
+        "C10.3.10",
+        "C5.4.17",
+        "Appendix C1 (Gearbox Case)",
+        "C9.11"
+      ],
+      "observation": "Direct rear suspension attachment to Power Unit is forbidden, but rear suspension loads go into Gearbox Case, which transfers them to PU through studs. The no-additional-load-path rule is 'reasonableness' based. This creates an architectural coupling: you can indirectly load the PU heavily via gearbox case, provided you avoid explicit suspension-to-PU attachments.",
+      "potential_direction": "Use gearbox case as a deliberate structural 'load concentrator' to exploit PU stiffness (and potentially tune compliance/ride response) while maintaining formal compliance (no direct suspension-to-PU), and argue load transfer is inherent to gearbox case definition.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cNo rear suspension member may be attached to the Power Unit.\u201d",
+        "\u201cGearbox Case\u2026 takes all rear suspension loads\u2026 and transfers them to the Power Unit through the studs\u2026\u201d",
+        "\u201cAny part which provides an additional load path\u2026 from the Survival Cell to the Gearbox Case is prohibited unless\u2026 incidental\u2026\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: MGU-K fixed speed ratio requirement applies 'under normal operating conditions'\u2014scope for non-normal conditions strategies",
+      "articles": [
+        "C5.18.2",
+        "C5.18.4",
+        "C5.16 (stall prevention gear changes)"
+      ],
+      "observation": "MGU-K rotating parts must be permanently mechanically linked with a fixed speed ratio 'under normal operating conditions'. A permitted torque limitation device allows temporary ratio change for protection. 'Normal operating conditions' is undefined, leaving edge-case room for defining certain transient regimes as non-normal (e.g., kerb strikes, wheel hop, drivetrain shock) where protective behavior is invoked more often.",
+      "potential_direction": "Calibrate protective device engagement logic (mechanical thresholding) such that transient driveline events routinely trigger 'protection' (hence temporary ratio change) without being framed as a performance device, improving stability/traction in real use.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cUnder normal operating conditions all MGU-K rotating parts must be permanently mechanically linked\u2026 with a fixed speed ratio\u2026\u201d",
+        "\u201cdevice\u2026 temporarily allows the speed ratio to change for the sole purpose of protecting\u2026\u201d",
+        "\u201cIf\u2026 stall prevention\u2026 multiple gear changes\u2026 to either first gear or neutral\u2026\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Clutch location (PU-mounted vs gearbox-mounted) and related TRC boundaries allow packaging-led rear-end concepts",
+      "articles": [
+        "C5.1.17",
+        "Appendix C6 (3C, 3E)",
+        "C5.4.5",
+        "C9.5.1"
+      ],
+      "observation": "Clutch may be fitted to flywheel; clutch basket directly to crank classified as flywheel. Appendix C6 defines clutch shaft as TRC, with variants depending on whether PU or gearbox mounted. This enables broad freedom to choose clutch location and shaft length/stiffness, impacting gearbox length, rear crash structure integration, and final drive placement (while meeting shaft layout rules).",
+      "potential_direction": "Choose clutch architecture to shorten gearbox case for aero (tighter coke-bottle/rear floor volume) or to create longer torsional path for drivability\u2014using classification boundaries to manage supplier/TRC constraints.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cThe Clutch assembly\u2026 may be fitted to the Flywheel but will not contribute to the mass of the Flywheel.\u201d",
+        "\u201cA clutch basket connected directly to the rear of the crankshaft will be classified as a flywheel.\u201d",
+        "\u201cClutch shaft\u2026 Shaft between clutch and gearbox (if PU mounted) or PU (if Gearbox mounted).\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear wing flexibility tests reference RIS; gearbox/RIS structural integration can influence measured deflections",
+      "articles": [
+        "C3.18.10",
+        "C3.18.9 (diffuser deflection relative to RIS)",
+        "Appendix C1 (Gearbox Case mounts RIS)",
+        "C13.7"
+      ],
+      "observation": "Rear wing flexibility measured relative to RIS; diffuser flexibility deflection measured relative to RIS. RIS mounts to gearbox; gearbox mounts to PU. Structural compliance chain (PU studs, gearbox case, RIS) affects test references. There is potential to tune compliance distribution to pass tests while achieving on-track aero movement, as long as tests remain within limits and no circumvention is evident.",
+      "potential_direction": "Engineer stiffness path so that under FIA test loads (static weights/defined load points), deflections are minimized relative to RIS, while under dynamic aero loads the RIS itself moves in a correlated manner reducing 'relative' measured movement (while respecting anti-circumvention C3.18.1).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cDeflection will be measured\u2026 relative to the RIS.\u201d",
+        "\u201cRear Wing Bodywork\u2026 deflection\u2026 measured\u2026 relative to the RIS Rear Impact Structure.\u201d",
+        "\u201cGearbox Case\u2026 mounts the rear impact structure\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Rigidly secured means not having any degree of freedom' (wheel bodywork) but driveshaft/suspension fairing flexible seals allowed",
+      "articles": [
+        "C3.14.1(g-h)",
+        "C3.17.7",
+        "C3.17.2(b)"
+      ],
+      "observation": "Wheel bodywork must be rigidly secured to uprights with zero DOF and not to suspension members. Yet flexible components are allowed between suspension/driveshaft fairings and gearbox case/engine cover/tail etc. This creates a boundary: aero sealing and controlled 'relative motion accommodation' is allowed at certain interfaces, potentially near rear axle/gearbox region.",
+      "potential_direction": "Use permitted flexible seals at driveshaft fairing \u2194 gearbox case/tail/engine cover interfaces to maintain tight sealing gaps through suspension travel, improving rear-end aero management without violating wheel-bodywork rigidity rules.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cRigidly secured means not having any degree of freedom.\u201d",
+        "\u201cflexible components may be fitted between a Suspension or Driveshaft Fairing and\u2026 Gearbox Case\u2026\u201d",
+        "\u201cSuspension Fairing\u2026 be rigid and have zero degrees of freedom relative to the member\u2026\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Gear-tooth chamfers/radii allowances + minimum gear mass rule allow inertia and efficiency optimization within tooth rules",
+      "articles": [
+        "C9.6.3(a-b)",
+        "C9.5.2"
+      ],
+      "observation": "Minimum gear width at root is 12mm, but chamfers of 10\u00b0 and radius/chamfer up to 2mm allowed, and minimum mass 600g excluding integral shaft/collar with calculation option for excluded collar mass. This creates a design space to optimize tooth form/reliefs, micro-geometry, and inertia distribution while satisfying nominal width/mass rules.",
+      "potential_direction": "Use aggressive allowable flank chamfers and tip/side radii plus selective collar integration (and the calculation-based exclusion method) to tune rotating inertia and churning losses while remaining above 600g and 12mm root width.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cNo forward gear ratio pair may be less than 12mm wide when measured across the gear tooth at the root diameter\u2026\u201d",
+        "\u201cAbove this area\u2026 chamfered by a maximum of 10\u02da\u2026 chamfer or radius not exceeding 2.0mm\u2026\u201d",
+        "\u201cLess than 600g in mass (excluding any integral shaft or collar)\u2026 may be shown by calculation\u2026\u201d"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "MGU\u2011K link passive torque limiter tuned as a torsional \u2018shock absorber\u2019 for shift and kerb events",
+      "car_area": "transmission",
+      "concept_description": "Implement the C5.18 link torque-limitation device as a deliberately dynamic, nonlinear torsional element: a compact in-line module on the MGU\u2011K mechanical link featuring a preloaded friction pack (or eddy-current dissipator) plus a small travel compliant element. It is designed to remain effectively rigid below the 520Nm crank-referenced threshold, but above threshold it permits limited relative rotation (temporary ratio change) with controlled hysteresis and rate-limiting. The unit is packaged coaxially with the item-31 sensor shaft region so that the compliance/dissipation sits \u201cin the permitted zone\u201d between ICE and MGU\u2011K.",
+      "performance_mechanism": "During aggressive upshifts, kerb strikes, and traction-limited corner exits, the rear axle sees torque spikes/oscillations from combustion irregularity, dog engagement, and driveline wind-up. A tuned nonlinear dissipative element clips the highest-frequency/peak torques (where tyres and dogs are most sensitive) while preserving low-frequency torque rise. Net effect: less wheel-hop excitation, fewer micro-slip spikes, and reduced dog ring impact loading. This supports faster torque re-application after shifts and more stable corner-exit traction, improving lap time and rear tyre thermal behaviour while protecting hardware.",
+      "lay_summary": "Add a small passive \u2018shock absorber\u2019 in the MGU\u2011K drive that only moves when torque spikes get too high. It smooths the worst driveline jolts from shifts and kerbs, helping traction and reducing drivetrain stress without needing traction control.",
+      "enabling_articles": [
+        "C5.18.4",
+        "C5.18.2",
+        "C9.1.2",
+        "C5.2.11"
+      ],
+      "regulatory_hook": "C5.18.4 explicitly allows an in-line passive dissipative torque limitation device that can temporarily allow speed ratio change above 520Nm for protection; C9.1.2 bans traction control systems, but does not prohibit passive mechanical compliance aimed at component protection.",
+      "feasibility_and_risk": "Mechanically feasible (similar to torque limiters used in other high-torque drivetrains) but requires careful tuning so it is credibly \u201cfor protection\u201d and demonstrably inactive below threshold. Risks: heat generation in frictional designs, packaging length, and interaction with torque sensor signal quality/approval. Legality could depend on FIA interpretation of \u201csole purpose protecting components\u201d and whether repeated activation in normal driving is considered non-compliant."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Dog-ring \u2018torque-fill\u2019 shift hardware: preloaded dogs + controlled micro-compliance to enable MGU\u2011K synchronised engagement",
+      "car_area": "transmission",
+      "concept_description": "Redesign the dog engagement hardware (dog ring, hub, and selector interface) with an engineered compliance path and energy absorption local to the engagement: e.g., a Belleville-preloaded axial pack behind the dog ring plus a micro-ramped dog geometry that reduces peak torque reflection at first contact. Pair this with an internal gearbox barrel cam profile that provides a short dwell at near-disengaged state to let MGU\u2011K torque shaping synchronise shaft speeds. The physical change is in the dog ring/hub stack and barrel cam track geometry; no extra actuators are required.",
+      "performance_mechanism": "Torque-fill shifting is limited not only by control but by mechanical shock at dog re-engagement. By reducing dog impact severity and allowing a small, fast compliance/energy absorption at the exact engagement moment, the allowable torque ramp rate from ICE+MGU\u2011K increases without inducing driveline oscillations or tyre slip spikes. This shortens the effective torque hole per upshift and stabilises rear axle torque on corner exits, improving acceleration and reducing rear tyre thermal spikes.",
+      "lay_summary": "Change the physical dog-clutch parts so they \u2018catch\u2019 more smoothly when the next gear engages. That lets the hybrid system keep torque flowing through the shift instead of dropping and spiking, improving traction and acceleration.",
+      "enabling_articles": [
+        "C9.5.1",
+        "Appendix C1 (Gearbox, Driveline Components, Gear-Change Components)",
+        "C9.1.2"
+      ],
+      "regulatory_hook": "C9.5.1 constrains only high-level shaft/barrel layout and gear-face span, while Appendix C1 classifies the gearbox/gear-change components but does not prescribe dog geometry or internal compliance features; traction control rules in C9.1.2 do not forbid passive shift-smoothing hardware.",
+      "feasibility_and_risk": "Feasible with intensive durability testing and careful materials/heat treatment. Risks: fatigue and fretting at the compliant interfaces, higher sensitivity to contamination, and the need to demonstrate the design is not an active wheelspin-prevention system. Also constrained by gearbox homologation regime (C9.4) over multi-year cycles\u2014must be \u2018right first time\u2019."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Ultra-low inertia geartrain within minimum gear mass: collar-excluded mass + aggressive allowable chamfers to pull inertia inward",
+      "car_area": "transmission",
+      "concept_description": "Exploit the minimum 600g gear mass rule by integrating a functional collar/shaft feature that can be excluded by calculation (per C9.6.3(b)) while keeping the actual toothed gear ring near the minimum mass and concentrating remaining mass close to the shaft. Combine with the permitted 10\u00b0 side chamfers and up-to-2mm radii/chamfers to reduce tooth tip/side mass and reduce churning surfaces. The physical deliverable is a gear set with altered blank geometry, collar integration strategy, and tooth side reliefs, while staying above 12mm root width and 600g (as defined by the rule).",
+      "performance_mechanism": "Reducing polar inertia of the gear cluster improves transient wheel torque response (throttle on/off) and reduces the energy required for speed matching during shifts, which helps both acceleration and harvesting/deployment efficiency. Reducing tooth-side and tip \u2018windage\u2019 and oil churning surfaces cuts parasitic losses, particularly at high shaft speeds where gear train drag becomes significant. The combined effect supports better ERS effectiveness in chicanes and sharper corner-exit response.",
+      "lay_summary": "Make the gears lighter where it matters (far from the centre) while staying within the minimum-mass rule. That cuts rotating inertia and friction losses, helping the car respond faster to throttle and improving hybrid efficiency.",
+      "enabling_articles": [
+        "C9.6.3(a-b)",
+        "C9.5.2"
+      ],
+      "regulatory_hook": "C9.6.3 allows specific chamfers/radii on gear teeth and provides a calculation method to exclude integral shaft/collar mass when checking the 600g minimum; C9.5.2 only sets a combined minimum mass for driveline and gear-change components, not a maximum, leaving freedom to redistribute mass intelligently.",
+      "feasibility_and_risk": "Manufacturable with modern gear grinding and shot-peening, but risk of reduced safety margin for pitting/scuffing and higher stress sensitivity. Requires oil system and surface finish optimisation to maintain durability. Must ensure mass compliance is robust to FIA measurement methodology and that gear widths at root are unambiguously compliant."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "\u2018Diff-on-demand\u2019 without illegal torque transfer: self-energising LSD that only resists speed difference (never drives faster wheel)",
+      "car_area": "transmission",
+      "concept_description": "Design a rear differential using a purely resistive locking mechanism: a cam-and-ramp clutch pack or viscous shear unit that generates locking torque proportional to wheel speed difference and/or input torque, but with geometry arranged so it cannot apply positive torque to the faster wheel (i.e., it only dissipates or redirects torque by resisting differential action). Incorporate a temperature-stable friction material stack and a passive thermal compensator (bimetal preload adjuster) to keep locking characteristics consistent over a stint.",
+      "performance_mechanism": "Corner-exit traction improves when inside-wheel spin is suppressed, but aggressive locking can overheat tyres and hurt rotation. A resistive, self-energising LSD provides strong locking when wheel speed difference grows (reducing inside-wheel flare and wasted deployment) and naturally relaxes when speeds equalise, improving yaw willingness. Temperature stability prevents the diff from \u2018coming in\u2019 too hard when hot, reducing rear thermal spikes and improving long-run consistency.",
+      "lay_summary": "Use a rear diff that locks more when one wheel starts to spin, but in a way that only resists the speed difference rather than actively driving the faster wheel. That improves traction out of slow corners while staying predictable over a stint.",
+      "enabling_articles": [
+        "C9.9.1",
+        "C9.9.2",
+        "Appendix C1 (Driveline Components includes differential and rotating parts of differential control mechanism)"
+      ],
+      "regulatory_hook": "C9.9.1 prohibits systems capable of transferring torque from a slower to a faster rotating wheel; a resistive LSD can be designed to only oppose speed difference (dissipative/locking) without a mechanism that could drive the faster wheel. The rules do not prescribe differential architecture, leaving broad freedom.",
+      "feasibility_and_risk": "Feasible and robust, but legality hinges on FIA interpretation of \u2018capable of transferring or diverting torque\u2019 in transient conditions; must document that the mechanism cannot under any condition bias torque to the faster wheel. Thermal compensator must be purely passive. Risks: friction material wear, diff oil temperature sensitivity, and kerb-induced shock loads."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Steel driveshaft with compliant \u2018ends\u2019 inside the 150mm allowance: torsional micro-spring + plunge-friction reduction pack",
+      "car_area": "suspension",
+      "concept_description": "Keep the constant-bore steel tube section compliant with C9.10, but redesign the inboard and outboard end assemblies (within the final 150mm) to include: (1) a short torsional micro-spring element (e.g., slotted steel sleeve or laminated torsion leaf stack inside the joint housing) and (2) a low-friction plunge guide with tailored surface coatings and grease management to reduce plunge stick-slip. The central tube remains constant bore; the compliance and friction control live in the joint housings/ends that are part of the driveshaft assembly definition.",
+      "performance_mechanism": "Joint plunge stick-slip and high articulation torque ripple can create traction disturbances and extra heat at the rear axle, especially over kerbs and during combined lateral/longitudinal load. Reducing plunge friction makes delivered torque smoother, while the torsional micro-spring filters high-frequency torque spikes without adding major inertia. This improves tyre contact stability and reduces CV heat generation, helping long-run traction consistency.",
+      "lay_summary": "Rework the driveshaft ends so the joints slide more smoothly and add a tiny amount of torsional \u2018give\u2019 where it helps. That reduces little torque jolts that upset traction over kerbs and on corner exits.",
+      "enabling_articles": [
+        "C9.10",
+        "Appendix C1 (Gearbox definition boundary excludes driveshafts)",
+        "Appendix C6 (3L driveshaft OSC)"
+      ],
+      "regulatory_hook": "C9.10 constrains driveshaft material (steel) and constant bore more than 150mm from the ends, but explicitly allows different geometry in the final 150mm; the driveshaft assembly can include joints/bearings/trigger wheels, giving design space at the ends outside gearbox constraints.",
+      "feasibility_and_risk": "Buildable, but fatigue life must be proven (torsional spring features in steel must avoid stress risers). Additional parts may add mass at the ends (unsprung/rotating). Also must ensure no interpretation as an active wheelspin-prevention \u2018device\u2019 under C9.1.2\u2014keep it passive, small-travel, and justified as durability/NVH control."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Offset legality axis driveshaft fairing to \u2018straighten\u2019 aero fairing while shaft snakes for CV geometry",
+      "car_area": "aero_bodywork",
+      "concept_description": "Choose a nominated driveshaft fairing legality axis intentionally offset (within 25mm) from the actual driveshaft centreline. This permits a fairing cross-section and orientation that is aerodynamically cleaner and better aligned with surrounding gearbox/tail surfaces, while the mechanical shaft path can deviate inside the allowed offset to satisfy plunge and joint-angle requirements. Use permitted minimal flexible sealing at the fairing-to-gearbox/tail interface to maintain tight gaps through suspension travel.",
+      "performance_mechanism": "Rear-end flow quality around the lower coke-bottle and around the rear axle is sensitive to local blockage and leakage paths. A \u2018straighter\u2019 fairing alignment reduces exposed frontal area and improves how the rear corner geometry is packaged, while flexible seals reduce parasitic leakage through moving gaps. Second-order gain: improved mechanical joint angles can be achieved without sacrificing fairing orientation, supporting both aero and reduced CV losses.",
+      "lay_summary": "Make the aerodynamic cover around the driveshaft sit where it works best for airflow, even if the metal shaft inside is slightly offset. This cleans up the rear-end packaging and can reduce both drag and joint friction.",
+      "enabling_articles": [
+        "C3.17.5",
+        "C3.17.7",
+        "C9.10"
+      ],
+      "regulatory_hook": "C3.17.5 defines fairing legality relative to a nominated axis that must lie within 25mm of the driveshaft, enabling intentional offset; C3.17.7 allows minimal flexible components to maintain an aerodynamic seal at interfaces during suspension travel.",
+      "feasibility_and_risk": "Aerodynamically feasible and relatively low complexity, but must ensure the fairing remains internally sealed (C3.17.5) and respects the \u00b15\u00b0 major-axis angle constraint over suspension movement. Seal durability and heat exposure near brakes/exhaust are risks. Only modest gains expected unless integrated with broader rear packaging."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Radical rear-end architecture: high-mounted gear cluster + vertically compact diff to free tail/floor volume (minimum 175mm span respected)",
+      "car_area": "transmission",
+      "concept_description": "Within the C9.5.1 shaft layout, push the gear cluster and barrel as high as practical and shrink the differential housing vertically by using a compact ring gear arrangement and stacked bearing supports. Keep the required 175mm gear face span by distributing ratios along X, but minimise the gearbox case\u2019s lower envelope to open space for tighter rear bodywork and more diffuser/beam-wing feeding room. Integrate diff actuation/cooling passages inside the case walls to avoid external bulges. This is a system architecture change: where mass and volume sit relative to the rear floor and tail.",
+      "performance_mechanism": "A smaller lower gearbox silhouette reduces rear blockage and gives aerodynamicists more freedom in the critical tail and floor exit region. It also enables cleaner driveshaft lines and potentially higher rear suspension pick-ups without worsening CV angles. The lap time gain comes from improved rear-end aero stability (especially across ride heights/yaw) plus small mechanical efficiency gains from improved driveline alignment and reduced oil aeration volume.",
+      "lay_summary": "Repackage the whole gearbox and diff higher and tighter so the lower rear end of the car can be slimmer. That frees up valuable space for the floor and rear bodywork to work better, improving rear grip and consistency.",
+      "enabling_articles": [
+        "C9.5.1",
+        "Appendix C1 (Gearbox, Driveline Components, Gear-Change Components)",
+        "C9.4"
+      ],
+      "regulatory_hook": "C9.5.1 fixes only the two shaft lines, barrel position (above secondary), the 175mm gear-face span, and a final drive axis window\u2014leaving broad freedom to package gears/diff within those constraints. Appendix C1 allows the gearbox case to be the structural hub; C9.4 implies this architecture must be selected early due to homologation.",
+      "feasibility_and_risk": "High impact but high risk: requires aggressive structural design, oil control, and thermal management in a tighter volume, and careful rear crash/RIS integration. Manufacturing and serviceability become harder. Any late change is difficult under homologation (C9.4), so correlation confidence must be high before committing."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Final drive axis \u2018anchor\u2019 optimisation to bias downstream tail/RIS outlet legality placement",
+      "car_area": "transmission",
+      "concept_description": "Choose the final drive axis position deliberately within the permitted XR and Z window (and within the fore-aft relationship to the forward-most gear face) to shift the XDIF coordinate system. Then design the tail/RIS outlet and surrounding tail bodywork to take advantage of the resulting reference placement, targeting improved interaction between the mandated outlet location and rear wing/beam-wing environment. The physical change is the gearbox/diff packaging that sets final drive axis and the consequent tail outlet geometry integration.",
+      "performance_mechanism": "Small shifts in the coordinate anchor can change where mandated apertures/outlets and tail features land relative to the rear wing structures and local pressure field. If the efflux outlet can be located in a slightly more favourable pressure region, cooling flow can be achieved with less penalty (or with better targeting), reducing drag and improving rear-end aero consistency. The effect is modest but can compound with packaging and cooling choices.",
+      "lay_summary": "Place the final drive slightly differently within the allowed window so some rear bodywork reference points shift with it. That can let us position required rear openings in a more aerodynamically favourable spot for lower drag.",
+      "enabling_articles": [
+        "C9.5.1",
+        "C2.2(f)",
+        "C3.16.18"
+      ],
+      "regulatory_hook": "XDIF is defined by the final drive axis (C2.2(f)), and C3.16.18 locates the tail/RIS outlet relative to XDIF; C9.5.1 allows the final drive axis to be placed within a defined XR/Z window, creating a legal but exploitable coupling.",
+      "feasibility_and_risk": "Feasible if integrated early with gearbox architecture. Risk: gains are sensitive to full-car aero and may be small; also constrained by suspension/driveshaft geometry and crash structure packaging. Must avoid creating cooling/efflux solutions that trigger other (not provided) cooling/exhaust constraints."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Clutch architecture choice as a drivability tool: longer torsional path PU-mounted clutch shaft vs short gearbox-mounted for aero",
+      "car_area": "transmission",
+      "concept_description": "Develop two clutch/shaft packaging variants within the permitted classification boundary: (A) PU-mounted clutch with a longer clutch shaft between clutch and gearbox, designed as a tuned torsional member (geometry/material) to filter torque ripple and improve launch/shift smoothness; (B) gearbox-mounted clutch to shorten the gearbox case and enable a tighter rear packaging envelope. Both use the same fundamental gearbox internal layout, but change shaft length/stiffness and where clutch mass sits.",
+      "performance_mechanism": "A longer, intentionally tuned torsional path can reduce high-frequency torque oscillations that cause micro-slip and thermal spikes in rear tyres, helping launches and low-speed exits. Conversely, a shorter rear assembly improves aero packaging and potentially weight distribution. Having an architecture-level choice allows selecting the better overall lap time trade for the team\u2019s aero concept and tyre behaviour, rather than being forced into a single conventional packaging.",
+      "lay_summary": "Pick where the clutch sits to either create a longer, smoother torsional path for traction or a shorter rear end for better aero packaging. It\u2019s a big architecture lever that affects both drivability and rear-end shape.",
+      "enabling_articles": [
+        "C5.1.17",
+        "Appendix C6 (3C, 3E)",
+        "C5.4.5",
+        "C9.5.1"
+      ],
+      "regulatory_hook": "C5.1.17 and Appendix C6 explicitly allow the clutch assembly location and define the clutch shaft classification depending on PU- vs gearbox-mounted configurations; C5.4.5 allows only a single coaxial output shaft but does not mandate clutch placement.",
+      "feasibility_and_risk": "Feasible but must be decided early because it impacts rear structure, gearbox case design, and serviceability. Risks: torsional tuning may conflict with shift performance if too soft; short packaging increases thermal density and cooling demand. Supplier/TRC and homologation constraints (not fully detailed here) may limit mid-season switching."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Launch/restart mechanical \u2018anti-backlash\u2019 pre-load in clutch-to-gearbox shaft using permitted control error window",
+      "car_area": "transmission",
+      "concept_description": "Introduce a mechanical anti-backlash pre-load device in the clutch-to-gearbox driveline (e.g., split-gear or preloaded spline coupling) that stores a small amount of torsional energy at clutch bite and removes lash across the geartrain/diff before full torque application. The device is purely mechanical and sits on the clutch shaft or primary shaft input coupling. The aim is to reduce the initial jerk and wheelspin onset at launch/restarts without relying on any non-permitted active modulation.",
+      "performance_mechanism": "Backlash and torsional wind-up create a \u2018stick-slip\u2019 torque step when the driveline takes up load, which is exactly when tyres are most traction-limited at starts. Preloading the lash reduces the torque discontinuity, allowing a smoother rise to target slip ratio and reducing the chance of an initial spike that overheats the clutch or triggers wheelspin. This improves launch repeatability and shortens time to stable acceleration.",
+      "lay_summary": "Add a mechanical pre-load that takes the slack out of the drivetrain before full launch torque hits. Starts and restarts become more consistent because the rear tyres see a smoother first torque hit.",
+      "enabling_articles": [
+        "C9.2.5",
+        "C5.13.7",
+        "C5.4.5"
+      ],
+      "regulatory_hook": "Clutch demand is tightly defined through the SECU and monitored via torque sensors (C9.2.5, C5.13.7), but the regulations do not prohibit purely mechanical anti-backlash/preload features in the driveline; C5.4.5 constrains the single output shaft geometry but not the internal coupling design.",
+      "feasibility_and_risk": "Mechanically feasible; main risks are added complexity, wear, and the possibility of introducing torsional resonances at other operating points. Must ensure it does not create behaviour that the FIA could argue is a \u2018device capable of preventing wheelspin\u2019 under C9.1.2 (even though it is passive). Sporting/SECU launch control specifics beyond provided excerpts may further constrain practical benefit."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Gearbox case as integrated structural and thermal \u2018spine\u2019: internal oil galleries as stiffness ribs without extra load paths",
+      "car_area": "transmission",
+      "concept_description": "Design the gearbox case with internal lattice ribs that double as oil distribution galleries and heat pickup paths (oil-to-case conduction), allowing more uniform temperature and reduced local hot spots around bearings/diff. The ribs are integral to the gearbox case casting/AM structure and simultaneously serve as rear suspension and rear wing load receiver features (as per gearbox case definition), concentrating loads through the permitted PU stud interfaces. No external braces to the survival cell are used.",
+      "performance_mechanism": "Improved stiffness control at suspension pick-ups gives more consistent rear geometry under load, helping traction and tyre usage. Better oil thermal uniformity lowers viscosity peaks and reduces bearing/gear losses while improving durability margin\u2014supporting more aggressive deployment and fewer thermal derates. Packaging integration also reduces external add-on structures, freeing marginal volume for aero bodywork shaping.",
+      "lay_summary": "Make the gearbox casing do more jobs: carry loads efficiently and also manage gearbox oil temperature using internal galleries. That improves rear suspension consistency and reduces mechanical losses over a stint.",
+      "enabling_articles": [
+        "Appendix C1 (Gearbox Case definition)",
+        "C5.4.17",
+        "C9.11",
+        "C10.3.10"
+      ],
+      "regulatory_hook": "Appendix C1 explicitly defines the gearbox case as the structure transferring rear suspension and rear wing loads to the PU via studs, while C9.11/C5.4.17 restrict additional load paths from the survival cell\u2014so integrating functions into the case itself is the compliant route, as long as no extra survival-cell-to-gearbox structural connections are introduced.",
+      "feasibility_and_risk": "Feasible with advanced casting or additive manufacturing plus robust inspection for porosity/cracks. Risk: FIA may scrutinise whether internal galleries compromise structural safety or create \u2018incidental\u2019 load paths via attached ancillaries; keep all mounting points clearly ancillary and \u2018reasonable\u2019. Thermal performance depends on the rest of the car cooling rules not included here."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Rear wing pylon \u2018thick zone\u2019 integrated with tailpipe bracket to improve stiffness/drag without exceeding nominal pylon limits",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Route the rear wing pylon primary structure through the region within 30mm of the exhaust tailpipe and within RV-TAILPIPE where the pylon area/thickness limits are relaxed, using the tailpipe support bracket\u2019s free orientation to co-locate structural nodes. The pylon is shaped to maintain a slender profile elsewhere but uses the exception zone to add section depth for stiffness and to house internal fasteners or cable routing cleanly. Interfaces are anchored into the gearbox case, which is defined to take rear wing loads.",
+      "performance_mechanism": "Higher pylon stiffness reduces rear wing incidence variation under load (more stable aero balance) and can allow running a more efficient wing setup closer to the legal deflection limits without nervousness. A cleaner pylon cross-section outside the exception zone can also reduce local drag. Structural integration with the gearbox case can reduce mass and improve rear-end packaging.",
+      "lay_summary": "Use the rules\u2019 relaxed sizing zone near the exhaust to make the rear wing support stronger where it needs to be, while keeping it slim elsewhere. That stabilises the rear wing under load and can trim drag.",
+      "enabling_articles": [
+        "C3.11.4(b)(i-ii)",
+        "C3.9.2",
+        "Appendix C1 (Gearbox Case takes rear wing loads)"
+      ],
+      "regulatory_hook": "C3.11.4 explicitly provides exceptions to pylon area and thickness limits near/inside RV-TAILPIPE, and C3.9.2 allows a tailpipe support with free orientation; Appendix C1 allows transferring rear wing loads into the gearbox case.",
+      "feasibility_and_risk": "Structurally straightforward but requires tight packaging around the tailpipe and careful heat shielding/material selection. Must ensure the tailpipe remains unobstructed internally (C3.9.2(f)) and that rear wing bodywork visibility constraints are met (C3.11.4(c)). Any benefit depends on rear wing flexibility test outcomes and FIA scrutiny of intent."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Gearbox X-translation \u2018tuning shim\u2019 built into initial design to enable future tail/diffuser spacing adjustments",
+      "car_area": "transmission",
+      "concept_description": "From the outset, design the gearbox case interfaces (stud seats, rear crash/RIS mount, suspension pick-ups) with a modular spacer strategy that permits a controlled translation of the entire internal layout group in X, while keeping the driveline/gear-change layout unchanged. This allows a later-season (or later-year) gearbox-case revision that repositions the gearbox slightly fore/aft to tune rear weight distribution, driveshaft angles, and rear bodywork packaging\u2014without redesigning the internal homologated geartrain.",
+      "performance_mechanism": "Small fore/aft repositioning of the rear axle/gearbox package can unlock meaningful aero and mechanical tuning: diffuser/beam-wing spacing, tail packaging, and suspension anti-squat/drive angle compromises can be improved. It also gives a \u2018second chance\u2019 to fix correlation issues by moving hardware rather than re-homologating internal architecture. Gains can be track-dependent and help balance development across the season.",
+      "lay_summary": "Build the gearbox so we can legally move the whole unit slightly forward or backward later without changing the internal gears. That gives us an extra setup/development lever for rear packaging and balance if the first version isn\u2019t perfect.",
+      "enabling_articles": [
+        "C9.4",
+        "C3.3.2(c)",
+        "C3.12",
+        "Appendix C1 (Gearbox Case)"
+      ],
+      "regulatory_hook": "C9.4 explicitly allows gearbox case modification provided the internal component layout is unchanged except for a translation as a group in X; C3.3.2(c) provides positional tolerance handling for certain bodywork groups which can help accommodate small packaging shifts at the tail/floor interface (within the rules\u2019 intent).",
+      "feasibility_and_risk": "Feasible if planned early; difficult if retrofitted. Risks: unintended suspension geometry changes, driveshaft length/CV angle knock-ons, and knock-on compliance with other reference volumes not included here. FIA may scrutinise whether changes constitute a performance upgrade to a homologated item; must be positioned as permitted case modification rather than internal layout change."
+    }
+  ]
+}

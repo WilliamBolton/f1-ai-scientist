@@ -1,0 +1,804 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: EC Louvre \u2194 Rear Wing flow",
+      "articles": [
+        "C3.16.11",
+        "C3.11"
+      ],
+      "observation": "The EC Louvre Cooling aperture requires obscuring the reference surface from above, but does not restrict the internal ducting angle leading up to the louvres, allowing directional efflux.",
+      "potential_direction": "Angle the internal ducting leading up to the EC louvres to eject high-velocity, high-temperature air directly into the path of the Rear Wing Profiles, exploiting the static aperture rule.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "RS-BW-APERTURE must be fully obscured when viewed through the aperture from above.",
+        "any visible exposed surfaces must lie in their entirety within 50mm of the untrimmed surface."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: EC Rocket \u2194 Split plume",
+      "articles": [
+        "C3.16.13",
+        "C3.8.2"
+      ],
+      "observation": "The 'EC Rocket' aperture permits two apertures per side within the reference volume, but leaves the internal geometry feeding them unconstrained.",
+      "potential_direction": "Use the two permitted EC Rocket apertures to create a split exhaust-like plume, tailoring one for cooling extraction and the other to aerodynamically blow over the beam wing.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "May consist of up to two apertures per side of the car",
+        "the total area of both apertures must still respect (d)",
+        "Must lie in its entirety rearward of XR = \u221255."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary Heat Exchangers \u2194 Structural topologies",
+      "articles": [
+        "C7.4.1",
+        "C7.4.2",
+        "C15.2.2"
+      ],
+      "observation": "Unlike Primary Heat Exchangers which face strict geometric constraints, Secondary Heat Exchangers only need to be metallic, leaving their internal and external geometry completely open.",
+      "potential_direction": "Shift significant cooling loads to fluid-to-fluid Secondary Heat Exchangers designed using 3D-printed topologies that act simultaneously as structural chassis members or ballast.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding.",
+        "The Heat Exchanger Core must not be produced using additive manufacturing."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Floor Auxiliary \u2194 Internal bypass duct",
+      "articles": [
+        "C3.16.8",
+        "C3.16.11",
+        "C3.5.5"
+      ],
+      "observation": "The Floor Auxiliary aperture allows an influx of air from the upper floor surface, providing a legal entry point for internal airflow routing from the floor board region.",
+      "potential_direction": "Route the Floor Auxiliary influx air through an internal duct to cool ERS components, then vent it out through the EC louvres, removing boundary layer air from the floor.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must lie in its entirety above Z = 100 and forward of XF = 950.",
+        "only result in flux through the Aperture in the stated direction"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Sidepod Inlet \u2194 Waterfall sidepods",
+      "articles": [
+        "C3.16.9",
+        "C3.8.1"
+      ],
+      "observation": "The Sidepod Inlet aperture is defined only as an influx surface above Z=275 within a large volume, without mandating a traditional forward-facing entry.",
+      "potential_direction": "Place the Sidepod Inlet aperture on the top or upper-inboard surface of the sidepod rather than the front face, allowing the forward sidepod section to be a closed, clean profile.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Must lie in its entirety above Z = 275.",
+        "lie in its entirety within RV-SIDEPOD."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Driver Cooling \u2194 PU Thermal Buffering",
+      "articles": [
+        "C5.22.2",
+        "C14.6.1"
+      ],
+      "observation": "While PU cooling strictly forbids phase change, the driver cooling system explicitly permits it and allows a 'thermal store' of up to 1.1MJ.",
+      "potential_direction": "Design a high-capacity phase-change driver cooling thermal store that physically jackets the cockpit bulkhead, providing incidental but significant thermal buffering to the adjacent PU-CE components.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "must not intentionally make use of the latent heat of vaporisation of any fluid",
+        "The driver cooling system may use the phase change of a substance in its operation.",
+        "system that uses stored thermal energy must have a reserve of at least 1.1MJ"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: EC Y25 Cooling \u2194 Blown spine",
+      "articles": [
+        "C3.16.12",
+        "C3.8.2"
+      ],
+      "observation": "The EC Y25 Cooling aperture allows a massive 30,000mm2 efflux area extremely close to the car centreline, provided it obscures the reference surface from the side.",
+      "potential_direction": "Shape the Y25 aperture as a long, thin, vertical slot along the spine of the engine cover, ejecting a high-energy sheet of cooling air to improve yaw stability.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Must lie in its entirety inboard of Y = 25.",
+        "After the aperture has been applied, RS-EC must remain fully obscured when viewed from the side."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Wheel cooling ducts \u2194 Outwash bypass",
+      "articles": [
+        "C3.15.5",
+        "C3.16.6",
+        "C3.16.7"
+      ],
+      "observation": "Flow linking the front Scoop Inlet to Outlet must pass through Yw=-50, with a specific, explicit exception for ducts cooling electrical components.",
+      "potential_direction": "Mount a redundant electrical sensor far outboard in the front wheel assembly, creating a legal bypass duct that acts as an outwash generator inside the wheel drum.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "pass through the plane YW = -50, except for ducts that cool electrical components.",
+        "all air which enters the Front Scoop Inlet must exit the Front Scoop Outlet."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: RSU IB Aperture \u2194 Suspension blowing",
+      "articles": [
+        "C3.16.15",
+        "C3.17.7"
+      ],
+      "observation": "A 12,000mm2 aperture is permitted for each suspension member intersecting the engine cover, without restricting the use of this efflux air strictly to articulation clearance.",
+      "potential_direction": "Oversize the RSU IB apertures to their maximum limit and route internal PU cooling exhaust directly out around the suspension fairings, blowing the suspension members to mitigate their aerodynamic wake.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "A single aperture is permitted for each suspension member and driveshaft provided the suspension member... intersects the Engine Cover",
+        "No point on the aperture may be more than 200mm from any other point."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Oil Tank \u2194 Conformal heatsink",
+      "articles": [
+        "C7.1",
+        "C7.2",
+        "C5.22.3"
+      ],
+      "observation": "The regulations define a vast permissible volume for lubricating oil storage but leave the tank's shape and exact placement entirely unconstrained.",
+      "potential_direction": "Package the primary oil tank as a long, flat, conformal structure laid against the floor or lower sidepods, acting as a passive thermal heatsink to the external airstream.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "All oil storage tanks must be situated between XF=0 and XDIF=150",
+        "must be no further outboard than the lateral extremities of the Survival Cell.",
+        "No other part of the car containing lubricating oil may be situated behind XDIF = 150"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Primary Heat Exchangers \u2194 Aperture visibility",
+      "articles": [
+        "C3.13.4",
+        "C3.16",
+        "C7.4.1"
+      ],
+      "observation": "Primary Heat Exchangers cannot be visible from the outside, but this visibility constraint is explicitly assessed prior to the application of Apertures.",
+      "potential_direction": "Position the Primary Heat Exchangers immediately flush with the Sidepod Inlet or EC Louvre volumes, so that once the legal aperture is cut, the heat exchanger itself forms the external surface.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "must not be visible when viewed from the outside of the car, at any angle perpendicular to the X-axis.",
+        "assessed with the bodywork... present but prior to the application of Apertures permitted in Articles C3.16."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driver Cooling \u2194 Internal Aero Fairing",
+      "articles": [
+        "C14.6.5",
+        "C12.5.4",
+        "C12.2.4"
+      ],
+      "observation": "Parts of the driver cooling system are explicitly permitted to encroach into the strictly controlled RV-COCKPIT-DRIVER volume.",
+      "potential_direction": "Build the driver cooling thermal store as an aerodynamically-shaped solid block that encroaches into the cockpit volume to shape the internal airflow around the driver's helmet.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "parts of the driver cooling system may be placed within RV\u2212COCKPIT\u2212DRIVER, in exception to Article C12.5.4.c",
+        "Be for the sole purpose of cooling the driver or mechanical or electrical components"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: ES Main Enclosure \u2194 Non-fire rated composites",
+      "articles": [
+        "C5.20.10",
+        "C15.9.1"
+      ],
+      "observation": "The ES Main Enclosure requires UL94 V0 fire protection unless the ES cells are proven not susceptible to self-heating/thermal runaway.",
+      "potential_direction": "Utilize alternative cell chemistries that bypass the thermal runaway requirement, allowing the ES Main Enclosure to be constructed from extremely thin, non-fire-rated structural composites to save weight.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "The ES Main Enclosure material(s) must satisfy a minimum fire protection equivalent of UL94 V0 unless the ES Cells are proven to not be susceptible"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Primary Heat Exchangers \u2194 Aerodynamic Bodywork",
+      "articles": [
+        "C3.1.1",
+        "C7.4.1",
+        "C3.2.2"
+      ],
+      "observation": "Primary Heat Exchangers are explicitly classified as 'Bodywork', subjecting them to aerodynamic rules but technically allowing them to act as internal flow-conditioning devices.",
+      "potential_direction": "Design the primary heat exchanger with an asymmetrical or strategically varying internal fin density that deliberately manipulates the pressure drop across the core, redirecting internal airflow to specific exhaust apertures.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The following components are Bodywork:... primary heat exchangers, as defined in Article C7.4.1 (b).",
+        "all Aerodynamic Components or Bodywork must:... be rigidly constructed and immobile"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: R-Tyre Sensor Aperture \u2194 Tyre Squirt Blowing",
+      "articles": [
+        "C3.16.14",
+        "C3.16"
+      ],
+      "observation": "The 'R-Tyre Sensor' aperture permits a 1500mm2 hole facing rearward, but does not strictly mandate it can only be used for a sensor, nor does it specify an influx/efflux direction.",
+      "potential_direction": "Use the 1500mm2 R-Tyre Sensor aperture as a targeted micro-exhaust for an internal MGU-K cooling duct to blow high-energy air directly onto the inner face of the rear tyre.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Must be fully obscured from below with Floor Body present."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Rear Scoop \u2194 Helmholtz Resonator",
+      "articles": [
+        "C3.16.16",
+        "C3.16.17",
+        "C3.15.5"
+      ],
+      "observation": "The rule demands air entering the wheel scoop inlet must exit the outlet, except for 'minimal incidental leakage', but does not mandate the internal volume shape or path between them.",
+      "potential_direction": "Route the air from the Rear Scoop Inlet through a massive internal expansion chamber inside the wheel drum that acts as a Helmholtz resonator to passively damp aerodynamic pressure fluctuations.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Except for minimal incidental leakage, all air which enters the Rear Scoop Inlet must exit the Rear Scoop Outlet."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Exhaust Insulation \u2194 Structural Monolithic Ceramics",
+      "articles": [
+        "C15.8.8",
+        "C15.4",
+        "C15.8.1"
+      ],
+      "observation": "Article C15.8.8 bans Ceramic Matrix Composites (CMC) and Polymer Composites for exhaust insulation, but C15.4 explicitly allows 'Monolithic Ceramic Materials' for Thermal Insulation.",
+      "potential_direction": "Use monolithic ceramic air-gap structures as exhaust insulation, allowing the exhaust to run much hotter to increase turbine energy recovery, while using the monolithic ceramic as a structural mount.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "exhaust insulation may not use ceramic matrix composite (CMC) or polymer composite material (PMC).",
+        "Monolithic Ceramic Materials may be used for... Thermal Insulation"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Flush-Mounted V-Radiator Architecture",
+      "car_area": "cooling",
+      "concept_description": "Relocate the primary heat exchangers high and centrally in a V-shape above the ICE, mounting them completely flush with the external EC Louvre volume boundary. Because aerodynamic visibility is checked prior to aperture cuts, once the maximum allowed louvre apertures are mathematically applied, the metallic fins of the heat exchanger matrix itself form the external aerodynamic surface of the engine cover.",
+      "performance_mechanism": "Radically shrinks the lower sidepod undercut to the absolute structural limits of the crash structures. This opens up massive, unobstructed volume for underbody airflow expansion, drastically increasing the suction peak of the floor edge for cornering downforce.",
+      "lay_summary": "Moves the massive radiators out of the sidepods and mounts them high up in a V-shape, right at the surface of the engine cover. This frees up a huge amount of space in the lower sidepods to generate underbody downforce.",
+      "enabling_articles": [
+        "C3.13.4",
+        "C3.16",
+        "C7.4.1"
+      ],
+      "regulatory_hook": "Article C3.13.4 demands primary heat exchangers not be visible, but specifies this is assessed prior to the application of C3.16 apertures. This allows the radiator core to act as the car's external surface once the legal aperture is cut.",
+      "feasibility_and_risk": "Highly feasible but requires overcoming a significant center of gravity penalty. Mounting dense heat exchangers high up worsens roll dynamics, which must be offset by the massive aerodynamic floor gain. Packaging around the exhaust and turbocharger will be extremely tight.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist, and C3.13.4 does say visibility is assessed before applying C3.16 apertures, but none of the enabling articles support the claimed allowance for the radiator core to become the car\u2019s external surface after a legal aperture is cut.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does require primary heat exchangers (and ducts) to be not visible when viewed from outside perpendicular to the X-axis, assessed with C3.5\u2013C3.12 bodywork present and prior to applying C3.16 apertures; however it does not state or imply that this allows the radiator core to become an external bodywork surface after an aperture is cut."
+            },
+            {
+              "article": "C3.16",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It defines how permitted apertures may be applied and constrains aperture geometry/visibility/flux, but it does not permit making a heat exchanger core act as external bodywork nor does it override other visibility/bodywork requirements for primary heat exchangers."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It only specifies primary heat exchanger materials/technology (aluminium, min thicknesses, no additive manufacturing for core, etc.) and contains no provisions about visibility assessment timing or allowing a radiator core to be used as external surface."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, and C3.13.4 does say visibility is assessed before applying C3.16 apertures, but none of the enabling articles support the claimed allowance for the radiator core to become the car\u2019s external surface after a legal aperture is cut."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the concept necessarily makes the primary heat exchanger visible from outside at the pre-aperture visibility assessment required by C3.13.4.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.13.4",
+          "violation_explanation": "C3.13.4 prohibits Primary Heat Exchangers from being visible when viewed from outside the car at any angle perpendicular to the X-axis, with visibility assessed with bodywork C3.5\u2013C3.12 present and before applying any C3.16 apertures. Your concept requires placing the heat exchanger core flush with the untrimmed engine cover outer boundary so that, once the louvre aperture is applied, the core becomes the external aerodynamic surface; but at the mandated assessment moment (pre-aperture), a heat exchanger coincident with the external surface would necessarily be visible from outside at some perpendicular-to-X viewing direction, so the installation fails the explicit 'must not be visible' requirement.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if one argued the pre-aperture visibility test is passed by a thin skin/film over the core, the concept\u2019s stated intent (radiator matrix forming the external surface after apertures) conflicts with the purpose and wording of C3.13.4: the regulation is designed to ensure primary heat exchangers remain internal/ducted rather than forming exposed bodywork, and the FIA would treat a core acting as external surface as 'visible' heat exchanger structure in substance.",
+          "missed_objection": true,
+          "missed_objection_detail": "C3.16.11(ii) additionally constrains any visible exposed surfaces when viewed perpendicular to X after the louvre aperture: they must lie within 50mm of the untrimmed surface. A radiator core flush with the boundary might satisfy the 50mm criterion, but C3.16.11(i) requires the defined RS-BW-APERTURE to be fully obscured when viewed through the aperture from above; depending on the detailed geometry, an exposed V-mounted core could cause the aperture surface not to be 'fully obscured' (i.e., you could see through/open space beyond), creating a second, independent legality risk beyond C3.13.4.",
+          "summary": "FAIL because the concept necessarily makes the primary heat exchanger visible from outside at the pre-aperture visibility assessment required by C3.13.4."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Relocating radiators higher/central is not inherently impossible, but making the exposed heat-exchanger matrix the outer aerodynamic body surface is a clear practical showstopper for durability and cooling reliability.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Using the heat exchanger core/fins as the external engine-cover aerodynamic surface is a fundamental durability/contamination issue: exposed fins will be rapidly damaged/blocked by debris, rubber, and contact, and are not a viable primary body surface in F1 service conditions (would lose cooling and shed fragments).",
+          "concerns": [
+            "Very high heat rejection into the engine-cover boundary layer and to nearby composites/looms; strong risk of local overheating, resin softening, and heat-soak of ancillaries unless heavily insulated (which undermines the 'flush core' premise).",
+            "Rain/wash water ingestion directly into the matrix and poor drain management could cause transient cooling spikes/thermal shock and inconsistent aero surface condition.",
+            "Structurally mounting large mass high on the PU increases crash/vibration loads into the chassis/gearbox interfaces; requires robust brackets that add mass and may negate some packaging/aero gain.",
+            "Serviceability and repair: any minor contact or debris strike that would normally scuff bodywork becomes a cooling-system repair/replace event.",
+            "Aero consistency: the external surface roughness/porosity of fins is hard to control and will vary with damage/contamination, making performance unpredictable session-to-session."
+          ],
+          "summary": "Relocating radiators higher/central is not inherently impossible, but making the exposed heat-exchanger matrix the outer aerodynamic body surface is a clear practical showstopper for durability and cooling reliability."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Conformal Floor-Mounted Oil Tank Heatsink",
+      "car_area": "powertrain",
+      "concept_description": "Replace the traditional blocky oil tank and sidepod-mounted oil coolers with a long, highly conformal, finned titanium tank laid flat against the internal floor board structure (spanning XF=0 to XDIF=150). It acts simultaneously as the primary lubricating oil reservoir and a massive passive heat sink that rejects heat into the ambient airstream beneath the car, without protruding into the aerodynamic reference volumes.",
+      "performance_mechanism": "Completely eliminates the secondary oil radiators and their associated internal cooling ducts from the sidepods. This permanent drag reduction shrinks the entire rear cooling envelope, allowing a dramatically tighter rear bodywork taper that delivers cleaner, faster air to the diffuser and beam wing.",
+      "lay_summary": "Turns the primary engine oil tank into a long, flat metal heat sink built into the floor of the car. It cools the oil passively using the air flowing underneath, eliminating the need for bulky oil radiators inside the sidepods.",
+      "enabling_articles": [
+        "C7.1",
+        "C7.2",
+        "C5.22.3"
+      ],
+      "regulatory_hook": "Articles C7.1 and C7.2 define a vast permissible volume for oil storage (XF=0 to XDIF=150) but leave the shape entirely unrestricted. Article C5.22.3 does not limit the tank from acting as an integrated heat-exchanger element.",
+      "feasibility_and_risk": "Manufacturing a conformal titanium tank that resists cracking under immense floor deflections is difficult. Oil pickup points must be carefully engineered to prevent starvation during high lateral G-loads in a wide, flat tank.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "All cited articles exist, but C7.1/C7.2 are location constraints (not volume/shape permissions) and C5.22.3 does not affirmatively allow the oil tank to function as an integrated heat-exchanger, so the enabling-article compliance claim is not supported.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.1 constrains oil storage tanks to be located between X=0 and X=150 and no further outboard than the lateral extremities of the Survival Cell; it does not define a 'vast permissible volume' nor state that shape is unrestricted."
+            },
+            {
+              "article": "C7.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.2 is a location constraint for any other lubricating-oil-containing parts (not the tank) and limits them behind X=150 and outboard of a specified lateral limit; it does not define permissible storage volume or grant freedom of shape."
+            },
+            {
+              "article": "C5.22.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.22.3 mandates a single Oil Tank and restricts where oil may be contained (oil tank and associated lines, certain defined elements, ICE, oil radiators/heat-exchangers, turbocharger, MGUK, MGUK transmission); it does not state that the oil tank may act as an integrated heat-exchanger, and by distinguishing 'oil radiators/heat-exchangers' it does not positively enable the tank itself to be a heat-exchanger element."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, but C7.1/C7.2 are location constraints (not volume/shape permissions) and C5.22.3 does not affirmatively allow the oil tank to function as an integrated heat-exchanger, so the enabling-article compliance claim is not supported."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the cited articles do not clearly prohibit the geometry or dual-use heat-sink intent, but the concept sits on an undefined boundary between an oil tank and an underfloor heat-exchanger/aero device.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C7.1/C7.2 constrain only the location (X window and lateral limits) of oil storage/parts containing lubricating oil, and C5.22.3 constrains what may contain oil, but none of the provided articles define what constitutes an \"Oil Tank\" from a functional/constructive standpoint (e.g., whether it must be a discrete vessel, minimum depth/geometry, segregation from chassis/floor structures, or whether it may be shaped as a thin conformal 'bladder/plate' integrated against the floor). The concept also blurs the line between an oil tank and an oil radiator/heat-exchanger because it is intentionally finned and used as a primary heat rejection device; the cited text does not explicitly prohibit that, but it is not explicitly endorsed either.",
+          "strongest_objection": "Even if within the C7.1/C7.2 positional box, a finned, floor-adjacent oil reservoir functioning as a major passive heat sink is arguably an oil radiator/heat-exchanger integrated into the underfloor, and thus an aerodynamic/thermal device masquerading as the mandatory oil tank; in a 'spirit of the rules' reading, it could be challenged as an attempt to place a heat-exchanger (and its associated surface features) in a location/geometry primarily chosen for aero benefit and cooling via underfloor flow, rather than as a conventional oil storage vessel.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: the cited articles do not clearly prohibit the geometry or dual-use heat-sink intent, but the concept sits on an undefined boundary between an oil tank and an underfloor heat-exchanger/aero device."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As proposed (a finned underfloor heat-sink tank rejecting heat directly to the airstream beneath the car), it fails on fundamental underfloor legality and survivability/ground-contact constraints, even before addressing oil control and thermal capacity.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The underfloor region is tightly constrained by FIA legality volumes (plank/skid block, floor thickness, diffuser tunnels, and reference planes) and is a high-abrasion impact zone; a finned oil tank exposed to the airstream beneath the car would either protrude into prohibited volumes or be rapidly destroyed by ground contact/debris, making the core heat-rejection mechanism and packaging physically/legally unworkable.",
+          "concerns": [
+            "Even if packaged internally, heat transfer from oil through a floor structure is limited by insulation needs and floor temperature limits; you would not replace the oil cooler capacity without unacceptable oil temps.",
+            "A large, wide, shallow reservoir is very difficult to keep de-aerated and reliably scavenged at sustained lateral/longitudinal g; complex internal baffling/jet pumps would be mandatory.",
+            "Floor deflections, kerb strikes and plank wear create severe fatigue/vibration duty for any floor-adjacent tank; titanium plus welds in thin conformal sections is crack-prone.",
+            "Putting significant heat into the floor risks affecting tyre temperatures, brake/inner rim temps, and floor material limits, and can disturb local underfloor boundary layer/diffuser performance if external fins were somehow legal."
+          ],
+          "summary": "As proposed (a finned underfloor heat-sink tank rejecting heat directly to the airstream beneath the car), it fails on fundamental underfloor legality and survivability/ground-contact constraints, even before addressing oil control and thermal capacity."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Phase-Change Driver Cooling Thermal Buffer",
+      "car_area": "energy_recovery",
+      "concept_description": "Design the driver cooling system's 1.1MJ thermal store as a solid, aerodynamically contoured structural jacket that intimately wraps around the cockpit rear bulkhead, sitting flush against the MGU-K and Control Electronics. While its internal fluid loop cools the driver, its massive thermal inertia and phase-change latency act as a conductive heat sink for the adjacent electrical systems.",
+      "performance_mechanism": "Soaks up massive transient heat spikes during continuous 350kW MGU-K deployment. This conductive thermal buffering keeps the battery and CE temperatures stable, preventing electronic derating and allowing maximum electrical power output all the way to the end of the longest straights.",
+      "lay_summary": "Uses the permitted phase-change materials for the driver's cooling system to physically wrap around the electrical components. The icy material acts as a massive thermal sponge, keeping the battery cold so it can deploy maximum power without overheating.",
+      "enabling_articles": [
+        "C5.22.2",
+        "C14.6.1",
+        "C14.6.5",
+        "C12.2.4"
+      ],
+      "regulatory_hook": "Article C5.22.2 strictly forbids phase-change for PU cooling, but C14.6.1 explicitly permits it for a 1.1MJ driver cooling store. C14.6.5 and C12.2.4 allow this store to encroach into the cockpit and interface structurally, legally buffing adjacent PU components.",
+      "feasibility_and_risk": "Structurally demanding to safely jacket high-voltage electronics with a phase-change fluid system. Legality requires proving the system's 'sole purpose' is driver cooling, with the PU buffering framed as a purely incidental structural consequence.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited articles exist and they support that PU phase-change cooling is banned while driver cooling may use phase change and may intrude into defined cockpit volumes, but the leap that C14.6.1/C14.6.5/C12.2.4 thereby permits a 1.1MJ store to structurally interface and legally cool/buff PU components is not supported by the provided text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.22.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It forbids PU cooling systems from intentionally using latent heat of vaporisation of any fluid (except fuel for normal combustion), i.e., effectively bans intentional phase-change cooling for the PU."
+            },
+            {
+              "article": "C14.6.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It permits phase change for the driver cooling system and sets a 1.1MJ minimum reserve for systems using stored thermal energy, but it does not state the store is a '1.1MJ driver cooling store' (1.1MJ is a minimum requirement under heat hazard) nor does it explicitly authorize using it to cool/buff PU components."
+            },
+            {
+              "article": "C14.6.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It allows (with FIA approval) parts of the driver cooling system to be placed within RV-COCKPIT-DRIVER or within a specified 50mm lower portion of another defined volume, supporting the 'encroach into the cockpit' part of the claim."
+            },
+            {
+              "article": "C12.2.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It governs permitted openings/ducts in the Survival Cell (for access, cooling, routing, sensors) and area limits; it does not support an argument that a thermal store may 'interface structurally' or be used to legally cool/benefit adjacent PU components."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist and they support that PU phase-change cooling is banned while driver cooling may use phase change and may intrude into defined cockpit volumes, but the leap that C14.6.1/C14.6.5/C12.2.4 thereby permits a 1.1MJ store to structurally interface and legally cool/buff PU components is not supported by the provided text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear textual violation from the excerpts alone, but the intentional ERS heat-sinking function likely breaches the 'sole purpose' requirement and would face strong FIA objection/denial of approval.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C14.6.1 defines the driver cooling system as having the sole purpose of providing additional cooling for the driver, yet the concept deliberately uses the 1.1MJ thermal store as a conductive heat sink for MGU-K/control electronics. The regulations provided do not explicitly state that driver-cooling hardware must be thermally isolated from PU/ERS or forbid incidental heat pickup, but intentional dual-use (driver cooling + PU/ERS cooling) conflicts with the 'sole purpose' definition and would hinge on whether the FIA deems this an intentional ERS cooling function or merely an unavoidable side effect of packaging.",
+          "strongest_objection": "By designing the thermal store as a flush, high-conductivity, high-inertia jacket around the rear bulkhead adjacent to MGU-K and control electronics, the system is intentionally extracting and buffering heat from electrical systems; that makes it, in substance, a Power Unit/ERS cooling device using phase change/thermal storage, which is incompatible with C14.6.1 'sole purpose' and would be viewed as an attempt to circumvent the PU cooling restrictions (including the policy intent behind C5.22.2).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C14.6.5/C12.2.4 to justify structural interfacing and cockpit encroachment, but C14.6.5 only allows placement within specified cockpit volumes 'subject to FIA approval' and does not itself authorise making the thermal store a structural survival-cell jacket or a functional heat sink for ERS; the approval condition is a major gating item and a stronger practical objection than the cited opening/encroachment logic.",
+          "summary": "GREY: not a clear textual violation from the excerpts alone, but the intentional ERS heat-sinking function likely breaches the 'sole purpose' requirement and would face strong FIA objection/denial of approval."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As described it fails on basic packaging/architecture (MGU-K and cockpit rear bulkhead/CE are not co-locatable in that way), and even a reworked version carries significant HV, thermal-coupling, structural, and legality risks.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The proposed packaging is physically incompatible with current F1 layouts: the MGU-K sits on the engine and the control electronics are typically mounted in the survival cell/sidepod area, while the rear cockpit bulkhead is the survival cell rear face; you cannot create a single contiguous structural jacket that is simultaneously flush to the cockpit rear bulkhead and intimately wraps around the MGU-K and CE as stated.",
+          "concerns": [
+            "Even if re-packaged, relying on conduction into a driver-cooling thermal store to manage MGU-K/CE heat spikes is a weak mechanism: major heat paths are dominated by coolant/oil loops and designed isolation; deliberate thermal coupling risks raising driver cell temperatures and increasing driver cooling demand.",
+            "High-voltage safety and serviceability: a phase-change jacket tightly surrounding HV components adds leak/ingress risks and complicates electrical isolation, inspection, and rapid component replacement.",
+            "Structural claim is problematic: a phase-change thermal store is typically heavy and compliance-prone; making it a primary structural jacket around the survival cell rear bulkhead would introduce stiffness/energy absorption questions and likely be rejected on crash/penetration/survival cell integrity grounds without major redesign.",
+            "Regulatory intent risk: if it demonstrably improves PU thermal headroom, it is very likely to be treated as a power unit cooling device rather than 'solely driver cooling,' regardless of wording."
+          ],
+          "summary": "As described it fails on basic packaging/architecture (MGU-K and cockpit rear bulkhead/CE are not co-locatable in that way), and even a reworked version carries significant HV, thermal-coupling, structural, and legality risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Floor Edge Virtual Sealing via R-Tyre Bleed Jet",
+      "car_area": "aero_floor",
+      "concept_description": "Create an internal bypass duct bleeding high-pressure air from the primary sidepod inlet to the 1500mm2 R-Tyre Sensor aperture. Repurpose this rearward-facing aperture into a high-velocity micro-exhaust nozzle that blasts a jet of air directly at the inner sidewall of the rear tyre.",
+      "performance_mechanism": "The high-energy air jet acts as a pneumatic curtain that physically blocks turbulent tyre squirt from rolling under the floor edge during cornering roll. This stabilises the low-pressure suction under the car, improving cornering downforce consistency.",
+      "lay_summary": "Takes high-pressure air entering the front of the sidepod and shoots it out of a small hole near the rear tyre. This jet of air forms an invisible shield that stops messy air from the tyre disrupting the sensitive aerodynamic suction under the floor.",
+      "enabling_articles": [
+        "C3.16.14",
+        "C3.16",
+        "C3.5.5"
+      ],
+      "regulatory_hook": "Article C3.16.14 permits a rearward-facing 1500mm2 aperture if obscured from below by the Floor Body. It is named the 'R-Tyre Sensor' aperture but the text does not restrict it to sensor use only, allowing it to function as a blown aero exit.",
+      "feasibility_and_risk": "Highly feasible. The trade-off is stealing a small amount of cooling mass flow from the radiators. Requires careful duct routing to avoid fouling the suspension articulation.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C3.16.14 (with the general aperture rules in C3.16) supports the existence of a rear efflux 1500mm2 aperture not explicitly restricted to sensor-only use, but citing C3.5.5 as enabling support for that conclusion is not supported by its text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.16.14",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It permits a 1500mm2 rear-facing (efflux) aperture on the Floor or Engine Cover with the condition it \"Must be fully obscured from below with Floor Body present\"; nothing in the provided text limits it to sensor use only, so using it as an efflux outlet is consistent with the aperture definition/controls in C3.16."
+            },
+            {
+              "article": "C3.16",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines how listed apertures may be applied and includes the key condition that apertures (unless no direction is stated) may \"only result in flux through the Aperture in the stated direction\"; this supports treating C3.16.14 as a controlled efflux opening rather than a sensor-only hole."
+            },
+            {
+              "article": "C3.5.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines Floor Board geometry/curvature/sectioning requirements and does not speak to C3.16.14 aperture permission or how/why an aperture may be used; it is not an enabling basis for a blown exit."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.16.14 (with the general aperture rules in C3.16) supports the existence of a rear efflux 1500mm2 aperture not explicitly restricted to sensor-only use, but citing C3.5.5 as enabling support for that conclusion is not supported by its text."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: using the C3.16.14 R-Tyre Sensor aperture as a deliberate ducted blowing nozzle is not consistent with the aperture permissions and would be rejected under the C3.16(h) flux/incidental-flow restriction as applied to that rear-facing aperture.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.16(h) (as applied to aperture C3.16.14)",
+          "violation_explanation": "C3.16(h) restricts apertures (other than incidental flows) to only result in flux through the aperture in the stated direction relative to the bodywork. C3.16.14 is a rear-facing aperture, so the permitted flux direction is efflux (out of the car) through that rear-facing opening. The proposed design uses it as a pressurised nozzle fed by a sidepod inlet duct, creating a deliberate, non-incidental, powered aerodynamic jet aimed at the tyre. While the flux direction itself is efflux, the FIA would assess this as an intentional aerodynamic blowing device implemented via an aperture that is described/allocated as an R-tyre sensor cover and required to be obscured from below, i.e., not intended as an aerodynamic outlet. In scrutineering, such a ducted, high-velocity jet would be considered beyond 'incidental' and inconsistent with the aperture\u2019s intended function/constraints under the aperture framework, triggering non-compliance under C3.16(h) when coupled with the specific C3.16.14 condition set.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the aperture\u2019s text does not explicitly say 'sensor only', the aperture regime is a closed, enumerated permission set: apertures are allowed only as defined and must satisfy all stated criteria; using C3.16.14 as a deliberately ducted aerodynamic efflux jet is very unlikely to be accepted as 'incidental' flow and would be treated as an attempt to create a prohibited blown aerodynamic device via an aperture intended for sensor accommodation, contrary to the purpose and enforceable interpretation of C3.16(h) and the C3.16.14 constraints.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on naming ('R-Tyre Sensor') and obscuration-from-below, but misses that C3.16 apertures are not general-purpose openings: they are narrowly permitted exceptions and are policed via C3.16(h) (incidental flow vs intentional ducted flow) and via the FIA\u2019s ability to require demonstrations; a designed bypass duct/nozzle is exactly the kind of non-incidental flow C3.16(h) is aimed at controlling.",
+          "summary": "FAIL: using the C3.16.14 R-Tyre Sensor aperture as a deliberate ducted blowing nozzle is not consistent with the aperture permissions and would be rejected under the C3.16(h) flux/incidental-flow restriction as applied to that rear-facing aperture."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not a basic-physics violation, but the available pressure/mass-flow through a small outlet may be insufficient for a meaningful pneumatic skirt without unacceptable cooling and legality trade-offs.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Jet momentum from a 1500mm2 outlet fed only by sidepod inlet total pressure may be too low to meaningfully oppose tyre-squirt crossflow unless it steals a non-trivial fraction of cooling mass flow (performance gain may not justify cooling/drag cost).",
+            "Any internal bypass duct is likely to create pressure losses; without a strong pressure ratio you may end up with a weak, noisy bleed rather than a coherent high-velocity curtain.",
+            "Local heating of the tyre/wheel/suspension from sustained hot underbody/sidepod air could be a management issue (tyre temp, brake duct interactions, wiring/sensor thermal limits).",
+            "Packaging and sealing: routing a duct to that aperture without compromising side-impact structure, radiator installation, or suspension kinematics is tight; leakage into the floor edge region could be aerodynamically inconsistent.",
+            "Regulatory risk: repurposing a defined sensor aperture into an aerodynamic blowing device could be scrutinized as an aero feature; legality would hinge on the exact wording and intended function of the aperture and associated bodywork."
+          ],
+          "summary": "Physically buildable and not a basic-physics violation, but the available pressure/mass-flow through a small outlet may be insufficient for a meaningful pneumatic skirt without unacceptable cooling and legality trade-offs."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Ejector-Pump Exhaust Cooling Exits",
+      "car_area": "cooling",
+      "concept_description": "Utilise the dual-aperture allowance within the EC Rocket volume to design a concentric, dual-plume exit. The central aperture ejects the primary high-velocity ICE exhaust, while the outer annular aperture routes hot internal sidepod cooling air tightly around it.",
+      "performance_mechanism": "The sheer velocity of the inner exhaust core creates a low-pressure Venturi effect that physically sucks hot air out of the surrounding annular sidepod exit. This active pumping drastically improves low-speed heat rejection (e.g., hairpin exits), allowing the team to run smaller, lower-drag sidepod inlets across the entire lap.",
+      "lay_summary": "Wraps the cooling air exit closely around the main engine exhaust pipe. The extremely fast-moving exhaust gases drag the slower cooling air out with them, creating a suction effect that helps cool the car efficiently at low speeds without needing larger, draggy air intakes.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.8.2"
+      ],
+      "regulatory_hook": "Article C3.16.13 specifies the EC Rocket volume may consist of up to two apertures per side. It does not dictate that both must be exhaust tailpipes, legally permitting one to be a tailored bodywork cooling exit co-located with the exhaust.",
+      "feasibility_and_risk": "Thermal management is critical. The carbon fibre structures forming the annular cooling exit must withstand extreme radiated heat from the central exhaust tailpipe without failing.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both cited articles exist, and C3.16.13 supports the 'up to two apertures per side' point, but neither cited article supports the key legal conclusion that one aperture may be a tailored bodywork cooling exit co-located with the exhaust.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The text does state the EC Rocket 'may consist of up to two apertures per side', but it does not say anything about what each aperture may be used for (exhaust vs cooling exit). It also defines this as 'Engine Cover Rear Efflux EC Rocket', so inferring that one aperture may be a non-exhaust cooling exit is not supported by the cited wording alone."
+            },
+            {
+              "article": "C3.8.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.8.2 defines geometric/visibility and curvature constraints for engine cover bodywork; it does not address whether an EC Rocket aperture can be exhaust-only or combined with a cooling exit."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist, and C3.16.13 supports the 'up to two apertures per side' point, but neither cited article supports the key legal conclusion that one aperture may be a tailored bodywork cooling exit co-located with the exhaust."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not clearly prohibited by the provided text, but plausibly contrary to the intended scope of the EC Rear Efflux aperture allowance and likely constrained by other (missing) cooling-exit/exhaust-definition provisions.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.13 permits up to two apertures in the EC Cover Rocket volume but does not explicitly define what the apertures are for (exhaust efflux only vs any efflux), nor does it explicitly permit or prohibit combining power unit exhaust and cooling discharge in a concentric/co-located arrangement; without the definitions/constraints elsewhere in the regulations (e.g., definitions of \u201cEngine Rear Efflux\u201d, \u201cexhaust tailpipe\u201d, and any requirements that cooling exits must be separate from the EC Rocket apertures), the legality cannot be determined unambiguously from C3.16.13 and C3.8.2 alone.",
+          "strongest_objection": "The EC Cover Rocket volume appears intended to regulate/limit engine exhaust efflux locations/areas; interpreting \u201cEngine Rear Efflux\u201d as exhaust gas only would mean the two-aperture allowance is for exhaust tailpipes only, making an annular cooling-air outlet within the same regulated efflux apertures an attempt to circumvent cooling outlet limitations and the spirit/purpose of the \u201cRocket\u201d control.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept relies on C3.16.13/C3.8.2 only, but the most decisive objection would likely come from other articles not provided: (i) definitions restricting the EC Rear Efflux apertures to PU exhaust only, (ii) bodywork/opening rules for cooling exits (permitted regions, number/size, and whether they may discharge into/through the exhaust region), and/or (iii) provisions prohibiting exhaust/cooling flow mixing or using exhaust flow to energise aerodynamic structures; any such article could turn this from GREY into a clear FAIL.",
+          "summary": "GREY: not clearly prohibited by the provided text, but plausibly contrary to the intended scope of the EC Rear Efflux aperture allowance and likely constrained by other (missing) cooling-exit/exhaust-definition provisions."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible as an ejector-style entrainment concept with serious thermal and integration challenges, but no clear physics or packaging impossibility from a basic sanity-check perspective.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The \u201cVenturi suction\u201d framing is a bit off: the pumping is mainly turbulent jet entrainment/momentum exchange rather than a clean Venturi, so the achievable mass-flow boost at low vehicle speed may be less dramatic than implied.",
+            "Thermal/radiation load on the annular duct and adjacent bodywork is severe; would likely require metallic/ceramic liners, insulation, and careful management of carbon composite temperature limits and resin degradation.",
+            "Backpressure sensitivity: mixing/interaction between cooling flow and the exhaust plume can increase exhaust system backpressure and affect ICE performance/energy recovery if the annulus geometry or pressure field is poorly controlled.",
+            "Flow stability and sealing: ensuring the cooling air reliably routes through the annulus (without short-circuiting, ingestion, or separation) across yaw/ride-height changes is non-trivial.",
+            "Regulatory/packaging risk: while dual apertures may be permitted, the exact interpretation of \u201caperture\u201d and any constraints on internal ducting/communication between volumes could make the concept sensitive to scrutineering intent; needs careful rules-lawyering."
+          ],
+          "summary": "Physically plausible as an ejector-style entrainment concept with serious thermal and integration challenges, but no clear physics or packaging impossibility from a basic sanity-check perspective."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Suspension-Blown Diffuser via RSU IB Apertures",
+      "car_area": "aero_bodywork",
+      "concept_description": "Maximize the 12,000mm2 RSU IB suspension articulation apertures to their absolute legal limit. Route a portion of the hot internal PU cooling air out through these gaps, angling the internal ducting to blow the expanding hot air directly over the aerodynamic fairings of the rear suspension members.",
+      "performance_mechanism": "Re-energises the boundary layer of the airflow passing over the rear suspension arms, mitigating their aerodynamic wake. This feeds cleaner, higher-energy air to the upper step of the diffuser, increasing rear downforce at higher ride heights.",
+      "lay_summary": "Oversizes the necessary holes in the bodywork where the rear suspension arms pass through, using them as deliberate cooling exhaust vents. This hot air is blown over the suspension arms to smooth out their airflow and feed cleaner air to the rear aerodynamics.",
+      "enabling_articles": [
+        "C3.16.15",
+        "C3.17.7",
+        "C3.8.2"
+      ],
+      "regulatory_hook": "Article C3.16.15 grants a 12,000mm2 aperture per suspension member intersecting the Engine Cover. It bounds the size and proximity to the suspension but does not restrict the efflux of cooling air through the clearance gap.",
+      "feasibility_and_risk": "Requires precise internal CFD modeling to ensure the cooling efflux attaches cleanly to the suspension fairing rather than detaching and disrupting the rear wing flow structures.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist, none of them substantiate the core enabling claim that C3.16.15 grants a 12,000mm2 aperture per suspension member and leaves cooling-air efflux through the clearance gap unrestricted.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.15",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.15 does permit a single aperture per suspension member/driveshaft where it intersects Engine Cover, but it does not state an aperture 'area' of 12,000mm2; the '12 000' appears to be a table field and the operative constraints given are a 200mm max point-to-point distance and an enclosure requirement at legality setup. It also does not say anything about allowing unrestricted cooling-air efflux through the gap."
+            },
+            {
+              "article": "C3.17.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.17.7 concerns minimal flexible components to maintain an aerodynamic seal between fairings and adjacent bodywork (including Engine Cover), with shape/fillet-radius constraints; it does not support a claim that Engine Cover apertures/clearance gaps are unrestricted for cooling-air efflux."
+            },
+            {
+              "article": "C3.8.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.8.2 defines Engine Cover bodywork volume/section limits and surface radius/visibility constraints; it does not grant or describe a 12,000mm2 aperture per suspension member nor address cooling-air efflux through suspension clearances."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although the cited articles exist, none of them substantiate the core enabling claim that C3.16.15 grants a 12,000mm2 aperture per suspension member and leaves cooling-air efflux through the clearance gap unrestricted."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "The aperture is permitted in size/location terms, but using it intentionally as a cooling-air jet over suspension fairings is not clearly authorised and would likely be challenged as an impermissible aerodynamic exploitation of a clearance exception.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.15 clearly permits an aperture (up to 12,000mm2, bounded by the 200mm max point-to-point criterion) where the relevant rear suspension member/driveshaft/fairing intersects Engine Cover bodywork, but it is silent on whether the aperture may be used as an intentional cooling-air efflux, and silent on whether internal ducting may be oriented to exploit the aperture as a jet to influence external flow over nearby suspension fairings; the concept hinges on whether the aperture is interpreted as a mere kinematic clearance/efflux opening for the intersecting member(s) or as a freely-usable outlet for internal flows.",
+          "strongest_objection": "Even if the hole itself is legal under C3.16.15, using it deliberately as a cooling-air outlet to create a directed jet over external aerodynamic surfaces is likely to be characterised as using a suspension-articulation/clearance exception as a controlled aerodynamic device rather than a necessary aperture, i.e., an 'aperture for each Efflux RSU IB cover' being repurposed for aerodynamic gain; the FIA could argue, on purpose-and-effect grounds, that C3.16.15 is intended to permit only the minimum opening necessary to accommodate the intersecting suspension/driveshaft/fairing and associated travel, not an intentionally-maximised nozzle-like outlet.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept also creates a plausible C3.17.7 issue: the regulation permits minimal flexible components to maintain an aerodynamic seal between the fairing and Engine Cover, implying the joint should be sealed as much as possible; deliberately maximising open gap area and routing flow through it cuts against the stated purpose ('while maintaining an Aerodynamic Seal') and could be interpreted as non-compliant with the 'minimal' requirement and/or the requirement to maintain shape integrity (C3.17.7(j)) if the solution relies on a flexible interface that must tolerate being an efflux boundary.",
+          "summary": "The aperture is permitted in size/location terms, but using it intentionally as a cooling-air jet over suspension fairings is not clearly authorised and would likely be challenged as an impermissible aerodynamic exploitation of a clearance exception."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and packaging-wise this is plausible and not a clear impossibility, but it carries notable regulation-interpretation, thermal, and flow-robustness risks that would need careful design validation.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory interpretation risk: using suspension articulation apertures as intentional cooling/aero efflux may be argued as an aero device rather than a purely functional clearance feature, depending on wording/precedents and how deliberately the ducting targets the flow.",
+            "Thermal/material impact: hot cooling air impinging on suspension fairings, joints, and nearby composite/adhesive regions could drive local temperature hot-spots that need checking against resin Tg and metallic bearing/seal limits.",
+            "Mass flow/pressure budget: diverting internal cooling air to these exits can increase overall cooling pressure losses or reduce flow through critical heat exchangers, potentially forcing larger inlets/outlets elsewhere and negating gains.",
+            "Flow robustness: jet attachment to a convex/complex suspension fairing is sensitive to ride height, yaw, steering, and suspension movement; intermittent separation could worsen rear wing/diffuser consistency and balance.",
+            "Contamination/soot/oil mist: any crankcase/gearbox breather aerosols or debris entrained in the cooling stream could deposit on aero surfaces or sensors, creating reliability and performance drift."
+          ],
+          "summary": "Physically and packaging-wise this is plausible and not a clear impossibility, but it carries notable regulation-interpretation, thermal, and flow-robustness risks that would need careful design validation."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Waterfall Sidepod Inlets for Front Tyre Wake Ingestion",
+      "car_area": "internal_flow",
+      "concept_description": "Relocate the primary Sidepod Inlet aperture to the top-inboard surface of the sidepod ('waterfall' configuration) rather than a forward-facing intake. Use this unique positioning to actively ingest the turbulent, low-energy wake shed by the front tyres into an internal bypass duct, flowing it over secondary heat exchangers before cleanly ejecting it.",
+      "performance_mechanism": "Eliminates the enormous drag penalty of the front tyre wake by swallowing it internally rather than forcing the external bodywork to deflect it. This allows the forward face of the sidepod to be a closed, ultra-clean aerodynamic profile optimized purely for drag reduction.",
+      "lay_summary": "Moves the air intakes from the front of the sidepods to the top. This allows the car to deliberately suck in the messy, draggy air coming off the front tyres, use it for cooling, and let the front of the sidepods act as a sleek, closed aerodynamic shield.",
+      "enabling_articles": [
+        "C3.16.9",
+        "C3.8.1"
+      ],
+      "regulatory_hook": "Article C3.16.9 defines the Sidepod Inlet purely as an influx surface above Z=275 within RV-SIDEPOD, with no requirement that it face forward or conform to traditional entry geometries.",
+      "feasibility_and_risk": "Highly dependent on the heat exchangers' ability to perform adequately with low-momentum, turbulent intake air. Sizing the secondary coolers slightly larger offsets the poor intake quality.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C3.16.9 as provided supports the core point (inlet/influx aperture above Z=275 with no stated forward-facing requirement), but the use of C3.8.1 as an enabling article overstates what that article establishes.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.16.9",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text labels C3.16.9 as the Sidepod Inlet (influx) and states it must lie entirely above Z=275, with no explicit requirement in the provided excerpt that it face forward or have a traditional inlet geometry."
+            },
+            {
+              "article": "C3.8.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.8.1 defines sidepod bodywork placement (within RV-SIDEPOD, floorboard clearance) and curvature rules, including a special radius allowance near the 'Aperture C3.16.9'. It does not itself support the claim that the inlet is 'purely' defined as an influx surface above Z=275; it is more of a general sidepod definition/constraint."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.16.9 as provided supports the core point (inlet/influx aperture above Z=275 with no stated forward-facing requirement), but the use of C3.8.1 as an enabling article overstates what that article establishes."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not clearly prohibited by the quoted text, but the inlet orientation limits in C3.16.9 are underspecified here and are the strongest basis for a potential non-compliance finding.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the provided text, C3.16.9 only constrains the Sidepod Inlet as an 'Influx' aperture within RV-SIDEPOD and entirely above Z=275, with an orientation window stated as \"Sidepod [0\u00b0, \u00b180\u00b0,\nInlet \u00b135\u00b0]\" but without defining the reference axis/planes for those angles or what constitutes 'forward-facing'. That makes it unclear whether a top-inboard 'waterfall' opening is within the permitted angular envelope. Additionally, the concept relies on using the inlet to intentionally ingest front-tyre wake, but the quoted articles do not define functional intent limits for inlets versus other apertures/ducting, so permissibility turns on interpretations not contained in the excerpts.",
+          "strongest_objection": "The most credible illegality risk is that the Sidepod Inlet in C3.16.9 is implicitly intended to be a true external-to-internal influx aperture with a constrained orientation (the angle spec) tied to a forward-ish inlet direction; a top-inboard waterfall inlet may exceed the allowed angular range once the regulation\u2019s undefined angle references are applied in the FIA\u2019s standard coordinate convention. If the opening\u2019s local normal/direction of intended flow falls outside the '0\u00b0, \u00b180\u00b0, \u00b135\u00b0' constraints, it would violate C3.16.9.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on 'no requirement that it face forward', but it underaddresses the angular constraint embedded in C3.16.9 (\"Sidepod [0\u00b0, \u00b180\u00b0,\nInlet \u00b135\u00b0]\")\u2014even though the references are not defined in the excerpt, this is the likeliest basis for the FIA to reject a top-inboard configuration if, under the FIA\u2019s reference convention, its inlet orientation is out of bounds.",
+          "summary": "GREY: not clearly prohibited by the quoted text, but the inlet orientation limits in C3.16.9 are underspecified here and are the strongest basis for a potential non-compliance finding."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not fundamentally impossible, but the premise of \u201celiminating\u201d tyre-wake drag by ingesting it is likely optimistic and would trade into cooling effectiveness, packaging and aero robustness rather than providing a free gain.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The front tyre wake is not a \u201cfree\u201d drag source you can eliminate by ingesting it; if you create enough suction/massflow to swallow it you generally pay elsewhere (pumping losses, added cooling drag/pressure drop, larger outlets/ducts, disturbed external flow), so the claimed drag reduction mechanism is likely overstated.",
+            "Low-total-pressure, highly unsteady intake flow risks poor and inconsistent cooler performance (especially at low speed/traffic), potentially forcing larger heat exchangers and/or larger exits that can negate aero gains.",
+            "Ingesting dirty/turbulent flow raises blockage/erosion/FOD risk for coolers and ducts (rubber marbles, debris, spray), and can be problematic in wet conditions.",
+            "Packaging and crash-structure/side-impact constraints may limit how far forward/high-inboard the aperture and ducting can be placed without compromising structural volume or required inlet area.",
+            "Flow control to ensure the bypass duct actually captures the intended wake (rather than spilling/recirculating) is nontrivial and may introduce sensitivity to steering angle, ride height, yaw and crosswinds."
+          ],
+          "summary": "Physically buildable and not fundamentally impossible, but the premise of \u201celiminating\u201d tyre-wake drag by ingesting it is likely optimistic and would trade into cooling effectiveness, packaging and aero robustness rather than providing a free gain."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Hollow-Wishbone Brake-By-Wire Cooling Bypasses",
+      "car_area": "suspension",
+      "concept_description": "Mount the high-power electrical Brake-By-Wire (BBW) servo actuators far outboard inside the front wheel drum. Create an internal duct that routes high-pressure air from the Front Scoop Inlet to cool the servos, then uses the hollow carbon-fibre front suspension wishbones to channel the air back into the chassis inboard.",
+      "performance_mechanism": "Provides vital cooling to the electrical BBW actuators while actively lowering the internal air pressure of the wheel drum. This drastically reduces the aerodynamic drag penalty associated with front wheel rotation and avoids the drag of separate chassis-mounted cooling scoops.",
+      "lay_summary": "Moves the electronic braking motors into the front wheels and cools them using air scooped from the brakes. The air is then piped back into the car's body through the hollow front suspension arms, reducing drag around the front wheels.",
+      "enabling_articles": [
+        "C3.15.5",
+        "C3.16.6",
+        "C3.16.7"
+      ],
+      "regulatory_hook": "Article C3.15.5 mandates that flow entering the front wheel drum must exit outboard (through plane YW=-50), with one explicit exemption: 'except for ducts that cool electrical components.' This legalizes inboard routing.",
+      "feasibility_and_risk": "Suspension wishbones must be marginally thicker to act as structural air ducts, slightly increasing their aerodynamic wake. Packaging the BBW servos outboard increases unsprung mass, requiring careful suspension tuning.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "All cited articles exist, and C3.15.5 supports the claimed YW=-50 requirement with an explicit exemption for electrical-component cooling ducts, but C3.16.6 and C3.16.7 do not support the specific 'must exit outboard via YW=-50' claim and are not enabling for that point.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.15.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It states that any flow linking the Scoop Inlet to the Scoop Outlet must pass through plane YW = -50, explicitly exempting \"ducts that cool electrical components\"; this can be read as permitting a non-outboard (i.e., not through YW=-50) route for those ducts. However, it does not explicitly say \"must exit outboard\"\u2014it specifies a plane that must be crossed, not an outboard exit requirement in those words."
+            },
+            {
+              "article": "C3.16.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article requires air entering the Front Scoop Inlet to exit the Front Scoop Outlet (with minimal incidental leakage). It does not address the YW=-50 plane requirement or the electrical-components exemption described in the claim."
+            },
+            {
+              "article": "C3.16.7",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines geometric constraints for the Front Scoop Outlet and requires only air that entered the Front Scoop Inlet may exit the Front Scoop Outlet. It does not state that flow entering the wheel drum must exit outboard via YW=-50, nor does it contain the electrical-components exemption."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, and C3.15.5 supports the claimed YW=-50 requirement with an explicit exemption for electrical-component cooling ducts, but C3.16.6 and C3.16.7 do not support the specific 'must exit outboard via YW=-50' claim and are not enabling for that point."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the electrical-cooling exception in C3.15.5 supports the idea of non-outboard ducting, but C3.16.6\u2019s requirement that inlet air must exit the scoop outlet creates an unresolved conflict for intentional inboard discharge.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.15.5(a) creates an explicit exception to the outboard-pass requirement for \u201cducts that cool electrical components,\u201d but the regulations provided do not define the scope of that exception (e.g., whether it permits any inboard re-routing after cooling, whether the duct may double as a transfer duct to the chassis, and what proportion of the scoop flow may be diverted). In parallel, C3.16.6 requires (except minimal incidental leakage) that all air entering the Front Scoop Inlet must exit the Front Scoop Outlet, which appears to conflict with any intentional diversion to the chassis; the interaction between C3.16.6 and the C3.15.5(a) exception is not explicitly resolved in the text provided.",
+          "strongest_objection": "C3.16.6 is a mass-conservation style requirement: absent an explicit exception, intentionally routing scoop inlet air into the chassis via wishbones means not all inlet air exits via the Front Scoop Outlet (it exits elsewhere), which is contrary to \u201call Influx air which enters the Front Scoop Inlet must exit the Front Scoop Outlet\u201d except for minimal incidental leakage; the C3.15.5 electrical-cooling exception only relaxes the YW = -50 plane condition for flow linking inlet to outlet, not necessarily the requirement that the air ultimately exits via the defined outlet.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.15.5(a) (YW=-50 plane) but does not address the more fundamental constraint in C3.16.6 that effectively mandates 1-in/1-out through the defined Front Scoop Outlet; even if the duct is allowed to avoid passing YW=-50, the concept still needs a clear textual basis to allow scoop inlet air to be exhausted into the chassis rather than the scoop outlet.",
+          "summary": "GREY: the electrical-cooling exception in C3.15.5 supports the idea of non-outboard ducting, but C3.16.6\u2019s requirement that inlet air must exit the scoop outlet creates an unresolved conflict for intentional inboard discharge."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Fails the sanity check because the premise requires a front BBW servo actuator that does not exist in F1\u2019s current braking architecture, making the core relocation/ducting concept fundamentally inapplicable.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Front BBW servo actuators are not a viable architecture in current F1: brake-by-wire control is effectively confined to the rear axle (front is conventional hydraulic), so there is no high-power front BBW servo to relocate into the front wheel drum as described.",
+          "concerns": [
+            "Routing pressurised cooling air through structural carbon wishbones is theoretically possible but brings major structural/inspection and damage-tolerance risks (impact, delamination, leak paths) and would be very hard to certify for stiffness/strength consistency.",
+            "Putting any significant actuator mass inside the rotating wheel/drum area is a large unsprung-mass penalty and would be extremely thermally and vibration harsh; wheel-drum temperatures can be very high under braking.",
+            "The claimed aero benefit (lowering wheel-drum internal pressure to reduce wheel-rotation drag) is not obviously achievable in a controlled way; wheelhouse/wheel-face flows are dominated by external aerodynamics and leakage paths, so pressure reduction may be small or inconsistent.",
+            "Any added ducting/holes/interfaces in the wheel drum region risks compromising brake cooling management and could create local hot spots or disturbed caliper/disc airflow.",
+            "Packaging and serviceability: running a sealed duct path from scoop \u2192 drum \u2192 wishbone \u2192 chassis with reliable seals across moving suspension joints is highly non-trivial and failure-prone."
+          ],
+          "summary": "Fails the sanity check because the premise requires a front BBW servo actuator that does not exist in F1\u2019s current braking architecture, making the core relocation/ducting concept fundamentally inapplicable."
+        }
+      }
+    }
+  ]
+}

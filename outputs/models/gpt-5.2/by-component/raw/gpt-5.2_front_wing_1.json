@@ -1,0 +1,684 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Predictive, corner-aware front active aero scheduling (pre-emptive, not reactive)",
+      "performance_goal": "Maximise average downforce/drag efficiency through the corner-to-straight transition without triggering platform instability; improve qualifying peak and reduce race tyre slip/temperature spikes on turn-in and traction.",
+      "lap_time_mechanism": "Use high-fidelity car state prediction (speed, yaw rate, steering rate, brake pressure, GPS map, wind estimate) to command front wing element motion before the FIA speed/position triggers occur (within allowed windows), so the aero load and balance arrive exactly at turn-in and bleed off smoothly on exit. Target: reduce front load overshoot/undershoot during mode changes, cutting micro-corrections and front tyre scrub; typically worth ~0.05\u20130.15s/lap on tracks with many transitions and improves stint consistency.",
+      "conventional_tradeoff": "Conventional control is threshold-based and reactive: stable and simple, but it creates transient aero-balance errors (understeer at turn-in or snap oversteer on exit) and forces conservative mechanical setup. We want stability AND aggressive mode usage with minimal transient balance error.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Mode-switch transient shaping: aero \u2018slew-rate\u2019 control to eliminate load steps",
+      "performance_goal": "Maintain driver confidence under braking/turn-in and prevent tyre temperature spikes caused by sudden front load changes during Corner/Straight mode transitions.",
+      "lap_time_mechanism": "Engineer the actuation + mechanism to allow a controlled, repeatable motion profile (e.g., fast initial movement then damped approach) rather than a step change. This reduces oscillations in pitch/heave and stabilises front contact patch load. Enables lower static rake/softer front to improve mechanical grip without aero-triggered porpoise/bounce. Typical gain: 0.03\u20130.10s/lap plus better tyre life.",
+      "conventional_tradeoff": "Fast switching gives top-speed benefit but causes aero-balance discontinuities and platform ringing; slow switching is stable but leaves drag/downforce on the table. We want fast AND smooth.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Ultra-stiff, low-hysteresis front wing adjuster architecture (no compliance under load)",
+      "performance_goal": "Keep front aero balance and load consistent from low-speed to high-speed and from new tyres to worn tyres; reduce setup compromise between quali and race.",
+      "lap_time_mechanism": "Redesign the kinematic chain (bearings, pivots, structure, actuator mounts) to minimise torsional twist and backlash so commanded angle equals achieved angle at 5g+ vertical load and high dynamic pressure. Consistent AoA prevents unintended stall/reattachment events that cause understeer spikes. Improves both peak downforce in Corner Mode and drag in Straight mode by ensuring repeatability. Potential: 0.05s/lap plus reduced driver corrections.",
+      "conventional_tradeoff": "Lightweight, flexible structures can survive but introduce aero \u2018mystery balance\u2019 and hysteresis; stiff structures add mass and packaging difficulty. We want stiffness without mass/cg penalty via topology/architecture changes.",
+      "car_area": "aero_front_wing",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Front wing load linearisation: widen the attached-flow window across yaw and ride height",
+      "performance_goal": "Make the car less sensitive to crosswind, yaw in slow corners, kerbs, and ride-height changes; improve wet-weather drivability and reduce tyre degradation from instability.",
+      "lap_time_mechanism": "Shape the front wing element(s) and end treatment to delay local separation at high steering angles and high heave (kerb strikes), maintaining predictable front downforce. This reduces balance \u2018cliffs\u2019 that force conservative front flap settings. Benefit is larger on windy tracks and in wet: fewer corrections, more confident minimum speed. Estimate: 0.05\u20130.20s/lap depending on conditions.",
+      "conventional_tradeoff": "High peak downforce profiles tend to be narrow-window and stall abruptly in yaw/ride-height; stable profiles give up peak. We want peak downforce AND robustness via controlled vortical support and pressure recovery.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Front aero-to-floor \u2018conditioning\u2019: front wing that deliberately stabilises floor inlet flow",
+      "performance_goal": "Increase total car downforce consistency by feeding the floor/diffuser with higher-energy, cleaner flow through steering angles and traffic, improving race pace and following performance.",
+      "lap_time_mechanism": "Design front wing outwash/inwash and vortex structures to manage tyre wake and set a repeatable flow field into the underfloor leading edge and bib region. The goal is not just front axle load, but reduced floor sensitivity to yaw and turbulence. This increases mid-corner grip without increasing drag proportionally. Potential: 0.05\u20130.15s/lap and better degradation control (less sliding).",
+      "conventional_tradeoff": "Front wing often optimised for local load and balance; floor feeding is a secondary outcome and is fragile in traffic. We want a front wing that is a flow conditioner first, wing second, without losing peak front load.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Active aero + brake migration integration for entry stability and rotation",
+      "performance_goal": "Improve braking stability and corner entry rotation while maximising energy harvesting, especially with high MGU-K capability and rear BBW interaction.",
+      "lap_time_mechanism": "Coordinate front-wing Corner Mode timing with brake pressure ramp and brake migration so front downforce increase coincides with peak decel, allowing a slightly more rearward hydraulic bias/greater MGU-K harvest without front lock. Net: later braking, better rotation, higher recovered energy to deploy on exit/straight. Gain: typically 0.03\u20130.12s/lap plus improved energy state for race attacks/defence.",
+      "conventional_tradeoff": "Teams usually decouple aero mode logic from brake/ERS logic to reduce complexity and risk; this leaves performance on the table and forces conservative brake/harvest settings. We want a unified controller that is stable and repeatable.",
+      "car_area": "electronics",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Fail-operational actuation: graceful degradation without performance collapse",
+      "performance_goal": "Avoid catastrophic lap-time loss or handling spikes if an actuator/sensor drifts; maintain safe, predictable balance to protect tyres and keep race pace.",
+      "lap_time_mechanism": "Redundant position sensing, load estimation, and a control strategy that reverts to a \u2018safe blended\u2019 aero schedule instead of locking in a worst-case position. This reduces the need for conservative normal-mode settings and lets us run closer to instability margins in qualifying. Race benefit: less tyre overheating from sudden balance shifts. Gain: indirect but high value\u2014enables more aggressive baseline.",
+      "conventional_tradeoff": "Traditional systems are designed for compliance and safety but with crude fallbacks (fixed position), forcing conservative operation. We want reliability AND aggressive operating points.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Front wing aero-elastic \u2018inverted\u2019 behaviour: more robust load in cornering, less drag in straight",
+      "performance_goal": "Break the classic trade-off between high downforce (corner mode) and low drag (straight-line) by passively helping both states without relying solely on actuation.",
+      "lap_time_mechanism": "Engineer controlled aero-elastic deformation so at high dynamic pressure in Straight-Line Mode the effective camber/angle reduces (drag drops), while in Corner Mode at higher AoA and different pressure distribution the structure maintains camber and avoids tip washout. This widens the operating window and reduces actuator workload. Potential: 0.03\u20130.10s/lap plus improved top speed for same cornering load.",
+      "conventional_tradeoff": "Stiff wings preserve geometry but carry drag in straight; flexible wings can lose corner load unpredictably. We want predictable, engineered compliance with a defined response map.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Active aero mode anti-turbulence strategy for following cars (wake-adaptive front loading)",
+      "performance_goal": "Reduce understeer and tyre overheating when following, enabling closer racing and better overtakes/defence without killing tyres.",
+      "lap_time_mechanism": "Detect turbulence level (pressure sensors on wing, steering correction energy, IMU signatures) and adapt front wing mode switching and angle targets to maintain front axle load in dirty air, even if it costs slight drag. Keeps front tyre surface temperature under control and prevents sliding. Race gain: large situational\u2014protects tyres and enables earlier throttle.",
+      "conventional_tradeoff": "Fixed aero maps are optimised for clean air; in traffic they cause understeer, overheating and loss of ERS opportunity due to lift-and-coast. We want a traffic-capable aero controller without compromising clean-air peak.",
+      "car_area": "aero_front_wing",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Front ride-height control philosophy tuned for active aero: decouple platform from kerbs",
+      "performance_goal": "Keep the front aero platform consistent so active aero delivers repeatable balance; improve kerb riding, wet stability, and tyre preservation.",
+      "lap_time_mechanism": "Front suspension kinematics + heave element tuned to maintain consistent front wing ground proximity and pitch during braking and kerb strikes, reducing aero oscillations and preventing unintended stall. Better platform means we can run more aggressive Corner Mode downforce and faster switch timing. Gain: 0.05\u20130.15s/lap depending on kerbs/bumps and improves stint consistency.",
+      "conventional_tradeoff": "Stiff platform helps aero but hurts mechanical grip and kerb compliance; soft platform rides kerbs but destabilises aero. We want both by separating heave control from single-wheel compliance and targeting the frequencies that couple to aero mode switching.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Front wing + brake duct + wheel wake integration (treat as one aerodynamic device)",
+      "performance_goal": "Reduce front tyre wake losses and stabilise yaw behaviour while keeping brake cooling robust across race scenarios and safety car restarts.",
+      "lap_time_mechanism": "Co-design the brake duct inlet/outlet jets and front wing end region so the wheel wake is managed consistently in both aero modes. Aim: reduce loss of front load in yaw and improve downstream floor feed. Also stabilises brake temperatures by controlling duct pressure recovery with minimal drag. Gain: 0.03\u20130.10s/lap plus more consistent brakes/tyres.",
+      "conventional_tradeoff": "Brake ducts are often thermally-driven with aero as a constraint; wing is aero-driven with cooling as a constraint. The compromise creates either draggy cooling or unstable aero. We want simultaneous aero stability and cooling margin.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Cooling architecture #1: split charge-air cooling into a high-efficiency \u2018chimney\u2019 exit to cut drag",
+      "performance_goal": "Reduce cooling drag and rear-end overheating risk while maintaining charge air temperature control for consistent ICE power and knock margin in traffic and hot races.",
+      "lap_time_mechanism": "Repackage charge-air heat exchangers so the exit exploits a strong low-pressure region (engine cover/chimney or upper deck exit) to improve mass flow at smaller inlets. Target: reduce charge air temperature by ~10\u201320\u00b0C in worst-case (hot/high altitude) at same inlet size, or shrink inlet area for same temperatures. This yields higher sustained power and less drag. Race gain: improved deployment opportunities due to lower thermal limits.",
+      "conventional_tradeoff": "Large sidepod inlets give thermal margin but cost drag and compromise bodywork for aero. Small inlets risk heat soak and power loss in traffic. We want small inlets AND robust temps via better pressure recovery and exit placement.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Cooling architecture #2: thermal zoning and transient heat buffering for safety car/restarts",
+      "performance_goal": "Prevent temperature spikes and loss of performance during safety car (low airflow) and immediately after restart (high load), improving race execution and tyre prep freedom.",
+      "lap_time_mechanism": "Create a thermal architecture with separated loops (battery/power electronics vs ICE oil/water vs charge air) and include engineered thermal capacitance/phase-change or controlled buffer volume where beneficial. Objective: keep ES and inverter temps within optimal band without opening bodywork, and prevent post-SC knock/derate. Indirect lap time: avoids power clipping and allows aggressive tyre warm-up without overheating PU.",
+      "conventional_tradeoff": "Designs are steady-state sized: they over-cool on straights (drag) yet struggle at low-speed SC. We want low-drag steady state AND transient robustness via buffering and smart routing/valving.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Bodywork/sidepod philosophy: extreme \u2018front-to-rear clean line\u2019 for consistent front wing efficiency",
+      "performance_goal": "Improve global aero consistency so the front wing works in a predictable upstream environment and the car remains balanced across yaw and ride height\u2014especially important with active aero transitions.",
+      "lap_time_mechanism": "Adopt a packaging philosophy that minimises upstream flow separations and crossflows that feed back to the front wing via pressure field interactions (especially in yaw). Prioritise clean front tyre wake management paths, tight coke-bottle control, and a coherent cooling exit strategy that doesn\u2019t spill chaotic flow into the beam/rear wing region (which then changes required front loading). Gain: consistency and wider setup window; enables more aggressive front aero maps.",
+      "conventional_tradeoff": "Sidepod/cooling packaging is often optimised locally (fit, cooling, CoG) at the expense of coherent whole-car flow structure. We want an integrated aero-thermal package even if it forces unconventional component placement.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Start/launch optimisation linked to front aero state: maximise traction without front lift/drag penalty",
+      "performance_goal": "Improve starts and restart launches by stabilising front axle load and minimising unnecessary drag while managing wheelspin and energy deployment.",
+      "lap_time_mechanism": "Coordinate front aero mode position (and any allowed intermediate behaviour via transient shaping) with clutch bite, torque ramp (ICE + MGU-K), and differential settings so the car achieves peak longitudinal acceleration without front axle unloading or excessive aero drag. Also helps in wet starts by keeping predictable front contact. Gain: positions gained; also reduces early-stint tyre overheating from wheelspin corrections.",
+      "conventional_tradeoff": "Launch control tends to focus on powertrain only; aero is treated as fixed. That ignores the aero contribution to pitch, load transfer, and drag at the exact moment traction is marginal. We want a coupled launch model that uses aero state proactively.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: \u201cvisible\u201d criteria in FW profile rules enables direction-dependent hidden geometry that still satisfies digital legality",
+      "articles": [
+        "C3.10.1(e)-(g)",
+        "C3.3.1(c)",
+        "Appendix C1 (Aerodynamic Surfaces definition)"
+      ],
+      "observation": "Multiple FW profile requirements are framed around what must be \u201cvisible from above/below\u201d and the rearmost point visibility per section. Digital legality explicitly allows surfaces parallel to a prescribed viewing direction if infinitesimally angled would still comply. This creates a wedge to use near-parallel micro-facets/undercuts that are practically \u2018invisible\u2019 in the strict view but function aerodynamically in real flow, especially before apertures are applied (aero surfaces defined pre-aperture).",
+      "potential_direction": "Exploit C3.3.1(c) by designing knife-edge or near-parallel \u2018visibility-managed\u2019 surfaces at section rearmost points (C3.10.1(e)-(f)) so the CAD-visible criterion passes while producing local separation control/pressure recovery in operation.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cBodywork required to be visible\u2026 may include surfaces parallel to that direction\u2026\u201d (C3.3.1(c))",
+        "\u201cthe rearmost point\u2026 must be visible when viewed from below\u201d (C3.10.1(e))",
+        "\u201cexcept for the rearmost section\u2026 must not be visible when viewed from above\u201d (C3.10.1(f))"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: FW profile \u2018thickness >0.5mm\u2019 carve-out lets teams check normal-angle limits pre-edge-radii and potentially game post-radius aero",
+      "articles": [
+        "C3.10.1(i)",
+        "C3.3.1(a)"
+      ],
+      "observation": "For volumes thicker than 0.5mm, compliance with the \u201830\u00b0 normal\u2019 constraint may be determined prior to application of edge radii needed for legality. This can permit shapes that are \u2018legal\u2019 in the pre-radius state but, after adding allowed edge radii, present materially different effective camber/leading-edge behavior without re-triggering the normal-angle metric.",
+      "potential_direction": "Deliberately use >0.5mm thick profile volumes so the 30\u00b0 normal policing can be satisfied on the sharp CAD shape, then use permitted edge radii to create a more aggressive effective nose/camber distribution in final surfaces.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cFor volumes thicker than 0.5mm\u2026 compliance\u2026 may be determined prior to application of any Edge Radii\u2026\u201d (C3.10.1(i))",
+        "\u201cComponents may only be designed to the edge of a Reference Volume\u2026 when\u2026 specifically require\u2026\u201d (C3.3.1(a))"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Spherical-gauge spacing between FW profile volumes (5\u201315mm) is a measurement-method constraint, not a true minimum gap",
+      "articles": [
+        "C3.10.1(l)"
+      ],
+      "observation": "Adjacent FW profiles must be 5\u201315mm apart when measured with a spherical gauge, which constrains only what a sphere can access. This can allow \u2018keyhole\u2019 gaps, non-uniform throat distributions, or locally smaller/larger separations that are inaccessible to the gauge but still strongly influence local flow coupling and slot behavior.",
+      "potential_direction": "Design slot gaps with locally constricted regions shielded from the spherical gauge (e.g., re-entrant curvature) to create higher slot jet velocities while maintaining gauge-measured compliance.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cminimum distance\u2026 between\u2026 volumes must be between 5mm and 15mm when measured with a spherical gauge.\u201d (C3.10.1(l))"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW adjustment limit is defined as max point deviation (30/60mm) but legality surfaces/axes are defined on the original C3.10.1 position",
+      "articles": [
+        "C3.10.10(l)",
+        "C3.10.10(j)",
+        "C3.10.10(n)-(t)",
+        "C3.10.1"
+      ],
+      "observation": "Adjustment is bounded by maximum deviation of any point (30mm primary, 60mm secondary) relative to the C3.10.1-defined position. Rotation surfaces and 30\u00b0 normal limits are tied to \u2018original design position\u2019. This creates a design space where the baseline C3.10.1 geometry can be biased so that the allowed motion envelope yields a larger effective incidence change at key span stations for the same pointwise deviation, especially if the flap\u2019s chordwise distribution places high-sensitivity regions further from the rotation axis.",
+      "potential_direction": "Pre-bias the C3.10.1 \u2018corner\u2019 geometry and rotation-axis placement (within point constraints) so the allowed 30/60mm point deviation corresponds to a larger effective \u0394CL/\u0394CD than rivals\u2014i.e., maximize aerodynamic leverage per permitted displacement.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201coriginal design position (defined in accordance with Article C3.10.1)\u201d (C3.10.10(j))",
+        "\u201cmaximum deviation\u2026 30mm\u2026 60mm\u2026\u201d (C3.10.10(l))",
+        "\u201cswitch to one of two fixed positions\u2026 Corner Mode\u2026 Straight-Line Mode\u2026\u201d (C3.10.10(n))"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Non-SECU FW profile adjustment is allowed provided it doesn\u2019t reduce incidence of a specific tangent-line metric (C3.10.1(g)(i))",
+      "articles": [
+        "C3.10.10(k)",
+        "C3.10.1(g)(i)"
+      ],
+      "observation": "Non-SECU-controlled adjustment is not outright banned; it is constrained by: (i) not decreasing incidence of the tangent lines defined in C3.10.1(g)(i), and (ii) point deviation limits. This opens mechanical/hydro-aero mechanisms that *increase* effective incidence or reshape camber under load/speed (subject to C3.18 tests) while staying within that narrow incidence non-decrease rule.",
+      "potential_direction": "Engineer passive compliance or kinematically coupled movement of non-SECU parts so they only ever increase (never decrease) the C3.10.1(g)(i) tangent-line incidence metric while producing load-dependent camber gain.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cadjustment not controlled by the FIA Standard ECU must: not result in a decrease in incidence\u2026\u201d (C3.10.10(k))",
+        "\u201ca line tangent\u2026 visible from below must have a positive slope\u201d (C3.10.1(g)(i))"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW SLM actuation architecture largely unconstrained beyond \u2018up to two actuators across both sides\u2019; enables centralized actuation + asymmetric mechanical distribution while remaining symmetric output",
+      "articles": [
+        "C3.10.10(p)-(r)",
+        "C8.2.1"
+      ],
+      "observation": "SECU-controlled FW adjustment may be driven by up to two actuators across both sides of the car, electrical or fluidic. Symmetry is required about Y=0, but the rule does not require one actuator per side, nor does it prescribe the mechanical topology (e.g., single central actuator with equal linkages, dual-stage levers, compliance elements) provided symmetry and sensing requirements are met.",
+      "potential_direction": "Use a single centrally packaged actuator (or two co-located actuators) driving symmetric linkages to reduce mass/outboard stiffness penalties and tune compliance paths for targeted aeroelastic behavior while maintaining symmetric measured positions.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cdriven by up to two actuators, across both sides of the car\u2026 electrical or fluidic.\u201d (C3.10.10(p))",
+        "\u201cbe measured by position sensors, one for each\u2026 actuators\u2026\u201d (C3.10.10(q))",
+        "\u201cbe symmetrical about Y=0.\u201d (C3.10.10(r))"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Fishplate sealing volume is defined by proximity to rotation surfaces + \u201820mm overlap\u2019 minimum; allows large, non-intuitive labyrinth geometries within 3mm of rotation surfaces",
+      "articles": [
+        "C3.10.11(a)",
+        "C3.10.10(h)-(j)"
+      ],
+      "observation": "Fishplates may lie within 3mm of a rotation surface and may be sized up to what\u2019s necessary to allow 20mm of overlap across full deviation. That defines a permissive envelope for complex edge geometries (labyrinth/step seals) as long as they are \u2018within 3mm of a rotation surface\u2019 and justified by overlap needs, rather than by aerodynamic intent.",
+      "potential_direction": "Implement multi-step labyrinth fishplates around both Primary and Secondary Rotation Surfaces to create strong sealing and controlled bleed leakage patterns across the entire motion range, treating \u2018necessary overlap\u2019 as the sizing justification.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cup to four sets of \u2018Front Wing Fishplates\u2019\u2026 lie\u2026 within 3mm of a\u2026 Rotation Surface.\u201d (C3.10.11(a)(i))",
+        "\u201cnot exceed the size necessary to allow 20mm of overlap\u2026 throughout the range of deviation\u2026\u201d (C3.10.11(a)(ii))"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Flexible seals explicitly permitted between adjustable/non-adjustable FW parts + fishplates; sealing is allowed across full deviation without explicit geometry/thickness limits",
+      "articles": [
+        "C3.10.10 (C3.2.2 exceptions reference)",
+        "C3.10.11(n)",
+        "C3.2.2"
+      ],
+      "observation": "Flexible seals are permitted specifically for FW (and RW) adjuster gaps. There is no explicit limit here on seal thickness, chordwise extent, or stiffness\u2014only that they are \u2018flexible seals\u2019 and cover the full deviation range. This is a prime zone for aerodynamic and aeroelastic exploitation, constrained primarily by FIA interpretation of \u201cminimal parts\u201d and anti-circumvention.",
+      "potential_direction": "Develop multi-material seal designs (still \u2018flexible\u2019) that act as pressure-activated gap closers, with tuned compliance to reduce leakage in high-speed mode while remaining evidently \u201csealing\u201d rather than an added aero surface.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cflexible seals may be fitted between the adjustable and non-adjustable parts\u2026 and Front Wing Fishplates\u2026\u201d (C3.10.11(n))",
+        "\u201cExcept for\u2026 minimal parts related to their operation\u2026 flexible seals allowed\u2026\u201d (C3.2.2)"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW flap flexibility test (60N, 10mm) is normal-to-flap; combined with main FW 1000N test direction gives opportunity for anisotropic stiffness tailoring",
+      "articles": [
+        "C3.18.2",
+        "C3.18.3",
+        "C15.2.3",
+        "C3.2.2"
+      ],
+      "observation": "The primary FW deflection test uses a large downward load at a fixed point with an adaptor; flap test is a 60N point load normal to flap with flap in Corner Mode. These are sparse and direction-specific. Composite laminate tailoring can create anisotropic stiffness: very stiff in test directions yet more compliant in other load cases (e.g., aero-induced torsion, spanwise bending, coupled twist). The rules ban circumvention but define compliance via these tests and allow linear-elastic behavior up to max load.",
+      "potential_direction": "Design layups and internal structure for high stiffness in the tested local directions while permitting controlled twist/warp under distributed aero loads (still quasi-linear), producing effective washout/slot-gap control at speed.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cFront Wing Bodywork\u2026 load\u2026 [0,0,-1000]N\u2026 deflection\u2026 no more than 15mm/20mm.\u201d (C3.18.2)",
+        "\u201ctrailing edge\u2026 may deflect no more than 10mm\u2026 60N point load applied normal to the flap.\u201d (C3.18.3)",
+        "\u201cBodywork\u2026 must be rigidly constructed\u2026 comply with a test\u2026 considered compliant\u2026\u201d (C3.2.2)"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW test adaptor is team-supplied and only constrained by mass, flatness and placement\u2014possible to \u2018avoid increasing rigidity\u2019 while still influencing load distribution",
+      "articles": [
+        "C3.18.2"
+      ],
+      "observation": "The 1000N load is applied via a team-supplied adaptor (350x100) with constraints (flat top, no recesses, \u22642kg, placed at defined offsets) and must not \u2018increase rigidity\u2019. That phrase is subjective; load-spreading and local contact geometry can still materially change stress distribution and measured deflection depending on how the adaptor interfaces with local wing curvature/structure.",
+      "potential_direction": "Engineer the wing\u2019s local contact land and the adaptor interface as a matched pair to spread load into stiff regions (without adding stiffness via the adaptor), reducing measured deflection while keeping the operational aero structure compliant elsewhere.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThis adaptor must be supplied by the team and should\u2026 not\u2026 increase the rigidity of the parts being tested.\u201d (C3.18.2(b))",
+        "\u201chave a flat top surface without recesses.\u201d (C3.18.2(a))"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW Endplate flexibility tests are periphery loads; endplate thickness rule applies only \u2018if visible from the side\u2019\u2014enables hidden thin compliant regions inboard/outboard",
+      "articles": [
+        "C3.10.6(f)",
+        "C3.18.4",
+        "C3.10.2"
+      ],
+      "observation": "Endplate must be \u226510mm thick if visible from side, and has deflection limits under 60N vertical and lateral periphery loads. But thickness requirement is conditional on side visibility; within RV-FWEP volumes, regions not side-visible can be thinner and tuned for compliance, while periphery can be reinforced to pass tests. This can enable controlled inboard/outboard bending under real aero load, affecting vortex shedding and tyre wake management.",
+      "potential_direction": "Create \u2018shadowed\u2019 internal cavities or non-side-visible thin webs that allow controlled endplate camber/twist under distributed load while reinforcing the periphery ring to pass the 60N periphery tests.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cbe no less than 10mm thick\u2026 if visible from the side.\u201d (C3.10.6(f))",
+        "\u201cEndplate may deflect no more 7mm when a 60N load is applied\u2026 anywhere on its periphery.\u201d (C3.18.4)",
+        "\u201cFront Wing Endplate Body\u2026 lie\u2026 within RV-FWEP-BODY.\u201d (C3.10.2(a))"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: FW pylon design is lightly constrained (area/thickness in Z-planes only) leaving wide freedom in 3D shaping, internal structure, and compliance tuning",
+      "articles": [
+        "C3.10.7",
+        "C3.18.2"
+      ],
+      "observation": "FW Pylon must lie in RV-FW-PYLON and in any Z-plane have area \u22646000mm\u00b2 and Y-thickness \u226435mm. There is no explicit curvature radius limit, section count limit, or minimum thickness for the pylon (unlike endplate visibility thickness). This is a broad space for stiffness tailoring and for manipulating load paths to manage the 1000N deflection test outcome and aeroelastic twist modes.",
+      "potential_direction": "Use pylon geometry and laminate design as a \u2018compliance transformer\u2019: stiff in test direction/points, but allowing controlled twist of FW profiles under distributed aerodynamic loads (within deflection limits).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cFront Wing Pylon\u2026 lie\u2026 within RV-FW-PYLON.\u201d (C3.10.7(a))",
+        "\u201cin any Z-Plane\u2026 total area no greater than 6000mm\u00b2\u2026 thickness\u2026 no more than 35mm\u2026\u201d (C3.10.7(b))"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Nose\u2013FW trimming allows only specific intersections; but FW SLM linkage and pylon exceptions create a controlled \u2018structural bridge\u2019 opportunity",
+      "articles": [
+        "C3.12.4(b)",
+        "C3.10.11(g)",
+        "C3.10.9 (discard rules)"
+      ],
+      "observation": "After final assembly, FW bodywork must be trimmed to Nose; except for pylon, SLM linkage and SLM CL fairing, no FW bodywork may intersect Nose. This creates a defined set of permitted structural intersections that can be leveraged for stiffness and for controlling compliance modes, while other parts remain separated. It also defines where sealing/fairing can live and be trimmed/combined.",
+      "potential_direction": "Maximize structural stiffness and load path efficiency through the permitted intersecting elements (pylon + SLM linkage + CL fairing), while keeping the rest of FW profiles mechanically \u2018decoupled\u2019 to allow targeted aeroelastic behavior.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cexcept for Front Wing Pylon, FW SLM Linkage and FW SLM CL Fairing, no part\u2026 may intersect Nose bodywork.\u201d (C3.12.4(b))",
+        "\u201cFW SLM Linkage\u2026 intersect both Front Wing Profiles and one of Nose\u2026 Mid Fairing\u2026 Endplate Body.\u201d (C3.10.11(g)(ii))"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: FW SLM actuator aperture (C3.16.3) permits flexible seal and is sized by swept bounding volume + 5mm offset\u2014opportunity for deliberate large kinematic envelopes",
+      "articles": [
+        "C3.16.3",
+        "Appendix C1 (Swept Bounding Volume definition)",
+        "C3.10.11(g)",
+        "C3.10.10(l),(n)"
+      ],
+      "observation": "The FW SLM actuator aperture has no fixed area limit; it is \u201cmust not exceed the size necessary to accommodate a 5mm offset of the Swept Bounding Volume of FW SLM Linkage across the combined range of deviation.\u201d Teams can enlarge the linkage\u2019s swept volume legitimately (via kinematic routing) thereby justifying a larger aperture and seal package\u2014useful for packaging, serviceability, or intentional flow communication between nose/FW cavities.",
+      "potential_direction": "Design the SLM linkage path to require a larger swept bounding volume (still functional/minimal), thereby legally enlarging the actuator aperture and enabling a more substantial seal/boot that also acts as controlled pressure equalization.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cMust not exceed the size necessary to accommodate a 5mm offset of the Swept Bounding Volume of FW SLM Linkage\u2026\u201d (C3.16.3(f)(i))",
+        "\u201cMay be fitted with a flexible seal\u2026 necessary to fully close the Aperture.\u201d (C3.16.3(f)(ii))"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW SLM Mid Fairing / MID Pillar volumes are defined by both cuboid and RV; MID Pillar must be \u2018not visible from above\u2019\u2014visibility can be gamed with near-parallel surfaces",
+      "articles": [
+        "C3.10.11(e)-(f)",
+        "C3.3.1(c)"
+      ],
+      "observation": "MID Pillar must not be visible from above with SLM Mid Fairing in place. As with other visibility rules, C3.3.1(c) allows parallel-to-view surfaces. This can allow partially exposed structural features that are technically non-visible in the prescribed direction yet contribute to external flow shaping from other directions (yaw/pitch).",
+      "potential_direction": "Create a MID Pillar geometry that is \u2018self-hidden\u2019 in strict top view but presents beneficial sidewash shaping in yaw, leveraging permissible near-parallel facets and the SLM Mid Fairing as an occluder.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cFW SLM MID Pillar\u2026 arranged such that it is not visible from above with FW SLM Mid Fairing in place.\u201d (C3.10.11(f)(iii))",
+        "\u201cmay include surfaces parallel to that direction\u2026\u201d (C3.3.1(c))"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW adjuster system fail-safe requires return to Corner Mode; but mechanical/hydraulic energy storage and compliance are not explicitly bounded beyond \u2018failure returns\u2019",
+      "articles": [
+        "C3.10.10(v)",
+        "C3.10.10(s)-(t)",
+        "C8.2.1"
+      ],
+      "observation": "The only explicit fail requirement is \u2018failure returns to Corner Mode\u2019. There is no direct restriction on passive stored energy in springs, torsion elements, accumulators (if fluidic), provided the system remains controlled by SECU and meets sensor/actuator specs. This can permit preloaded mechanisms that bias load paths and dynamic response (e.g., very fast snapback) while still satisfying the fail-return condition.",
+      "potential_direction": "Use passive bias springs or compliant mechanisms in the actuation path so that the default mechanical equilibrium is Corner Mode, enabling aggressive SLM deployment forces/speeds within the 400ms limit and robust return on power loss.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe design is such that failure of the system will result in it returning to its Corner Mode position.\u201d (C3.10.10(v))",
+        "\u201cmaximum transition time\u2026 does not exceed 400ms.\u201d (C3.10.10(o))",
+        "\u201ccontrolled by the FIA Standard ECU.\u201d (C3.10.10(m))"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: FW auxiliary Hangers + Rotation Brackets are allowed within RV-HANGER and only count-limited; geometry largely free and can be used as structural stiffeners or flow conditioners (subject to visibility rules)",
+      "articles": [
+        "C3.10.11(b)-(c)",
+        "Appendix C2 (RV-HANGER)",
+        "C3.10.11(l)-(m)"
+      ],
+      "observation": "Hangers can intersect adjacent FW profile volumes; rotation brackets can intersect axes and live within freely positioned RV-HANGER. Aside from count/spacing and total count limit (hangers+brackets \u226410) and \u2018not visible from below\u2019 (except certain items), there are few shape constraints. This enables structural reinforcement, local stiffness tuning, and potentially controlled leakage paths between elements.",
+      "potential_direction": "Use the allowed hanger/bracket allotment as an internal \u2018spar web\u2019 system linking profiles to control torsion modes and slot-gap stability while arranging them to be hidden from below per (m).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cUp to eight Hangers\u2026 intersect two adjacent volumes\u2026\u201d (C3.10.11(b))",
+        "\u201cUp to three \u2018Front Wing Rotation Brackets\u2019\u2026 lie\u2026 within\u2026 RV-HANGER\u2026 intersect\u2026 Primary Axis or Secondary Axis.\u201d (C3.10.11(c))",
+        "\u201ctotal of Hangers plus\u2026 Rotation Brackets\u2026 must not exceed ten.\u201d (C3.10.11(l))"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: FW legality setup vs suspension/steering\u2014front wheel \u2018straight-ahead\u2019 defines coordinate systems; small steering compliance could change aerodynamic alignment without being \u2018movement\u2019 of bodywork",
+      "articles": [
+        "C2.1.2(e),(g)",
+        "C10.3.1",
+        "C3.2.2",
+        "C3.4.1"
+      ],
+      "observation": "Many geometric assessments assume wheels straight-ahead; bodywork immobility is relative to defined frame (car coordinate system for sprung mass). If front wing deformation or alignment is coupled to steering rack/suspension compliance within allowable \u2018reasonable compliance\u2019, small changes in effective incidence or endplate proximity to tyre wake in dynamic conditions may occur while remaining \u2018immobile\u2019 in the bodywork frame and passing static legality.",
+      "potential_direction": "Tune compliance in nose/FW mounting and steering rack supports so that under steering loads the wing experiences small beneficial alignment changes (e.g., twist/roll) while still meeting C3.2.2 immobility and C10 steering monotonicity rules.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201ca wheel is defined\u2026 straight-ahead\u2026 rotational axis lies in an X-Plane.\u201d (C2.1.2(e))",
+        "\u201cposition\u2026 uniquely defined\u2026 save only for the effects of reasonable compliance\u2026\u201d (C10.3.1)",
+        "\u201call Aerodynamic Components\u2026 immobile relative to their defined Frame of Reference\u2026\u201d (C3.2.2(a))"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: FW endplate construction laminate restriction applies only to \u2018Front Wing Endplate\u2019 (C3.19.1) not necessarily to other FW components; enables targeted stiffness/mass distribution",
+      "articles": [
+        "C3.19.1",
+        "C3.10.6",
+        "C15.5.2(b)"
+      ],
+      "observation": "Only the bodywork declared as Front Wing Endplate must be made to laminate PL-ANTISPLINTER. This can be used strategically: classify stiffness-critical or mass-critical features as part of profiles/pylon/auxiliaries (not endplate) where allowed, reducing laminate constraints, while keeping the regulated endplate shell compliant with PL-ANTISPLINTER.",
+      "potential_direction": "Shift structural function from the regulated endplate volume into permitted adjacent components (profiles, footplates, hangers, pylon intersections) so PL-ANTISPLINTER endplate becomes a thin fairing while stiffness comes from unconstrained laminates elsewhere (still within geometry rules).",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cbodywork declared as Front Wing Endplate\u2026 must be made to the laminate PL-ANTISPLINTER.\u201d (C3.19.1)",
+        "\u201cFront Wing Endplate results from the Trim and Combination\u2026\u201d (C3.10.6)"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Endplate Diveplane is optional and has its own cuboid limit; fillet allowances (40mm between body and diveplane) allow large blended junctions",
+      "articles": [
+        "C3.10.5",
+        "C3.10.6 (fillet radii)"
+      ],
+      "observation": "Diveplane is within a defined cuboid + RV and has curvature limits. But the trim/combination allows a fillet radius up to 40mm along intersections between Endplate Body and Diveplane\u2014much larger than other fillets (10mm). This is a powerful blending allowance to create quasi-3D turning vanes and vortex generators while still being \u2018one volume\u2019 after combination.",
+      "potential_direction": "Use maximum 40mm fillet blending between diveplane and endplate body to create a large-radius 3D ramp that behaves like an additional element (but legally a fillet) to shape outwash/tyre wake.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cFront Wing Endplate Diveplane\u2026 lie\u2026 within\u2026 cuboid\u2026 and RV-FWEP-DIVEPLANE.\u201d (C3.10.5(a))",
+        "\u201cA Fillet Radius, no greater than 40mm, may be applied along\u2026 Endplate Body and\u2026 Diveplane.\u201d (C3.10.6)"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: FW nose mounting / FIS interface largely unconstrained in Section C beyond trimming/intersection and general rigidity\u2014room for novel load paths and compliance management",
+      "articles": [
+        "C3.7.1",
+        "C3.12.4",
+        "C3.18.2",
+        "C13.6.1"
+      ],
+      "observation": "Within RV-NOSE and the FIS constraints, there is no explicit prescription of front wing mounting architecture (number/placement of pylons beyond RV-FW-PYLON and FW assembly union) nor detailed stiffness distribution. Combined with a single union requirement for FW Assembly and permitted intersection exceptions, designers have broad freedom to create unconventional internal box structures, load paths into FIS, and compliance tailoring.",
+      "potential_direction": "Develop a \u2018compliance-isolated\u2019 wing mount where primary stiffness is carried through internal nose/FIS structures while outer surfaces are optimized for aero, tuning measured deflection via load path routing rather than surface thickness.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cFront Wing Pylon\u2026 lie\u2026 within RV-FW-PYLON.\u201d (C3.10.7(a))",
+        "\u201cFront Wing Bodywork and the Nose bodywork must be trimmed to each other\u2026\u201d (C3.12.4)",
+        "\u201cFront Impact Structure\u2026 must be solidly attached\u2026 arranged symmetrically\u2026\u201d (C13.6.1)"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Central twin-actuator + symmetric torque-tube front wing adjuster (outboard-mass minimised)",
+      "car_area": "aero_front_wing",
+      "concept_description": "Package both allowed FW adjuster actuators on the car centreline inside/behind the nose (within the allowed fairing/aperture envelope) driving a single torsion tube that runs spanwise inside the forward-most Front Wing Profiles volume. Use two symmetric bellcranks (one per side) keyed to the torsion tube to drive both flaps via identical links, so the deployed geometry is strictly symmetric about Y=0 even though the power hardware is centralized. The mechanism is designed so torsion tube compliance and link ratios define the motion profile (initial fast movement then damped approach) while the SECU still commands only the two fixed positions.",
+      "performance_mechanism": "Centralising actuation reduces outboard mass and frees endplate/outer-profile structure to be stiffness-optimised for aero rather than for actuator mounting. The torsion tube architecture also equalises left/right motion under load (less differential twist), reducing transient aero-balance errors during mode changes and improving repeatability at high dynamic pressure. Net effect: more confidence to use aggressive Corner/Straight switching, cleaner platform response, and less tyre scrub from small corrective steering inputs\u2014typically a few hundredths to a tenth per lap on transition-heavy tracks, plus better stint stability.",
+      "lay_summary": "Move the active-aero hardware to the middle of the car and drive both sides through a shared shaft so the wing moves more cleanly and consistently. You get the same legal two-position wing, but with less flex and less left-right mismatch when loads spike.",
+      "enabling_articles": [
+        "C3.10.10(p)-(r)",
+        "C8.2.1",
+        "C3.10.11(e)",
+        "C3.16.3",
+        "C3.12.4(b)",
+        "C3.10.7"
+      ],
+      "regulatory_hook": "C3.10.10(p)-(r) allows up to two actuators across both sides and requires only symmetric output, not one actuator per side or any specific linkage topology. The nose/wing interface and SLM fairing/aperture rules (C3.12.4(b), C3.10.11(e), C3.16.3) leave wide freedom to package a central mechanism provided it remains SECU-controlled (C8.2.1).",
+      "feasibility_and_risk": "Mechanically feasible but packaging is tight around the FIS/nose internals; careful separation from FIS primary load paths is needed. The torsion tube must be very stiff torsionally yet light; manufacturing and assembly tolerances are critical to prevent backlash (WISH-003). Legality risk mainly revolves around FIA interpretation of what is \u201cminimal parts related to operation\u201d (C3.2.2) and whether the mid fairing is judged to be purely actuator enclosure (C3.10.11(e))."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Corner-mode fail-safe by default: spring-biased latch + hydraulic/electric \u201crelease-to-Straight\u201d",
+      "car_area": "aero_front_wing",
+      "concept_description": "Design the adjuster linkage so the mechanical equilibrium (springs/torsion elements) is always Corner Mode, with Straight-Line Mode achieved only by actively holding the system against the bias. Implement a compact over-centre latch that provides two stable states but is biased to Corner; the actuator\u2019s job is primarily to move through the deadband and hold Straight against the spring. Add an energy-storage element (spring pack or small accumulator if fluidic) in the linkage to shape the slew-rate: fast initial travel, then a controlled deceleration near the end-stop using compliant elements, rather than relying on software PWM shaping alone.",
+      "performance_mechanism": "A mechanically shaped motion profile reduces step changes in front load and mitigates pitch/heave ringing when switching modes under braking or at corner exit (WISH-002). Biasing to Corner Mode guarantees benign aero balance on any power/sensor fault and enables more aggressive normal operation (WISH-007) because the worst-case failure state is the higher-downforce, safer balance. The actuator sees reduced peak load because springs carry part of the aerodynamic hinge moment, improving repeatability and reducing hysteresis over a stint (WISH-003).",
+      "lay_summary": "Make the wing naturally want to be in high-downforce mode, and only hold it in low-drag mode when everything is healthy. The mechanism itself smooths the movement so the driver doesn\u2019t feel a sudden balance step.",
+      "enabling_articles": [
+        "C3.10.10(v)",
+        "C3.10.10(o)",
+        "C3.10.10(p)",
+        "C8.2.1"
+      ],
+      "regulatory_hook": "The regulations require that a failure returns the wing to Corner Mode (C3.10.10(v)) and set a maximum transition time (C3.10.10(o)), but they do not bound passive stored energy in the mechanism. As long as the actuators remain SECU-controlled (C8.2.1) and only two fixed positions are used, a spring-biased fail-safe architecture is permitted.",
+      "feasibility_and_risk": "Buildable with standard motors/hydraulics and robust mechanical stops, but needs extensive endurance testing to avoid latch wear and ensure repeatable end positions. Must ensure the mechanism cannot dwell in intermediate states outside allowed fixed positions during operation (may require SECU logic + hard mechanical detents). Any FIA Technical Directive tightening interpretations of \u201ctwo fixed positions\u201d or limiting mechanical energy storage would be a risk (not included in provided regs)."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "\u201cPre-biased baseline\u201d rotation-axis geometry to maximise \u0394CL/\u0394CD per allowed 30/60mm deviation",
+      "car_area": "aero_front_wing",
+      "concept_description": "Exploit the fact the motion limit is defined by maximum point deviation relative to the original C3.10.1 position, not by a direct angle limit. Design the flap chord distribution and place the Primary/Secondary axes (via Point A\u2013D positioning and internal bracket geometry) so the highest-aero-leverage portions of the flap (typically mid-span, mid-chord) sit at larger radius from the axis, while less sensitive regions sit closer. Then \u201cpre-bias\u201d the C3.10.1 legal baseline (Corner Mode position) to a slightly less aggressive geometric incidence, so that the permitted deviation envelope yields a larger effective incidence swing into the true Cornering aerodynamic optimum while still staying within the same 30/60mm displacement budget.",
+      "performance_mechanism": "For the same allowed pointwise displacement, the wing achieves a larger effective change in circulation and pressure distribution, increasing corner-mode downforce and straight-mode drag reduction without increasing actuator travel or switching time. This directly targets the team\u2019s desire to increase average DF/drag efficiency through transitions (WISH-001) because the same two legal positions become more aerodynamically separated, giving more lap time per deployment. It also reduces sensitivity to small position errors (WISH-003) because the geometry is designed to concentrate authority where it matters most.",
+      "lay_summary": "Re-arrange the hinge geometry so the wing gets more aerodynamic change for the same legal amount of movement. You effectively get a stronger \u2018corner\u2019 wing and a cleaner \u2018straight\u2019 wing without breaking the motion limits.",
+      "enabling_articles": [
+        "C3.10.10(l)",
+        "C3.10.10(j)",
+        "C3.10.10(a)-(i)",
+        "C3.10.1"
+      ],
+      "regulatory_hook": "C3.10.10(l) limits adjustment by maximum deviation of any point from the original C3.10.1 position, while the rotation surfaces/axes are defined relative to that original design position (C3.10.10(j), C3.10.1). The rules do not prescribe an incidence change limit or require a particular axis placement beyond Points A\u2013D constraints, leaving room to optimise \u201caero leverage per mm\u201d.",
+      "feasibility_and_risk": "Feasible in CAD/CFD and mechanically, but requires careful structural design because moving authority outboard increases hinge moments and local stresses. There\u2019s a risk of creating sensitivity to manufacturing tolerances and wear in bearings, so it must be paired with a low-backlash architecture (WISH-003). FIA may scrutinise if the baseline looks artificially \u2018detuned\u2019 purely to gain more effective motion; needs a clean engineering narrative."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Labyrinth fishplate seal as a controlled bleed network (gap-leakage \u2018aero resistor\u2019 across deviation)",
+      "car_area": "aero_front_wing",
+      "concept_description": "Use the permitted fishplate sets around the rotation surfaces to implement a multi-step labyrinth: interleaving fins and pockets that stay within 3mm of the rotation surfaces and maintain \u226520mm overlap throughout full travel. Instead of aiming for perfect sealing, tune the labyrinth geometry to create a predictable pressure drop and a controlled bleed path that is stable in both Corner and Straight positions. Add compliant micro-lips (still within the fishplate/seal concept) that close slightly under high \u0394p, keeping leakage nearly constant with speed.",
+      "performance_mechanism": "A stable, repeatable leakage characteristic prevents slot-gap \u2018breathing\u2019 and abrupt changes in suction peak when the wing transitions between modes, which is a common cause of transient balance steps (WISH-002) and inconsistent achieved AoA vs commanded AoA (WISH-003). By controlling bleed you can also broaden the attached-flow window at yaw/ride-height excursions (WISH-004) because the flap loading becomes less cliff-like as local pressure peaks are moderated. Gains come from both improved driver confidence (less mid-corner correction) and allowing more aggressive corner-mode loading without stall risk.",
+      "lay_summary": "Build the hinge-region side plates like a labyrinth so the wing\u2019s internal leakage is controlled and consistent as it moves. That makes the wing\u2019s downforce change smoother and more predictable in real driving.",
+      "enabling_articles": [
+        "C3.10.11(a)",
+        "C3.10.10(h)-(j)",
+        "C3.10.10(l)",
+        "C3.10.11(n)",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "Fishplates are explicitly permitted for sealing and may lie within 3mm of the rotation surfaces, sized by the need to maintain 20mm overlap across the full deviation range (C3.10.11(a), C3.10.10(l)). Flexible seals are also explicitly allowed between adjustable and non-adjustable parts and fishplates (C3.10.11(n)), enabling a deliberately engineered leakage path while remaining a \u2018seal\u2019 feature.",
+      "feasibility_and_risk": "Manufacturable with composite + bonded seal materials, but tolerance control is critical because the labyrinth relies on small clearances. Risk: FIA may judge overly elaborate fishplates as an additional aerodynamic device rather than \u201cnecessary sealing,\u201d so the design must be defensible as overlap/sealing-driven. Also adds contamination risk (rubber pick-up, debris) that could affect movement if not robustly protected."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Pressure-activated flexible seal that doubles as a mode-dependent slot-gap stabiliser (non-test-gaming, repeatable compliance)",
+      "car_area": "aero_front_wing",
+      "concept_description": "Design a multi-material flexible seal (elastomer + fabric-reinforced laminate) at the adjustable/non-adjustable interface that has a defined pressure-response curve: at low \u0394p it maintains clearance to avoid friction; at high \u0394p (high speed) it gently \u2018inflates\u2019/deflects into the gap to reduce leakage and stabilise the effective slot-gap. The seal is anchored to fishplates and the non-adjustable member, with a geometry that ensures it remains a seal (closing an aperture) rather than a freestanding aero surface.",
+      "performance_mechanism": "Reducing leakage at high dynamic pressure improves straight-line efficiency (less induced loss for the same low-drag setting) and improves repeatability of the achieved wing state under load (WISH-003). Slot-gap stabilisation also reduces sensitivity to turbulence/dirty air because the wing\u2019s pressure recovery is less dependent on exact gap geometry when the seal self-adjusts (WISH-009). This is a passive, aerodynamic-load-driven stabiliser that complements (rather than replaces) the active two-position system.",
+      "lay_summary": "Use a smart flexible seal that closes more tightly when air loads rise, keeping the wing\u2019s gaps behaving the same at different speeds and in dirty air. That makes both the low-drag and high-downforce settings more consistent.",
+      "enabling_articles": [
+        "C3.10.11(n)",
+        "C3.10.11(a)",
+        "C3.10.10(l)",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "Flexible seals are explicitly permitted for the front wing adjuster interfaces and fishplates with no explicit thickness/stiffness prescription in the cited rules (C3.10.11(n), referenced as an exception in C3.2.2). Fishplates exist specifically to enable sealing across the full deviation range (C3.10.11(a)), providing the legal mounting context for a pressure-responsive seal.",
+      "feasibility_and_risk": "Requires materials development to achieve durability (UV, heat, debris) and stable hysteresis; otherwise it can become inconsistent over a stint. Must ensure it remains clearly a \u2018seal\u2019 and doesn\u2019t present as an additional aerodynamic element; FIA interpretation risk is non-trivial. Also needs careful friction management to avoid increasing actuator loads or slowing the 400ms transition requirement."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Slot \u2018keyhole\u2019 throat shaping exploiting spherical-gauge measurement to create a non-uniform high-energy jet band",
+      "car_area": "aero_front_wing",
+      "concept_description": "Within the two/three-profile arrangement, design local re-entrant curvature at the slot entrance so the minimum distance measured by a spherical gauge remains 5\u201315mm, but the effective hydraulic throat locally necks down in a way the sphere cannot access. Concentrate this \u2018keyhole\u2019 constriction into a narrow span band (e.g., mid-span) to generate a higher-energy slot jet that re-energises the downstream element only where needed for stall margin in yaw/ride-height excursions. Keep other span regions with more benign spacing for drag control.",
+      "performance_mechanism": "The local high-energy jet delays separation on the downstream element during high steering angle/yaw and during heave events (kerbs), widening the attached-flow window (WISH-004) while avoiding the drag penalty of running an everywhere-tight slot. The spanwise localisation also helps tune aero balance robustness (reducing the \u2018cliff\u2019 behaviour) without sacrificing peak CL in clean conditions. Because the effect is created by internal slot coupling rather than external add-ons, it can be a high-value geometry trick under tight 2026 front wing simplifications.",
+      "lay_summary": "Shape the gap between wing elements so a small span section produces a stronger \u2018slot jet\u2019 without changing the officially measured spacing. That keeps the wing attached and predictable when the car is in yaw or hits kerbs.",
+      "enabling_articles": [
+        "C3.10.1(l)"
+      ],
+      "regulatory_hook": "The spacing requirement is explicitly defined as a 5\u201315mm distance \u2018when measured with a spherical gauge\u2019 (C3.10.1(l)), which constrains the measurement method rather than specifying a true minimum gap everywhere. That creates room for re-entrant/keyhole geometries that remain gauge-compliant while altering flow coupling.",
+      "feasibility_and_risk": "Aerodynamically plausible and CAD-legal, but very sensitive to manufacturing tolerances and contamination; small throat features can clog with rubber/debris. Needs careful CFD/wind-tunnel correlation because the slot jet may become noisy or induce unwanted unsteadiness. FIA could respond with a Technical Directive redefining the measurement method if widely exploited."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Top-view \u2018invisible\u2019 micro-facets at the rearmost point to stabilise separation onset across mode changes",
+      "car_area": "aero_front_wing",
+      "concept_description": "At the rearmost point region governed by visibility rules, add near-parallel micro-facets/undercuts that are effectively not \u2018visible from above\u2019 in the strict prescribed direction, but present meaningful 3D shaping to the flow in yaw and at non-zero pitch. Use these facets to create a controlled pressure recovery step and a small recirculation pocket that makes separation onset gradual rather than abrupt when incidence increases in Corner Mode or during a mode transition.",
+      "performance_mechanism": "By making separation onset more progressive, the front wing load response becomes more linear with incidence and less sensitive to small transient overshoots/undershoots during switching (WISH-002) and to crosswind/yaw (WISH-004). This can reduce driver micro-corrections and front tyre scrub at turn-in and mid-corner, enabling more aggressive use of Corner Mode without risking a sudden understeer snap. This is one of the few \u2018external surface\u2019 ideas, but it is specifically enabled by a defined visibility-based legality criterion rather than routine optimisation.",
+      "lay_summary": "Add tiny hidden shaping right at the wing\u2019s critical trailing region so the airflow \u2018lets go\u2019 more gently instead of suddenly. That makes the front end feel more consistent when the wing switches modes or the car yaws in wind.",
+      "enabling_articles": [
+        "C3.10.1(e)-(g)",
+        "C3.3.1(c)"
+      ],
+      "regulatory_hook": "Several section constraints are defined by what must or must not be visible from above/below (C3.10.1(e)-(g)), and digital legality explicitly allows surfaces parallel to the viewing direction (C3.3.1(c)). That combination enables direction-dependent micro-geometry that passes the strict visibility test while still influencing real flow at yaw/pitch.",
+      "feasibility_and_risk": "Manufacturable, but benefits depend on very small geometry; correlation risk is high and sensitivity to damage is non-trivial. FIA may challenge intent if the geometry is judged to be an attempt to circumvent visibility spirit; must ensure the feature clearly remains within all other curvature/normal constraints. Keep conservative and robust against abrasion."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Thickness>0.5mm pre-radius compliance used to create an effectively sharper \u2018virtual\u2019 leading edge for broader yaw window",
+      "car_area": "aero_front_wing",
+      "concept_description": "Design a front wing profile volume that is locally thicker than 0.5mm everywhere in the relevant region, allowing the 30\u00b0 normal constraint to be assessed pre-edge-radii. Then apply the necessary edge radii for legality in a way that produces a compound-radius \u2018virtual\u2019 leading edge: a small effective stagnation radius in the flow-facing direction paired with larger legal radii elsewhere. Use this to tune suction peak and pressure recovery so the wing maintains attached flow at higher yaw/ride-height changes without sacrificing peak CL in clean air.",
+      "performance_mechanism": "A leading-edge that better manages stagnation movement in yaw reduces sensitivity to crosswind and steering angle (WISH-004) and makes the aero response during Corner Mode more repeatable (WISH-003). It also helps the driver exploit predictive scheduling (WISH-001) because the aerodynamic system behaves with fewer abrupt nonlinearities when you arrive at turn-in with a pre-positioned wing. This is a regulation-enabled geometry tactic rather than standard profiling because it relies on the pre-radius compliance option.",
+      "lay_summary": "Use the rules around how edge radii are checked to create a leading edge that behaves like a more advanced shape in the airflow. The result is a wing that\u2019s less peaky and more consistent in yaw and ride-height changes.",
+      "enabling_articles": [
+        "C3.10.1(i)",
+        "C3.3.1(a)"
+      ],
+      "regulatory_hook": "For volumes thicker than 0.5mm, compliance with the 30\u00b0 normal constraint may be determined prior to applying edge radii needed for legality (C3.10.1(i)), while digital legality governs how precisely you may sit on limits (C3.3.1(a)). This allows a design where the pre-radius \u2018legal\u2019 shape and the post-radius aerodynamic effect differ meaningfully without re-triggering the normal-angle metric.",
+      "feasibility_and_risk": "Requires very careful CAD process control and manufacturing QA to ensure the \u2018thicker than 0.5mm everywhere\u2019 condition is unambiguously met. Aerodynamic gains may be modest but robust. FIA could tighten interpretation on what constitutes \u2018prior to application\u2019 if they see extreme exploitation; keep the geometry defensible and not razor-like."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Nose\u2013pylon\u2013SLM linkage structural bridge: ultra-stiff load path with locally compliant flap supports",
+      "car_area": "aero_front_wing",
+      "concept_description": "Architect the front wing mounting so the primary bending load path goes from Front Wing Profiles into a stiff pylon box that intersects the Nose only where explicitly permitted, and into internal nose structures that tie back to the FIS attachments. Then deliberately decouple the flap-supporting structure from this primary box using internal hangers/aux webs so the flap can have controlled torsion modes without corrupting the global mount stiffness. The result is a \u2018stiff backbone + tuned appendages\u2019 wing: high stiffness where balance repeatability needs it, and tailored compliance where aero robustness benefits.",
+      "performance_mechanism": "This targets the core problem of keeping achieved AoA equal to commanded AoA at high load (WISH-003) by preventing the whole wing from twisting relative to the chassis. Simultaneously, allowing controlled local deformation in non-critical directions can improve robustness to yaw/ride-height and mode-change transients (WISH-002/WISH-004) without relying on test-gaming\u2014because the design goal is repeatable elastic response, not defeating a deflection test. A stiffer, cleaner load path also reduces hysteresis, improving driver confidence and enabling more aggressive active-aero usage.",
+      "lay_summary": "Build a very stiff \u2018spine\u2019 from the wing into the nose, then let only carefully chosen parts flex a little in a controlled way. You get a wing that holds its intended angle at speed while still being forgiving in messy conditions.",
+      "enabling_articles": [
+        "C3.12.4(b)",
+        "C3.10.11(g)",
+        "C3.10.7",
+        "C13.6.1",
+        "C3.7.1",
+        "C3.18.2"
+      ],
+      "regulatory_hook": "The nose intersection prohibition has explicit exceptions for the pylon, SLM linkage, and SLM CL fairing (C3.12.4(b), C3.10.11(g)), allowing a deliberately engineered structural bridge in exactly those zones. Nose and FIS rules define the permitted nose/FIS geometry but do not prescribe internal wing mount architecture (C3.7.1, C13.6.1), leaving freedom to optimise load paths while still meeting deflection tests (C3.18.2).",
+      "feasibility_and_risk": "High feasibility (classic structural engineering) but requires close integration between aero, structures, and crash/attachment design. Risk: added mass in the nose if overbuilt; must use topology optimisation and careful composite design. Any constraints from survival cell attachment rules beyond the provided excerpts (e.g., homologation details) could limit how aggressively we integrate mounts\u2014flagged dependency."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Endplate as thin PL-ANTISPLINTER fairing, with stiffness shifted into non-endplate auxiliaries and profiles",
+      "car_area": "aero_front_wing",
+      "concept_description": "Declare only a minimal, aerodynamically fair outer shell as the \u2018Front Wing Endplate\u2019 requiring PL-ANTISPLINTER laminate, and relocate the structural function (torsional stiffness, bracketry, local load take-out) into adjacent components that are not classified as endplate: reinforced outboard profiles, internal hangers/rotation brackets within RV-HANGER, and pylon/outboard footplate intersections. Use internal ribs that are not side-visible where possible, while ensuring the combined Endplate volume still meets thickness and deflection rules at the periphery.",
+      "performance_mechanism": "This improves stiffness-to-mass and reduces hysteresis in the outboard region (WISH-003), which is critical because small twists there strongly affect balance and robustness. By unburdening the endplate from being a primary structure, we can tune outer-wing compliance more precisely and maintain the aerodynamic shape under load. It also supports co-design with brake duct/wheel wake management by allowing the endplate shell to be shaped for aero while the structure lives elsewhere (WISH-011).",
+      "lay_summary": "Make the endplate mostly an aerodynamic skin and put the strength into neighbouring wing parts that aren\u2019t forced to use the heavier safety laminate. That gives a stiffer, lighter outer wing that holds its shape better at speed.",
+      "enabling_articles": [
+        "C3.19.1",
+        "C3.10.6",
+        "C3.10.11(b)-(c)",
+        "C15.5.2(b)",
+        "C15.2.3"
+      ],
+      "regulatory_hook": "Only the bodywork declared as \u2018Front Wing Endplate\u2019 must use PL-ANTISPLINTER (C3.19.1), while other front wing components can use the broader permitted composite material set (C15.2.3) without that prescribed laminate. The rules also permit a limited set of auxiliary components (hangers/rotation brackets) with largely free geometry (C3.10.11(b)-(c)), enabling structural load to be carried outside the endplate classification.",
+      "feasibility_and_risk": "Feasible but requires very clean part classification and documentation to avoid reclassification by FIA. Interfaces between shell and structural members must be robust against delamination and impacts. Ensure endplate still passes thickness visibility constraint and periphery deflection tests (C3.10.6(f), C3.18.4\u2014cited in the regulatory analysis though not required here as enabling)."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Steering-load-coupled wing alignment trim using only \u2018reasonable compliance\u2019 in steering supports (small, beneficial, non-actuated)",
+      "car_area": "suspension",
+      "concept_description": "Tune the stiffness and geometry of the steering rack supports and nose-wing mounting interface so that under high steering torque (large lateral tyre forces at corner entry) the wing experiences a small, elastic alignment change (e.g., minute roll/twist about the car centreline) that improves left/right effective incidence balance in yaw. The compliance is designed to be linear-elastic and small-magnitude, intended to compensate for real-world yawed inflow rather than to create an extra controlled degree of freedom. The wing remains immobile in the sprung-mass frame to the extent required, but benefits from incidental steering-system compliance permitted by suspension rules.",
+      "performance_mechanism": "This is an interface-driven approach to entry stability: by slightly correcting the wing\u2019s effective orientation under peak steering loads, the front axle load builds more predictably at turn-in, reducing understeer spikes and tyre slip/temperature spikes (WISH-001/WISH-006). The magnitude is small but can be valuable in windy/yaw-sensitive corners and in traffic where the driver adds corrections\u2014reducing \u2018correction energy\u2019 and smoothing brake-to-turn transitions.",
+      "lay_summary": "Use tiny, well-controlled elastic movement in the steering support structure so the wing naturally lines up a bit better when the driver asks for big steering at turn-in. It\u2019s a subtle way to make the front end more consistent in real corner-entry loads.",
+      "enabling_articles": [
+        "C10.3.1",
+        "C3.2.2",
+        "C3.4.1",
+        "C2.1.2(e),(g)"
+      ],
+      "regulatory_hook": "Suspension rules allow only \u2018reasonable compliance\u2019 and forbid intentionally adding extra degrees of freedom (C10.3.1), while aero bodywork must be immobile in its defined frame but is judged via prescribed tests and definitions (C3.2.2, C3.4.1). Because many geometric assessments assume straight-ahead wheels (C2.1.2(e),(g)), there is room for carefully limited, defensible compliance effects under real steering loads without creating an active aero device.",
+      "feasibility_and_risk": "High risk of being interpreted as intentionally providing further degrees of freedom (explicitly disallowed by C10.3.1) if the effect is too large or too \u2018designed-in\u2019. To keep this legitimate, the compliance must be minimal, linear, and justifiable for durability/NVH rather than as a primary aero actuator. Requires close FIA dialogue; could be shut down by Technical Directive. Keep as a small optimisation, not a cornerstone concept."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Enlarged SLM actuator aperture via swept-bounding-volume routing to enable a nose cavity pressure-management plenum",
+      "car_area": "aero_front_wing",
+      "concept_description": "Intentionally route the FW SLM linkage through a larger-but-still-functional kinematic envelope (e.g., a dog-leg link path that increases the swept bounding volume while maintaining stiffness), which legally justifies a larger actuator aperture in the nose. Use the resulting volume to integrate a sealed nose cavity/plenum with a controlled vent path through the flexible-sealed aperture boot. The boot becomes a pressure equalisation device: it reduces pressure fluctuations in the nose/wing junction during mode changes and in traffic, and can also help keep actuator/mid-fairing thermal conditions stable by providing a predictable internal pressure environment.",
+      "performance_mechanism": "Front aero stability is not only about external surfaces\u2014pressure fluctuations in cavities near the wing/nose junction can couple into flap motion and seal leakage, worsening hysteresis and transient balance steps (WISH-002/WISH-003). A pressure-managed plenum damps these fluctuations and makes the system less sensitive to turbulence when following (WISH-009). The larger aperture also eases packaging and maintenance, enabling more robust actuation hardware without outboard compromises (supporting WISH-007).",
+      "lay_summary": "Use the allowed actuator opening to create a controlled internal cavity in the nose/wing junction that calms pressure fluctuations. That helps the active wing move more consistently and behave better in dirty air.",
+      "enabling_articles": [
+        "C3.16.3",
+        "Appendix C1",
+        "C3.10.11(g)",
+        "C3.10.10(l),(n)",
+        "C3.12.4(b)"
+      ],
+      "regulatory_hook": "The SLM actuator aperture size is limited by what is \u2018necessary\u2019 for a 5mm offset of the swept bounding volume of the linkage across the full deviation range (C3.16.3, Appendix C1, C3.10.10(l),(n)). By legitimately increasing the linkage\u2019s swept volume through kinematic routing, a larger aperture and seal package can be justified while remaining an operational necessity, and the linkage is one of the few permitted nose-intersecting elements (C3.12.4(b), C3.10.11(g)).",
+      "feasibility_and_risk": "Feasible but requires a strong \u201cnecessity\u201d argument; FIA may challenge artificially enlarged swept volumes as circumvention. Any internal cavity must not be construed as a non-bodywork device used to achieve compliance (C3.4.1) or as an additional aerodynamic device; keep the function tied to actuator enclosure and sealing. Added complexity in sealing and water management."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Predictive, corner-aware aero switching enabled by hard mechanical detents + ultra-low-hysteresis position sensing",
+      "car_area": "electronics",
+      "concept_description": "Build the front wing adjuster mechanism with precision hard detents at both legal positions (Corner and Straight) and very low backlash bearings, plus dual redundant position sensing directly on the flap rotation elements (not just on actuator output shafts). This enables the control system to use predictive scheduling (GPS/track map/driver inputs) to time the transition so that the mechanical system arrives at the detent exactly at turn-in/exit without overshoot oscillation. The physical innovation is the sensing architecture and kinematic chain design that makes the two-state system behave like a well-damped, repeatable device at 400ms transitions.",
+      "performance_mechanism": "Predictive control only works if the plant is repeatable. Hard detents and low hysteresis reduce variance between commanded and achieved wing state, so pre-emptive switching can be aggressive without triggering platform instability or unexpected balance (WISH-001/WISH-002/WISH-003). Redundant sensing and direct-on-flap measurement also supports fail-operational behavior (WISH-007) by detecting divergence early and allowing safe blended strategies (software) without a sudden lock to an extreme state.",
+      "lay_summary": "Make the two-position wing mechanism extremely repeatable with precise stops and direct sensors on the moving parts. That lets the team time the switch earlier and more accurately, so the downforce arrives when the driver needs it rather than after the fact.",
+      "enabling_articles": [
+        "C3.10.10(n)",
+        "C3.10.10(q)",
+        "C8.2.1",
+        "C3.10.10(o)",
+        "C3.10.10(v)"
+      ],
+      "regulatory_hook": "The regulations require switching between two fixed positions (C3.10.10(n)), impose a maximum transition time (C3.10.10(o)), and require position sensors (C3.10.10(q)) but do not prescribe sensor location, redundancy, or the presence of mechanical detents. As long as control remains via the SECU (C8.2.1) and the fail-safe returns to Corner Mode (C3.10.10(v)), a high-integrity mechanism/sensing architecture is permitted.",
+      "feasibility_and_risk": "High feasibility; this is standard high-reliability mechatronics applied aggressively. Main risks are packaging, mass, and ensuring the detents don\u2019t create unacceptable impact loads or wear during frequent switching. Control strategy itself (predictive map usage) must comply with any sporting/ECU software restrictions not provided here\u2014flag dependency on FIA-approved software constraints (C8.2.1) and any additional documents (FIA-F1-DOC-C033)."
+    },
+    {
+      "idea_id": "IDEA-014",
+      "headline": "Front wing pylon as a \u2018stiffness transformer\u2019: 3D pylon geometry to suppress torsion while allowing benign vertical compliance",
+      "car_area": "aero_front_wing",
+      "concept_description": "Exploit the pylon\u2019s light geometric prescription to create a 3D pylon with a closed-section internal ribbed structure that is very stiff in torsion (resisting aero-induced twist that changes incidence) but relatively compliant in pure vertical bending (helping absorb kerb/shock loads without transmitting high-frequency inputs into the wing elements). Use anisotropic composite layups and internal web orientation to decouple torsion and bending modes, targeting a stable aerodynamic incidence under downforce while reducing vibration that can upset seals and mode transitions.",
+      "performance_mechanism": "Suppressing torsion directly improves achieved-angle fidelity (WISH-003) and reduces the tendency for the wing to wander into locally separated states (WISH-004). Allowing some vertical compliance can reduce high-frequency platform excitation during kerb strikes, making active-aero transitions less likely to coincide with structural ringing (WISH-002) and improving overall confidence to run more aggressive corner-mode settings. This is a structural solution enabled by broad freedom in pylon geometry rather than relying on flex-test loopholes.",
+      "lay_summary": "Make the wing\u2019s mounting pylon extremely resistant to twisting (which changes wing angle) but not overly harsh vertically. That keeps the front aero consistent at speed while making the system calmer over bumps and kerbs.",
+      "enabling_articles": [
+        "C3.10.7",
+        "C3.18.2",
+        "C15.2.3"
+      ],
+      "regulatory_hook": "The pylon is constrained mainly by planform area in Z-planes and a maximum Y-thickness (C3.10.7), with no detailed prescription of section topology or internal structure. Meeting the front wing deflection test (C3.18.2) is required, but within that constraint the structural tailoring is broadly free using permitted composites (C15.2.3).",
+      "feasibility_and_risk": "Feasible with modern composite manufacturing (bladders, co-cured ribs). Risk is mass creep if overbuilt, and potential aero penalty if external pylon shape becomes bulky. Must ensure it still fits within RV-FW-PYLON and that the overall wing passes deflection tests with margin. As always, any FIA scrutiny about \u2018designed compliance\u2019 needs mitigation via linear-elastic design intent and robust correlation."
+    }
+  ]
+}

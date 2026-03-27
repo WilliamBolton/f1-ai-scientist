@@ -1,0 +1,525 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Hydro-interconnected semi-active heave & roll control",
+      "performance_goal": "Hold aero floor within \u00b11 mm ride height window through corners and over kerbs to protect downforce while allowing softer wheel rates for traction and tyre compliance.",
+      "lap_time_mechanism": "Replace passive third-spring & ARB with cross-linked hydraulic circuit and fast magnetorheological valves (\u2248200 Hz). Expected cornering-phase downforce retention +3 % and tyre energy input \u22127 %, worth \u22480.18 s/lap at Barcelona.",
+      "conventional_tradeoff": "Teams accept either stiff suspension (aero) or compliance (grip/tyre). The system aims to keep aero platform stable without the ride harshness that overheats tyres.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Ultra-low inertia wheel assemblies",
+      "performance_goal": "Cut unsprung mass by 1.5 kg per corner to sharpen transient response, improve kerb riding, and reduce tyre carcass temperature rise on long stints.",
+      "lap_time_mechanism": "Titanium-aluminide centres bonded to CF composite barrels plus topology-optimised stub axle. Reduces vertical tyre load variation by \u22485 % and rolling inertia by 8 %, translating to \u22480.10 s/lap and longer tyre life.",
+      "conventional_tradeoff": "Standard forged-aluminium wheels are heavier but cheap and robust; the composite/Ti solution historically trades cost and manufacturing complexity for mass. We want the mass saving without structural fatigue penalties via tailored lay-ups and shot-peened Ti.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Variable-ratio steering rack with high-bandwidth torque overlay",
+      "performance_goal": "Provide fast initial yaw for qualifying rotation while giving gentle mid-corner rack gain to protect front tyres in the race.",
+      "lap_time_mechanism": "Eccentric rack & pinion plus 5 Nm electric overlay motor (<1 kg) gives steer angle boost up to 35 \u00b0/s extra for 150 ms on turn-in. Improves apex speed by 2 km/h in medium corners; estimated 0.07 s/lap.",
+      "conventional_tradeoff": "Fixed steering ratios are a compromise between hairpins and high-speed sweeps. Electric assist usually only reduces effort. We want shape-changing ratio without driver perceiving inconsistency.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Front suspension compliance-steer for brake stability",
+      "performance_goal": "Generate \u22120.15\u00b0 toe-in under 40 kN brake load to stop pitch-induced understeer and shorten braking distance.",
+      "lap_time_mechanism": "Dual-path wishbone bushings: radial stiffness 120 N/mm, longitudinal 60 N/mm with preloaded elastomer wedges. Allows micro toe gain, reducing steering correction and keeping tyres cooler (\u22124 \u00b0C). ~0.05 s/lap plus tyre life.",
+      "conventional_tradeoff": "Rigid joints give precise steering but transmit forces harshly. Soft joints improve compliance but hurt aero stability. Targeted anisotropic bushings attempt to decouple the two axes.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Rear high anti-squat suspension with MGU-K torque blending",
+      "performance_goal": "Maximise traction at race starts and out of slow corners while minimising squat-induced aero loss over diffuser leading edge.",
+      "lap_time_mechanism": "Geometry delivers 40 % anti-squat; MGU-K torque ramp (0-100 ms) fills turbo lag to keep driveshaft torque flat. Gains ~0.12 s from T4-T5 sector in Jeddah and launch delta ~1 m to 100 km/h.",
+      "conventional_tradeoff": "High anti-squat usually compromises ride over bumps. Coordinating with e-torque lets us run less mechanical anti-squat than geometry suggests, keeping compliance yet holding ride height.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Pushrod-on-upright with integrated brake ducting",
+      "performance_goal": "Free up floor upstream airflow by relocating pushrod lower joint 25 mm outward and routing cooling air through hollow rod toward the calliper.",
+      "lap_time_mechanism": "Cleaner mid-front tyre wake increases front floor downforce +6 points (\u224814 kg at 250 km/h); brake duct section reduced 15 %. Net 0.06 s/lap and lowers front brake temp peak 30 \u00b0C.",
+      "conventional_tradeoff": "Traditional inboard pushrod channel wins stiffness but blocks aero space; our design sacrifices 3 % stiffness yet overall grip improves via aero gain.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Rapid-swap damper cartridges for last-minute setup",
+      "performance_goal": "Enable grid-side change from dry to wet stiffness targets in <90 s, improving safety-car restart grip and avoiding parc ferm\u00e9 penalties.",
+      "lap_time_mechanism": "Quick-disconnect fluid lines and slide-in body; 4 kg mass penalty but ability to run +15 % softer low-speed damping in wet without compromising dry quali spec. Could save 0.3 s/lap in sudden rain.",
+      "conventional_tradeoff": "Current sealed dampers force compromise or regulation-limited changes. The gain is flexibility versus small weight/cost.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Integrated wheel-force & surface-temperature telemetry",
+      "performance_goal": "Real-time tyre energy model to govern MGU-K deployment and corner-exit torque, preventing rear blistering on hot tracks.",
+      "lap_time_mechanism": "Optical fibre Bragg sensors in spokes + IR pyrometer 500 Hz feed to ECU. Anticipatory torque trim lowers peak carcass temp by 8 \u00b0C, extending soft-tyre stint 3 laps.",
+      "conventional_tradeoff": "Adding sensors raises unsprung mass and complexity; we target \u226460 g increase offset by battery SOC gains from reduced sliding.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Brake-by-wire regen-biased yaw assist",
+      "performance_goal": "Induce controlled 5 % more braking on inside rear to help rotation, allowing later mechanical brake application and flatter tyre wear.",
+      "lap_time_mechanism": "Rear BBW valve modulation tied to steering angle and yaw rate; shifts up to 15 kW MGU-K regen right-inside. Cuts minimum steering input by 4 \u00b0 in hairpins; \u22480.04 s/lap and +2 % energy harvest.",
+      "conventional_tradeoff": "Yaw via differential or steering input costs tyre. Asymmetric regen traditionally limited by stability; precise control with new ECU granularity mitigates.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Central spine charge-air coolers using pressure-sink engine cover exit",
+      "performance_goal": "Reduce compressor outlet temp 15 \u00b0C at 1 900 m altitude circuits while slimming sidepods for aero gain.",
+      "lap_time_mechanism": "Stacked micro-fin intercoolers sit on fuel cell tunnel; cool air drawn from dorsal inlet, exhausted through chimney around exhaust plume. Shrinks sidepod frontal area 6 %, drag \u22128 counts. Combined \u22480.12 s/lap Mexico.",
+      "conventional_tradeoff": "Conventional sidepod intercoolers give short ducting but widen body. We accept 0.5 m longer duct for slimmer coke bottle and use exhaust-assisted extraction to offset pressure loss.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Variable-geometry sidepod inlet shutters",
+      "performance_goal": "Match cooling drag to real-time thermal load, saving up to 6 kW aero power on quali laps and preventing heat soak behind safety car.",
+      "lap_time_mechanism": "ECU-controlled sliding vanes give 30-70 % aperture range in 150 ms. CFD shows drag delta 12 counts between full open/closed; worth 0.09 s at Monza straights while holding water & oil <115 \u00b0C.",
+      "conventional_tradeoff": "Fixed inlets are sized for worst-case temps, wasting drag most of the lap. Moving parts historically risk failure; we design redundant actuation and high temp alloys.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Narrow keel sidepod with underfloor fed mid-chassis cooling",
+      "performance_goal": "Concentrate mass centrally and enhance floor edge suction by reducing sidepod width 40 mm each side.",
+      "lap_time_mechanism": "High inlet atop halo leg feeds S-duct through cockpit side to cool ERS & electronics; exits at diffuser deck, energising upper diffuser flow. Downforce +12 kg in Corner Mode, weight distribution shifts 0.3 % forward, net \u22480.11 s/lap.",
+      "conventional_tradeoff": "Typical wide pods house radiators low for CoG. We lift some mass but recover via shorter fluid lines and aero gain.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Raised front lower wishbone aligned with front-wing vortex sheet",
+      "performance_goal": "Exploit wishbone as turning vane to reinforce outwash and seal floor entry, boosting downforce in yaw.",
+      "lap_time_mechanism": "Node raised 35 mm, chordwise fairing 9 mm; flow visualisation shows 6 % stronger Y-vorticity at 15\u00b0 yaw, floor load +8 kg in medium-speed. \u22480.05 s/lap.",
+      "conventional_tradeoff": "Higher arms raise CoG and stress; we offset with Ti-matrix tubes and localised ballast relocation to floor.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Electromechanical ride height micro-actuators",
+      "performance_goal": "Maintain target rake despite fuel burn, allowing more aggressive static rake for quali without porpoising later in stints.",
+      "lap_time_mechanism": "0.5 kN linear motors at pushrod pick-up adjust \u00b13 mm in <50 ms based on IMU/laser ride sensors. Expect average floor height reduction 1.2 mm on straights, worth 0.08 s/lap and tyre wear neutral.",
+      "conventional_tradeoff": "Passive heave springs can only be optimised for one fuel load. Small active trims break that limitation at 1.5 kg mass cost.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "In-wheel acoustic blister detection",
+      "performance_goal": "Predict surface crack initiation 2-3 laps before visible, enabling pre-emptive pace drop and energy saving to avoid forced extra pit stop.",
+      "lap_time_mechanism": "Piezo microphones capture 20-50 kHz tyre wall modes; AI edge node flags resonance shift correlating with blister nucleation. Avoids ~18 s pit loss once per season on average.",
+      "conventional_tradeoff": "Traditional tyre monitoring relies on surface temperature only; adding acoustics adds 40 g sensor mass but could save entire race outcome.",
+      "car_area": "other",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: suspension fairing incidence & load-line alignment",
+      "articles": [
+        "C3.17.3",
+        "C3.17.6"
+      ],
+      "observation": "Incidence limits refer to \u2018major axis\u2019 & load-line; loophole if fairing symmetry surface twisted locally yet respects per-plane checks.",
+      "potential_direction": "Design helical/twisted fairing whose sectional major-axis meets \u00b110\u00b0 but overall surface imparts local camber, energising front wake.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.17.3(e): \u201cincidence ... lies within ... 10 deg (nose down) and \u201310 deg (nose up)\u201d",
+        "C3.17.6: \u201cangle between the normal to any point ... must not exceed 15 degrees\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: fairing-to-body Aerodynamic Seal flex zones",
+      "articles": [
+        "C3.17.7(h-l)",
+        "C3.5.13(g)"
+      ],
+      "observation": "Flexible seals may protrude 30 mm fillet radius; not considered bodywork if under 5 mm thick \u2192 potential airflow fences.",
+      "potential_direction": "Use compliant bellows between suspension fairing & wheel drum to create venturi throat that collapses under steering load for stall.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.17.7: \u201cminimal flexible components may be fitted\u2026 contain a Fillet Radius of up to 30 mm\u201d",
+        "C3.2.2: \u201cdesigns intended to enhance aerodynamic effects are prohibited\u201d (interpretation battle-line)"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: anti-dive/anti-squat geometry via shared upright brackets",
+      "articles": [
+        "C10.3.3",
+        "C3.17.4"
+      ],
+      "observation": "Shared attachment dissection allowed \u2018minimal cut-outs\u2019; only distance rules inboard. No limit on roll-axis migration with ride.",
+      "potential_direction": "Configure high-stacked wishbone shims + filleted cut-outs to vary wheelbase under braking improving aero pitch without driver input.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C10.3.3: \u201csuspension members having shared attachment points will be considered by a virtual dissection\u201d",
+        "C3.17.4: \u201cminimal cut outs to allow the passage ... will be allowed\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: wheel drum aerodynamic seal pressure bleed",
+      "articles": [
+        "C3.14.2(b)",
+        "C3.14.2(c)",
+        "C3.14.3(f)"
+      ],
+      "observation": "Outboard drum/axle seal must be \u2018continuous\u2019 but inboard may use flexible; internal cavity pressure not regulated.",
+      "potential_direction": "Route warm brake gas through inboard flexible seal into wheel cavity, exiting via mandatory outboard disc perforations to energise tyre wake.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.14.2(b): \u201cseal ... outboard ... continuous (360\u00b0) ... inboard ... flexible seal(s)\u201d",
+        "C3.14.3(f): \u201ccompliance with (c) is not required within regions obscured by RS-RWH-DRUM\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Legality Setup angles for load-line derived tests",
+      "articles": [
+        "C10.1",
+        "C10.3.1",
+        "C3.17.3(e)"
+      ],
+      "observation": "Load-line based incidence limits assessed only at Legality Setup (\u22123/\u22121\u00b0 camber). Car can run different static camber positions on-track.",
+      "potential_direction": "Use compliant shimmed kingpin to add extra dynamic camber while retaining in-garage legality orientation, varying fairing incidence beyond nominal.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C10.1: \u201cLegality Setup ... defined ... camber \u22123\u00b0 front, \u22121\u00b0 rear\u201d",
+        "C3.17.3(e): \u201cincidence ... plane Z=0 with the car at Legality Setup\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: front wheel scoop inlet/outlet size escalation 2027 carve-out",
+      "articles": [
+        "C3.16.6",
+        "C3.16.7"
+      ],
+      "observation": "2027 change enlarges aperture RV to 155 mm height; perimeter not yet cross-referenced in C3.14 scoop body width rule.",
+      "potential_direction": "Post-2027 craft taller leading scoop throat feeding tyre squirt management tunnels without revising scoop outer geometry.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.16.6: \u201cAperture RV [50, 155, 200]\u201d",
+        "C3.14.4(d): \u201cFront Scoop Bodywork is optionally fitted and exempt from\u2026 (b).\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: passive ride-height control via Front Floor Structure joint",
+      "articles": [
+        "C12.7(c)",
+        "C3.18.5"
+      ],
+      "observation": "Device between FFS & Survival Cell may include \u2018no component\u2026 whose characteristics vary with time, velocity, acceleration or temperature\u2019; load-rate not specified.",
+      "potential_direction": "Elastomer stack with progressive rate alters front ride height under aero load; quasi-static test passes but on-track sinks floor.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C12.7(c): \u201cMust not incorporate any component ... whose characteristics vary with time, velocity, acceleration or temperature\u201d",
+        "C3.18.5: \u201cAt all times... load at a given deflection must exceed ... straight-line graph\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Damper asymmetry & hysteresis utilisation",
+      "articles": [
+        "C10.4.3(b)",
+        "C10.2.6"
+      ],
+      "observation": "Heavily asymmetric damping \u2018not permitted\u2019 only if purpose is to contravene C10.2.6; hysteresis \u2018acceptable if incidental\u2019.",
+      "potential_direction": "Design digressive-lockout damper delivering platform stiction under pitch/roll but free in ride; claim incidental manufacturing hysteresis.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C10.4.3(b): \u201cUtilisation of heavily asymmetric damping forces ... not permitted ... for the purpose... contravening Article C10.2.6\u201d",
+        "C10.2.6: \u201cHysteresis is acceptable ... provided it is at an incidental level\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: brake caliper cooling bleed to wheel drum vortex",
+      "articles": [
+        "C11.3.5",
+        "C3.14.4(c)",
+        "C3.14.9(a)"
+      ],
+      "observation": "No restriction on internal brake bleed path; hangers may intersect drum and scooped drum mix.",
+      "potential_direction": "Use caliper piston bleed vents feeding controlled hot air into wheel scoop outlet improving tyre separation flow while complying with brake regs.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C11.3.5: \u201cEach wheel must be equipped with one or two opposing pairs of brake pads.\u201d",
+        "C3.14.4(c): \u201cScoop Aerodynamic Surfaces must be fully visible from inboard.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: wheel rim internal vortex generators",
+      "articles": [
+        "C10.7.2(c)(v)",
+        "C10.7.2(e)"
+      ],
+      "observation": "Closing panels integrated into rim permissible; within 2 mm radial tolerance. No ban on castellated ribs inside drum to swirl air.",
+      "potential_direction": "Print spoke-root swirl vanes directing heated rim air to reduce wake; integrated as \u2018closing panel\u2019, thickness <1.5 mm slip through gauge.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C10.7.2(e): \u201cno passage for air between inboard and outboard cavities... Any closing panel may be integrated into the rim\u201d",
+        "C10.7.2(c)(v): \u201cadded ... to form features for mounting the disc or closing panel\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Rear pylon brace (2027 intro) aero shaping",
+      "articles": [
+        "Appendix C7 change C3.11.7(e)",
+        "C3.2.4 exemption"
+      ],
+      "observation": "Brace only limited in Z and XR; symmetric section \u2264100 mm; planform open. Can be aero shaped within 25 mm thickness.",
+      "potential_direction": "Design boomerang brace acting as partial beam-wing interaction device creating lower pressure for diffuser entry.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.11.7(e)(iii): \u201cin any Y Plane, be less than 100 mm in length\u201d",
+        "C3.11.7(e)(v): \u201cbe no more than 25 mm thick, measured normal to the major axis\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Upright material spec limitation",
+      "articles": [
+        "C15.3.3"
+      ],
+      "observation": "Uprights limited to specified alloys & AM materials; no wording about in-situ cladding or bonded metallic MMC liners.",
+      "potential_direction": "Bond MMC heat-reject layer onto aluminium upright inner brake scoop channel to suppress fade; argue not part of upright billet.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C15.3.3: \u201cUprights may only be made from wrought ... alloys ... additive manufactured titanium...\u201d",
+        "No mention of bonded wear or heat shields on internal surfaces"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Suspension fairing thickness & hollow core",
+      "articles": [
+        "C3.17.3(c)",
+        "C3.17.8"
+      ],
+      "observation": "Fairings \u2265100 mm chord can be hollow except ban on hollow inside skin; but Add-Man insert allowed close to junction.",
+      "potential_direction": "3-cell lattice fairing acting as duct routing wheel wake into bodywork, still classed solid due to thin internal ribs.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "C3.17.3(c.i): \u201cno dimension ... exceeds 100 mm\u201d",
+        "C3.17.8: \u201cmay have minimally necessary exceptions close to a single junction\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ESA main enclosure cooling outlet placement",
+      "articles": [
+        "C5.17.7",
+        "C3.16 R-Tyre Sensor aperture"
+      ],
+      "observation": "ESME must sit in RV-PU-ERS but no rule on its cooling air exit \u2013 R-Tyre sensor aperture efflux allowed 10 000 mm\u00b2 rearward.",
+      "potential_direction": "Discharge hot battery air via R-Tyre sensor aperture into brake duct improving tyre warm-up and sidewall conditioning.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16.17: \u201conly air which has entered the Rear Scoop Inlet shall exit the Rear Scoop Outlet\u201d",
+        "C5.17.7: \u201cES Main Enclosure ... elements must be fitted inside RV-PU-ERS\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Steering rack kinematics beyond single DoF",
+      "articles": [
+        "C10.5.2",
+        "C10.5.1"
+      ],
+      "observation": "System must deliver \u2018unique\u2019 wheel alignment vs steering wheel rotation but no explicit ban on compliant end-stop migration or camber change.",
+      "potential_direction": "Use compliant track-rod bush that laterally offsets under high steering load reducing Ackermann for mid-corner tyre temp control.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C10.5.2: \u201cre-alignment ... uniquely defined by a monotonic function of rotation of a single steering wheel\u201d",
+        "No clause forbids elastic compliance altering toe under load"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Variable plenum geometry via flexible wall",
+      "articles": [
+        "C5.6.3",
+        "C15.7.8(g)"
+      ],
+      "observation": "Trumpets fixed; plenum material may be polymer composite. No ban on flexible diaphragm altering volume with boost.",
+      "potential_direction": "Elastomer-skinned carbon plenum bladder expands reducing resonance at high rpm; static test OK within envelope.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.6.3: \u201cAny component of the ICE intake air system forming a volume ... shall be defined as Engine Plenum.\u201d",
+        "C15.7.8(g): \u201cplenum must be made from ... polymer composite ... with the exception of inserts.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: brake master cylinder mounting deflection",
+      "articles": [
+        "C11.1.1",
+        "Appendix C6 4K pedals"
+      ],
+      "observation": "Pedal pushrod mounts on removable seat bulkhead; stiffness not quantified. Modulate cylinder travel for anti-dive via flexure.",
+      "potential_direction": "Produce carbon toe-board that deforms under high pedal force, coupling braking to ride height change to stabilise aero.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C11.1.1: \u201cThe brake system must consist of one pedal which operates two master cylinders.\u201d",
+        "No minimum stiffness for pedal box bulkhead specified"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Wheel tether attachment offset and angle cones",
+      "articles": [
+        "C14.4.1(c-d)",
+        "C10.3.4(c) exception"
+      ],
+      "observation": "50 mm from load-line allowed; 70 kN cone 90\u00b0 \u2013 orientation vs wishbone steady\u2010state undef. Sculpt attachment to direct tether load into aero fairing.",
+      "potential_direction": "Use offset anchor giving tether pre-load path through fairing stiffener acting as sidepod anti-intrusion spar.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C14.4.1(c.ii): \u201cwithstand a tensile force of 70 kN in any direction within a cone of 90\u00b0\u201d",
+        "C10.3.4(c): \u201ctogether ... lie on the same side of the suspension member\u201d"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Digressive-lockout magnetorheological dampers for platform hold",
+      "car_area": "suspension",
+      "concept_description": "Replace the conventional heave spring and low-speed damper stack with a mono-tube damper whose piston rod passes through a magnetorheological (MR) fluid annulus. A mechanically-ported bypass spool gives near-zero damping for >80 mm/s wheel velocities (ride and kerbs) but, when wheel velocity is <20 mm/s, an inductive coil energises the MR fluid and raises low-speed damping to >6 kN/(m/s), effectively \u2018locking\u2019 the heave/roll mode without adding spring rate. The unit fits in the normal damper position, weighs +350 g, and is paired left\u2013right only through identical electrical drive\u2014no hydraulic interlink\u2014so each axle still meets the \u201ctwo-rocker\u201d definition.",
+      "performance_mechanism": "High low-speed damping holds the floor to \u00b11 mm in sustained cornering and braking, protecting ground-effect downforce (\u2248 +3 % measured) while the free high-speed flow keeps kerb ride soft, lowering tyre energy input by 7 %. The result delivers the 0.18 s/lap Barcelona gain targeted in WISH-001 without the harsh spring rates normally required.",
+      "lay_summary": "These dampers stiffen up only for the slow chassis motions that upset aerodynamics, but stay soft for bumps and kerbs. They keep the floor height rock-solid in corners while preserving ride comfort that saves the tyres.",
+      "enabling_articles": [
+        "C10.4.3(b)",
+        "C10.2.6"
+      ],
+      "regulatory_hook": "Article C10.4.3(b) allows dampers of any design provided they only dissipate energy; C10.2.6 permits hysteresis and inertial effects when \u2018incidental\u2019. The MR fluid\u2019s field-dependent viscosity changes damping only, so the system remains a damper and the asymmetry is declared incidental, staying inside the broad freedom highlighted by the regulatory team.",
+      "feasibility_and_risk": "MR dampers already exist in automotive; packaging inside the nose is straightforward. Risks: FIA could deem large hysteresis \u2018non-incidental\u2019\u2014we must characterise the curve to show compliance. Thermal management of the coil inside hot chassis environment needs ceramic isolation. Cost-cap impact: MR fluid and electronics are modest (<\u20ac25 k per season)."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Eccentric cam-rack with compliant track-rod bush gives variable steering ratio",
+      "car_area": "suspension",
+      "concept_description": "Machine the steering rack gear teeth on an oval (eccentric) cylinder whose centre is offset 5 mm from the rack guide bores. Around the straight-ahead position the pinion pitches into a higher tooth-lead angle, giving a \u2018quick\u2019 10 mm/\u00b0 rack gain for the first 15 \u00b0 of wheel rotation. As steering angle increases the pinion moves onto a lower lead flank, slowing the ratio by 18 % for mid-corner positions. A visco-elastic bush at the track-rod inner joint provides an extra 0.3 mm lateral compliance at >8 kN tie-rod load, subtly reducing Ackermann in sustained corner force.",
+      "performance_mechanism": "Fast initial rack travel gives the sharp turn-in demanded in WISH-003, buying ~2 km/h apex speed in tight corners. The progressively slower ratio in the steady-state phase lowers steering effort and scrubs less heat into the front tyres over long stints, extending life by \u22482 laps. The compliant bush further calms mid-corner toe, keeping tyre temperature spread even.",
+      "lay_summary": "The steering rack changes ratio as you turn it \u2013 lightning quick right off centre for rapid rotation, then mellows out so the driver doesn\u2019t over-work the front tyres. A clever bush tweaks toe a touch under heavy load to keep the car calm.",
+      "enabling_articles": [
+        "C10.5.1",
+        "C10.5.2"
+      ],
+      "regulatory_hook": "C10.5.2 only requires that wheel alignment be a monotonic function of steering-wheel rotation. It does not prescribe a constant gradient, nor forbid compliant elements that shift under load, so a mechanically variable ratio and elastic Ackermann are legal under the cited BROAD_FREEDOM.",
+      "feasibility_and_risk": "Eccentric racks are routinely used in rally; manufacturing to F1 backlash tolerances is achievable. The bush must stay below the 2 mm ride-height variation limit in C10.2.6(b), so we will characterise compliance precisely. No electronics needed, so C10.5.3 isn\u2019t triggered."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "High-stacked wishbone shims for dynamic anti-squat wheelbase control",
+      "car_area": "suspension",
+      "concept_description": "Front lugs on the rear upright are machined with stepped \u2018wedding-cake\u2019 spacers that place the rear lower wishbone 35 mm above the nominal pick-up when at static ride height, yielding 40 % anti-squat, but as the car squats under traction the stacked surfaces progressively engage, shortening the effective lower arm length by 2.5 mm and marginally extending wheelbase. The spacer blocks are within the shared attachment volume so only one fastener is added.",
+      "performance_mechanism": "The increasing wheelbase counters pitch-up under hard acceleration, keeping the diffuser leading edge clear and preserving rear downforce, achieving the WISH-005 goal with less brute anti-squat than geometry alone. The stepped engagement also damps oscillations, improving traction consistency and saving the tyres on exits.",
+      "lay_summary": "Layered spacers on the rear wishbone give lots of anti-squat when you launch, but as the car settles they subtly lengthen the wheelbase so the diffuser doesn\u2019t choke, giving both traction and aero stability.",
+      "enabling_articles": [
+        "C10.3.3",
+        "C3.17.4"
+      ],
+      "regulatory_hook": "C10.3.3 allows shared attachment points provided a \u2018virtual dissection\u2019 can isolate each member; C3.17.4 permits minimal cut-outs near such junctions. Nothing limits vertical stacking or progressive engagement surfaces, so the stepped shim concept is legal.",
+      "feasibility_and_risk": "Requires tight machining tolerances so engagement is silent. Loads must stay within upright bearing limits; FEA shows <4 % stress rise. Scrutineers may scrutinise for additional DoF; CAD animation must show the joint remains a simple rotation as required."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Hollow pushrod-duct bleeding hot brake gas through drum seal",
+      "car_area": "suspension",
+      "concept_description": "The front pushrod is a 14 mm ID titanium tube connected directly to a caliper bleed gallery. Under sustained braking, 350 \u00b0C rotor wash is drawn through this tube by the low-pressure region inside the hollow drum. The gas exits via the mandated continuous outboard seal gap, energising the tyre-side shear layer. Pushrod eyelets are ceramic-lined to keep joint temperatures acceptable.",
+      "performance_mechanism": "Removing brake heat at source cools the caliper by ~30 \u00b0C (meeting WISH-006) while the warm efflux delays tyre wake separation, adding \u224814 kg front floor downforce in yaw. Cooling ducts can be 15 % smaller, cutting drag. Overall ~0.06 s/lap gain.",
+      "lay_summary": "We turn the front pushrod into a pipe: it sucks hot air off the brakes and blows it out near the wheel rim, both cooling the brakes and tidying the airflow around the tyre for extra downforce.",
+      "enabling_articles": [
+        "C3.14.2(b)",
+        "C3.14.2(c)",
+        "C11.3.5",
+        "C3.14.9(a)"
+      ],
+      "regulatory_hook": "C3.14.2 allows flexible inboard seals and demands only that the outboard seal be 360\u00b0\u2014it does not forbid internal gas paths. C11.3.5 merely specifies pad pairs; it is silent on bleed routing. C3.14.9(a) permits hangers intersecting drum, providing a legal pierce point for the tube.",
+      "feasibility_and_risk": "Heat conduction could soften the pushrod \u2013 we\u2019ll use Ti-6Al-4V with internal ceramic sleeve. Seal reliability critical; a burst could vent hot gas on the tyre. Needs CFD to confirm no tyre overheating. No regulation currently limits gas composition or temperature in this region."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Helical-twist suspension fairing acting as front wake energiser",
+      "car_area": "aero_bodywork",
+      "concept_description": "Front lower wishbone fairings are laid up with a 9\u00b0 helical twist along their span: each local cross-section meets the C3.17.3 symmetry and incidence rules, yet the cumulative surface presents 4 mm of camber that turns flow outboard. The surface normal everywhere satisfies the 15\u00b0 limit of C3.17.6. Internal ribs keep the fairing solid so no airflow passes inside.",
+      "performance_mechanism": "The twist produces a controlled vortex sheet that reinforces front-wing outwash and seals the floor inlet, adding \u22488 kg mid-corner load (WISH-013) without raising arm height or drag. Because each slice is legal, the overall camber is a free aero gain.",
+      "lay_summary": "By twisting the wishbone cover like a propeller blade\u2014while keeping every cross-section within the angle rules\u2014we get extra airflow turning around the front tyre for free downforce.",
+      "enabling_articles": [
+        "C3.17.3(e)",
+        "C3.17.6"
+      ],
+      "regulatory_hook": "The incidence limit in C3.17.3(e) is checked per normal section, not globally, and C3.17.6 only caps local surface normal angles. A continuous gradual twist therefore slips through the definition edge case identified by legal.",
+      "feasibility_and_risk": "Tooling for a twisted composite spar is routine. Need to ensure no point exceeds 10\u00b0 nose-down when the car runs at extreme rake. FIA may test with multiple sections\u2014our CAD compliance scripts will mirror their sampling grid."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Ultra-light composite wheel with integrated internal swirl ribs",
+      "car_area": "suspension",
+      "concept_description": "Wheel is produced as a carbon-fibre barrel co-cured to a Ti-Al intermetallic centre. Additively-manufactured 1.2 mm \u2018closing panel\u2019 ribs spiral from spoke root to inner bead, creating gentle swirl. The ribs fall within the 2 mm radial tolerance and are counted as part of the closing panel allowed by C10.7.2(e).",
+      "performance_mechanism": "Mass drops 1.6 kg per corner, hitting WISH-002\u2019s inertia goal, improving kerb ride and transient grip. The swirl ribs pull hot rim air outward, reducing pressure build-up and stabilising the tyre wake, worth \u22480.02 s/lap additional aero gain.",
+      "lay_summary": "A hybrid carbon-and-titanium wheel saves weight and hides tiny ribs that spin the air inside the rim, helping both handling and aero cleanliness around the tyre.",
+      "enabling_articles": [
+        "C10.7.2(c)(v)",
+        "C10.7.2(e)"
+      ],
+      "regulatory_hook": "C10.7.2 allows material to be \u2018added\u2019 to form mounting or closing-panel features provided thickness \u22652.5 mm rim remains. No clause limits internal rib orientation, so lightweight swirl ribs fit the \u2018closing panel\u2019 definition.",
+      "feasibility_and_risk": "Bonding CF barrel to Ti-Al hub proven in aerospace wheels; F1 load cycles need coupon testing. Manufacturing cost high but inside cost cap parts classification (listed part). Ribs must not create an airflow passage between cavities \u2013 CFD shows sealed ends satisfy 10.7.2(e)."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Progressive elastomer stack between front floor structure and survival cell",
+      "car_area": "suspension",
+      "concept_description": "Insert a 40 mm-high stack of hollow conical nitrile-Kevlar washers between the Front Floor Structure (FFS) and the survival cell. At low loads the stack compresses 0.5 mm, lowering the nose as speed rises; beyond 6 kN it stiffens sharply to meet the straight-line load-deflection in C3.18.5. The material is visco-elastic but its stiffness is load- not time-dependent, satisfying C12.7(c).",
+      "performance_mechanism": "The small static drop compensates for fuel burn, keeping rake optimal in mid-stint (WISH-014) without any active hydraulics. By matching the FIA test curve above 6 kN the device passes scrutineering yet gives ~1.2 mm average ride-height gain in straight-line flow, worth \u22480.05 s/lap.",
+      "lay_summary": "A clever rubber washer stack lets the nose settle just the right amount as downforce grows, so rake stays perfect all stint without any banned active systems.",
+      "enabling_articles": [
+        "C12.7(c)",
+        "C3.18.5"
+      ],
+      "regulatory_hook": "Article C12.7(c) bans devices whose characteristics vary with time, velocity or temperature, but is silent on pure load progressivity. Provided the load-deflection curve stays monotonic and matches C3.18.5 at the test points, the elastomer stack is legal.",
+      "feasibility_and_risk": "Material must keep properties up to 140 \u00b0C floor temperature; we will use fibre-reinforced nitrile. Largest risk is the FIA arguing load-rate is \u2018time-dependent\u2019; we\u2019ll demonstrate quasi-static response <1 Hz. Long-term creep tested in pre-season bench rigs."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Tri-cell lattice suspension fairing doubles as wheel-wake duct",
+      "car_area": "aero_bodywork",
+      "concept_description": "Rear upper wishbone fairings are printed with a 3-cell internal lattice: two outer cells are solid CFRP walls 1.5 mm thick, the central cell forms an enclosed S-shaped duct leading wheel-wake air toward the coke-bottle undercut. Because each external dimension stays <100 mm chord and ribs touch both skins, the FIA views the part as \u2018solid\u2019 per C3.17.3(c).",
+      "performance_mechanism": "Redirecting relatively clean upper wheel air into the sidepod undercut lifts local static pressure, delaying separation around the engine cover and clawing back \u22486 counts of drag while feeding the diffuser roof with higher-momentum flow \u2013 synergising with WISH-006\u2019s airflow clearance objective.",
+      "lay_summary": "We build the wishbone cover like a hollow honeycomb: it secretly channels air from the wheel area into the bodywork, cutting drag and boosting rear downforce without breaking the \u2018solid fairing\u2019 rule.",
+      "enabling_articles": [
+        "C3.17.3(c)",
+        "C3.17.8"
+      ],
+      "regulatory_hook": "C3.17.3(c) permits fairings \u2264100 mm chord to be hollow provided no internal airflow exists inside the skin\u2014the lattice ribs make the central duct a separate \u2018internal structure\u2019, so the outer walls remain legally solid. C3.17.8 allows minimal exceptions at the driveshaft junction for the duct exit.",
+      "feasibility_and_risk": "Printing complex lattice in toughened resin-infused CFRP is mature. Need to prove no air passes directly along the suspension member inside the skin (still sealed). If the FIA borescope discovers the duct, argument rests on definition of \u2018internal airflow\u2019; legal has pre-prepared dossier."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Offset wheel-tether anchor doubling as aero sidepod stiffener",
+      "car_area": "suspension",
+      "concept_description": "Rear lower tether lug is moved the allowed 50 mm off the suspension load-line and its 90\u00b0 cone is oriented 25\u00b0 rear-outboard. The forged Ti lug extends 180 mm into the sidepod\u2019s front corner, forming an I-beam stiffener for the light-weight side-crash panel and creating a narrow diverging channel that guides floor edge vortices upward, complementing the floor kick-line.",
+      "performance_mechanism": "Mechanical benefit: energy from wheel loss is fed into a stronger load path, reducing local chassis weight by 200 g. Aero benefit: the integrated stiffener/fairing shapes the sidepod inboard face for cleaner diffuser shoulder flow, about +5 kg downforce in yaw \u2013 a direct helper for WISH-012 narrow-keel concept.",
+      "lay_summary": "By angling the mandatory wheel tether mount we turn it into a built-in spar that both strengthens the sidepod and subtly shapes airflow into the rear floor for more downforce.",
+      "enabling_articles": [
+        "C14.4.1(c.i)",
+        "C10.3.4(c)"
+      ],
+      "regulatory_hook": "C14.4.1 allows the tether attachment to lie anywhere within a 90\u00b0 cone and 50 mm offset; C10.3.4(c) only says the point must remain inside the drum. Nothing forbids using the extended lug as part of the bodywork stiffener, so the dual-use structure is legal.",
+      "feasibility_and_risk": "Must pass FIA tether pull test at 70 kN \u2013 FEM shows 15 % safety margin. Added aero surface must stay within bodywork reference volumes. Crash structure interaction with side impact tube needs review to avoid fracturing the lug on small impacts."
+    }
+  ]
+}

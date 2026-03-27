@@ -1,0 +1,759 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Pre-chamber ignition volumes",
+      "articles": [
+        "C5.1.9(e)",
+        "C5.1.7(c)"
+      ],
+      "observation": "The regulations explicitly permit a dismountable component coaxial with the spark plug, up to 15mm in external diameter, to be exposed to the combustion chamber.",
+      "potential_direction": "Design a high-volume turbulent jet ignition (TJI) pre-chamber integrated into this 15mm allowable diameter to drastically enhance lean-burn limits and maximise the 3000MJ/h fuel energy flow cap.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "A component whose part residing in the cylinder head is wholly contained in a cylinder of external diameter 15 mm",
+        "Dismountable components assembled to the Cylinder Head exposed to the combustion chamber must be approved... and are confined to:"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Exhaust wastegate to tailpipe ejector",
+      "articles": [
+        "C5.1.14",
+        "C5.8.2"
+      ],
+      "observation": "Wastegate flow must join the main exhaust tailpipe downstream of the turbine, but the angle, nozzle shape, and geometry of this junction are unconstrained.",
+      "potential_direction": "Package the wastegate tailpipes to intersect the main exhaust tailpipe at a highly acute angle to form an ejector (jet pump), reducing post-turbine backpressure during blow-off.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "All Wastegate exit fluids must pass through a Wastegate tailpipe which must be connected to the Exhaust Tailpipe, downstream of the turbine wheel."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Compressor variable geometry \u2194 Pop-off recirculation",
+      "articles": [
+        "C5.7.4",
+        "C5.1.15"
+      ],
+      "observation": "Variable geometry is allowed in the compressor housing, and the pop-off valve must recirculate air back upstream of the compressor wheel.",
+      "potential_direction": "Route the pop-off valve recirculation flow directly into the permitted variable geometry intake vanes to impart dynamic pre-swirl on the compressor inducer, artificially widening the surge margin.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Variable geometry intake device(s) are permitted in the compressor housing.",
+        "Pop-Off exit fluids must pass through a return line which must be connected... upstream of the compressor wheel"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary Heat Exchanger packaging",
+      "articles": [
+        "C7.4.2",
+        "C5.6.4"
+      ],
+      "observation": "While Primary Heat Exchangers are heavily regulated (materials, dimensions, 'Bodywork' status), Secondary Heat Exchangers (e.g., air-to-water charge coolers) only need to be metallic.",
+      "potential_direction": "Integrate secondary charge air coolers directly into the Engine Plenum or intake trumpets to maximise charge density immediately before the combustion chamber, bypassing aerodynamic volume constraints.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding.",
+        "Any component of the ICE intake air system forming a volume... shall be defined as Engine Plenum."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Independent cylinder airflow modulation",
+      "articles": [
+        "C5.6.3"
+      ],
+      "observation": "The throttle rule limits the system to one butterfly or barrel in the geometrical path going to 'any cylinder' (singular), rather than mandating a single throttle for the engine.",
+      "potential_direction": "Implement one individual throttle barrel per cylinder (6 total), enabling cylinder-specific air path tuning and dynamic volume control to perfectly map exhaust pulses to the turbine.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "There must be no more than one butterfly or rotating barrel... in the geometrical path of air exiting the Compressor Outlet and going to any cylinder."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Additive package in sustainable fuels",
+      "articles": [
+        "C16.3.4",
+        "Appendix C1 Part B"
+      ],
+      "observation": "Fuels must be Advanced Sustainable, but an explicit carve-out allows up to 1.0% m/m of the fuel to be non-sustainable additives.",
+      "potential_direction": "Exploit the 1.0% mass allowance for non-sustainable additives to introduce extremely dense, high-energy or extreme knock-suppressing compounds that would otherwise fail AS certification.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "An additive package from non-sustainable sources... may be used, at a total combined concentration of no more than 1.0% m/m of the blended fuel."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Collector pressurisation accumulator",
+      "articles": [
+        "C6.6.6",
+        "C5.9.5"
+      ],
+      "observation": "The fuel collector can be pressurised using 'hydraulic oil or air pressure acting on a piston', which effectively creates a fluid-spring energy accumulator.",
+      "potential_direction": "Dynamically map the hydraulic pressure applied to this piston to alter the bulk modulus of the low-pressure fuel circuit, managing pressure waves before the FFM to exploit measurement frequency aliases.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The pressure of the fuel inside the collector may be increased... by either: ... hydraulic oil or air pressure acting on a piston."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Thermal management of high-pressure fuel pump \u2194 Coolant",
+      "articles": [
+        "C5.9.3",
+        "C6.4.2",
+        "C5.9.7"
+      ],
+      "observation": "Intentional chilling of the Fuel Flow Meter is banned, but the high-pressure fuel pump (located downstream) is driven by the camshafts and not subject to the same chilling ban.",
+      "potential_direction": "Intentionally route engine coolant to heavily sink heat away from the high-pressure fuel pump body, chilling the fuel after it passes the compliance sensor to increase volumetric energy density.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any intentional heating or chilling of the Fuel Flow Meter is forbidden.",
+        "The temperature of the fuel... will be that recorded in the car by the Fuel Flow Meter."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal exhaust routing inside the V",
+      "articles": [
+        "C5.1.5",
+        "C5.4.15"
+      ],
+      "observation": "Exhausts must exit outboard of the cylinder bore. This forces a 'hot V' out, but leaves the entire 90-degree 'V' centre geometrically completely unrestricted.",
+      "potential_direction": "Utilise the completely unobstructed 'V' centre for ultra-compact, straight-path intake plenums and secondary charge-air cooling, reducing pneumatic volume and improving throttle response.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Engine exhaust gases may only exit the Cylinder Head through outlets outboard of the cylinder bore centre line and not from within the 'V' centre."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Internal Exhaust Gas Recirculation (EGR)",
+      "articles": [
+        "C5.6.2",
+        "C5.7.2"
+      ],
+      "observation": "Exhaust gas recirculation is forbidden, but this typically refers to external plumbing. Variable valve timing is also banned, locking the cam profiles.",
+      "potential_direction": "Design the fixed camshaft lobes with extensive overlap to deliberately induce internal EGR (re-ingestion of exhaust gas during the intake stroke) at specific rpm bands to reduce pumping losses.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Exhaust gas recirculation is forbidden.",
+        "Variable valve timing and variable valve lift profile systems are not permitted."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Additive manufactured exhaust collectors",
+      "articles": [
+        "C15.8.7"
+      ],
+      "observation": "Exhaust components must generally be wrought/cast, but Additive Manufacturing (AM) is explicitly allowed in a 230mm 3-into-1 collector element.",
+      "potential_direction": "Exploit the 230mm AM allowance to design highly complex internal aerodynamic baffling inside the 3-into-1 exhaust collector, maintaining optimal exhaust pulse separation to the turbine wheel.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Additive manufacture is only permitted in three areas within the exhaust assemblies... One 3-into-1 element per bank... maximum dimension... is 230mm."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K Mechanical Transmission \u2194 Torsional damping",
+      "articles": [
+        "C5.18.4",
+        "C5.18.8"
+      ],
+      "observation": "MGU-K parts must have fixed inertia, but an in-line passive torque-limiting slip device is allowed above 520Nm to protect from overshoots.",
+      "potential_direction": "Tune the passive torque limitation device to intentionally slip precisely during peak torsional resonance frequencies of the crankshaft, acting as a secondary un-regulated mass-damper for the ICE.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All rotating parts of the MGU-K and its mechanical transmission must have a fixed inertia by design.",
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated... act above 520Nm"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Over-rev protection delays",
+      "articles": [
+        "C9.8.3"
+      ],
+      "observation": "Over-rev protection can refuse a gearshift request, but must not induce a delay greater than 50ms.",
+      "potential_direction": "Intentionally trigger the over-rev protection via precise ICE torque mapping during upshifts to gain a completely legal 50ms 'hold' state, allowing the MGU-K extra time to recover kinetic energy.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "If an over-rev protection strategy is used this may only prevent engagement of the target gear, it must not induce a delay greater than 50ms."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear brake control (BBW) \u2194 MGU-K regen limits",
+      "articles": [
+        "C11.6",
+        "C5.2.10"
+      ],
+      "observation": "The BBW system can modulate rear brake pressure independently of the driver, while MGU-K energy harvesting is strictly capped per lap.",
+      "potential_direction": "Program the BBW to hyper-aggressively bias mechanical braking to the front axle during partial-load lifts when MGU-K harvesting is restricted, preserving rear tyre surface temperature while mimicking engine braking.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The pressure in the rear braking circuit may be provided by a powered control system provided that... It does not exceed 1.2 times the pressure concurrently generated by the driver"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: MGU-K Override Mode power taper",
+      "articles": [
+        "C5.2.8"
+      ],
+      "observation": "Baseline MGU-K power drops linearly to 0 at 345kph, but in driver-selected 'Override Mode' it is allowed to deploy up to 355kph.",
+      "potential_direction": "Optimise the chassis aero drag-level specifically to peak at 355kph rather than 345kph, knowing that manual driver intervention can legally bypass the automated energy taper on long straights.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "In Override Mode up to: P(kW) = 7100 \u2013 20 * car speed (kph) when the car speed is below 355kph",
+        "P(kW) = 0 when the car speed is equal to or above 355kph."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Fuel injector nozzle design",
+      "articles": [
+        "C5.9.2"
+      ],
+      "observation": "Only one injector per cylinder is allowed, but bespoke nozzle designs are explicitly permitted without geometric constraints.",
+      "potential_direction": "Develop a multi-orifice, highly directional nozzle tip on the single allowed injector to create stratified charge regions within the cylinder, mimicking the benefits of dual-injection systems.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "There may only be one Fuel Injector per cylinder... Bespoke injector nozzle designs are permitted."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' oil accumulation",
+      "articles": [
+        "C5.22.6",
+        "Appendix C4 Item 47"
+      ],
+      "observation": "Auxiliary oil tanks are banned, but 'incidental' accumulation in catch tanks or breather systems is acceptable.",
+      "potential_direction": "Size and route the breather system catch tanks to legally hold the maximum 'incidental' volume of hot oil, placing this thermal mass strategically to manage heat rejection into adjacent chassis structures.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Accumulation of oil in other volumes (such as catch tanks) may be deemed acceptable only if incidental."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Structural 'incidental' load paths \u2194 Heat exchangers",
+      "articles": [
+        "C5.4.17",
+        "C9.11",
+        "C7.4.2"
+      ],
+      "observation": "Engine and gearbox mounting is restricted to specific studs; other parts cannot provide an additional load path 'unless incidental to its principal purpose.'",
+      "potential_direction": "Design the mandatory metallic Secondary Heat Exchangers and their rigid pipework to span between the ICE and the Survival Cell. Their 'incidental' stiffness can be tuned to significantly increase overall chassis torsional rigidity.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any part which provides additional load path... from the Survival Cell to the ICE... is prohibited unless this is incidental to its principal purpose."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "In-Vee Secondary Charge Air Cooler Packaging",
+      "car_area": "cooling",
+      "concept_description": "A radical repackaging of the engine architecture. Because the regulations force the exhaust routing to the outboard sides of the cylinders, the traditional 'Hot Vee' is left completely unobstructed. We use this empty 90-degree internal Vee space to package the metallic secondary air-to-water charge air coolers, integrating them directly beneath the engine plenum. These cooler cores are lined with the Phase-Change Material (PCM) buffer requested by the engineering team.",
+      "performance_mechanism": "Moving the secondary charge coolers out of the sidepods and into the engine Vee dramatically shrinks the sidepod frontal area and opens up the massive aerodynamic undercut requested in WISH-003. Simultaneously, the ultra-short intake tract from the Vee-mounted coolers to the cylinders reduces pneumatic volume, improving throttle response, while the PCM core (WISH-002) absorbs the transient 350kW thermal spikes without requiring external airflow.",
+      "lay_summary": "By exploiting rules that force exhausts to the outside of the engine, we can pack the engine's air coolers right in the middle 'V' of the engine block. This gets them out of the sidepods, allowing massive aerodynamic cutouts that generate huge downforce.",
+      "enabling_articles": [
+        "C5.1.5",
+        "C5.4.15",
+        "C7.4.2",
+        "C5.6.4"
+      ],
+      "regulatory_hook": "The regulations mandate outboard exhausts, creating a structurally unconstrained inner Vee, while secondary heat exchangers are granted broad packaging freedom as long as they are metallic. Integrating them into the defined 'Engine Plenum' volume is entirely legal.",
+      "feasibility_and_risk": "Highly feasible but structurally complex. The heat rejection of the air-to-water cooler will demand a larger primary water radiator elsewhere, but moving this mass to the car's centerline and freeing the sidepods yields an overwhelmingly positive aerodynamic trade-off.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although C5.1.5 supports the outboard exhaust requirement, the other cited enabling articles do not support the key legality claims about an unconstrained inner Vee or freely packaging metallic secondary heat exchangers within the Engine Plenum.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.1.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States exhaust gases may only exit the cylinder head through outlets outboard of the cylinder bore centre line and not from within the V, which supports the 'outboard exhausts' part of the claim."
+            },
+            {
+              "article": "C5.4.15",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Defines valve/spark plug/injector axis intersection constraints on the top deck plane; it does not create or imply a 'structurally unconstrained inner Vee' for packaging other components."
+            },
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Only specifies that Secondary Heat Exchangers must be constructed from metallic materials (except sealing/bonding); it does not grant 'broad packaging freedom' or address where they may be located."
+            },
+            {
+              "article": "C5.6.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Defines what counts as 'Engine Plenum' based on intake air system volume surface area; it does not state that non-intake components (e.g., secondary heat exchangers) may be integrated into that volume or that doing so is 'entirely legal'."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although C5.1.5 supports the outboard exhaust requirement, the other cited enabling articles do not support the key legality claims about an unconstrained inner Vee or freely packaging metallic secondary heat exchangers within the Engine Plenum."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Grey: nothing in the quoted articles directly forbids inner-V packaging of metallic secondary charge-air coolers, but reference-volume and component-classification rules (C5.4.16/Appendix C4) could make it illegal depending on how the cooler and PCM are classified.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles do not explicitly prohibit placing a metallic secondary heat exchanger core physically within the engine\u2019s internal V-space or directly beneath/within the intake system packaging. However, C5.6.4 only defines what counts as an Engine Plenum based on surface area; it does not state that other components (e.g., heat exchangers or thermal buffers) may be installed \u2018inside\u2019 the plenum volume, nor does it clarify whether a charge-air cooler core is considered part of the ICE intake air system (and therefore itself part of the plenum) or a separate PU element that must sit in a specific reference volume per C5.4.16/Appendix C4 (not provided). The legality therefore hinges on classification (intake system vs secondary heat exchanger element) and on reference-volume allocation that is not resolved by the provided text.",
+          "strongest_objection": "C5.4.16 requires PU elements listed in Appendix C4 to be installed entirely within their prescribed reference volumes; if \u2018secondary heat exchangers\u2019 (and/or any charge-air cooler cores) are classified in Appendix C4 as TC/OT/ERS elements rather than ICE intake components, packaging them in the inner V under the plenum could place them outside the allowed reference volume(s), making the concept illegal irrespective of C7.4.2\u2019s metallic-material permission.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument leans on C7.4.2 (metallic construction) and on the exhaust-outboard requirement, but does not address the more decisive constraint of C5.4.16 (reference volumes / element classification). Without proving the coolers are permitted ICE intake elements located within RV-PU-ICE (or within an allowed intersection), the design risks non-compliance.",
+          "summary": "Grey: nothing in the quoted articles directly forbids inner-V packaging of metallic secondary charge-air coolers, but reference-volume and component-classification rules (C5.4.16/Appendix C4) could make it illegal depending on how the cooler and PCM are classified."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Concept is physically plausible and has precedent-like themes, but success hinges on managing the very harsh Vee thermal environment and the real PCM energy/mass trade while maintaining reliable coolant routing and structural durability.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging/thermal environment risk: the engine V is extremely hot (turbine, exhaust, MGU-H area depending on layout), so water-to-air cores and any PCM containment must survive sustained high radiant/convective heat without boiling the coolant, degrading seals, or heat-soaking the intake charge when stationary or in traffic.",
+            "PCM claim check: absorbing \u201c350 kW spikes\u201d for meaningful durations requires a large PCM mass/latent heat and robust heat exchange into/out of the PCM; otherwise it saturates quickly and becomes dead weight, and you still must reject that energy to the primary cooling circuit later.",
+            "Cooling system knock-on: moving charge coolers inboard increases heat load into the main water circuit and may force larger radiators or higher delta-T, which can erase some sidepod size benefits; pump power, coolant routing pressure drops, and deaeration become more critical.",
+            "Structural integration: mounting cooler cores/plenum in the V needs careful management of engine/gearbox relative motion, vibration, and crash loads; rigid connections risk fatigue, while flexible joints add volume and pressure loss.",
+            "Serviceability and reliability: access for inspection/replacement in the V is poor; any coolant leak in the V is a high-risk failure mode (steam, wiring/harness damage, potential fire if it contacts hot surfaces).",
+            "Aerodynamic trade depends on legality/real packaging: sidepods still must house primary radiators and meet crash/impact structures and bodywork legality; the achievable \u201cmassive undercut\u201d may be limited by remaining cooling and structural volume."
+          ],
+          "summary": "Concept is physically plausible and has precedent-like themes, but success hinges on managing the very harsh Vee thermal environment and the real PCM energy/mass trade while maintaining reliable coolant routing and structural durability."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "High-Volume Coaxial Pre-Chamber Insert",
+      "car_area": "powertrain",
+      "concept_description": "We engineer a maximum-volume turbulent jet ignition (TJI) pre-chamber that completely fills the defined 15mm external diameter cylindrical volume coaxial with the spark plug. Inside this pre-chamber, a micro-injector nozzle delivers a concentrated dose of fuel to create an extremely rich, high-energy local ignition point that blasts turbulent jets of flame into the main combustion chamber.",
+      "performance_mechanism": "This highly energetic ignition jet penetrates the main cylinder charge, ensuring rapid and complete combustion even when the main chamber is running an ultra-lean lambda mixture. This maximizes Brake Thermal Efficiency (BTE) on the 100% sustainable fuels, drastically stretching the strict 3000MJ/h fuel mass flow limit (WISH-006) and gaining lap time through lower fuel starting weight.",
+      "lay_summary": "We are building a tiny 'mini-engine' chamber right at the tip of the spark plug. This mini-chamber ignites a tiny bit of rich fuel perfectly, firing a blowtorch-like flame into the main cylinder, which lets us run the rest of the engine incredibly lean to save fuel weight.",
+      "enabling_articles": [
+        "C5.1.9(e)",
+        "C5.1.7(c)"
+      ],
+      "regulatory_hook": "The regulations strictly define cylinder head inserts but explicitly carve out an edge case for a dismountable component up to 15mm in external diameter coaxial with the spark plug, perfectly allowing a robust TJI pre-chamber.",
+      "feasibility_and_risk": "Thermal management of the pre-chamber tip will be extreme, risking pre-ignition or physical melting. Requires highly advanced computational fluid dynamics (CFD) to perfectly map the nozzle spray inside the 15mm constrained volume.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited sub-articles exist and do create a 15mm spark-plug-coaxial allowance for both inserts and dismountable combustion-chamber-exposed components, but the claim overstates that this 'perfectly allows' a robust TJI pre-chamber because both allowances are approval-gated and do not explicitly mention pre-chambers.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.1.9(e)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Article C5.1.9(e) explicitly allows (subject to FIA approval and the closed list in C5.1.9) a dismountable component exposed to the combustion chamber whose portion in the cylinder head fits within a 15mm external-diameter cylinder coaxial with the spark plug axis, which could encompass a TJI pre-chamber concept geometrically."
+            },
+            {
+              "article": "C5.1.7(c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Article C5.1.7(c) similarly allows an insert in the cylinder head contained within a 15mm external-diameter cylinder coaxial with the spark plug axis; it supports the 'carve out' for a spark-plug-coaxial insert, though it regulates inserts (not dismountable combustion-chamber-exposed components) and still requires FIA approval."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited sub-articles exist and do create a 15mm spark-plug-coaxial allowance for both inserts and dismountable combustion-chamber-exposed components, but the claim overstates that this 'perfectly allows' a robust TJI pre-chamber because both allowances are approval-gated and do not explicitly mention pre-chambers."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the 15mm coaxial allowance exists, but using it for a fully functional, fuel-dosed TJI pre-chamber is not explicitly authorized or prohibited in the provided text and would hinge on FIA interpretation/approval, with the main risk being classification as an additional injector/fuel injection system.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Articles C5.1.7(c) and C5.1.9(e) clearly allow (subject to FIA approval) an insert and/or dismountable component whose part residing in the cylinder head is contained within a 15mm external-diameter cylinder coaxial with the spark plug, but they do not define what functional content is permitted inside that volume (e.g., whether it may constitute a true pre-chamber with calibrated orifices and fuel delivery) nor do they define whether such a component may be used to intentionally create turbulent jet ignition rather than, for example, a conventional spark plug tube/adapter; legality therefore turns on interpretation/approval rather than an explicit prohibition in the cited text.",
+          "strongest_objection": "Even if the geometry fits the 15mm coaxial cylinder, the concept relies on a dedicated fuel delivery into the pre-chamber (a micro-injector/nozzle) which risks being an additional fuel injector or fuel injection point not covered by C5.1.9(a) (Fuel Injectors) and not obviously permitted as part of the spark plug assembly; FIA could argue that any separate fuel-injecting device exposed to the combustion chamber must itself be a permitted \u2018Fuel Injector\u2019 and that C5.1.9(e) was not intended to authorize a second injector or a pre-chamber fueling system.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on the 15mm dismountable/insert allowance but does not address that a pre-chamber TJI system typically requires calibrated jet orifices/openings exposed to the combustion chamber and a distinct fuel injection function; the stronger challenge is that any additional combustion-chamber-exposed fuel-injecting element may be classified as an extra injector outside the confined list of C5.1.9, making approval unlikely even if the hardware is packaged within the 15mm volume.",
+          "summary": "GREY: the 15mm coaxial allowance exists, but using it for a fully functional, fuel-dosed TJI pre-chamber is not explicitly authorized or prohibited in the provided text and would hinge on FIA interpretation/approval, with the main risk being classification as an additional injector/fuel injection system."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "A TJI pre-chamber within a 15mm coaxial spark-plug envelope with a micro-injected rich charge is physically plausible in principle, with the main risks being thermal durability, deposits/orifice robustness, and achieving reliable map-wide control rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging: a true \u201cmaximum-volume\u201d pre-chamber that fully occupies the 15mm OD coaxial spark-plug envelope leaves very little room for adequate wall thickness, cooling conduction path, sealing features, and a durable tip geometry; it may be practically volume-limited by strength/thermal requirements rather than the regulation envelope.",
+            "Thermal durability: the pre-chamber tip and orifices will see very high local heat flux and could suffer melting/creep, deposit-induced hot spots, and pre-ignition; this is an engineering risk but not a physics impossibility.",
+            "Jet/orifice sizing trade: too-small orifices risk clogging/coking with sustainable fuels and deposits; too-large or too-few orifices can reduce jet velocity/penetration and increase main-chamber heat losses.",
+            "Control complexity: managing rich pre-chamber fueling across the speed/load map without misfire, knock, or cycle-to-cycle variability is challenging, especially during transients and with varying fuel properties.",
+            "Net efficiency is not guaranteed: while TJI can enable ultra-lean operation, the additional rich-zone combustion, increased surface area, and potential pumping/heat losses can offset some gains; the claimed \u201cdrastic\u201d stretching of the energy-flow limit may be optimistic."
+          ],
+          "summary": "A TJI pre-chamber within a 15mm coaxial spark-plug envelope with a micro-injected rich charge is physically plausible in principle, with the main risks being thermal durability, deposits/orifice robustness, and achieving reliable map-wide control rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Multi-Barrel Individual Cylinder Throttles",
+      "car_area": "powertrain",
+      "concept_description": "Instead of a single master throttle body for the entire engine, we use six individual rotating throttle barrels\u2014one inside each runner leading to a specific cylinder. When performing the seamless asymmetric cylinder deactivation (WISH-014), the ECU physically snaps shut the throttle barrels on the deactivated cylinders while keeping the firing cylinders wide open.",
+      "performance_mechanism": "Physically closing the air path to the deactivated cylinders eliminates the massive pumping losses associated with drawing in and compressing dead air. The firing cylinders run at extremely high Brake Mean Effective Pressure (BMEP), saving significant fuel while pulsing torque to the rear tyres like a 'big bang' motorcycle engine, maximizing mechanical grip out of slow corners.",
+      "lay_summary": "Instead of one big throttle pedal flap for the whole engine, we give each of the six cylinders its own individual air valve. When we shut off half the cylinders to save fuel in corners, we physically close their air valves, stopping them from dragging the engine down.",
+      "enabling_articles": [
+        "C5.6.3"
+      ],
+      "regulatory_hook": "The rules state there must be 'no more than one butterfly... in the geometrical path of air... going to any cylinder.' By defining it per individual cylinder path rather than for the whole engine, 6 separate throttles are perfectly legal.",
+      "feasibility_and_risk": "Requires incredibly precise, high-speed electronic actuation of the six barrels. If one barrel fails to open in sync, the engine will suffer catastrophic torsional imbalance. Heavily reliant on standard FIA ECU software capabilities.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited article exists, but it is a restrictive limit and does not provide the enabling support claimed for allowing six separate throttles; it instead forbids more than one throttle element in the path to any cylinder.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.6.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.6.3 limits the number of butterflies/rotating barrels to no more than one in the air path from the Compressor Outlet to any cylinder; this does not affirm that multiple separate throttles (e.g., one per cylinder) are legal\u2014rather, it prohibits having more than one throttle element in any individual cylinder\u2019s supply path."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists, but it is a restrictive limit and does not provide the enabling support claimed for allowing six separate throttles; it instead forbids more than one throttle element in the path to any cylinder."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "PASS: C5.6.3 limits throttling devices to one per cylinder air path, so six separate throttle barrels (one per runner) are permitted as written, provided each cylinder\u2019s geometrical air path includes no more than one such device.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "The FIA could argue on \u201cspirit\u201d grounds that six independently actuated throttles constitute multiple throttles for the engine (effectively per-cylinder torque control) and may be considered an attempt to circumvent any intended single-throttle concept; however, C5.6.3 is explicitly framed per-cylinder flow path (\u201cgoing to any cylinder\u201d), and does not prohibit multiple throttling devices across different cylinder paths.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "PASS: C5.6.3 limits throttling devices to one per cylinder air path, so six separate throttle barrels (one per runner) are permitted as written, provided each cylinder\u2019s geometrical air path includes no more than one such device."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a general engine concept it\u2019s physically plausible, but for a current F1 PU it fails the sanity check because cylinder deactivation and six independent runner throttles for that function are effectively incompatible with the fixed PU hardware and FIA control/actuation constraints.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Modern F1 power units are turbocharged V6s with fixed intake architecture; you cannot practically add six cylinder-runner throttles (and certainly not for 'snap shut' cylinder deactivation) because cylinder deactivation itself is effectively not available/usable on current F1 PUs and the FIA control/actuation framework does not allow adding bespoke fast-acting throttles per cylinder for that purpose.",
+          "concerns": [
+            "Even if packaging were possible, shutting throttles on 'deactivated' cylinders does not by itself stop pumping losses unless you also positively disable fuel and both valve events (or use specific valve strategies); otherwise you create large in-cylinder vacuum/pressure excursions and unstable manifold dynamics.",
+            "High-speed per-cylinder throttling would introduce severe airflow/pressure pulsations upstream of the plenum and turbo compressor, risking surge/instability and drivability issues.",
+            "Actuator response time, reliability, and failure modes are very high risk (stuck-closed or phase error becomes an immediate torque and combustion stability problem), but this is secondary to the fundamental PU/regulatory infeasibility."
+          ],
+          "summary": "As a general engine concept it\u2019s physically plausible, but for a current F1 PU it fails the sanity check because cylinder deactivation and six independent runner throttles for that function are effectively incompatible with the fixed PU hardware and FIA control/actuation constraints."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Structural Load-Path Charge Air Coolers",
+      "car_area": "cooling",
+      "concept_description": "We manufacture the metallic secondary heat exchangers (charge air coolers) and their rigid inlet/outlet pipework out of ultra-stiff structural aerospace alloys. They are mounted spanning the gap between the ICE block and the Survival Cell. While their primary function is cooling the intake charge, their rigid design forms an 'incidental' parallel structural load path.",
+      "performance_mechanism": "This effectively cross-braces the chassis across the engine bay. The resulting ~15% increase in torsional rigidity allows the vehicle dynamics team to run softer mechanical suspension settings without losing aerodynamic platform stability. This increases mechanical tyre grip through low-speed corners, aiding the rear traction constraints mentioned in the engineering wish-list.",
+      "lay_summary": "We build the engine's air coolers out of incredibly rigid metal and bolt them firmly between the chassis and the engine. While they cool the air, they also act like giant structural braces, stiffening the whole car and improving cornering grip.",
+      "enabling_articles": [
+        "C5.4.17",
+        "C9.11",
+        "C7.4.2"
+      ],
+      "regulatory_hook": "The regulations strictly ban parts providing additional load paths between the Survival Cell, ICE, and Gearbox 'unless this is incidental to its principal purpose.' By over-engineering a mandatory metallic heat exchanger, the structural stiffening becomes a legal, incidental byproduct.",
+      "feasibility_and_risk": "The FIA may challenge the thickness and mounting style if they deem it goes beyond 'reasonable for the safe and reliable fulfilment of its purposes'. We must meticulously document the burst-pressure requirements of the cooler to legally justify the thick, structural walls.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited articles exist, and the enabling provisions (C5.4.17 and C9.11) explicitly prohibit additional load paths unless incidental to principal purpose, while C7.4.2 supports the feasibility of a metallic heat exchanger as the proposed incidental structural element.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.4.17",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly limits ICE mountings to specified studs and bans any additional load path between Survival Cell\u2194ICE or ICE\u2194Gearbox unless incidental to the part\u2019s principal purpose; also limits any such incidental connection to what is reasonable for safe/reliable fulfilment."
+            },
+            {
+              "article": "C9.11",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Bans any additional load path from Survival Cell to Gearbox Case beyond the stud path defined in C5.4.17 unless incidental to principal purpose, and further limits structural connection to what is reasonable for safe/reliable fulfilment\u2014directly aligned with the claim."
+            },
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires secondary heat exchangers to be metallic (with limited exceptions for sealing/bonding), which supports the premise of using a mandatory metallic heat exchanger as the candidate component whose primary purpose is heat exchange."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, and the enabling provisions (C5.4.17 and C9.11) explicitly prohibit additional load paths unless incidental to principal purpose, while C7.4.2 supports the feasibility of a metallic heat exchanger as the proposed incidental structural element."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: metallic secondary heat exchangers are permitted, but intentionally using them to create a significant parallel structural load path likely breaches the 'incidental'/'reasonable' limits in C5.4.17/C9.11 without a clear quantitative threshold.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.4.17 and C9.11 both allow an otherwise-prohibited additional load path only if it is (a) incidental to the part\u2019s principal purpose and (b) provides no greater structural connection than is reasonable for safe and reliable fulfilment of that purpose. The concept intentionally over-stiffens the secondary heat exchanger/pipework specifically to create a meaningful parallel structural load path between assemblies. The regulations do not define objective thresholds for (i) when a load path ceases to be 'incidental' or (ii) what stiffness/load transfer is 'reasonable' for cooling hardware, so a compliance determination depends on intent and engineering judgement rather than a clear textual bright line.",
+          "strongest_objection": "The design is expressly 'over-engineered' to function as a structural member spanning ICE and Survival Cell, so the additional load path is not incidental to cooling but a deliberate secondary function; even if it is a legitimate heat exchanger under C7.4.2, C5.4.17/C9.11 prohibit any added structural connection beyond what is reasonable for safe, reliable cooling hardware\u2014using ultra-stiff structural alloys and rigid spanning mounts strongly suggests an unreasonably large structural contribution and a non-incidental purpose.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: metallic secondary heat exchangers are permitted, but intentionally using them to create a significant parallel structural load path likely breaches the 'incidental'/'reasonable' limits in C5.4.17/C9.11 without a clear quantitative threshold."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Using charge-air coolers/pipework as an incidental cross-brace is fundamentally incompatible with the already-stressed PU/chassis load paths and would require non-credible, likely non-compliant structural load introduction to achieve the claimed stiffness gain.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "F1 power unit and survival cell mounting architecture already uses the engine/gearbox as fully stressed members with extremely stiff, regulated structural interfaces; a charge-air cooler and its pipework cannot realistically create a meaningful additional parallel torsional load path across that bay without either (a) relying on prohibited/unsafe load introduction into the survival cell or (b) becoming an impractically massive, non-compliant structural bridge that would compromise crash structures and mandated load paths.",
+          "concerns": [
+            "Thermal expansion and vibration of a heat exchanger/pipework assembly would fight the chassis/engine relative motions, creating fatigue and leak risk at joints; designing it stiff enough to carry structural load while remaining sealed and thermally compliant is a major practical conflict.",
+            "To transmit torsion you need well-defined moment couples into both the ICE and survival cell; typical cooler brackets are designed for local support loads, not torsion transfer, so the required hardpoints and local reinforcements would likely be scrutinized as structural additions rather than 'incidental' mounts.",
+            "Crash and serviceability: a rigid cross-bay member risks becoming a spear/bridge in side/rear impact energy management and makes power unit removal and cooling system servicing far more complex.",
+            "Even if allowed, the claimed ~15% torsional rigidity gain is very unlikely given the baseline stiffness of the stressed PU and survival cell; the cooler would be orders of magnitude less stiff than the primary load path unless made unacceptably heavy/bulky."
+          ],
+          "summary": "Using charge-air coolers/pipework as an incidental cross-brace is fundamentally incompatible with the already-stressed PU/chassis load paths and would require non-credible, likely non-compliant structural load introduction to achieve the claimed stiffness gain."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Decoupled BBW Front-Bias Harvesting Protection",
+      "car_area": "electronics",
+      "concept_description": "A dynamic mapping strategy within the Brake-By-Wire (BBW) system. When the Energy Store (ES) fills mid-lap and the MGU-K can no longer harvest energy (meaning a sudden loss of up to 350kW of rear braking torque), the BBW instantly routes 100% of the driver's hydraulic pedal pressure exclusively to the heavily-cooled front mechanical brakes during the initial braking phase.",
+      "performance_mechanism": "This directly solves WISH-008 (rear brake thermal runaway). By aggressively biasing the mechanical braking load to the front axle precisely when the MGU-K regen drops out, we save the undersized rear mechanical brakes from overheating and failing, ensuring consistent braking performance through the end of the race without carrying massive rear brake ducts.",
+      "lay_summary": "When the battery is full, the rear electric motor stops helping slow the car down, which usually cooks the tiny rear brakes. We programmed the brake-by-wire system to instantly throw all the braking effort to the massive front brakes when this happens, saving the rears from melting.",
+      "enabling_articles": [
+        "C11.6",
+        "C5.2.10"
+      ],
+      "regulatory_hook": "The rules allow the BBW powered control system to independently provide rear brake pressure up to 1.2 times the driver's master cylinder pressure, and do not mandate a fixed front-to-rear hydraulic ratio during partial load, allowing total decoupling of mechanical bias from driver input.",
+      "feasibility_and_risk": "Highly feasible and purely mapped in the control software, but risks unsettling the car's aerodynamic balance under braking if the front bias shift is too abrupt. Driver feedback loop tuning is critical.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Verdict is FAIL because while C11.6 supports the 1.2x powered rear brake pressure point, the other cited enabling article (C5.2.10) is unrelated and does not enable the claimed decoupling/no fixed front-to-rear hydraulic ratio argument.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C11.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C11.6 explicitly allows rear circuit pressure to be provided by a powered control system, capped at 1.2x the concurrently generated rear master cylinder pressure, with a hydraulic fallback if the powered system is disabled."
+            },
+            {
+              "article": "C5.2.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.2.10 is an ERS-K harvested energy per lap limit and contains nothing about brake-by-wire (BBW), hydraulic brake pressure ratios, or front-to-rear brake bias/decoupling; it does not support the claim about partial-load brake ratio or decoupling."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Verdict is FAIL because while C11.6 supports the 1.2x powered rear brake pressure point, the other cited enabling article (C5.2.10) is unrelated and does not enable the claimed decoupling/no fixed front-to-rear hydraulic ratio argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the provided articles clearly forbids the strategy, but its legality would turn on other braking/control-system provisions likely aimed at preventing automated brake-balance/driver-aid behaviour.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited texts (C11.6 and C5.2.10) do not regulate front-to-rear hydraulic pressure distribution, nor do they state a requirement for a fixed or continuous relationship between pedal/master-cylinder pressure and front circuit pressure. C11.6 only constrains how rear pressure may be provided (fail-safe master cylinder connection, 1.2x cap vs rear master cylinder pressure, and control via FIA Control Electronics). The concept hinges on an assumed ability to dynamically decouple front brake pressure from pedal input (routing 100% to the front) at the same time as rear is managed/limited due to harvesting ceasing, but the provided extracts are silent on whether such a rapid, state-dependent redistribution is considered acceptable brake balance control versus an illicit driver-aid. Therefore legality cannot be confirmed or denied from the provided articles alone.",
+          "strongest_objection": "Even if C11.6 allows powered rear pressure, using ES state-of-charge/harvesting availability to trigger an instantaneous shift to 100% front hydraulic braking could be characterised as an automated brake-balance/vehicle dynamics control function (i.e., a driver aid) rather than merely rear brake pressure provision; such functions are typically restricted elsewhere in braking/control systems regulations (not included here). If any article requires the front circuit to be a direct, proportional function of pedal/master-cylinder pressure (or bans automatic brake balance adjustment beyond defined BBW scope), this strategy would likely breach it.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C11.6\u2019s rear-pressure cap (1.2x rear master cylinder) and absence of an explicit fixed hydraulic ratio, but it does not address the likely broader braking-system control restrictions (e.g., prohibitions on automated brake balance modulation, requirements for front circuit direct actuation, or limits on use of non-driver inputs such as ES SoC) that would be the primary basis for an illegality finding.",
+          "summary": "GREY: nothing in the provided articles clearly forbids the strategy, but its legality would turn on other braking/control-system provisions likely aimed at preventing automated brake-balance/driver-aid behaviour."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility, but the strategy must be ramped/limited and validated against stability, regs, and front-brake thermal capacity rather than implemented as a hard 100% front-only step.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "A truly instant step to 100% front-only hydraulic braking is likely to cause rear axle instability (especially entry/low-speed/low-downforce or in yaw), so it may be unsafe/undriveable unless ramped and limited; an abrupt front-bias jump can also spike front lock risk.",
+            "Regulatory/control constraint: BBW control strategies generally must preserve a consistent, predictable pedal feel and avoid discontinuities; any mapping that creates a sudden non-linear relationship between pedal force and total decel may be challengeable and would likely require smoothing/torque blending rather than a hard switch.",
+            "Front thermal/energy capacity: shifting a large fraction of the missing ~350 kW equivalent braking to the front will materially increase front disc/pad temperatures; 'heavily-cooled' fronts may still hit peak temp/oxidation limits over repeated events, so this is a brake sizing/cooling check not just software.",
+            "Vehicle balance interaction: large front-brake demand increases pitch and front ride-height sensitivity, potentially changing aero balance and risking front floor strikes; requires integration with brake migration maps and vehicle dynamics."
+          ],
+          "summary": "No basic physics or packaging impossibility, but the strategy must be ramped/limited and validated against stability, regs, and front-brake thermal capacity rather than implemented as a hard 100% front-only step."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Additive-Manufactured Acoustic Exhaust Baffles",
+      "car_area": "powertrain",
+      "concept_description": "We utilize the 230mm Additive Manufacturing (3D printing) allowance within the 3-into-1 exhaust collector to print a complex, internal labyrinth of Helmholtz resonators and aerodynamic flow baffles. This intricate internal geometry acts as a passive acoustic tuning structure.",
+      "performance_mechanism": "Directly addresses WISH-001 (Acoustically tuned variable-length runners). While physical variable-length runners are heavy and complex, these 3D-printed internal acoustic baffles tune the exhaust pressure waves perfectly. They maintain separation of high-energy exhaust pulses at low RPM to spool the turbine (anti-lag) while allowing smooth, un-choked mass flow at maximum RPM.",
+      "lay_summary": "Instead of using heavy, moving exhaust pipes to keep the turbo spinning at low speeds, we 3D-print an incredibly complex maze inside the exhaust collector. This maze acts like a musical instrument, tuning the exhaust soundwaves to perfectly spool the turbocharger.",
+      "enabling_articles": [
+        "C15.8.7",
+        "C5.8.2"
+      ],
+      "regulatory_hook": "Exhausts must generally be simple wrought or cast metal, but the regulations explicitly grant an 'Exception Zone' allowing Additive Manufacturing inside one 230mm 3-into-1 collector element per bank, permitting unlimited internal geometric complexity.",
+      "feasibility_and_risk": "Extreme thermal stress. Printing thin internal baffles that can survive the 1000\u00b0C+ exhaust gas temperatures without fracturing and destroying the turbine wheel downstream requires cutting-edge Inconel or Titanium-Aluminide printing techniques.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The key enabling AM permission for a 230mm 3-into-1 element per bank is real (C15.8.7), but the cited tailpipe-flow requirement (C5.8.2) does not support the manufacturing/material-constraint part of the claim, and the 'Exception Zone/unlimited complexity' wording is not in the provided text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C15.8.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports that additive manufacture is permitted only in three defined exhaust areas, including one 3-into-1 element per bank with a maximum dimension of 230mm; however it does not state anything about an 'Exception Zone', 'simple wrought or cast metal' elsewhere, or 'unlimited internal geometric complexity'."
+            },
+            {
+              "article": "C5.8.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Only requires turbine exit and wastegate exhaust fluids to pass through the defined Exhaust Tailpipe; it does not address material/process restrictions (wrought/cast) or additive-manufacturing permissions/exceptions."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling AM permission for a 230mm 3-into-1 element per bank is real (C15.8.7), but the cited tailpipe-flow requirement (C5.8.2) does not support the manufacturing/material-constraint part of the claim, and the 'Exception Zone/unlimited complexity' wording is not in the provided text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: additive manufacture is permitted in the 230mm collector, but the regulations provided do not clearly confirm that arbitrarily complex internal resonator/baffle devices are within the intended scope, and the design also risks failing the minimum wall thickness/mass verification requirements.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C15.8.7 clearly permits additive manufacture only within tightly bounded exhaust sub-elements (including one 230mm 3-into-1 element per bank), but it does not explicitly state what internal features are permitted within that element, nor whether the intent is limited to manufacturing method/local geometry vs. allowing functionally active acoustic devices; likewise, the provided C5.8.2\u2013C5.8.4 text imposes flow-path and thickness/mass/lambda requirements but is silent on internal acoustic tuning structures, so legality turns on interpretation of the scope/purpose of the additive exception and any broader (not provided) prohibitions on variable/active exhaust influence or \u201cacoustic devices.\u201d",
+          "strongest_objection": "Even if additive manufacture is allowed in the 230mm 3-into-1 element, a labyrinth of Helmholtz resonators and baffles can be argued to be a deliberately engineered acoustic device (and potentially a flow-conditioning device) rather than a necessary collector geometry; the FIA could contend this exceeds the intended scope of the additive exception and constitutes an impermissible performance-affecting internal structure within the exhaust system (especially if it materially alters pressure waves, scavenging, turbine drive, or tailpipe signature), and may be challenged under general \u2018spirit/intent\u2019 or other exhaust design restrictions not cited here.",
+          "missed_objection": true,
+          "missed_objection_detail": "C5.8.3 (minimum 1.0mm wall thickness and mass-to-CAD correlation) may be difficult to satisfy with complex internal cavities: if the resonators create thin internal partitions or enclosed voids that reduce calculated vs measured mass (e.g., via powder entrapment assumptions or non-uniform thickness), or if any internal wall falls below 1.0mm, the part could fail compliance even though additive manufacture is permitted; this is a more direct, measurable compliance risk than the general \u2018complexity is allowed\u2019 argument.",
+          "summary": "GREY: additive manufacture is permitted in the 230mm collector, but the regulations provided do not clearly confirm that arbitrarily complex internal resonator/baffle devices are within the intended scope, and the design also risks failing the minimum wall thickness/mass verification requirements."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and within a basic sanity check, but the main risks are pressure-loss/flow restriction and survivability/fragment risk rather than a fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The 230mm collector volume is very short relative to dominant exhaust pulse wavelengths, so any Helmholtz/resonator effect will be narrow-band and may not deliver the claimed 'perfect' tuning across the whole RPM range.",
+            "Adding a labyrinth/baffles risks unacceptable pressure loss and increased turbine inlet restriction; if it meaningfully 'separates pulses' it will likely do so by adding impedance, which can hurt peak power/efficiency.",
+            "Thin internal features in the collector face severe thermo-mechanical fatigue, oxidation, and vibration; spallation/fragment release is a credible turbine-damage risk and would need robust feature sizing and post-processing.",
+            "Manufacturability/inspection is non-trivial: complex enclosed cavities are hard to QA (CT scanning) and hard to ensure powder removal and surface finish; roughness also increases heat transfer and pressure drop.",
+            "Any internal volumes/cavities can become hot spots and may increase local wall temperatures, stressing the collector and nearby components."
+          ],
+          "summary": "Physically plausible and within a basic sanity check, but the main risks are pressure-loss/flow restriction and survivability/fragment risk rather than a fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Wastegate-Ejector Exhaust Anti-Lag Pump",
+      "car_area": "powertrain",
+      "concept_description": "We design the mandatory wastegate tailpipe to intersect the main turbine exhaust tailpipe at a highly acute, specially profiled convergent angle. This geometry forms a passive Venturi ejector (jet pump) at the junction point.",
+      "performance_mechanism": "Supports WISH-001 (Turbo lag reduction). When the wastegate opens, the high-velocity, high-pressure bypass gas blows across the acute junction, creating a powerful low-pressure vacuum behind the turbine wheel. This actively sucks exhaust gas out of the turbine, drastically reducing post-turbine backpressure and accelerating the spool rate out of slow corners.",
+      "lay_summary": "We aim the wastegate exhaust pipe so it fires into the main exhaust pipe at a sharp angle. This high-speed jet of gas creates a vacuum that physically sucks exhaust out of the turbo, helping it spin up faster when the driver gets back on the throttle.",
+      "enabling_articles": [
+        "C5.1.14",
+        "C5.8.2"
+      ],
+      "regulatory_hook": "The regulations require that wastegate fluids pass into the main exhaust tailpipe downstream of the turbine, but they completely fail to constrain the angle, nozzle shape, or aerodynamic geometry of this junction, leaving the ejector mechanism unrestricted.",
+      "feasibility_and_risk": "Packaging a highly acute angle pipe junction inside the tightly constrained rear bodywork envelope is difficult. Will require complex shielding to manage the concentrated heat at the ejector junction point.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited articles exist and do support the routing/connection requirement for wastegate and turbine exit fluids into the exhaust tailpipe downstream of the turbine, but they do not support the stronger claim that the regulations 'completely fail to constrain' the junction geometry or leave an ejector mechanism unrestricted.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.1.14",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It does require wastegate exit fluids to pass through a wastegate tailpipe connected to the Exhaust Tailpipe downstream of the turbine wheel, but it does not state (and therefore cannot be cited as stating) that angle/nozzle/aero geometry are 'completely unconstrained' or that an ejector mechanism is unrestricted."
+            },
+            {
+              "article": "C5.8.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It requires all turbine exit and all wastegate exhaust fluids to pass through the defined Exhaust Tailpipe, but it does not address or affirm lack of constraints on junction angle/nozzle/geometry, nor does it explicitly endorse unrestricted ejector mechanisms."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist and do support the routing/connection requirement for wastegate and turbine exit fluids into the exhaust tailpipe downstream of the turbine, but they do not support the stronger claim that the regulations 'completely fail to constrain' the junction geometry or leave an ejector mechanism unrestricted."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: routing requirements are met as written, but the regulations provided are silent on junction shaping, leaving an interpretation risk if the FIA treats an ejector-style merge as an impermissible performance device rather than a simple connection.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.1.14 and C5.8.2 mandate only routing (wastegate fluids must pass through a wastegate tailpipe connected to the exhaust tailpipe downstream of the turbine, and all such fluids must pass through the exhaust tailpipe). They are silent on junction geometry, angle, diffuser/convergent profiling, or any prohibition on shaping the connection to generate an ejector/jet-pump effect. However, the intent of these provisions is plausibly to ensure simple discharge/merging of flows rather than to allow the wastegate line to function as a thrust-augmenting or aerodynamic/flow-energy-recovery device; the boundary between a 'connection' and a deliberately engineered ejector is not defined in the provided text.",
+          "strongest_objection": "Although not explicitly prohibited by C5.1.14/C5.8.2, the concept can be challenged as an attempt to use the wastegate tailpipe connection as a performance device (a passive ejector to reduce backpressure / increase turbine/exhaust massflow management) rather than a mere conduit; if the FIA deems the 'connected to the Exhaust Tailpipe' requirement implies a non-energising merge (i.e., no nozzle/venturi features intentionally designed to entrain/accelerate the main flow), it could be ruled contrary to the purpose/spirit of the exhaust routing rules even without an explicit geometric constraint in these articles.",
+          "missed_objection": true,
+          "missed_objection_detail": "The submission relies only on C5.1.14 and C5.8.2; a stronger potential objection (not addressed in the claim) would likely arise from other sections (e.g., broader prohibitions on exhaust system devices/geometry intended to create additional thrust or aerodynamic influence, or definitions/constraints within C3.9.2 'Exhaust Tailpipe' geometry). Without the full C3.9.2 and any general 'spirit/primary purpose' clauses, legality cannot be confirmed as clearly permitted.",
+          "summary": "GREY: routing requirements are met as written, but the regulations provided are silent on junction shaping, leaving an interpretation risk if the FIA treats an ejector-style merge as an impermissible performance device rather than a simple connection."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not a basic-physics impossibility, but the claimed strong suction-driven lag reduction is likely overstated and the main risks are regs compliance, packaging, and durability/thermal/fatigue at the acute merge.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "You cannot create a \u201cvacuum behind the turbine wheel\u201d in any meaningful way via a post-turbine ejector: the turbine exit pressure is set primarily by turbine flow/work and downstream restriction, so any suction effect will be modest and localized, not a dramatic lag reducer.",
+            "When the wastegate opens you are diverting enthalpy/pressure away from the turbine, which tends to reduce turbine power; any reduction in downstream pressure would need to outweigh this, which is unlikely to be large in typical operating conditions.",
+            "The F1 mandatory single wastegate outlet and exhaust outlet geometry/placement are tightly constrained by regulations; an aggressive acute-angle merge may be limited by required outlet separation/visibility and bodywork constraints (needs a regs check).",
+            "Severe thermal/mechanical loading at the junction (thin-wall Inconel/titanium, local hot spots, vibration, fatigue) and potential for cracking; requires robust support and shielding.",
+            "Potential adverse interactions: increased noise/pressure pulsation, flow separation, and added restriction if the merge is not very carefully contoured; could actually raise backpressure at certain mass flows."
+          ],
+          "summary": "Physically buildable and not a basic-physics impossibility, but the claimed strong suction-driven lag reduction is likely overstated and the main risks are regs compliance, packaging, and durability/thermal/fatigue at the acute merge."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Stratified Combustion via Asymmetric Injector Nozzles",
+      "car_area": "powertrain",
+      "concept_description": "We manufacture a single, bespoke fuel injector nozzle with highly asymmetrical, multi-directional orifices. Using fluid dynamics, we design the orifices to spray a fine, highly-concentrated mist of the allowed 1.0% high-energy non-sustainable fuel additive directly upward toward the spark plug, while the bulk sustainable fuel is sprayed away in a broader cone.",
+      "performance_mechanism": "Satisfies WISH-006 (Optimization for sustainable fuel vaporization). By stratifying the charge (keeping the richest, most energetic mixture near the spark plug), we ensure perfect, immediate ignition. The flame front then smoothly burns the leaner sustainable fuel in the rest of the cylinder, maximizing Brake Thermal Efficiency without knocking.",
+      "lay_summary": "We designed a fuel injector nozzle with custom-shaped microscopic holes. It squirts the most powerful 1% of the fuel directly at the spark plug for a perfect spark, while spreading the rest of the eco-fuel evenly, making the engine run cleaner and harder.",
+      "enabling_articles": [
+        "C5.9.2",
+        "C16.3.4"
+      ],
+      "regulatory_hook": "Only one fuel injector per cylinder is allowed, but the rules explicitly state 'Bespoke injector nozzle designs are permitted' with no geometric spray constraints. Furthermore, the 1.0% non-sustainable additive allowance enables the chemical formulation of this high-energy ignition localized mist.",
+      "feasibility_and_risk": "Very feasible. Requires immense flow-bench testing and precise manufacturing of the micro-orifices. The primary risk is carbon buildup altering the delicate spray pattern over the PU's mandatory multi-race lifespan.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C5.9.2 supports the injector-count and bespoke-nozzle point, but the cited C16.3.4 text (as provided) does not substantiate the claimed 1.0% non-sustainable additive allowance or the asserted combustion/ignition effect, so the enabling basis is only partially supported.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.9.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The article explicitly limits to one fuel injector per cylinder, prohibits injectors upstream of intake valves or downstream of exhaust valves, and explicitly permits bespoke injector nozzle designs; it does not, however, affirmatively state there are 'no geometric spray constraints' beyond what is written."
+            },
+            {
+              "article": "C16.3.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided text is incomplete and only indicates an additive package from non-sustainable sources (per Appendix definitions); it does not, as shown, establish a 1.0% allowance nor explicitly enable a 'high-energy ignition localized mist' chemical formulation."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C5.9.2 supports the injector-count and bespoke-nozzle point, but the cited C16.3.4 text (as provided) does not substantiate the claimed 1.0% non-sustainable additive allowance or the asserted combustion/ignition effect, so the enabling basis is only partially supported."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the injector rule as shown allows bespoke nozzles, but legality hinges on the (missing) full fuel/additive composition and homogeneity provisions and whether deliberate additive stratification is considered an impermissible circumvention.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.9.2 explicitly permits bespoke injector nozzle designs and imposes no stated constraints on orifice geometry, directionality, or creating multiple spray lobes/targeted stratification. C16.3.4 as provided is incomplete (truncated) and does not, on its face, define the quantitative limit, the definition of the additive package, homogeneity requirements, or any prohibition on creating locally enriched mixtures. With only these texts, it is unclear whether directing the non-sustainable additive preferentially (via phase behavior or spray targeting) constitutes an illegal separation/dual-fuel strategy or is simply normal mixture stratification within a single injector and a compliant fuel.",
+          "strongest_objection": "Even with a single injector, the concept\u2019s intent is to spatially segregate the 1.0% non-sustainable additive into a locally concentrated charge near the spark plug, which can be argued to be an attempt to circumvent the additive limit\u2019s purpose by effectively operating a locally higher-additive (higher-energy) mixture than permitted; if the full C16 fuel provisions (definitions of 'fuel', 'additive package', composition/homogeneity requirements, and any bans on fractionation/separation or secondary fluids) require the supplied fuel to be a single homogeneous blend at the injector/combustion chamber, then designing hardware to deliberately fractionate or preferentially deliver the additive would be deemed contrary to the spirit and potentially the letter of those fuel composition rules.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C16.3.4 for the '1.0%' allowance, but the excerpt is incomplete and does not actually state the 1.0% limit, nor does it confirm that such an additive is permitted in the claimed form; the stronger legal risk is that the complete C16 fuel specification likely controls composition, blending, and behavior at the point of use, and may prohibit non-homogeneous delivery or any method that effectively creates different fuels/mixtures from the approved blend.",
+          "summary": "GREY: the injector rule as shown allows bespoke nozzles, but legality hinges on the (missing) full fuel/additive composition and homogeneity provisions and whether deliberate additive stratification is considered an impermissible circumvention."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Plausible in principle as a spray-pattern/stratification optimization with DI, but the \u201cadditive-only to the plug\u201d part won\u2019t be cleanly separable and the concept is mainly limited by mixture redistribution, deposits, and calibration sensitivity rather than any physical impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Modern F1 PUs already run direct injection at very high pressure with combustion strategies that can be close to stratified; incremental gain may be limited and highly calibration-dependent rather than a step-change.",
+            "With a single injector and a single fuel line, you cannot truly \u201cseparate\u201d additive vs base fuel in-cylinder\u2014any stratification comes from transient spray/evaporation/aerodynamics timing effects, not from permanently distinct streams.",
+            "Targeting spray \u201cupward toward the spark plug\u201d is strongly constrained by injector/spark plug packaging and in-cylinder tumble/swirl; flow may quickly redistribute the mixture, reducing the intended concentration gradient.",
+            "Asymmetric micro-orifices can introduce spray-to-spray and injector-to-injector variation and can be more sensitive to wear, deposits, and cavitation, risking drift over the mandated life.",
+            "Localized rich pocket near the plug can increase soot/particulate and deposits, which may hurt reliability and emissions-related constraints/monitoring (even if not a strict rule issue, it\u2019s a practical risk)."
+          ],
+          "summary": "Plausible in principle as a spray-pattern/stratification optimization with DI, but the \u201cadditive-only to the plug\u201d part won\u2019t be cleanly separable and the concept is mainly limited by mixture redistribution, deposits, and calibration sensitivity rather than any physical impossibility."
+        }
+      }
+    }
+  ]
+}

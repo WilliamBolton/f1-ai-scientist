@@ -1,0 +1,1361 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: Suspension member 'not in External Air Stream' \u2194 Suspension Fairings allowed as bodywork",
+      "articles": [
+        "C10.3.6(b)",
+        "C3.17.1",
+        "C3.4.3",
+        "C3.2.2"
+      ],
+      "observation": "Suspension members themselves are generally barred from being in the External Air Stream unless circular, but separate Suspension Fairings are mandatory (unless member circular) and are bodywork. This pushes all aero shaping into fairings, yet the fairing frame-of-reference is the structural member and must have zero DoF relative to it\u2014leaving large design freedom in fairing profile/area within C3.17 bounds, and potential to treat the structural member as a 'carrier' for an aerofoil-like fairing whose primary function can be argued as 'fairing.'",
+      "potential_direction": "Make structural suspension members as thin/packaged as possible (even non-aero), then use maximum-allowed fairing cross-sections (C3.17.3/5) with aggressive leading-edge/twist control within the 15\u00b0 surface-normal rule (C3.17.6) to generate outboard vortex/tyre wake management while staying 'internally sealed.'",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cSuspension Fairings\u201d must be fitted... and must be internally sealed to prevent any internal airflow.",
+        "\u201cThe structural part of each suspension member... Not be in contact with the External Air Stream, unless... circular cross section.\u201d",
+        "\u201cEach Suspension Fairing... be rigid and have zero degrees of freedom relative to the member.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driveshaft fairing legality axis within 25mm \u2194 fairing cross-section constraints",
+      "articles": [
+        "C3.17.5",
+        "C3.17.3",
+        "C10.3.10",
+        "C3.17.6"
+      ],
+      "observation": "Driveshaft fairing compliance is referenced to a 'single nominated legality axis' that must lie within 25mm of the driveshaft over its length. This creates a definitional lever: choose a legality axis that optimizes compliance (aspect ratio/incidence/15\u00b0 normal) and allows the fairing to be geometrically biased relative to the true shaft line while still within 25mm. It\u2019s a classic measurement-reference exploit: legality axis selection is not defined as 'coincident with driveshaft axis.'",
+      "potential_direction": "Nominate a legality axis offset/angled (within 25mm envelope) to permit a fairing that is locally 'misaligned' to the real driveshaft, shaping flow and sealing interfaces to wheel bodywork, while meeting the constant-major-axis-angle limit (\u00b15\u00b0 over suspension movement).",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cwhen taken normal to a single nominated legality axis... must lie in its entirety within 25mm of the driveshaft\u201d",
+        "\u201cmust: respect the criteria of Article C3.17.3 except...\u201d",
+        "\u201cThe angle between the normal... and a plane normal to... legality axis must not exceed 15 degrees.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Shared-attachment suspension fairings get 'minimally necessary exceptions' near junctions",
+      "articles": [
+        "C3.17.4",
+        "C10.3.3",
+        "C3.17.8"
+      ],
+      "observation": "Where suspension members share attachment points (virtual dissection), fairings are allowed exceptions to symmetry, major-axis dimensional limits, aspect ratio and incidence limits close to junctions, plus 'minimal cut outs' for rocker-connected member passage\u2014yet must still seal internally. This creates a localized zone where otherwise strict aerofoil constraints relax.",
+      "potential_direction": "Design complex junction fairings (multi-leg knuckles) that exploit the 'junction exception' volume to generate controlled vortical structures or turning vanes, while keeping the rest of each fairing compliant; integrate local bulges/camber not possible in the prismatic midspan.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cwill be allowed minimally necessary exceptions to Article C3.17.3 (b), (c.ii), (d) and (e) close to the junction\u201d",
+        "\u201cincluding minimal cut outs to allow the passage of a suspension member connected inboard to the rockers\u201d",
+        "\u201cAfter application of any such cut out, the resultant fairings must still seal the internal volume...\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Flexible aerodynamic seals at suspension interfaces \u2194 replacing regulated component surfaces",
+      "articles": [
+        "C3.17.7(h)-(l)",
+        "C3.2.2",
+        "C3.14.1(g)-(h)",
+        "C10.3.6(a)"
+      ],
+      "observation": "Flexible components are permitted between fairings and wheel bodywork/front bodywork/engine cover/tail/gearbox/RW pylon; they may include up to 30mm fillet and can replace parts of the sealed components\u2019 shapes. There are extra exceptions internal to the fillet volume for specific interfaces. This is an interface-coupling carve-out: a flexible piece can legally 'become' portions of otherwise tightly-regulated shapes.",
+      "potential_direction": "Use compliant seals as functional shape-continuations to create quasi-continuous 'shrouds' around tyre/wheel wake region and fairing junctions (especially trackrod-to-front bodywork), exploiting the allowance that 'parts may be replaced with the flexible component' and internal exceptions between fairings and wheel bodywork.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cminimal flexible components may be fitted between a Suspension or Driveshaft Fairing and... Wheel Bodywork...\u201d",
+        "\u201cconform with the shape restrictions of either of the two components... parts of these components may be replaced\u201d",
+        "\u201cexceptions... are permitted in regions internal to the volume bounded by the Fillet Radius...\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Wheel Bodywork 'rigidly secured' to upright but not suspension members\u2014yet upright assembly can include linking components",
+      "articles": [
+        "C3.14.1(g)-(h)",
+        "C10.6.2",
+        "C10.6.1"
+      ],
+      "observation": "Wheel bodywork must be rigidly secured to uprights and not to suspension members, with 'rigidly secured' defined as zero DoF. Meanwhile, uprights may include additional components connecting up to three suspension members before load enters upright, and these are considered part of the upright assembly. This blurs the practical boundary between 'upright' and 'suspension member' and can be used to relocate allowed attachment points for wheel bodywork and seals.",
+      "potential_direction": "Create an upright 'bridge' component (counted as upright) that is the true mounting land for wheel bodywork and seals, positioned to maximize aerodynamic leverage while still satisfying the letter that wheel bodywork is attached to 'upright' not 'members.'",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cWheel Bodywork must... be rigidly secured to the suspension uprights.\u201d",
+        "\u201cWheel Bodywork... not be rigidly secured to the suspension members.\u201d",
+        "\u201cup to three suspension members may be connected together by additional components... considered to be part of the upright assembly.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Suspension member internal content exceptions (lines, looms, strain gauges) \u2194 using members as thermal/pressure conduits",
+      "articles": [
+        "C10.3.6(a)(ii)",
+        "C3.17.1",
+        "C7.3",
+        "C11.5"
+      ],
+      "observation": "Suspension members have explicit exceptions allowing passage of hydraulic brake lines, electrical looms, wheel tethers, and strain gauge systems. There is no explicit prohibition on using permitted lines/looms to influence local temperature/ice accretion/stiffness of adjacent fairings, so long as the fairings remain internally sealed (no airflow). Brake liquid cooling is forbidden, but nothing bans heat transfer via structural conduction from enclosed lines.",
+      "potential_direction": "Route hot/cold fluid lines (within other allowed systems) through suspension members near fairing skins to tune stiffness/deflection and local boundary layer behavior, arguing the primary function remains plumbing/instrumentation and fairing remains sealed.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cMinimal exceptions... the passage of hydraulic brake lines, electrical looms, or wheel tethers.\u201d",
+        "\u201cSuspension Fairings must be internally sealed to prevent any internal airflow.\u201d",
+        "\u201cLiquid cooling of the brakes is forbidden.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Legality Setup definition \u2194 wheel bodywork coordinate system fixed to upright",
+      "articles": [
+        "C10.1.1",
+        "C2.1.3(e)",
+        "C3.4.2",
+        "C3.2.3 (unsprung symmetry)"
+      ],
+      "observation": "Wheel coordinate system is defined at legality setup but then remains fixed relative to the upright for all articulations. Wheel bodywork compliance is assessed in the Wheel Coordinate System; unsprung symmetry is assessed via a 'virtual reorientation' of Wheel Coordinate System axes to car axes. This creates a compliance-mapping opportunity: pick legality setup parameters (within allowed ranges) that bias how wheel bodywork volumes sit relative to ground/car reference during scrutineering vs on-track attitudes.",
+      "potential_direction": "Choose legality setup (front and rear) within allowed Z origin and camber angles (front YW axis at -3\u00b0; rear -1\u00b0) to optimize how wheel bodywork and seals present in regulatory coordinate checks while on-track kinematics yield more favorable effective orientation and clearances.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cAn F1 Team must define a unique \u2018Legality Setup\u2019 for the front axle and for the rear axle.\u201d",
+        "\u201cOnce... defined... maintains a fixed orientation relative to the suspension upright at all other suspension articulations.\u201d",
+        "\u201cBodywork on the Unsprung Mass must respect... when... Wheel Coordinate System axes are... parallel...\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Steering system re-alignment must be monotonic, but kinematic mapping and compliance allowances are open",
+      "articles": [
+        "C10.5.2",
+        "C10.3.1",
+        "C10.2.6",
+        "C3.17.7"
+      ],
+      "observation": "The steering requirement is monotonic function of a single steering wheel rotation about a single axis, but it does not prescribe steering ratio curve, Ackermann profile, compliance steer behavior, or rack architecture beyond limiting inboard attachment points to translate only in Y and fixed distance. Coupled with allowed minimal deformation (C10.3.1) and flexible seals at interfaces, there is substantial architecture freedom.",
+      "potential_direction": "Implement non-linear steering kinematics and compliance steer (still 'reasonable compliance') to achieve speed-sensitive effective toe/Ackermann via structural compliance and geometry, not additional degrees of freedom; integrate seals/fairings to maintain aero sealing through motion.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cre-alignment... uniquely defined by a monotonic function of the rotation of a single steering wheel\u201d",
+        "\u201csave only for the effects of reasonable compliance which does not intentionally provide further degrees of freedom.\u201d",
+        "\u201cinboard attachment points... must remain a fixed distance... and can only translate in Y.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Front suspension kinematics ride height variation limit only for steering sweep \u00b112\u00b0 and defined rigid setup wheel",
+      "articles": [
+        "C10.2.6(b)",
+        "C10.3.7"
+      ],
+      "observation": "The 2mm max ride-height variation constraint is specifically tied to steering-induced kinematics over \u00b112\u00b0 using a prescribed rigid spherical wheel model and legality setup. It doesn\u2019t explicitly constrain effects outside \u00b112\u00b0 (yet car must reach +23\u00b0/-21\u00b0) nor constrain dynamic compliance at speed. This is a test-definition edge case.",
+      "potential_direction": "Design geometry that is compliant within the specified CAD test window (\u00b112\u00b0) but uses elastic compliance/clearance take-up beyond that range (or under load at speed) to produce additional ride-height/platform effects while still meeting the letter of the kinematic test.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cvariation of ride height caused by the suspension geometry\u2019s kinematics must not exceed 2mm over the range of \u00b112\u00b0\u201d",
+        "\u201cCompliance must be demonstrated using CAD... using a rigid set-up wheel of spherical outer surface\u201d",
+        "\u201cpossible to achieve a minimum angle of +23\u00b0/\u221221\u00b0 ...\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Outboard floor/floor-board flexibility tests require sealed rod holes \u2194 potential for 'sealed but compliant' joints near wheel region",
+      "articles": [
+        "C3.18.6",
+        "C3.18.8",
+        "C3.19.4",
+        "C3.2.2"
+      ],
+      "observation": "Flex tests mandate holes for 2.3mm rods and require sealing on both upper and lower surfaces when on circuit. Separately, floor bib area may incorporate compliant material/thin laminate sections to accommodate motion from plank-ground contact. This indicates an acceptance of local compliance for durability; the sealing requirement focuses on leakage, not stiffness. Opportunity: create locally compliant, sealed interfaces that alter effective aero under load while passing prescribed deflection tests at specific points only.",
+      "potential_direction": "Engineer sealed elastomeric/laminate 'hinge' regions around mandated rod-hole sealing hardware and bib-stay region to tune dynamic floor edge attitude near tyres, while ensuring the measured deflection at test points stays within limits.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cBodywork must have holes to allow a 2.3mm diameter rod to pass through. All holes required must be sealed...\u201d",
+        "\u201cFloor Bodywork... may incorporate isolated sections of either compliant material or thin laminate...\u201d",
+        "\u201cAny device... suspected of circumventing the tests... is prohibited.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Wheel rim 'no passage for air between inboard and outboard cavities' but wheel bodywork includes scoops/internals",
+      "articles": [
+        "C10.7.2(e)",
+        "C3.15.5",
+        "C3.16.6-3.16.7",
+        "C3.14.4"
+      ],
+      "observation": "Rim must have no passage for air between rim cavities; yet wheel bodywork provides scoop inlet/outlet and internal cooling ducts within scooped drum with a specific constraint (flow must pass YW=-50, and must not have resultant flux across a defined 155mm circle). This creates a constrained but nontrivial internal aerodynamic device space around brake/inner wheel\u2014particularly because the rim cavity separation rule is about the rim, not the drum/scoops.",
+      "potential_direction": "Use Scooped Drum + Internal Cooling Ducts to create controlled pressure fields and crossflows around the outboard wheel bodywork, maximizing extraction through allowed outlet while respecting the flux prohibition circle and the rim cavity isolation.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThere must be no passage for air between the inboard and outboard cavities of the Wheel Rim.\u201d",
+        "\u201cInternal Cooling Ducts... must lie... within Scooped Drum.\u201d",
+        "\u201cany flow linking the Scoop Inlet to the Scoop Outlet must: pass through the plane YW = -50\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Brake system architecture open beyond core constraints; rear powered pressure allowed up to 1.2\u00d7 driver pressure",
+      "articles": [
+        "C11.1.1",
+        "C11.6",
+        "C8.2.1"
+      ],
+      "observation": "Brakes are heavily constrained in topology (two circuits, one pedal), but rear brake control system permits powered control up to 1.2\u00d7 driver-generated pressure and is controlled by FIA Standard ECU. There is room in how the powered system is implemented (hydraulic architecture, valving strategy within SECU, packaging) and how it interacts with chassis pitch/ride (within suspension prohibitions).",
+      "potential_direction": "Use allowed rear brake control to shape rear axle torque distribution transiently (within lock-up prohibitions) to manage pitch attitude and tyre wake control\u2014effectively a platform-control tool via braking rather than suspension actuation.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cThe pressure in the rear braking circuit may be provided by a powered control system...\u201d",
+        "\u201cIt does not exceed 1.2 times the pressure concurrently generated by the driver...\u201d",
+        "\u201call ... brake system ... must be controlled by the FIA Standard ECU.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Wheel bodywork assembly allows non-intersecting trim exception (Front Lip vs Scooped Drum) \u2194 deliberate gap management",
+      "articles": [
+        "C3.15.2",
+        "C3.14.3(c)",
+        "C3.2.2"
+      ],
+      "observation": "If Front Scooped Drum and Front Lip do not intersect, the Front Outboard Wheel is treated as a non-intersecting assembly, not trimmed/combined. That preserves a controlled gap (not a combined solid), and the regs don\u2019t explicitly ban that gap other than general surface/rigidity requirements. This can be used to tune leakage/jetting around rim-lip region while still meeting visibility/curvature limits and the seal allowances in C3.14.2/3.",
+      "potential_direction": "Intentionally design Front Lip and Scooped Drum with a calibrated non-intersection gap to create an aero 'slot' around the wheel periphery, potentially combined with permitted flexible seals at drum/rim interfaces to control flow directionality.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cIf Front Scooped Drum and Front Lip do not intersect, Front Outboard Wheel must be considered as the non-intersecting assembly...\u201d",
+        "\u201cLip... be fully visible from either inboard or outboard...\u201d",
+        "\u201cWheel Bodywork must... be rigid and rigidly secured to the suspension uprights.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Minimum mass distribution checks only in Qualifying/Sprint Qualifying \u2194 dynamic ballast/fluids elsewhere (limited by C4.4)",
+      "articles": [
+        "C4.2",
+        "C4.4",
+        "C4.3.1",
+        "C10 packaging constraints"
+      ],
+      "observation": "Axle mass distribution constraints apply 'at all times during Qualifying and Sprint Qualifying' only. Outside those sessions, only minimum mass applies. While C4.4 forbids adding substances during Race/Sprint (except compressed gases) and replacement parts cannot be heavier, there remains architecture freedom to bias static distribution for qualy compliance while shifting effective CG/axle loads dynamically via allowable systems (e.g., ERS/fuel usage, brake migration, suspension kinematics) without violating ballast rules.",
+      "potential_direction": "Design suspension anti-dive/anti-squat and compliant kinematics to shift effective axle loads under aero/brake/traction without changing static qualifying distribution; exploit that distribution policing is session-limited.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cAt all times during the Qualifying and Sprint Qualifying Sessions... mass measured at the front axle...\u201d",
+        "\u201cWith the exception of compressed gases, no substance may be added to the car during the Race or Sprint Session.\u201d",
+        "\u201cBallast... remains immobile with respect to the Sprung Mass in its entirety.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension fairing cross-section symmetry & aspect ratio measured normal to load line\u2014load line definition can be gamed via joint locations",
+      "articles": [
+        "C10.3.6(a)",
+        "C3.17.3",
+        "C3.17.6"
+      ],
+      "observation": "Fairing cross-section rules are applied normal to the suspension member's load line, defined as the straight line between inner and outer attachment point centres. If joint centres are positioned (within other geometry constraints) to create a favorable load line orientation, the measurement plane rotates, affecting perceived aspect ratio/incidence and 15\u00b0 normal limit. This is a coordinate/definition coupling between mechanical packaging and aero legality.",
+      "potential_direction": "Adjust inboard/outboard joint centre positions (still meeting C10.3.4 attachment constraints and kinematic requirements) to tilt the load line so that an aerodynamically favorable fairing shape is 'measured' in a more permissive section plane.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cload line (defined as a straight line between the inner and outer attachment point centres of the member)\u201d",
+        "\u201cThe surface bounded by the external cross-section... when taken normal to... load line...\u201d",
+        "\u201cThe angle between the normal... and a plane normal to the corresponding suspension member\u2019s load line... must not exceed 15 degrees.\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Inboard suspension elements allowed (springs/dampers) but remote linkage design is loosely constrained",
+      "articles": [
+        "C10.4.3(a)-(b)",
+        "C10.4.1",
+        "C10.2.6",
+        "C10.4.3 (links paragraph)"
+      ],
+      "observation": "Only springs and dampers are permitted as 'suspension elements', but remote actuation links are allowed provided they are rigid/minimal and don\u2019t subvert C10.2.6 (state defined by rocker angles). The regs do not prescribe anti-roll architecture, third element arrangements, heave/spring combiners beyond the 'only actuated via a single rocker per wheel' rule, leaving broad mechanical topology within that constraint.",
+      "potential_direction": "Create highly optimized heave/roll decoupling and progressive characteristics using permitted series/parallel spring combinations and rigid link geometry, while ensuring the system state remains uniquely defined by two rocker angles per axle.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cinboard suspensions... must only be actuated via a single rocker per wheel\u201d",
+        "\u201cThe only permitted suspension elements are: Springs... Dampers...\u201d",
+        "\u201cLinks may be used... but cannot be used to circumvent or subvert... Article C10.2.6.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: 'No adjustment while car is in motion' \u2194 systems with inertial/hysteresis 'incidental' allowances",
+      "articles": [
+        "C10.2.5",
+        "C10.2.6",
+        "C10.4.3(b)",
+        "C10.4.3 (hysteresis paragraph)"
+      ],
+      "observation": "Active adjustment is banned while moving, and multi-state devices are banned, yet inertial and hysteresis effects are explicitly acceptable if incidental. Dampers may have passive changes in force response, and gas spring function is allowed (\u226410 N/mm). This creates a gray zone: passive, load/velocity-dependent behavior (within damper definition) can be tuned to achieve quasi-platform control without being an 'adjustment.'",
+      "potential_direction": "Develop damper valving (still 'passive') and permitted gas-spring anti-cavitation behavior to create speed/load dependent platform control (e.g., aero load build-up) while arguing all behavior is a continuous passive function\u2014no switches/ratchets/spools as prohibited.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cNo adjustment may be made to any suspension system while the car is in motion.\u201d",
+        "\u201cInertial and hysteresis effects are acceptable provided they are incidental.\u201d",
+        "\u201cValves within a suspension damper element are acceptable... only function is to provide a passive change...\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Wheel debris guards defined by max cross-sectional area per section; no explicit limit on count of sections or porosity pattern complexity",
+      "articles": [
+        "C3.14.9(b)"
+      ],
+      "observation": "Debris guards must form one or more sections, each with cross-sectional area \u22648mm\u00b2 in any YW-plane. The rule limits local section area but does not specify maximum number of sections, total open area, thickness, or whether sections can be shaped to act as flow conditioners (screens/rectifiers) beyond being within RVs. Potentially usable as a wheel-internal flow conditioning device.",
+      "potential_direction": "Implement high-count micro-lattice debris guard that doubles as a flow straightener/pressure drop device to manage scoop massflow and reduce unsteady ingestion sensitivity, while each strut/section respects 8mm\u00b2 criterion.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201ca \u2018Front Debris Guard\u2019 and \u2018Rear Debris Guard\u2019... must: ... form one or more sections... no greater than 8mm2 when intersected by any Yw-plane.\u201d",
+        "\u201clie in their entirety within RV-FWH-SCO and the union of RV-RWH-SCO and RV-RWH-LIP\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Brake disc dimensions fixed but brake cooling via wheel bodywork scoops/ducts is permitted and only partially flux-constrained",
+      "articles": [
+        "C11.3.2-11.3.4",
+        "C3.14.4",
+        "C3.15.5",
+        "C10.8.3(e)"
+      ],
+      "observation": "Brake discs/pads are dimension-limited and liquid cooling forbidden, but wheel bodywork includes scoops and internal cooling ducts (within scooped drum) with a specific flux prohibition region and plane-crossing requirement. Tyre cooling is tightly constrained, but brake cooling via these ducts is still a major design lever; the constraints are geometric/flux-based rather than massflow-based.",
+      "potential_direction": "Maximize brake cooling and wheel wake control by shaping scoop inlet/outlet and internal ducting to create high-energy jets exiting rearward/outboard, while ensuring no net flux across the defined 155mm circle and that inlet air exits only through the outlet as required by aperture conditions.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe diameters of the discs are between 325mm and 345mm for the front...\u201d",
+        "\u201cInternal Cooling Ducts... any flow linking the Scoop Inlet to the Scoop Outlet must: pass through the plane YW = -50\u201d",
+        "\u201cExcept for minimal incidental leakage, all air which enters... must exit...\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension fairing thickness/angle assessment allows pre-edge-radius evaluation for >0.5mm thick fairings",
+      "articles": [
+        "C3.17.6 (last paragraph)",
+        "C3.3.1(a)",
+        "C3.2.6"
+      ],
+      "observation": "For fairings thicker than 0.5mm in their entirety, compliance with the 15\u00b0 normal-angle limit can be determined prior to application of edge radii needed for legality. This can be exploited by designing a near-limit 'sharp' section that is legal pre-radius, then using edge-radius application to materially change the effective aero shape while still being judged on the pre-radius form (depending on FIA interpretation).",
+      "potential_direction": "Create fairing sections whose pre-radius geometry meets 15\u00b0 rule but whose post-radius physical surface yields improved pressure recovery; use manufacturing/edge radii strategically while staying within the allowed 'pre-radius compliance' pathway.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cfor fairings thicker than 0.5mm... compliance... may be determined prior to application of any Edge Radii...\u201d",
+        "\u201cComponents may only be designed to the edge of a Reference Volume... when... require... designed to this limit...\u201d"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Passive heave/roll decoupler using rocker-only topology (quasi-FRH via monotonic springs + velocity-shaped dampers)",
+      "car_area": "suspension",
+      "concept_description": "Design an inboard suspension architecture that strongly separates heave and roll without any hydraulic cross-axle coupling: each wheel actuates its single rocker, but both rockers drive (i) an axle heave spring/damper pack through a rigid summing linkage and (ii) an anti-roll spring through a rigid differencing linkage. The heave pack uses stacked monotonic coil/torsion springs (series/parallel) to create a high heave rate around the aero platform window and a softer rate outside it, plus dampers with strongly velocity-dependent blow-off (high damping at low shaft velocities for aero-load/pitch control; low damping at high velocities for kerb strikes). All links remain rigid and the system \u2018state\u2019 stays uniquely defined by the two rocker angles, with no extra nodes sensing/feeding back.",
+      "performance_mechanism": "Heave stiffness and low-speed damping lock the floor in its best ride-height/rake window during braking, turn-in and cornering load build, keeping underfloor loading consistent and reducing balance migration when active aero states change. At the same time, the high-speed blow-off paths let the wheels move quickly over kerbs and bumps with much less force transmitted into the sprung mass, improving tyre contact and traction. The net lap-time gain comes from (a) being able to run lower mean ride heights without losing platform stability, (b) higher entry confidence (less pitch-induced front locking risk), and (c) earlier throttle due to reduced platform oscillation and better rear tyre load retention.",
+      "lay_summary": "This is a suspension layout that makes the car very stiff in the \u2018aero\u2019 direction (heave) but still compliant over kerbs. It keeps the floor at a consistent height for downforce, yet allows the wheels to absorb bumps without unsettling the car.",
+      "enabling_articles": [
+        "C10.4.1",
+        "C10.4.2",
+        "C10.4.3(a)-(b)",
+        "C10.2.6",
+        "C10.2.5"
+      ],
+      "regulatory_hook": "The rules allow broad inboard topology as long as each wheel actuates a single rocker and the only suspension elements are monotonic springs and passive dampers; inertial/hysteresis effects are acceptable if incidental and there are no multi-state devices or adjustments while moving.",
+      "feasibility_and_risk": "Buildable with conventional rockers, torsion bars and dampers, but packaging the summing/differencing linkages and maintaining low friction/backlash is critical (otherwise hysteresis becomes non-incidental). Risk that any strongly non-linear damping could be viewed as a \u2018multi-state\u2019 device if it resembles switching; must remain continuous passive valving. Final legality may depend on FIA interpretation/Technical Directives on damper valving and what constitutes \u2018incidental\u2019 hysteresis.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and, taken together, they support the concept's compliance argument (single-rocker actuation, only monotonic springs/passive dampers, incidental hysteresis/inertial effects allowed, and bans on adjustment and multi-state/feedback/acceleration-responsive devices).",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the 'single rocker per wheel' requirement and limits actuation to one outboard suspension connection per rocker, consistent with the concept's premise."
+            },
+            {
+              "article": "C10.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports inboard topology constraints: elements connect only to rocker/sprung mass, only rotational nodes, elements function only in parallel, one DOF between end nodes, no functional connection to other parts of an element for feedback, and no non-sensor devices acting on rocker/nodes\u2014consistent with 'broad topology but constrained architecture'."
+            },
+            {
+              "article": "C10.4.3(a)-(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Directly supports 'only springs and dampers' (as defined), requires springs to be monotonic and forbids fluid springs; allows incidental hysteresis; permits passive damper behavior (with limits) and allows small anti-cavitation gas spring\u2014aligns with the claim about monotonic springs, passive dampers, and incidental hysteresis."
+            },
+            {
+              "article": "C10.2.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the claim that the suspension state must be uniquely defined by rocker angle/velocity and that inertial/hysteresis effects are acceptable if incidental; also bans inerters/mass dampers, feedback/ride-height control, multi-state switching/ratchets/spool valves etc., supporting the 'no multi-state devices/triggered changes' portion of the concept."
+            },
+            {
+              "article": "C10.2.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly supports the 'no adjustments while moving' part of the claim ('No adjustment may be made ... while the car is in motion')."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and, taken together, they support the concept's compliance argument (single-rocker actuation, only monotonic springs/passive dampers, incidental hysteresis/inertial effects allowed, and bans on adjustment and multi-state/feedback/acceleration-responsive devices)."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the heave/roll mechanical mixing likely meets the \u201ctwo rockers uniquely define state\u201d intent, but may be judged as prohibited element coupling and/or non-parallel functioning under C10.2.6(f) and C10.4.2(b).",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept relies on rigid summing/differencing linkages that mechanically couple both rockers to common heave and roll elements. While the designer asserts the system has only two DOF (the two rocker angles) and no hydraulic/multi-state devices, the regulations do not explicitly define whether purely kinematic cross-linking that creates \u2018heave\u2019 and \u2018roll\u2019 modes is allowed under (i) C10.4.2(b) (elements must function only in parallel to any other) and (ii) C10.2.6(f) (prohibiting coupling between suspension elements such that the state of one element is used to alter the response of another). Reasonable interpretations differ on whether a mechanical mixer constitutes prohibited coupling/series interaction between elements, or whether it is simply an allowable rigid link remote-actuating permitted spring/damper elements while preserving the unique state requirement in C10.2.6.",
+          "strongest_objection": "C10.4.2(b) and C10.2.6(f): a rigid summing/differencing mechanism means the heave spring/damper and the anti-roll spring are not acting purely \u2018in parallel\u2019 in the sense of being independently connected between rocker and sprung mass; instead, each wheel input is mechanically mixed so that deflection/force in one element depends on the other rocker\u2019s position (and thus on the other wheel\u2019s motion). This can be characterised as element-to-element coupling and/or an effective non-parallel/series functional arrangement, which the articles are aimed at preventing even without hydraulics.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: the heave/roll mechanical mixing likely meets the \u201ctwo rockers uniquely define state\u201d intent, but may be judged as prohibited element coupling and/or non-parallel functioning under C10.2.6(f) and C10.4.2(b)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Mechanically the heave/roll separation via rigid summing/differencing linkages with passive nonlinear springs/dampers is physically plausible and buildable, with the main risks being packaging, stiffness, and friction/backlash rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging/kinematics: fitting rigid summing and differencing linkages plus dampers/springs within the very tight gearbox/bellhousing/crash structure volume (especially at the rear) without compromising stiffness, access, or weight distribution is non-trivial.",
+            "Friction/backlash/hysteresis: multiple rigid links and pivots can introduce non-incidental hysteresis and stiction that will corrupt the intended heave/roll separation and can create handling \u201csteps\u201d even without any hydraulics.",
+            "Load paths and stiffness: the summing/differencing mechanism must be extremely stiff torsionally and laterally; compliance will re-couple heave/roll and can lead to unpredictable aero-platform control under high downforce.",
+            "Durability/fatigue: high alternating loads through small bellcranks/dogbones can drive bearing wear and fretting; any play growth will quickly degrade platform control.",
+            "Nonlinear elements: stacked/series-parallel springing and blow-off damping are mechanically plausible, but the transitions must be smooth; overly sharp \u201cknee\u201d behavior risks drivability issues and (separately) could attract regulatory scrutiny if it resembles a discrete switching state even if passive.",
+            "Thermal management: high low-speed damping for platform control can generate heat in the damper during long high-load corners; needs adequate cooling/mass to avoid fade, though not inherently impossible."
+          ],
+          "summary": "Mechanically the heave/roll separation via rigid summing/differencing linkages with passive nonlinear springs/dampers is physically plausible and buildable, with the main risks being packaging, stiffness, and friction/backlash rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Frequency-selective damping via passive hydraulic \u2018mechanical low-pass\u2019 inside the damper body (kerb compliance without aero-platform loss)",
+      "car_area": "suspension",
+      "concept_description": "Create a damper architecture that behaves like an FSD without any external adjusters: a main piston/valve stack tuned for low-speed control, plus an internal parallel high-speed bypass path that only becomes effective above a defined pressure differential/shaft velocity. Implement the bypass as an internal secondary piston with a calibrated spring preload (continuous, not a latch) and a bleed-orifice network so the effective damping coefficient drops sharply at high shaft speeds but remains high at low-to-medium shaft speeds. Package this into the allowed \u2018damper element\u2019 form factor between permitted nodes on the rocker and sprung mass.",
+      "performance_mechanism": "Kerb strikes are high-velocity inputs; by reducing high-speed damping, the wheel can move without kicking the platform, maintaining contact patch load and reducing tyre unloading/wheel hop. Aero-load and pitch events occur at lower damper velocities; maintaining higher low-speed damping prevents long-period heave/pitch oscillations that destabilize the floor and active-aero balance. This expands the usable setup window: lower ride height and stiffer aero platform without the usual kerb/traction penalty, improving minimum speeds and exit traction consistency.",
+      "lay_summary": "The damper is tuned to be \u2018soft\u2019 to quick bumps but \u2018firm\u2019 to slower body movements. That lets the wheels ride kerbs while the car\u2019s floor stays steady for downforce.",
+      "enabling_articles": [
+        "C10.4.3(b)",
+        "C10.2.5",
+        "C10.2.6"
+      ],
+      "regulatory_hook": "Passive valves within a damper are explicitly acceptable if their only function is to provide a passive change in force response with velocity, and suspension adjustment while moving is forbidden\u2014so the design stays purely passive with no driver/ECU actuation.",
+      "feasibility_and_risk": "Highly feasible (motorsport damper technology), but durability and temperature sensitivity of the bypass calibration are key. Must avoid any mechanism that could be construed as acceleration-sensitive (explicitly banned) rather than velocity-sensitive. FIA scrutiny risk if the internal secondary piston is interpreted as a \u2018switch\u2019; design must be continuously responding to pressure/velocity with no discrete states.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited articles exist and, taken together, they explicitly permit passive damper valves limited to passive velocity-based force response while forbidding in-motion suspension adjustment and various active/triggered/state-changing suspension behaviors.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.4.3(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and defines dampers as velocity-dependent energy dissipaters; also permits incidental hysteresis and allows certain damper-internal features (e.g., anti-cavitation gas spring) consistent with a passive damper concept, while warning against using damping asymmetry to contravene C10.2.6."
+            },
+            {
+              "article": "C10.2.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly states no adjustment may be made to any suspension system while the car is in motion, supporting the claim that driver/ECU actuation/adjustment while moving is forbidden."
+            },
+            {
+              "article": "C10.2.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the passive-only argument by prohibiting acceleration-sensitive damper valves (C10.2.6(a)) and state-changing mechanisms (C10.2.6(g)), while explicitly allowing valves within a damper provided their only function is a passive change in damper force response and they conform to C10.4.3(b)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist and, taken together, they explicitly permit passive damper valves limited to passive velocity-based force response while forbidding in-motion suspension adjustment and various active/triggered/state-changing suspension behaviors."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: a passive high-speed blow-off inside a damper is generally allowed, but if the bypass behaves like a discrete state change or introduces non-incidental hysteresis/time-dependence, it risks contravening C10.2.6(g) and the \u2018incidental hysteresis\u2019 limits in C10.4.3(b)/C10.2.6.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "A purely passive, pressure/velocity-dependent bypass inside a damper is, on its face, consistent with C10.4.3(b) (damper force as a function of relative velocity) and is explicitly contemplated by C10.2.6(g) (valves within a damper acceptable if their only function is a passive change in damper force response). However, the concept\u2019s \u201cdefined pressure differential/shaft velocity threshold\u201d and \u201csharp drop\u201d can be construed as creating two discrete operating states (low-speed vs high-speed) akin to a switch/spool behavior, and if the internal secondary piston/spring arrangement produces non-incidental hysteresis or time-dependent behavior, it could breach C10.4.3(b) (hysteresis only incidental) and/or C10.2.6 (state must be uniquely defined by rocker position/velocity; inertial/hysteresis effects only incidental). The regulations do not define objectively what constitutes a prohibited \u2018switch\u2019 versus a permitted passive blow-off/knee in the force\u2013velocity curve, nor what quantitative level of hysteresis is \u2018incidental\u2019.",
+          "strongest_objection": "The internal spring-preloaded secondary piston acting as a calibrated bypass can be argued to function as a de facto two-regime device (a \u2018valve/switch\u2019 changing characteristics between different states) prohibited by C10.2.6(g), especially if it exhibits a distinct opening/closing threshold and non-incidental hysteresis (different opening vs closing points) or dwell/time dependency; in that case the suspension response would not be a single-valued function of instantaneous relative velocity as intended by C10.4.3(b) and C10.2.6.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: a passive high-speed blow-off inside a damper is generally allowed, but if the bypass behaves like a discrete state change or introduces non-incidental hysteresis/time-dependence, it risks contravening C10.2.6(g) and the \u2018incidental hysteresis\u2019 limits in C10.4.3(b)/C10.2.6."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Mechanistically this is a conventional velocity/pressure-sensitive blow-off/bypass damper concept and is physically buildable within typical F1 damper packaging, with the main risks being regulation interpretation and maintaining stable calibration under heat and transient flow conditions.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "FIA legality risk: if the secondary piston/preloaded bypass produces a very sharp knee or hysteresis, it could be argued to act like a switchable device rather than a continuous damper characteristic; must ensure smooth, monotonic force\u2013velocity behavior with no discrete states.",
+            "Thermal/viscosity sensitivity: the bypass crack pressure and bleed network will drift with temperature and fluid shear, so the high-speed blow-off point may move during a stint unless carefully compensated.",
+            "Cavitation/aeration risk on large kerb events when high-speed damping is reduced; requires adequate gas volume, fluid volume, and internal flow areas to avoid pressure drop below vapor pressure.",
+            "Packaging/rod load and seal friction: adding an internal floating/secondary piston and extra flow paths can increase length, mass, and side-load sensitivity; needs robust guidance to avoid stiction that would undermine the intended FSD-like behavior.",
+            "Repeatability and durability: small orifices/bleeds are contamination-sensitive and can clog or wear, changing the knee point and causing inconsistent behavior."
+          ],
+          "summary": "Mechanistically this is a conventional velocity/pressure-sensitive blow-off/bypass damper concept and is physically buildable within typical F1 damper packaging, with the main risks being regulation interpretation and maintaining stable calibration under heat and transient flow conditions."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Load-line steering of suspension fairing legality to unlock more aggressive fairing incidence without violating section rules",
+      "car_area": "suspension",
+      "concept_description": "Reposition the inner/outboard joint centre locations (within pickup constraints) to deliberately rotate each suspension member\u2019s load line such that the C3.17 cross-section checks (aspect ratio, incidence, and 15\u00b0 surface-normal rule) are evaluated in a more favorable plane. The structural member itself is packaged as a minimal \u2018carrier\u2019 (thin, strength-driven), while the externally-visible shape is dominated by the mandatory sealed suspension fairing. This allows the fairing\u2019s major axis and local camber distribution to be optimized for the actual on-car flow direction while still passing the regulation\u2019s load-line-referenced geometry checks.",
+      "performance_mechanism": "Better-aligned fairing sections reduce local drag and improve downstream flow quality into the floor/sidepod and around the tyre. Because the fairing is mandatory and can be relatively large (up to the dimensional limits), tuning its effective incidence and thickness distribution can recover meaningful front-end efficiency, reducing sensitivity to yaw and steering lock while providing a cleaner flow environment for the rest of the car. The lap-time gain is primarily from higher aero efficiency (downforce per drag) and more consistent aero balance through steering inputs.",
+      "lay_summary": "Instead of only reshaping the fairing, we also slightly change where the suspension joints sit so the fairing\u2019s \u2018legal\u2019 orientation matches the real airflow. That unlocks a more aerodynamically efficient suspension fairing without breaking the fairing rules.",
+      "enabling_articles": [
+        "C3.17.3",
+        "C3.17.6",
+        "C10.3.4",
+        "C10.3.6(a)",
+        "C3.4.3"
+      ],
+      "regulatory_hook": "Suspension fairing legality is assessed normal to the member\u2019s load line (defined by attachment point centres). The regulations constrain fairing section properties relative to that load line but do not require the load line to align to any specific global direction\u2014so joint placement can legitimately change the reference used for fairing compliance.",
+      "feasibility_and_risk": "Feasible but constrained by kinematics, structural load paths, wheel rim clearance, and the steering/ride-height kinematic limits. Primary risk is compromising suspension geometry targets (camber gain/anti-dive) or increasing compliance. Also a risk of FIA pushback if the approach is deemed \u2018designed to enhance aerodynamic effects\u2019 of non-bodywork; mitigate by emphasizing fairings are explicitly permitted bodywork and the structural member is not shaped for aero.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core load-line and fairing-assessment citations (C3.17.3/C3.17.6/C10.3.6(a)/C3.4.3) support the argument, but C10.3.4 is misused as an enabling citation because it addresses attachment-point location constraints rather than fairing legality assessment.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.17.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports that suspension fairing cross-sections are assessed normal to the corresponding suspension member\u2019s load line (as defined by C10.3.6(a)) and sets geometric limits relative to that frame."
+            },
+            {
+              "article": "C3.17.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Supports the idea that fairing surface angle limits are defined relative to a plane normal to the member\u2019s load line (or driveshaft legality axis), reinforcing that the member-defined axis is the reference for legality checks."
+            },
+            {
+              "article": "C10.3.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about permitted locations of outboard attachment points (and special cases near rockers), not about how fairing legality is assessed; it doesn\u2019t support the load-line-based fairing assessment argument."
+            },
+            {
+              "article": "C10.3.6(a)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines the suspension member load line as the straight line between inner and outer attachment point centres; since this definition is purely based on attachment points, changing joint placement changes the load line used for the 'normal to load line' assessments."
+            },
+            {
+              "article": "C3.4.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States the frame of reference of any suspension fairing is the structural suspension member it is attached to, consistent with assessing fairing legality relative to the member rather than a global axis."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core load-line and fairing-assessment citations (C3.17.3/C3.17.6/C10.3.6(a)/C3.4.3) support the argument, but C10.3.4 is misused as an enabling citation because it addresses attachment-point location constraints rather than fairing legality assessment."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "No single cited article clearly forbids choosing joint-centre locations to rotate the load-line legality reference, but the approach sits in a purposive/anti-circumvention grey area and is vulnerable to explicit failure if any structural member is exposed or if the fairing\u2019s 3D shaping violates the 15\u00b0 surface-normal constraint.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.17.3 and C3.17.6 deliberately define legality in planes normal to the member\u2019s load line (itself defined purely by the inner/outer joint centres in C10.3.6(a)), and there is no explicit requirement that this load line be \u201crepresentative\u201d of the external fairing\u2019s aerodynamic orientation or that joint centres cannot be positioned with the intent to influence the reference plane. However, the overall framework (C3.4.3 frame-of-reference tied to the structural member; C10.3.1 uniqueness/no intentional extra DOF; and the constant-incidence/major-axis constraints in C10.3.6(c) and C3.17.3(e)) suggests an intended coupling between structural member orientation and the assessed fairing geometry. Whether a purposeful \u2018gaming\u2019 of the load-line reference is considered acceptable is not explicitly resolved by the cited text and would hinge on \u201cspirit\u201d/purpose interpretation rather than a clear textual prohibition.",
+          "strongest_objection": "The concept risks creating a suspension fairing whose externally visible aerodynamic section is effectively not \u201cindexed\u201d to the structural member in any meaningful way, contrary to the intent of C3.4.3 (fairing frame of reference is the structural member) and the use of the member\u2019s load line as the sole legality axis in C3.17.3/C3.17.6; the FIA could argue that joint-centre placement done primarily to rotate the legality plane, rather than for suspension kinematics/strength, is an artificial circumvention of the fairing-shape restrictions and therefore should be deemed non-compliant under purposive interpretation even if not expressly prohibited.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger technical attack than the \u2018load-line gaming\u2019 theory is that the \u201cminimal carrier + dominant fairing\u201d approach can easily fail C10.3.6(b): the structural part must not be in contact with the External Air Stream unless it is circular. If any portion of the structural member is exposed (including at interfaces, cut-outs, or tolerance gaps), it becomes an explicit breach. Additionally, if the fairing\u2019s surface is optimized with significant 3D camber/twist aligned to on-car flow, it may breach C3.17.6 (15\u00b0 surface-normal rule) away from the permitted \u2018close to\u2019 regions, because that rule effectively demands an almost-extruded shape relative to the load-line-normal plane.",
+          "summary": "No single cited article clearly forbids choosing joint-centre locations to rotate the load-line legality reference, but the approach sits in a purposive/anti-circumvention grey area and is vulnerable to explicit failure if any structural member is exposed or if the fairing\u2019s 3D shaping violates the 15\u00b0 surface-normal constraint."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics/packaging impossibility\u2014using permitted fairings while tuning pickup-defined load-line orientation to make C3.17 section checks more favorable is plausible, with main limitations being kinematic/structural knock-ons and regulatory interpretation rather than a hard engineering showstopper.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Suspension pickup relocation is tightly constrained by kinematics/packaging (rim/tyre/steering lock, brake duct/rod routing, wishbone separation for stiffness), so the available rotation of the load line may be small in practice.",
+            "Risk of unintended compliance/stiffness changes: moving joint centres and introducing a thin structural carrier can increase bending and local stresses at inserts, potentially driving weight and deflection back up to regain stiffness.",
+            "Fairing-to-structure interface must remain robust: sealed fairing requirements plus impacts/debris can create durability issues if the fairing becomes large and thin while the carrier is minimal.",
+            "Regulatory risk (non-physical): if FIA interprets the geometry manipulation as using suspension members primarily for aero influence, it could attract scrutiny even if technically within the written checks."
+          ],
+          "summary": "No obvious physics/packaging impossibility\u2014using permitted fairings while tuning pickup-defined load-line orientation to make C3.17 section checks more favorable is plausible, with main limitations being kinematic/structural knock-ons and regulatory interpretation rather than a hard engineering showstopper."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Junction \u2018knuckle fairings\u2019 using shared-attachment exception zones as local turning vanes",
+      "car_area": "suspension",
+      "concept_description": "Exploit the relaxed constraints close to junctions where suspension members share an attachment point by designing a multi-leg, internally sealed junction fairing (aerodynamic \u2018knuckle\u2019) with localized bulges/camber and controlled thickness transitions that would be illegal in the prismatic midspan. Integrate the junction fairing with a short, physically unified fairing assembly that later virtually dissects into discrete fairings for legality, keeping the aggressive shaping confined to the exception zone around the shared attachment.",
+      "performance_mechanism": "Suspension junctions are high-interference regions that often shed losses and unsteadiness. A shaped junction fairing can reduce separation and better guide flow around the upright/wheelhouse entry, stabilizing front aero load in yaw and during steering. The benefit is consistency: less variation in front-end aero balance as steering angle and ride height change, improving driver confidence and tyre management.",
+      "lay_summary": "We sculpt the suspension fairing only where the rules relax\u2014right near the joint where multiple arms meet. That cleans up a messy airflow region and makes the front aero more consistent when steering and in crosswinds.",
+      "enabling_articles": [
+        "C3.17.4",
+        "C10.3.3",
+        "C3.17.8",
+        "C3.17.1"
+      ],
+      "regulatory_hook": "Near shared attachment points, fairings are allowed minimally necessary exceptions to several cross-section and incidence constraints, as long as they remain internally sealed. Virtual dissection rules also permit solitary fairings that transition to discrete ones with localized exceptions.",
+      "feasibility_and_risk": "Manufacturable with composite fairings but requires tight control of sealing and assembly tolerances. Risk that FIA deems shaping not \u2018minimally necessary\u2019\u2014must justify features as required for packaging/clearance/transition and keep aggressive shaping strictly local. Also risks added mass and potential debris damage at exposed junctions.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and collectively support the concept\u2019s claims about virtual dissection, localized minimally necessary exceptions near shared junctions/transition points, and the requirement that fairings remain internally sealed.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.17.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly states that where suspension fairings share an attachment point they are virtually dissected into discrete components and are allowed minimally necessary exceptions to several constraints near the junction, provided the internal volume remains sealed from the external airstream."
+            },
+            {
+              "article": "C10.3.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States suspension members having shared attachment points will be considered by a virtual dissection into discrete members, supporting the 'virtual dissection' premise used in the concept."
+            },
+            {
+              "article": "C3.17.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Allows a solitary fairing formed by uniting Suspension Fairings with the Driveshaft Fairing, treats it by virtual dissection into discrete fairings, and permits minimally necessary exceptions close to a single junction where the fairings transition from virtually discrete to physically discrete."
+            },
+            {
+              "article": "C3.17.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires suspension fairings (with an exception for circular cross-section members) and mandates they be internally sealed to prevent internal airflow, aligning with the claim's 'internally sealed' condition."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and collectively support the concept\u2019s claims about virtual dissection, localized minimally necessary exceptions near shared junctions/transition points, and the requirement that fairings remain internally sealed."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: junction-zone exceptions exist, but the proposed \u2018knuckle\u2019 depends on subjective interpretation of \u201cminimally necessary\u201d and \u201cclose to the junction,\u201d and would face strong challenge as an aerodynamic circumvention unless tightly justified and demonstrably sealed.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.17.4 and C3.17.8 do allow \u201cminimally necessary exceptions\u201d to specific cross\u2011section/incidence constraints near a junction, but the concept relies on an expansive interpretation of what is \u201cminimally necessary\u201d and of where the \u201cclose to the junction\u201d zone begins/ends. The rules provided do not define objective geometric limits, functional necessity tests, or measurement methodology for these exceptions, so whether localized bulges/camber and thickness transitions are genuinely necessary to effect the junction (versus primarily aerodynamic) is interpretation-dependent. Likewise, creating a physically unified \u2018knuckle\u2019 that is then \u2018virtually dissected\u2019 is contemplated, but only insofar as the unified shape can still be said to be comprised of discrete fairings with only minimally necessary local exception; where that line is drawn is not specified.",
+          "strongest_objection": "The aggressive shaping (bulges/camber/thickness transitions) is very likely not \u201cminimally necessary\u201d to achieve the junction/clearance/cut-out function contemplated by C3.17.4/C3.17.8, but instead an aerodynamic device; therefore the assembly would be considered an attempt to circumvent the intent of the limited junction relief and should be rejected unless the team can demonstrate each deviation is strictly required for structural packaging/clearance and is tightly confined to the immediate junction region.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept focuses on junction exceptions and virtual dissection but underplays the hard backstop that, even after any cut-out/exception, the fairings \u201cmust still seal the internal volume of the fairings from the External Air Stream\u201d (C3.17.4) and must be \u201cinternally sealed\u201d (C3.17.1). A multi-leg \u2018internally sealed junction fairing\u2019 is feasible, but complex transitions, part splits, and any intended pressure equalisation paths risk being interpreted as non-sealed or as creating internal-to-external leakage paths, which would be an objective compliance failure if present.",
+          "summary": "GREY: junction-zone exceptions exist, but the proposed \u2018knuckle\u2019 depends on subjective interpretation of \u201cminimally necessary\u201d and \u201cclose to the junction,\u201d and would face strong challenge as an aerodynamic circumvention unless tightly justified and demonstrably sealed."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and structurally plausible with composites and could improve junction flow consistency, with the main risk being FIA legality/interpretation and practical robustness rather than any fundamental engineering impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": "null",
+          "concerns": [
+            "Regulatory interpretation risk: the FIA may judge any locally aggressive bulges/camber as not 'minimally necessary' for the suspension/attachment function and therefore an illegal aerodynamic device, even if confined to the junction exception zone.",
+            "Mechanical/practical risk: adding a sealed, unified junction fairing can complicate suspension assembly, inspection access, and fastener/tool clearance; tolerance stack-up could lead to rubbing at full steer/bump or contact under compliance.",
+            "Durability risk: exposed junction fairings are debris/kerb sensitive; damage could change local aero and potentially create sharp edges or loose parts requiring robust retention and fail-safe design.",
+            "Thermal/contamination: depending on proximity to brakes/upright, heat and brake dust could degrade resin/paint and sealing; any internal cavities must be vented/managed to avoid pressure pumping or water ingress issues.",
+            "Mass/stiffness trade: local fairings can add unsprung mass if attached to upright-side members or increase loads on wishbone skins; ensure they do not compromise member stiffness or fatigue life."
+          ],
+          "summary": "Physically and structurally plausible with composites and could improve junction flow consistency, with the main risk being FIA legality/interpretation and practical robustness rather than any fundamental engineering impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Flexible aero-seal \u2018boot\u2019 between trackrod fairing and front wheel bodywork to stabilize wheelhouse pressure and steering aero sensitivity",
+      "car_area": "suspension",
+      "concept_description": "Add a compliant sealing boot between the trackrod (or other front suspension fairing) and the front wheel bodywork (scooped drum/lip region), using the allowed flexible components and fillet volume to create a quasi-continuous shroud around the gap that opens/closes with steering and heave. The boot is designed as a preloaded composite-elastomer laminate that maintains contact or near-contact across the motion envelope without being a rigid connection to the suspension member. Where permitted, allow the flexible piece to replace portions of the adjoining component surfaces to create a cleaner, continuous contour.",
+      "performance_mechanism": "The wheelhouse is extremely sensitive: small gap changes can cause large swings in local pressure, which feed back into front downforce and cooling flow stability. A controlled seal reduces leakage paths and makes the pressure field around the scoop and around the fairings more repeatable over steering angle and ride height. This improves aero consistency in traffic and crosswinds and can reduce cooling drag by allowing smaller scoop massflow margins.",
+      "lay_summary": "A flexible seal bridges the moving gap between suspension fairings and the wheel bodywork. It keeps the airflow around the front wheel more controlled as the suspension and steering move, improving consistency and reducing drag from unnecessary leakage.",
+      "enabling_articles": [
+        "C3.17.7(h)-(l)",
+        "C3.14.1(g)-(h)",
+        "C3.2.2",
+        "C3.4.2",
+        "C3.4.3"
+      ],
+      "regulatory_hook": "The regulations explicitly permit minimal flexible components between suspension/driveshaft fairings and wheel bodywork/front bodywork/etc., including the ability for those flexible parts to replace portions of the adjoining shapes and with defined fillet allowances inside that interface volume.",
+      "feasibility_and_risk": "Feasible; key is wear resistance, avoiding trapping debris, and ensuring it remains \u2018minimal\u2019 and not a new aerodynamic device in its own right. Also must ensure wheel bodywork remains rigidly secured to the upright (the seal cannot become a structural tie to suspension members). FIA interpretation risk around what constitutes \u2018minimal\u2019 and whether contact seals are acceptable.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core permission for minimal flexible sealing components with replacement and fillet allowances is supported by C3.17.7 (and reinforced by the exception in C3.2.2), but several cited \u2018enabling\u2019 articles (C3.14.1(g)-(h), C3.4.2, C3.4.3) are primarily definitional/constraints and do not themselves substantiate the claimed permissions.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.17.7(h)-(l)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly permits \u201cminimal flexible components\u201d between Suspension/Driveshaft Fairings and listed components; allows fillet radius up to 30mm, requires conformity to either sealed component\u2019s shape, explicitly clarifies adjoining parts may be replaced by the flexible component, and provides additional exceptions within the fillet-bounded volume for specified interfaces."
+            },
+            {
+              "article": "C3.14.1(g)-(h)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This is about Wheel Bodywork rigidity and mounting: it must be rigid and rigidly secured to uprights and not rigidly secured to suspension members (except permitted aerodynamic seals). It does not itself explicitly permit the flexible interface concept; it mainly constrains how Wheel Bodywork may be attached."
+            },
+            {
+              "article": "C3.2.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Sets the general rigidity/continuous-surface requirement but explicitly carves out \u201cAerodynamic and flexible seals allowed by ... C3.17.7,\u201d thereby supporting that such flexible seals are permitted notwithstanding the general rigidity rule."
+            },
+            {
+              "article": "C3.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Defines that only Wheel Bodywork per C3.14/C3.15 is permissible and sets its frame of reference; it does not provide permission for flexible components or replacement/fillet allowances at interfaces."
+            },
+            {
+              "article": "C3.4.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "States only Suspension Fairings defined in C3.17 are permissible and defines their frame of reference; it does not itself grant the flexible-interface permissions (those are in C3.17.7)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core permission for minimal flexible sealing components with replacement and fillet allowances is supported by C3.17.7 (and reinforced by the exception in C3.2.2), but several cited \u2018enabling\u2019 articles (C3.14.1(g)-(h), C3.4.2, C3.4.3) are primarily definitional/constraints and do not themselves substantiate the claimed permissions."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: local flexible seals at the suspension-fairing-to-wheel-bodywork interface are permitted, but a quasi-continuous preloaded shroud that effectively closes the gap through motion likely exceeds what \u2018minimal\u2019 and the 30mm fillet-based allowance were intended to permit, without a crisp single-article prohibition.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.17.7 clearly permits \u201cminimal flexible components\u201d to maintain an aerodynamic seal between a Suspension/Driveshaft Fairing and Wheel Bodywork, and explicitly allows replacement of portions of the adjoining component surfaces (C3.17.7(i)). However, the concept\u2019s intent to create a quasi-continuous shroud that maintains contact/near-contact through steering and heave pushes beyond what \u201cminimal\u201d and \u201cfillet radius up to 30mm\u201d (C3.17.7(h)) would reasonably mean. The rules do not precisely define \u2018minimal\u2019 by area/length/coverage, nor do they clearly state whether a long, preloaded boot that is functionally a moving fairing extension (rather than a local seal) is acceptable. The additional exceptions inside the fillet volume at straight-ahead/legality setup (C3.17.7(k),(l)) also don\u2019t explicitly authorize a large sealing system that remains effective across the full motion envelope; they only relax (h) and (i) in that specific condition and region.",
+          "strongest_objection": "Even if nominally a \u2018seal\u2019, a preloaded laminate boot designed to maintain near-continuous closure over the steering/heave envelope is arguably not a \u201cminimal flexible component\u201d but an aerodynamic device intended to control wheel/suspension-gap flow; that invites a C3.2.2 challenge (non-uniform/non-hard surface and/or a movable aerodynamic surface) and a purposive reading of C3.17.7 that it is limited to small local sealing pieces rather than a long shroud that effectively extends either the Wheel Bodywork or the Suspension Fairing.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger line of attack than just \u2018minimality\u2019 is classification/frame-of-reference: if the boot replaces portions of Wheel Bodywork and Suspension Fairing surfaces and spans the interface, it may be difficult to classify as Wheel Bodywork (must be rigid and rigidly secured to uprights per C3.14.1(g)) or as a Suspension Fairing feature (must be rigid/zero DOF to the member per C3.17.2(b)). While C3.17.7 creates an exception for flexible seals, it may not extend to making a substantial part of either component\u2019s external aerodynamic surface flexible over a large area; this becomes an interpretation fight about how far C3.17.7(i) \u2018replacement\u2019 can go without undermining the rigidity requirements of C3.14.1(g) and C3.17.2(b).",
+          "summary": "GREY: local flexible seals at the suspension-fairing-to-wheel-bodywork interface are permitted, but a quasi-continuous preloaded shroud that effectively closes the gap through motion likely exceeds what \u2018minimal\u2019 and the 30mm fillet-based allowance were intended to permit, without a crisp single-article prohibition."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics or packaging impossibility, but the main risk is FIA legality/interpretation of a compliant sealing shroud plus real-world wear/debris reliability at the wheel.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: any intent or effect of creating a continuous shroud/seal could be interpreted as a movable aerodynamic device or as using a flexible element beyond 'minimal' fairing/joint treatment; this is likely to be scrutinized heavily.",
+            "Regulatory risk: if the boot makes sustained contact and acts like a labyrinth/contact seal, FIA may view it as an aerodynamic device whose deformation with steering/heave is used to control flow (even if non-structural).",
+            "Practical durability: continuous rubbing/near-rubbing in a high-debris, high-water environment at wheel speeds can cause rapid wear, delamination, heat build-up, or shedding fragments (and you must avoid creating loose parts).",
+            "Contamination/jamming: rubber pickup, stones, and carbon dust could wedge the boot, affecting steering return or causing intermittent contact loads on the trackrod fairing/upright.",
+            "Aero repeatability may degrade over a stint as the boot wears or changes stiffness with temperature, potentially making performance less consistent than the open-gap baseline."
+          ],
+          "summary": "No obvious physics or packaging impossibility, but the main risk is FIA legality/interpretation of a compliant sealing shroud plus real-world wear/debris reliability at the wheel."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Upright \u2018bridge\u2019 mount for wheel bodywork to place scoops/lips where aero wants them while staying off suspension members",
+      "car_area": "suspension",
+      "concept_description": "Design an additional upright-assembly component (a stiff bridge/halo around the upright) that connects up to three suspension members before their loads enter the upright, but is itself classified as part of the upright assembly. Use this bridge as the primary hard-mount land for wheel bodywork, scoop duct supports, and flexible seal interfaces\u2014positioned to optimize wheel bodywork placement and stiffness, especially under brake torque and kerb impacts. The bridge is engineered for torsional stiffness to reduce hysteresis in the rack\u2013tie-rod\u2013upright loop as well.",
+      "performance_mechanism": "Wheel bodywork effectiveness depends on precise positioning relative to the wheel and ground; deflection and hysteresis make aero and brake cooling inconsistent. A purpose-designed upright bridge shortens load paths, raises local stiffness, and gives more freedom to mount wheel bodywork in the best location without violating the \u2018not attached to suspension members\u2019 rule. Secondary gain: improved steering precision because the upright assembly flexes less under combined braking/lateral loads.",
+      "lay_summary": "We add a stiff structural \u2018bridge\u2019 that is legally part of the upright, and mount the wheel bodywork to it instead of relying on flexible brackets near the suspension arms. That keeps the wheel aero pieces in the right place under load and also sharpens steering feel.",
+      "enabling_articles": [
+        "C10.6.2",
+        "C10.6.1",
+        "C3.14.1(g)-(h)"
+      ],
+      "regulatory_hook": "Wheel bodywork must be rigidly secured to the upright and not to suspension members, but the upright assembly may include additional components connecting up to three suspension members that are explicitly considered part of the upright assembly\u2014creating legal freedom to relocate and stiffen the mounting architecture.",
+      "feasibility_and_risk": "Structurally challenging due to unsprung mass growth and fatigue under brake and kerb loads; must be very weight-efficient (high-modulus composites or permitted metals). Packaging with brake caliper, wheel rim envelope, and debris guard volumes is tight. Also depends on materials permitted for upright assembly (referenced in C10.6.2 but material list not provided here), so legality may hinge on C15 details not included.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and, taken together, they support the concept\u2019s compliance argument that wheel bodywork must mount rigidly to the upright (not suspension members) while allowing certain extra connecting components to be treated as part of the upright assembly.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.6.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly allows (exceptionally) up to three suspension members to be connected together by additional components before loads pass into the upright, and deems those components part of the upright assembly\u2014supporting the claimed freedom to add connecting/mounting architecture as 'upright assembly'."
+            },
+            {
+              "article": "C10.6.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines the upright as the structural outboard component providing mounting/kinematic restraint/load paths between wheel axle and suspension member outboard attachments; consistent with the claim\u2019s premise that wheel bodywork is secured to the upright/upright assembly rather than suspension members."
+            },
+            {
+              "article": "C3.14.1(g)-(h)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States wheel bodywork must be rigid and rigidly secured to the suspension uprights and must not be rigidly secured to the suspension members (with 'rigidly secured' meaning no degree of freedom), directly supporting the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and, taken together, they support the concept\u2019s compliance argument that wheel bodywork must mount rigidly to the upright (not suspension members) while allowing certain extra connecting components to be treated as part of the upright assembly."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the text of C10.6.2 supports classifying a limited member-connecting component as part of the upright assembly, but using it as a primary wheel-bodywork/duct mounting architecture pushes beyond the clearly described purpose and could be deemed a circumvention of the wheel bodywork attachment principles.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C10.6.2 explicitly allows up to three suspension members to be connected together by additional components before their load is passed into the upright, and deems those components part of the upright assembly; however, it is not explicit that such a component may be used as the primary rigid mounting structure for Wheel Bodywork and duct supports (i.e., functions beyond 'connecting suspension members' and 'carrying loads into the upright'), nor how far that component may extend/where it may be located relative to YW=0 while still being considered within the intent of an 'upright assembly'.",
+          "strongest_objection": "Even if the bridge is 'considered part of the upright assembly' under C10.6.2, its purpose and geometry (a stiff halo/bridge providing primary hard points for wheel bodywork, seals, and ducts, plus steering-loop stiffness) risks being viewed as an outboard suspension-mounted bodywork carrier/secondary structure rather than an upright feature; if any wheel bodywork ends up being rigidly secured to a structure that is, in substance, a suspension-member connecting bracket (i.e., a suspension-member-borne bodywork support), the FIA could treat this as a circumvention of C3.14.1(h) ('not be rigidly secured to the suspension members') and/or as undermining C10.6.2's requirement that loads from suspension members be 'individually and entirely' carried by the upright (by effectively creating an alternate load-sharing frame among members).",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: the text of C10.6.2 supports classifying a limited member-connecting component as part of the upright assembly, but using it as a primary wheel-bodywork/duct mounting architecture pushes beyond the clearly described purpose and could be deemed a circumvention of the wheel bodywork attachment principles."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and plausible as an upright-assembly stiffness/mounting structure, with the main non-fatal risks being regulation interpretation, packaging, unsprung mass, and durability near the brakes.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory classification risk: if the bridge meaningfully carries suspension loads, the FIA may deem it a suspension member rather than part of the upright/assembly, potentially triggering the 'no bodywork attached to suspension members' and/or suspension geometry definitions depending on the exact wording in the current Technical Regulations.",
+            "Packaging risk around wheel rim envelope, brake caliper/disc, ducting, wheel tethers, and steering arm; a true 3-member 'pre-upright' load-collecting bridge can easily clash with the wheel/knuckle volumes and steering lock requirements.",
+            "Unsprung mass and inertia increase could be significant; adding a stiff external halo/bridge around the upright tends to be mass-inefficient unless it replaces existing structure rather than being purely additive.",
+            "Thermal and fatigue environment is severe (brake heat soak, kerb impacts, high-cycle loads); composite solutions in particular would need robust thermal isolation and damage tolerance to avoid rapid degradation.",
+            "Stiffness changes can move compliance and load paths into the wishbones/rod ends/chassis pickups, potentially creating new failure modes or making setup less forgiving even if the upright loop hysteresis improves."
+          ],
+          "summary": "Physically buildable and plausible as an upright-assembly stiffness/mounting structure, with the main non-fatal risks being regulation interpretation, packaging, unsprung mass, and durability near the brakes."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Driveshaft fairing legality-axis offset to create a near-wheel \u2018flow fence\u2019 without changing the driveshaft line",
+      "car_area": "suspension",
+      "concept_description": "For the rear axle, design a driveshaft fairing whose cross-section and twist are referenced to a deliberately chosen \u2018nominated legality axis\u2019 that is offset within the allowed 25mm envelope from the true driveshaft line. This permits a fairing that is geometrically biased closer to the wheel bodywork or lower wishbone fairings, creating a tighter aerodynamic interface and improved sealing opportunities with the permitted flexible components\u2014while the actual driveshaft and CV geometry remain mechanically optimal for plunge and efficiency.",
+      "performance_mechanism": "The near-wheel region is a strong source of drag and unsteadiness. Bringing a legal fairing surface closer to the intended interface can reduce leakage and improve how flow is guided around the rear tyre and into the diffuser side region, improving rear stability and efficiency especially in yaw. Because the driveshaft fairing can be relatively large (150mm dimensional limit), the aerodynamic leverage is meaningful despite being a \u2018fairing\u2019 part.",
+      "lay_summary": "We legally \u2018shift\u2019 the driveshaft fairing\u2019s reference axis so the fairing can sit slightly where we want aerodynamically, without moving the real driveshaft. That lets the rear suspension create a cleaner interface around the wheel and improves rear aero consistency.",
+      "enabling_articles": [
+        "C3.17.5",
+        "C10.3.10",
+        "C3.17.6"
+      ],
+      "regulatory_hook": "The driveshaft fairing is checked normal to a single nominated legality axis that only needs to lie within 25mm of the driveshaft along its length; the rules do not require the legality axis to be coincident with the shaft axis, enabling controlled geometric bias while remaining within the stated constraints.",
+      "feasibility_and_risk": "Feasible but requires careful tolerance control to keep the legality axis within 25mm everywhere over suspension travel. Risk that FIA may interpret the nominated axis intent more strictly in clarifications. Also risks wheel rim clearance and debris damage. Must ensure the fairing remains internally sealed (no internal airflow).",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core enabling text in C3.17.5 (and consistent language in C3.17.6) supports the claim about a nominated legality axis within 25mm not being required to coincide with the driveshaft axis, but C10.3.10 is a valid article that does not substantiate this claim.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.17.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly defines checks 'normal to a single nominated legality axis' which, over the driveshaft\u2019s length, must lie entirely within 25mm of the driveshaft; it does not state the legality axis must be coincident with the driveshaft axis, so the claim of potential geometric bias is supported (within other constraints)."
+            },
+            {
+              "article": "C10.3.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article only states 'No rear suspension member may be attached to the Power Unit' and is unrelated to driveshaft fairing legality axis definition or cross-section checking; it does not support the specific claim made."
+            },
+            {
+              "article": "C3.17.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It reinforces that driveshaft fairing surface normals are assessed relative to a plane normal to the driveshaft\u2019s legality axis (15\u00b0 limit), consistent with the concept of a legality axis distinct from the shaft itself; however it is constraining context rather than the primary enabling provision."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core enabling text in C3.17.5 (and consistent language in C3.17.6) supports the claim about a nominated legality axis within 25mm not being required to coincide with the driveshaft axis, but C10.3.10 is a valid article that does not substantiate this claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: a literal reading of C3.17.5 supports an offset nominated legality axis within 25mm, but the use of that offset as an aerodynamic bias mechanism (rather than as a toleranced proxy for the driveshaft line) is vulnerable to an intent-based challenge and practical 'must cover the driveshaft' enforcement.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.17.5 explicitly allows a single nominated legality axis that must lie entirely within 25mm of the driveshaft over its length, but it is not explicit whether that axis is intended to be an arbitrary reference line chosen by the competitor (as long as it stays within the 25mm tube), or whether it must represent/track the actual driveshaft centreline/mean axis through suspension travel. The proposed use (deliberately offsetting the axis to aerodynamically bias the fairing toward other bodywork) is consistent with a literal reading, but arguably inconsistent with the intended meaning of 'around the driveshaft' and with using the axis as a surrogate for the shaft line.",
+          "strongest_objection": "Spirit/intent argument: although C3.17.5 permits an axis within 25mm, the fairing is described as being 'around the driveshaft' and must 'cover the driveshaft'; using an intentionally offset legality axis to position/shape the fairing for aerodynamic interaction rather than as a toleranced representation of the driveshaft line could be characterised as circumventing the driveshaft-fairing geometric limits (C3.17.5 and the surface-normal constraint in C3.17.6) by choosing a non-representative axis, i.e., the legality axis should be functionally coincident with (or a best-fit of) the real driveshaft centreline through its length and movement, not a design tool to gain proximity/sealing to other bodywork.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept also risks non-compliance with C3.17.5 first sentence ('may be fitted around the driveshaft') and the mandatory coverage requirement: if the fairing is biased toward other bodywork, it may fail to 'cover the driveshaft and any component mounted to it' everywhere exposed to the External Air Stream with adequate clearance through suspension travel. Even if the legality-axis cross-sections pass, the physical 'cover' obligation is independent and could be the clearer enforcement route if the offset causes local exposure or insufficient containment of the real shaft/CV hardware.",
+          "summary": "GREY: a literal reading of C3.17.5 supports an offset nominated legality axis within 25mm, but the use of that offset as an aerodynamic bias mechanism (rather than as a toleranced proxy for the driveshaft line) is vulnerable to an intent-based challenge and practical 'must cover the driveshaft' enforcement."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is evident, but the concept\u2019s success hinges on FIA axis interpretation and on tight kinematic/clearance control over suspension travel.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Primary risk is regulatory/definitional: FIA may reference the axis to the actual shaft/CV joint line (or instantaneous kinematic axis) rather than an arbitrary nominated axis, so the legality premise could be rejected by clarification even if it fits the 25mm envelope geometrically.",
+            "Maintaining the offset within 25mm through full suspension travel and compliance is non-trivial; deflection, manufacturing tolerance, and CV plunge/angle changes could cause local exceedances.",
+            "Wheel/rim and upright clearance in all conditions (steer, camber change, tyre growth, kerb strikes) becomes tight; debris/stone damage and contact risk increases with a biased fairing.",
+            "Structural integration: the fairing must not introduce unacceptable rotating mass/inertia or imbalance on the halfshaft, and must survive torsional vibration without cracking or shedding.",
+            "Thermal and contamination environment near brakes and tyre (radiant heat, pickup) can degrade adhesives/composites if used; sealing the fairing to prevent internal flow adds robustness and manufacturing complexity."
+          ],
+          "summary": "No basic physics or packaging impossibility is evident, but the concept\u2019s success hinges on FIA axis interpretation and on tight kinematic/clearance control over suspension travel."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Nonlinear compliance-steer package using \u2018reasonable compliance\u2019 + monotonic steering constraint (entry stability, apex rotation)",
+      "car_area": "suspension",
+      "concept_description": "Engineer front and rear toe compliance as a deliberate, nonlinear function of load using bushing stack-ups, anisotropic laminate inserts, and toe-link clevis geometry that changes effective stiffness as load builds. Target behavior: under braking/initial steer, front gains a small stabilizing toe-in; as lateral load increases toward apex, compliance trends toward neutral toe for reduced scrub; rear gains mild toe-in under drive for traction. Ensure the steering system remains a monotonic function of steering wheel rotation (no extra DOF), with compliance effects arising only from elastic deformation within what can be justified as \u2018reasonable\u2019.",
+      "performance_mechanism": "Entry toe-in stabilizes the car and reduces nervousness under combined braking/steer and active aero switching; neutralizing toe at higher lateral load reduces scrub and peak tyre temperature, improving minimum speed and stint degradation. Rear toe-in under drive improves traction and reduces power-oversteer risk with high electric torque. The lap-time gain is a blend of confidence (later braking, earlier throttle) and tyre energy reduction (less micro-sliding heat).",
+      "lay_summary": "We tune the suspension\u2019s elastic deflection so toe changes in a helpful way: stable on entry, freer at apex, and planted on exit. It\u2019s not an extra steering trick\u2014just a smarter stiffness and geometry design that shapes how the wheels respond under load.",
+      "enabling_articles": [
+        "C10.5.2",
+        "C10.3.1",
+        "C10.2.6"
+      ],
+      "regulatory_hook": "The steering requirement constrains the commanded re-alignment to be a monotonic function of one steering input, but explicitly allows the effects of \u2018reasonable compliance\u2019 and does not prescribe a fixed Ackermann/toe curve or prohibit intentional stiffness shaping as long as it doesn\u2019t create additional degrees of freedom.",
+      "feasibility_and_risk": "Feasible but requires extensive correlation because compliance is temperature- and wear-sensitive, and too much nonlinearity can create snap handling. Legality risk if FIA views the compliance as \u2018intentional additional DOF\u2019; must keep displacements small and demonstrably elastic. Also depends on material allowance for compliant elements in suspension (not provided here; may rely on C15).",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and, taken together, they support the argument that steering/suspension kinematics must be uniquely defined by the allowed inputs while permitting only non-intentional 'reasonable compliance' and not mandating any specific Ackermann/toe curve.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.5.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly requires the front wheel re-alignment to be \"uniquely defined by a monotonic function\" of rotation of a single steering wheel about a single axis, supporting the claim that steering command must be a monotonic function of one steering input (i.e., no extra control DOF)."
+            },
+            {
+              "article": "C10.3.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States that with steering rotation fixed, wheel centre position and rotation-axis orientation must be uniquely defined by vertical suspension travel \"save only for the effects of reasonable compliance which does not intentionally provide further degrees of freedom,\" directly supporting the claim that reasonable compliance is allowed but must not intentionally add DOF."
+            },
+            {
+              "article": "C10.2.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires suspension state to be uniquely defined by rocker positions/velocities and bans various non-passive/triggered/coupled systems; while it does not mention Ackermann/toe curves directly, it supports the concept's premise that designs must not introduce additional active/coupled degrees of freedom and that incidental hysteresis/inertial effects are acceptable."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and, taken together, they support the argument that steering/suspension kinematics must be uniquely defined by the allowed inputs while permitting only non-intentional 'reasonable compliance' and not mandating any specific Ackermann/toe curve."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: passive compliance-based load-dependent toe is not explicitly banned, but deliberately shaping it to achieve a target toe-vs-load behavior may be judged as intentional extra freedom under C10.3.1 and/or prohibited brake/drive coupling under C10.2.6(b).",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept relies on intentionally engineered, nonlinear elastic compliance to produce load-dependent toe changes. C10.3.1 allows only the effects of \u201creasonable compliance which does not intentionally provide further degrees of freedom,\u201d but it does not define \u201creasonable\u201d nor clearly distinguish between (i) incidental compliance that happens to yield toe change and (ii) deliberately tuned compliance intended to create a target toe-vs-load map. If the FIA deems the designed nonlinearity effectively a secondary mapping between external loads and wheel alignment (even with fixed steering input and no extra mechanical DOF), it could be treated as an intentionally introduced additional degree of freedom; conversely, teams can argue it remains a single-valued elastic deflection of existing parts under load (no extra state), which the text does not explicitly forbid.",
+          "strongest_objection": "Under C10.3.1, with steering fixed the wheel orientation must be uniquely defined by suspension travel \u201csave only for the effects of reasonable compliance which does not intentionally provide further degrees of freedom\u201d; a designed, nonlinear bushing/laminate/clevis system whose purpose is explicitly to generate a beneficial toe change with load is arguably intentional provision of an extra degree of freedom (wheel toe as a function of load, not just travel), and therefore not protected by the \u2018reasonable compliance\u2019 carve-out.",
+          "missed_objection": true,
+          "missed_objection_detail": "C10.2.6(b) prohibits \u201cany coupling of the suspension systems to the braking or steering systems.\u201d The concept explicitly targets toe-in \u2018under braking/initial steer\u2019 and rear toe-in \u2018under drive,\u2019 i.e., behavior correlated with brake/drive torque states. Even if implemented purely via passive compliance, the FIA could argue the design intent and resulting kinematic response constitutes an effective coupling to braking/driveline loads (via caliper/torque reaction paths, hub moments, etc.), and thus risks being interpreted as prohibited coupling rather than merely permissible anti-dive/anti-squat style geometry.",
+          "summary": "GREY: passive compliance-based load-dependent toe is not explicitly banned, but deliberately shaping it to achieve a target toe-vs-load behavior may be judged as intentional extra freedom under C10.3.1 and/or prohibited brake/drive coupling under C10.2.6(b)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and mechanically plausible as an engineered compliance/kinematic tuning approach, with the main non-fatal hazards being FIA legality interpretation and achieving stable, low-hysteresis, durable nonlinear behavior.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Primary risk is regulatory/interpretation: if compliance is large or clearly engineered to create a functional \u201csteer\u201d effect beyond incidental elasticity, FIA may treat it as an illegal additional degree of freedom or a device influencing wheel steering under load.",
+            "Maintaining monotonic steer response is plausible but requires careful management of hysteresis (bushing friction, laminate micro-slip, joint stiction) so the toe-load curve is repeatable and doesn\u2019t create snap transitions or temperature-dependent balance shifts.",
+            "Durability/correlation: nonlinear compliance elements can drift with temperature, bedding-in, and fatigue, making setup sensitive and potentially inconsistent across a stint; inspection/deflection tests could expose nonlinearity if too pronounced.",
+            "Packaging and stiffness trade: adding compliance without compromising overall suspension location accuracy (especially at high speed with aero loads) is challenging; unintended effects on camber compliance, caster compliance, or bump steer may offset benefits."
+          ],
+          "summary": "Physically and mechanically plausible as an engineered compliance/kinematic tuning approach, with the main non-fatal hazards being FIA legality interpretation and achieving stable, low-hysteresis, durable nonlinear behavior."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Rear brake pressure architecture as a platform-stability tool (hydraulic hardware for faster, smoother regen blending)",
+      "car_area": "brake_system",
+      "concept_description": "Implement a rear brake hydraulic architecture that maximizes controllability of the powered rear circuit: high-bandwidth electro-hydraulic pressure modulator (within the allowed rear brake control system), accumulator sizing/line compliance tuned for fast pressure rise without overshoot, and a pedal/master-cylinder arrangement that preserves a stable \u2018fallback\u2019 manual rear pressure source. The physical innovation is in valve sizing, hydraulic compliance, and circuit layout to make regen ramp-in/ramp-out smoother and reduce transient axle torque steps, rather than relying on software tricks.",
+      "performance_mechanism": "When MGU-K regen changes quickly, rear axle brake torque can step, pitching the car and destabilizing the aero platform, and can also induce entry instability. A faster, better-damped hydraulic rear pressure response lets total rear axle torque track the target smoothly, keeping slip ratio near optimum while reducing pitch oscillations. That yields shorter, more repeatable braking distances and more confident trail-braking\u2014especially important with higher electrical power and no MGU-H smoothing.",
+      "lay_summary": "We redesign the rear brake hydraulics so the powered rear pressure system responds quickly and smoothly. That makes regen and hydraulic braking feel like one consistent system, improving stability and braking performance.",
+      "enabling_articles": [
+        "C11.6",
+        "C11.1.1",
+        "C8.2.1"
+      ],
+      "regulatory_hook": "Rear brake pressure may be provided by a powered control system up to 1.2\u00d7 driver pressure and controlled by the FIA Standard ECU; the rules constrain the functional limits but leave significant freedom in the hydraulic architecture and hardware implementation.",
+      "feasibility_and_risk": "Feasible but must be extremely reliable and fail-safe to meet the requirement that the pedal can still operate rear brakes if the powered system is disabled. Packaging and thermal management of hydraulic components are nontrivial. Any dependency on specific SECU capabilities/actuator approvals may be limited by FIA homologation and Sporting/technical directives not included here.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and collectively support the claim that a powered rear brake pressure control system is allowed up to 1.2\u00d7 driver pressure and must be controlled by the FIA Standard ECU, with functional constraints but latitude in implementation within those constraints.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C11.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly permits rear brake pressure to be provided by a powered control system, caps it at 1.2\u00d7 the concurrently generated driver rear master cylinder pressure, and requires it be controlled by the Control Electronics in C8.2."
+            },
+            {
+              "article": "C11.1.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines the basic brake system architecture (single system, one pedal, two master cylinders, two hydraulic circuits front/rear) and treats the C11.6 rear brake control system as part of the rear circuit; this supports the claim that rules set functional/architectural constraints while still allowing implementation freedom within them."
+            },
+            {
+              "article": "C8.2.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires all components/actuators of the brake system to be controlled by the FIA Standard ECU and constrains ECU/software/connection usage to FIA-approved specifications, aligning with the claim that control is via the FIA Standard ECU."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and collectively support the claim that a powered rear brake pressure control system is allowed up to 1.2\u00d7 driver pressure and must be controlled by the FIA Standard ECU, with functional constraints but latitude in implementation within those constraints."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Likely allowable in principle under C11.6, but the breadth and intent of the electro-hydraulic modulator/accumulator architecture makes it a grey area with the main legality risk under C11.1.3 (and potentially C11.1.4 depending on control implementation).",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C11.6 permits a powered rear brake pressure source (subject to fallback master cylinder connection, 1.2\u00d7 cap, and FIA Standard ECU control), but the concept\u2019s \u201chigh-bandwidth electro-hydraulic pressure modulator,\u201d accumulator/compliance tuning, and circuit layout could be interpreted either as (i) legitimate hardware implementation of the allowed C11.6 system, or (ii) an additional powered device or a reconfiguration of the brake circuit that goes beyond what C11.6 contemplates; the regulations provided do not define the permissible architecture boundaries (e.g., allowable energy storage/accumulator function, valve count/types, or whether the modulator can materially reshape the pedal-to-pressure transfer function while still meeting the 1.2\u00d7 limit).",
+          "strongest_objection": "Risk of infringing C11.1.3: the proposed electro-hydraulic modulator/accumulator arrangement could be deemed a \u201cpowered device \u2026 capable of altering the configuration or affecting the performance\u201d of the brake system beyond the narrowly-permitted C11.6 function, especially if the accumulator provides stored hydraulic energy enabling pressure dynamics not directly tied to concurrent pedal-generated pressure or if the architecture effectively decouples/reshapes rear circuit response in a way that looks like active brake-by-wire rather than simple pressure assistance.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on the 1.2\u00d7 pressure cap and ECU control but does not address C11.1.4\u2019s prohibition on pre-set modulation: if the hardware is paired with any non-driver-input-driven scheduling (e.g., pre-defined regen blending/pressure profiles), it could be argued the system is \u201cpre-set\u201d modulation while on track; the concept says \u201cnot relying on software tricks,\u201d but legality would depend on demonstrating all modulation arises only from driver input and C11.6 control logic rather than pre-programmed maps.",
+          "summary": "Likely allowable in principle under C11.6, but the breadth and intent of the electro-hydraulic modulator/accumulator architecture makes it a grey area with the main legality risk under C11.1.3 (and potentially C11.1.4 depending on control implementation)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and architecturally plausible as a hydraulics-focused refinement of the permitted rear BBW system, with the main risks being FIA legality boundaries and demonstrable fail-safe manual rear braking under all faults.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: the FIA tightly constrains rear brake-by-wire/control architectures; a \u201chigh-bandwidth electro-hydraulic modulator\u201d must remain within the permitted BBW scope and not resemble ABS/traction control or introduce prohibited closed-loop wheel-slip control.",
+            "Fail-safe/fallback: ensuring true, immediate manual hydraulic rear braking with credible fault modes (loss of power, valve stuck, sensor failure, leakage) is nontrivial; any architecture that can block rear pressure under fault would be unacceptable.",
+            "Thermal and duty-cycle: fast pressure modulation can increase valve/actuator heat, fluid aeration risk, and seal wear; needs robust thermal management and bleeding strategy.",
+            "Dynamic stability: tuning for faster rise time without overshoot is plausible, but too-stiff compliance or aggressive valve sizing can excite driveline/tyre friction transitions and create oscillations or noise-sensitive behavior.",
+            "Packaging/weight: accumulators, modulators, and redundancy add volume and mass near the rear; routing and stiffness targets may conflict with crash structure, gearbox, and suspension packaging."
+          ],
+          "summary": "Physically and architecturally plausible as a hydraulics-focused refinement of the permitted rear BBW system, with the main risks being FIA legality boundaries and demonstrable fail-safe manual rear braking under all faults."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Ultra-low polar inertia wheel with controlled hub heat-path (conduction-managed without tyre \u2018heating device\u2019)",
+      "car_area": "other",
+      "concept_description": "Develop a wheel rim and hub interface that reduces polar inertia while creating a tunable conduction path from brake/hub to rim using localized high-conductivity inserts and thermal breaks where needed. Use the permitted rim material removal windows to minimize mass at large radius, and incorporate an integrated closing panel (required for cavity separation) that doubles as a thermal spreader on the inboard side. Add a hub-side heat shield to protect bearings while allowing a controlled amount of conduction into the rim for warm-up when desired, and conversely isolate when overheating is the risk.",
+      "performance_mechanism": "Lower polar inertia improves acceleration and deceleration response and helps control wheel speed (traction/braking modulation) because the wheel reacts faster to torque changes. A managed conduction path can reduce extreme temperature gradients and help bring tyres into a usable window more predictably after safety cars or in cold qualifying, while avoiding overheating of hubs/bearings. The benefit is both transient performance and consistency across sessions and changing ambient conditions.",
+      "lay_summary": "We make the wheel lighter where it matters most for inertia, and we manage how heat moves between brakes, hub and rim. That improves responsiveness and gives better control over tyre temperature behavior without relying on any prohibited heating gadgets.",
+      "enabling_articles": [
+        "C10.7.2(c)",
+        "C10.7.2(e)",
+        "C10.8.3(d)-(e)"
+      ],
+      "regulatory_hook": "The rim is tightly defined but allows specific material removal regions and requires a closing panel to prevent air passage between cavities; tyre heating/cooling devices are prohibited beyond incidental conduction/radiation and convection, but controlled conduction through structural parts remains permitted.",
+      "feasibility_and_risk": "Challenging: fatigue and impact strength must be maintained with thinner sections, and any thermal insert must survive high-cycle thermal stresses. Must ensure the design is not interpreted as a device whose purpose is to heat wheels/brakes (C10.8.3); position it as thermal management for reliability/consistency with incidental tyre effects. Also dependent on any supplier/homologation constraints for wheels not included here.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The rim definition/material removal and airflow-separating closing panel claims are directly supported by C10.7.2(c) and (e), but the tyre heating/cooling argument overreaches because C10.8.3(d)-(e) frames conduction/radiation as only incidental rather than permitting controlled conductive heat transfer for tyre temperature management.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C10.7.2(c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes\u2014C10.7.2(c) tightly defines the rim as a revolved solid and then explicitly allows material removal/addition in specified regions (e.g., defined YW ranges, within 80mm of axis, branding pocket, and features for valve/TPMS and mounting the disc/closing panel)."
+            },
+            {
+              "article": "C10.7.2(e)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes\u2014C10.7.2(e) requires no passage for air between inboard and outboard rim cavities and permits a closing panel (integrated or separate) only as needed to prevent such airflow; it also bans non-required closing panels."
+            },
+            {
+              "article": "C10.8.3(d)-(e)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Partly aligned but overstated: (d) prohibits any tyre heating device/system/procedure other than compliant blankets (and driving), so it does not positively endorse 'controlled conduction through structural parts'\u2014it bans things whose purpose/effect is heating. (e) allows only incidental conduction/radiation and convective ambient-air cooling; it does not affirmatively permit deliberate/controlled conductive cooling/heating via structural parts beyond 'incidental' transfer."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The rim definition/material removal and airflow-separating closing panel claims are directly supported by C10.7.2(c) and (e), but the tyre heating/cooling argument overreaches because C10.8.3(d)-(e) frames conduction/radiation as only incidental rather than permitting controlled conductive heat transfer for tyre temperature management."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the described inserts/thermal breaks/spreader/shield are intentional heat-transfer features for the wheel rim, which is expressly prohibited by C10.7.2(k) (and may also contravene C10.8.3(d)-(e) depending on demonstrated intent/effect).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.7.2(k) (and, depending on intent/effect, also C10.8.3(d)-(e))",
+          "violation_explanation": "The concept explicitly proposes \u201ctunable conduction path\u201d, \u201clocalized high-conductivity inserts and thermal breaks\u201d, an \u201cintegrated closing panel that doubles as a thermal spreader\u201d, and a \u201chub-side heat shield\u201d to selectively conduct heat into the rim for warm-up or isolate it to avoid overheating. These are features whose intended function is to influence the heat transfer characteristics of the Wheel Rim, which is expressly prohibited by C10.7.2(k). Additionally, where the purpose/effect is to heat or maintain temperature of complete wheels/hubs/brakes (warm-up via controlled conduction), it risks being a prohibited tyre heating system under C10.8.3(d), and where it is to enhance cooling beyond incidental conduction/radiation and ambient convection, it risks C10.8.3(e).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C10.7.2(k) is a direct, purpose-based ban: engineering the rim/closing panel/hub interface specifically to manage heat flow (spreader, thermal breaks, tunable conduction) is exactly a \u201cfeature intended to influence the heat transfer characteristics of the Wheel Rim\u201d, regardless of whether it is also structural or uses otherwise-permitted removal/addition windows.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument leans on \u201cincidental conduction\u201d in C10.8.3, but it misses that C10.7.2(k) separately and explicitly forbids intentional heat-transfer features on the rim (and mandates FIA approval), so the concept fails even before debating whether the net effect constitutes prohibited tyre heating/cooling under C10.8.3(d)-(e).",
+          "summary": "FAIL: the described inserts/thermal breaks/spreader/shield are intentional heat-transfer features for the wheel rim, which is expressly prohibited by C10.7.2(k) (and may also contravene C10.8.3(d)-(e) depending on demonstrated intent/effect)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible here and it can be built in principle, but the key risks are regulation interpretation and the fatigue/thermo-mechanical durability of a lightweight rim with localized thermal-path inserts.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: any \u201ctunable\u201d/switchable thermal path (even if passive) could be interpreted as a device whose primary purpose is to influence brake/wheel/tyre temperatures rather than reliability; ensure the mechanism is purely passive and defensible as bearing/brake thermal protection.",
+            "Wheel structural integrity risk: aggressive mass removal at large radius and localized inserts create stress raisers and stiffness discontinuities; high-cycle fatigue and impact/kerb strike robustness are the main engineering challenges.",
+            "Thermo-mechanical mismatch: dissimilar-material inserts (high-k) and thermal breaks will see large differential expansion and cyclic shear at interfaces; delamination/cracking is a credible failure mode without very careful joint design.",
+            "Heat flow reality: conduction to the rim is only one part of the wheel/brake thermal system; convection/radiation dominate many operating points, so tyre warm-up benefit may be smaller and less controllable than hoped.",
+            "Bearing protection: adding a hub-side heat shield can help radiative load, but if you simultaneously provide a conduction path toward the rim, you must be careful not to back-drive heat into the hub/bearing during high brake energy phases.",
+            "Manufacturability/inspection: complex internal features, bonded inserts, and integrated panels increase NDT burden and may be sensitive to damage and repair limits under racing operations."
+          ],
+          "summary": "Nothing is physically impossible here and it can be built in principle, but the key risks are regulation interpretation and the fatigue/thermo-mechanical durability of a lightweight rim with localized thermal-path inserts."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Micro-lattice debris guard as a flow straightener to stabilize scoop massflow and brake cooling in yaw/wet",
+      "car_area": "cooling",
+      "concept_description": "Use the debris guard allowance to create a high-count micro-lattice (many thin sections, each meeting the \u22648mm\u00b2 per YW-plane criterion) positioned at the scoop inlet. Shape the lattice as a mild diffuser/straightener (varying cell orientation across the inlet) to reduce swirl and unsteady ingestion from tyre spray and wheel rotation, while still blocking larger debris. Integrate it into the wheel bodywork assembly via the required trim/combination operations.",
+      "performance_mechanism": "Brake cooling performance and wheelhouse pressure are highly sensitive to inlet distortion\u2014especially in yaw, traffic, and wet conditions where spray ingestion is unsteady. A lattice straightener conditions the incoming flow, increasing pressure recovery into internal cooling ducts and making massflow more predictable. That can reduce the need for large cooling margins (drag) and helps keep brake temperatures within a tighter band, improving braking consistency and tyre temperature control.",
+      "lay_summary": "Instead of a simple debris screen, we use a fine lattice that also smooths and straightens the air entering the brake scoop. That makes brake cooling more consistent in dirty air and the wet, with less drag penalty from oversizing the inlet.",
+      "enabling_articles": [
+        "C3.14.9(b)",
+        "C3.15.2"
+      ],
+      "regulatory_hook": "Debris guards are permitted with a local cross-sectional area limit per section, but there is no explicit limit on the number of sections or pattern complexity\u2014allowing a micro-lattice that functions as both debris protection and flow conditioning while remaining inside the allowed reference volumes.",
+      "feasibility_and_risk": "Manufacturing is feasible via additive manufacturing or fine composite layups, but clogging risk in heavy spray and rubber pickup must be managed (cleaning/serviceability). Must ensure structural integrity against debris impacts. FIA may assess whether it remains genuinely a \u2018debris guard\u2019 rather than a primary aerodynamic device; design intent documentation and conservative placement will help.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The enabling articles cited both exist and, together, support the argument that debris guards are permitted with a per-section cross-sectional area limit and reference-volume constraints, without an explicit limit on the number of sections or pattern complexity.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.14.9(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly permits optional Front/Rear Debris Guards, requires them to lie within specified reference volumes, and states that each debris guard may form 'one or more sections' each limited to 8mm^2 cross-sectional area in any Yw-plane; it does not specify a maximum number of sections or any restriction on pattern complexity beyond the per-section area and volume limits."
+            },
+            {
+              "article": "C3.15.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires that, if present, the Debris Guard (as defined in C3.14.9(b)) be Trimmed and Combined to the Outboard Wheel, confirming it is an allowed bodywork component integrated into the outboard wheel assembly (with small fillet radii allowed)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling articles cited both exist and, together, support the argument that debris guards are permitted with a per-section cross-sectional area limit and reference-volume constraints, without an explicit limit on the number of sections or pattern complexity."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the text allows multi-section debris guards with \u22648mm\u00b2 per section in any Yw-plane, but the definition of \u201csection\u201d and the permitted functional intent (debris protection vs aerodynamic conditioning) are ambiguous and provide the FIA grounds to challenge.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.14.9(b)(ii) limits each Debris Guard to forming one or more sections each with \u22648mm\u00b2 cross-sectional area in any Yw-plane, but it does not define what constitutes a distinct \"section\" versus a single continuous structure with internal voids, nor does it explicitly cap section count, minimum thickness, porosity, or aerodynamic intent. A high-count micro-lattice could be argued either as many compliant sections or as one continuous aerodynamic device whose effective sectioning/interpretation defeats the rule\u2019s purpose; the text is silent on this boundary, making legality interpretation-dependent.",
+          "strongest_objection": "Purpose/character objection under C3.14.9(b): the component is permitted \"To protect the Scoop inlet from debris ingestion\"; designing it as a diffuser/flow-straightener with varying cell orientation indicates an aerodynamic primary function. Even if each lattice element meets \u22648mm\u00b2, the FIA could contend the overall device is not a debris guard in spirit (and potentially not in definition), but an inlet flow-conditioning aerodynamic element being introduced via an exemption route.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger technical objection than pure section-count arguments is that a 3D lattice will generally create Yw-plane intersections that merge adjacent struts/fillets into a single connected cross-section at some Yw positions, potentially producing at least one intersected \"section\" exceeding 8mm\u00b2 (especially once manufacturing radii and the allowed 4mm fillets at intersections per C3.15.2(c) are included). Ensuring every possible Yw-plane cut yields only sub-8mm\u00b2 connected regions is nontrivial and may be practically impossible for a dense lattice.",
+          "summary": "GREY: the text allows multi-section debris guards with \u22648mm\u00b2 per section in any Yw-plane, but the definition of \u201csection\u201d and the permitted functional intent (debris protection vs aerodynamic conditioning) are ambiguous and provide the FIA grounds to challenge."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and packaging-wise this is plausible as a debris-guard lattice, but the main non-fatal risks are added pressure drop, clogging, durability, and potential FIA intent scrutiny.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Pressure loss risk: a high-count lattice can easily cost more total pressure than it recovers (especially at low inlet dynamic pressure), so the net effect on brake massflow may be negative unless the open-area ratio and vane angles are very conservative.",
+            "Clogging/occlusion in wet/rubber pickup conditions could become a functional reliability issue (brake cooling collapse) even if the concept works aerodynamically when clean.",
+            "Structural robustness: very thin members at the inlet must survive gravel/debris impacts and vibration; if they shed fragments, you risk internal duct blockage or brake damage.",
+            "Manufacturing/tolerance: small feature sizes are sensitive to flash, paint, resin bleed, and damage; repeatability and inspection become important to avoid unintended blockage.",
+            "Regulatory interpretation: if the lattice is clearly acting as a flow straightener/diffuser rather than primarily a debris guard, it may attract scrutiny even if each element meets the area criterion."
+          ],
+          "summary": "Physically and packaging-wise this is plausible as a debris-guard lattice, but the main non-fatal risks are added pressure drop, clogging, durability, and potential FIA intent scrutiny."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Intentional Lip\u2013Drum non-intersection \u2018slot\u2019 to create a controlled wheel-periphery leakage jet for aero consistency",
+      "car_area": "cooling",
+      "concept_description": "Deliberately design the Front Lip and Front Scooped Drum so they do not intersect, preserving a controlled circumferential gap/slot as a non-intersecting assembly. Use that slot to set a predictable leakage path and pressure equalization route between regions around the outboard wheel bodywork, and pair it with permitted flexible seals locally to prevent unwanted ingress while maintaining the intended slot flow direction. The geometry is tuned so the slot effect is robust across steering and ride height changes.",
+      "performance_mechanism": "A calibrated slot can reduce sensitivity of the wheelhouse pressure field to yaw and to small ride-height changes by providing a repeatable bleed path rather than letting the flow find random leakage gaps. This stabilizes how the scoop and internal ducts ingest air and can also reduce unsteady forces on the front aero platform. Net effect: more consistent front downforce and more predictable brake cooling with potentially lower drag than simply sealing everything or oversizing inlets.",
+      "lay_summary": "We purposely leave a small, controlled gap between two wheel bodywork parts instead of merging them into one shape. That gap becomes a predictable airflow path that makes the front wheel aerodynamics and brake cooling less sensitive to steering and crosswinds.",
+      "enabling_articles": [
+        "C3.15.2",
+        "C3.14.3(c)",
+        "C3.14.1(g)"
+      ],
+      "regulatory_hook": "If the Front Scooped Drum and Front Lip do not intersect, the regulations treat them as a non-intersecting assembly rather than a trimmed/combined single body. This preserves a legal gap that can be deliberately managed, provided each component remains rigid and within its reference volumes.",
+      "feasibility_and_risk": "Feasible but very sensitive to manufacturing tolerances and damage; the gap must remain controlled across vibration and wheel impacts. Risk of debris ingestion or local aero noise; may require protective detailing. FIA scrutiny risk if the gap is seen as creating non-permitted apertures; ensure it remains an external gap between two legal components and does not violate any aperture rules not included here (C3.16 details truncated).",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "PASS because C3.15.2 directly establishes the non-intersecting-assembly treatment when the Lip and Scooped Drum do not intersect, and the other cited articles validly support the related rigidity and visibility constraints mentioned in the claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.15.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly states that if the Front Scooped Drum and Front Lip do not intersect, the Front Outboard Wheel must be considered as the non-intersecting assembly and not the result of a Trim and Combination\u2014directly supporting the claim about preserving a legal gap when non-intersecting."
+            },
+            {
+              "article": "C3.14.3(c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires the Lip to be fully visible from either inboard or outboard (with surfaces obscured from one direction visible from the other); this is consistent with managing a gap/visibility condition, but it is a constraint rather than the primary rule about non-intersection vs trim/combination."
+            },
+            {
+              "article": "C3.14.1(g)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States Wheel Bodywork must be rigid and rigidly secured to the suspension uprights; this supports the claim\u2019s condition that each component remains rigid (a compliance constraint, not the core non-intersection rule)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "PASS because C3.15.2 directly establishes the non-intersecting-assembly treatment when the Lip and Scooped Drum do not intersect, and the other cited articles validly support the related rigidity and visibility constraints mentioned in the claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: a non-intersecting Drum/Lip gap is expressly contemplated by C3.15.2, but using it as a controlled aerodynamic leakage path with flexible seals depends on unprovided seal/slot constraints and could be judged as an impermissible aerodynamic device or as effectively intersecting/combined in operation.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.15.2 explicitly allows the Front Scooped Drum and Front Lip to be non-intersecting and, in that case, defines the Front Outboard Wheel as the non-intersecting assembly rather than a Trim-and-Combination result. However, the concept relies on intentionally creating and exploiting a controlled circumferential slot as an aerodynamic device and then using \u201cpermitted flexible seals\u201d to manage leakage direction. The provided text does not specify (i) whether a deliberate continuous slot between these two components is constrained by any minimum/maximum gap, continuity, or sealing provisions, nor (ii) what qualifies as a permitted Aerodynamic Seal in this location and whether such a seal may be used to bias flow while still keeping the Drum and Lip \u2018non-intersecting\u2019. Without the detailed seal rules and any other outboard wheel flow/slot limitations, legality cannot be concluded from the cited articles alone.",
+          "strongest_objection": "Spirit/functional-integrity challenge: the design is effectively using two separately-defined components to create a purpose-built duct/nozzle/bleed slot for aerodynamic conditioning around the wheel, potentially defeating the intent of prescribing the Drum/Lip geometries as closed, well-defined wheel bodywork elements; additionally, if the \u2018flexible seals\u2019 contact or bridge the gap in any operating condition, the parts may no longer be \u2018non-intersecting\u2019 (reverting to Trim-and-Combination constraints) and/or may breach the (not-provided) limitations on Aerodynamic Seals (location, length, stiffness, allowed contact, purpose), making the concept vulnerable to being reclassified as an illegal sealing/ducting device.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s reliance on \u2018permitted flexible seals\u2019 is the biggest risk, because C3.14.1(g) allows flexibility only for permitted Aerodynamic Seals, and the legality hinges on seal definitions/limits not included here; if the seal is not within the permitted seal scope or if it provides an aerodynamic function beyond sealing/closing gaps, it would likely be prohibited even if the non-intersecting Drum/Lip gap itself is allowed by C3.15.2.",
+          "summary": "GREY: a non-intersecting Drum/Lip gap is expressly contemplated by C3.15.2, but using it as a controlled aerodynamic leakage path with flexible seals depends on unprovided seal/slot constraints and could be judged as an impermissible aerodynamic device or as effectively intersecting/combined in operation."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is apparent\u2014this is a plausible aerodynamic robustness feature, with primary risks being FIA legality interpretation and maintaining a stable gap/seal behavior under real operating conditions.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: depending on the exact location and definition of 'apertures'/slot gaps in the current bodywork and wheel bodywork rules, the FIA may interpret a deliberate continuous slot as a prohibited opening or an illegal flow communication between defined volumes.",
+            "Flex seal usage is a compliance risk: if the seals deflect under aero load to act as a variable-area valve or create out-of-plane motion, it could be judged as a moveable aerodynamic device; materials also must survive tyre/brake heat and debris impact.",
+            "Durability/tolerance: maintaining a controlled circumferential gap across steering lock, wheel deflection, vibration, and minor contact without rubbing (or opening too far) is non-trivial; small damage could change the effective bleed area and make performance inconsistent.",
+            "Debris/water ingestion and aeroacoustic noise: a slot intended to be a predictable bleed can become a dirt trap or whistle source and may compromise local cooling duct cleanliness or sensor stability.",
+            "Potential local flow separation interactions: if the bleed jet issues into a sensitive external surface boundary layer, it could trigger separation or buffet; needs careful directionality control to avoid unintended unsteady loading."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is apparent\u2014this is a plausible aerodynamic robustness feature, with primary risks being FIA legality interpretation and maintaining a stable gap/seal behavior under real operating conditions."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Radical steering-rack support architecture: split rack mounts + closed-section torsion box to cut hysteresis without mass",
+      "car_area": "suspension",
+      "concept_description": "Re-architect the steering rack support as an integrated closed-section torsion box within the chassis forward structure: two widely spaced rack bearing supports tied into a carbon \u2018shear web\u2019 that closes the section, plus a high-stiffness inner tie-rod support plane to minimize rack housing bending under tyre aligning torque. Combine with optimized spherical joint stack-ups at tie-rod/upright to reduce frictional hysteresis and backlash. Maintain the mandated constraint that the inboard attachment points of the suspension members connected to the steering system remain a fixed distance apart and translate only in Y, but substantially increase the stiffness of the entire rack/tie-rod loop.",
+      "performance_mechanism": "Steering hysteresis forces the driver into corrections, increases scrub, and degrades precision in high-speed direction changes. By increasing torsional stiffness of the rack support and reducing friction/backlash, the mapping from steering wheel angle to actual toe becomes tighter, improving transient response and allowing the driver to place the car more accurately. Secondary benefit: more stable aero balance because front slip angle excursions reduce, protecting tyre temperatures and improving stint consistency.",
+      "lay_summary": "We build a much stiffer, cleaner load path for the steering rack so it doesn\u2019t twist or \u2018wind up\u2019 under high cornering loads. That gives sharper, more repeatable steering response and reduces the small corrections that overheat front tyres.",
+      "enabling_articles": [
+        "C10.5.2",
+        "C10.5.3",
+        "C10.3.1"
+      ],
+      "regulatory_hook": "The regulations require monotonic steering behavior and constrain certain inboard attachment point motions, but do not prescribe rack support architecture or joint design. This leaves freedom to redesign the structural load paths to improve stiffness and reduce hysteresis without adding extra steering degrees of freedom.",
+      "feasibility_and_risk": "Feasible but must pass steering impact tests (C13.8 referenced but not provided) and integrate with cockpit safety structures; any chassis structural changes have homologation and cost implications (Financial/Sporting regs not included). Over-stiffness can raise peak loads into uprights/tie-rods, increasing failure risk on kerbs\u2014requires careful strength/fatigue design.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited articles exist and, taken together, they support the claim that steering/wheel alignment must be uniquely and monotonically defined with specific constraints on steering-linked inboard point motion, while not prescribing a particular rack support or joint architecture.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.5.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly requires re-alignment to be uniquely defined by a monotonic function of a single steering wheel rotation, and constrains the inboard attachment points of suspension members connected to the steering system to remain a fixed distance apart and only translate in Y; this supports the 'monotonic steering' and 'inboard point motion constraint' parts and implies no extra steering DOF."
+            },
+            {
+              "article": "C10.5.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Constrains power assisted steering (no electronic control/electric power; only reduces effort), and does not prescribe rack support architecture or joint design; it is consistent with the claim of design freedom outside these limits, though it is not the primary basis for 'monotonic steering'."
+            },
+            {
+              "article": "C10.3.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires that with steering wheel rotation fixed, wheel centre position and rotation-axis orientation are completely and uniquely defined by primarily vertical suspension travel (allowing only reasonable compliance not intended to add DOF); this supports the claim that the regs constrain kinematics/DOF but do not mandate a specific rack/joint architecture."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist and, taken together, they support the claim that steering/wheel alignment must be uniquely and monotonically defined with specific constraints on steering-linked inboard point motion, while not prescribing a particular rack support or joint architecture."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "The concept is permitted as a stiffness/packaging redesign of the steering rack support provided it does not introduce non-monotonic or load-induced extra steering DOF and the specified inboard-point kinematic constraints remain satisfied.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "If the integrated torsion-box/rack support or inner tie-rod support plane is arranged such that the effective inboard attachment points of the suspension members connected to the steering system do not remain a fixed distance apart and only translate in Y (e.g., via elastic deformation that is intentionally engineered to alter toe/compliance steer under load), it could be judged as introducing a further degree of freedom contrary to C10.5.2 and/or as intentional compliance contrary to C10.3.1.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "The concept is permitted as a stiffness/packaging redesign of the steering rack support provided it does not introduce non-monotonic or load-induced extra steering DOF and the specified inboard-point kinematic constraints remain satisfied."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is evident; it is a plausible stiffness-and-joint-optimization concept with the main risks being regulation interpretation, survival cell integration/homologation, and local composite joint durability under impact loads.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging and homologation risk: integrating a closed-section torsion box around/within the forward chassis structure must not compromise mandated cockpit/survival cell geometry, steering column routing, or serviceability; any survival cell laminate changes may trigger re-homologation and additional FIA tests.",
+            "Regulatory compliance: ensure no part of the concept creates a de facto steer-by-compliance/steer-by-structure mechanism that could be interpreted as an auxiliary steering device; must remain purely stiffness improvement with fixed kinematics per the steering/suspension constraints.",
+            "Load path and local laminate durability: higher rack loop stiffness will shift peaks into local inserts/bearing supports and bulkhead interfaces; risk of bearing seat fretting, insert pull-through, or delamination under combined aligning torque + kerb impacts unless the local joint design and through-thickness reinforcement are robust.",
+            "Steering impact/deflection tests: increased stiffness is fine, but the structure must still meet FIA steering system strength/impact requirements and maintain controlled energy management (avoid brittle failure modes at supports).",
+            "Friction/backlash optimization: spherical joint stack-ups can reduce hysteresis but can also increase wear/clearance growth if not well sealed/lubricated; may trade initial precision for longer-run degradation across a stint/season."
+          ],
+          "summary": "No basic physics or packaging impossibility is evident; it is a plausible stiffness-and-joint-optimization concept with the main risks being regulation interpretation, survival cell integration/homologation, and local composite joint durability under impact loads."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-014",
+      "headline": "Legality-setup optimization for wheel bodywork orientation + suspension kinematics to reduce on-track yaw sensitivity",
+      "car_area": "suspension",
+      "concept_description": "Choose front and rear Legality Setup parameters (within the allowed Wheel Coordinate System origin Z ranges and mandated YW axis angles) and then design upright mounting faces and wheel bodywork geometry so that, when assessed in the Wheel Coordinate System, key wheel bodywork features sit in the most permissive/robust location. Then tune suspension kinematics so that through realistic heave/steer the wheel bodywork\u2019s effective attitude on track aligns with the intended aero operating condition, while still meeting the CAD-defined compliance requirements tied to the Legality Setup.",
+      "performance_mechanism": "Wheel bodywork is checked in a coordinate system fixed to the upright, and small orientation differences can change effective exposure/clearances. By aligning the regulatory coordinate definition with the real on-track attitudes, we can run more aggressive but still robust wheel bodywork shapes that maintain performance across steering and heave. This improves consistency of both brake cooling and front aero load, especially in yaw and during mode switching where platform and steering inputs overlap.",
+      "lay_summary": "We pick the car\u2019s official \u2018measurement setup\u2019 cleverly and design the wheel bodywork and uprights around it, so the parts that matter sit in the best place both in the FIA checks and on track. That makes the wheel aero devices work more consistently across steering and bumps.",
+      "enabling_articles": [
+        "C10.1.1",
+        "C2.1.3(e)",
+        "C3.4.2",
+        "C3.2.3"
+      ],
+      "regulatory_hook": "Teams define a unique Legality Setup for each axle within specified coordinate constraints, and the Wheel Coordinate System remains fixed relative to the upright for all articulations; wheel bodywork compliance is assessed in that coordinate system, enabling a legitimate mapping opportunity between measurement setup and on-track kinematics.",
+      "feasibility_and_risk": "Feasible but must not become \u2018test gaming\u2019 by creating a mismatch between compliance and real behavior; the intent should be robust alignment, not divergence. Requires very accurate kinematic modeling and manufacturing control. Also dependent on any additional wheel bodywork legality procedures/TDs not provided here.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and, taken together, support the concept\u2019s core argument that teams define axle-specific legality setups with coordinate constraints, the wheel coordinate system is upright-fixed through articulation, and wheel bodywork compliance is assessed in that wheel coordinate frame.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C10.1.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States each team must define a unique Legality Setup for the front axle and rear axle, and specifies coordinate constraints (Y-axis orientation/angles and permitted Z-range for the Wheel Coordinate System origin)."
+            },
+            {
+              "article": "C2.1.3(e)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly says that once defined, the Wheel Coordinate System maintains a fixed orientation relative to the suspension upright at all other suspension articulations, matching the claim."
+            },
+            {
+              "article": "C3.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Confirms the frame of reference for Wheel Bodywork is the Wheel Coordinate System, supporting the claim that compliance is assessed in that coordinate system."
+            },
+            {
+              "article": "C3.2.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "While primarily a symmetry rule, it also states unsprung-mass bodywork must respect symmetry when each wheel is virtually reoriented so its Wheel Coordinate System axes are parallel to the car coordinate axes\u2014consistent with the idea that assessment uses the wheel coordinate system and a defined virtual reorientation for checking."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and, taken together, support the concept\u2019s core argument that teams define axle-specific legality setups with coordinate constraints, the wheel coordinate system is upright-fixed through articulation, and wheel bodywork compliance is assessed in that wheel coordinate frame."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the text supports the basic mechanism (team-defined Legality Setup and WCS fixed to upright), but it is ambiguous whether exploiting that freedom to achieve materially different on-track wheel-bodywork attitudes is an allowed design optimization or an abuse of the compliance frame.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The regulations explicitly allow each team to define a unique Legality Setup per axle within limited constraints (C10.1.1) and explicitly freeze the Wheel Coordinate System (WCS) to the upright through all articulations (C2.1.3(e)), while also stating that wheel bodywork is regulated in the WCS (C3.4.2). That combination makes \u201cmapping\u201d between the compliance frame (WCS at Legality Setup) and on-track attitude (via kinematics) conceptually possible. However, the rules do not clearly state whether the chosen Legality Setup may be exploited to systematically produce a wheel-bodywork attitude on track that is materially different from the attitude implied/represented at Legality Setup for aerodynamic effect, nor do they define an objective threshold for what constitutes an unacceptable divergence from the \u2018spirit\u2019 of using Legality Setup as a representative compliance condition. The only explicit anti-exploitation text here is the symmetry reorientation clause (C3.2.3 last paragraph), but that addresses symmetry checking, not a general prohibition on kinematic/aero \u2018gaming\u2019 of the legality frame.",
+          "strongest_objection": "The strongest objection is a purposive interpretation of C10.1.1 (Legality Setup as the attitude used for compliance assessment) together with C3.4.2 (wheel bodywork legality judged in WCS) that would treat the Legality Setup parameters as intended to standardize/anchor the compliance condition, not to be strategically selected to relocate regulated geometry into a more permissive region; i.e., choosing extreme-but-allowed WCS origin Z and mandated YW axis angles specifically to create a more favorable legality envelope could be deemed an abuse of the compliance definition and contrary to the intended function of Legality Setup, even if no single clause explicitly forbids it.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept underplays C3.2.3\u2019s last paragraph: it requires bodywork on the Unsprung Mass to respect symmetry when each wheel\u2019s suspension position is virtually reoriented so that its WCS axes are parallel to the car axes. If the concept relies on asymmetric effective attitudes or kinematic-induced differences between left/right (even if nominal CAD geometry is symmetric in WCS), the FIA could use this virtual reorientation requirement to argue that the relevant symmetry assessment is effectively done in a car-axis-aligned frame, reducing or eliminating the claimed \u2018mapping\u2019 freedom and potentially forcing a more representative comparison of wheel bodywork attitudes.",
+          "summary": "GREY: the text supports the basic mechanism (team-defined Legality Setup and WCS fixed to upright), but it is ambiguous whether exploiting that freedom to achieve materially different on-track wheel-bodywork attitudes is an allowed design optimization or an abuse of the compliance frame."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "PASS: choosing permissible Legality Setup parameters and designing upright/bodywork/kinematics so the inspected wheel-coordinate geometry aligns with realistic on-track attitudes is physically feasible and not inherently impossible, though it is sensitive to tolerance/compliance and regulatory interpretation.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Tight reliance on kinematic/correlation accuracy: small errors in upright-to-wheel coordinate definition, manufacturing tolerances, or compliance can move bodywork features across legality boundaries or degrade the intended aero alignment.",
+            "Risk of regulatory pushback if the chosen Legality Setup is viewed as contrived to create a systematic mismatch between static inspection attitude and on-track attitude (even if not explicitly prohibited); could attract TD/clarification and mid-season re-interpretation.",
+            "Needs robust coverage of worst-case operating states (full steer range, kerb strikes, brake torque reaction, thermal growth, bearing play, tire growth) to avoid intermittent contact/illegal overlap in the Wheel Coordinate System when tolerances stack up.",
+            "Integration complexity: brake ducting, wheel bodywork, and upright mounting faces will be tightly coupled; packaging and serviceability could become limiting even if physically feasible."
+          ],
+          "summary": "PASS: choosing permissible Legality Setup parameters and designing upright/bodywork/kinematics so the inspected wheel-coordinate geometry aligns with realistic on-track attitudes is physically feasible and not inherently impossible, though it is sensitive to tolerance/compliance and regulatory interpretation."
+        }
+      }
+    }
+  ]
+}

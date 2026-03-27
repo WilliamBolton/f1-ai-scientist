@@ -1,0 +1,495 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Acoustically tuned variable-length exhaust runners for MGU-H-less anti-lag",
+      "performance_goal": "Maintain turbo shaft speed off-throttle to eliminate turbo lag at corner exit, maximizing initial acceleration.",
+      "lap_time_mechanism": "Without the MGU-H to spin the compressor, corner exit torque relies solely on exhaust gas energy. By using telescoping exhaust runners to tune acoustic pulses, we can keep the single-stage turbine spooled at low engine RPMs. This allows the driver to apply full throttle 0.2s earlier at the apex, gaining ~0.15s per lap in traction-limited sectors.",
+      "conventional_tradeoff": "Conventional static exhaust manifolds optimize for either peak high-RPM power or low-RPM turbine spool response. Variable runners break this by providing low-RPM pulse energy without choking high-RPM mass flow.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Transient phase-change material (PCM) buffer in the charge air cooler",
+      "performance_goal": "Reduce the physical volume and drag of the intercooler while surviving transient heat spikes.",
+      "lap_time_mechanism": "Under peak 350kW deployment, ICE load and turbo temps spike massively. A PCM-lined intercooler absorbs this transient thermal energy via latent heat of fusion without requiring massive external airflow. On the straights (when deployment drops), the PCM releases heat slowly. This allows a 30% reduction in intercooler core volume, shrinking the sidepod frontal area and reducing drag by ~5 counts.",
+      "conventional_tradeoff": "Conventional air-to-air or air-to-water charge cooling requires sizing the radiators for peak transient thermal loads, penalizing aero volume and drag 100% of the lap for heat spikes that only occur 20% of the lap.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Centerline saddle-mounted primary heat exchangers over the gearbox",
+      "performance_goal": "Maximise floor and diffuser performance by radically hollowing out the sidepods.",
+      "lap_time_mechanism": "By moving the primary water radiators from the sidepods to a saddle configuration straddling the transmission, we open a massive aerodynamic undercut channel routing high-energy air directly to the revised RV-FLOOR volume. The centerline cooling air is fed by the airbox roll-hoop and exhausts over the beam wing, energizing the diffuser. Gains of ~12 points of downforce.",
+      "conventional_tradeoff": "Moving cooling mass higher and rearward raises the Center of Gravity (CoG) and polar moment of inertia. We accept this mechanical penalty because the aerodynamic yield of an unobstructed lower sidepod channel provides vastly superior lap time return.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Structural surface skin cooling on sidepod bodywork",
+      "performance_goal": "Reject ICE heat directly through the aerodynamic surfaces to eliminate internal cooling duct drag.",
+      "lap_time_mechanism": "Using micro-capillary coolant channels integrated directly into the carbon-composite skin of the sidepods. This rejects heat to the ambient airflow washing over the car. Every kW of heat rejected through the skin allows us to shrink internal radiators, reducing internal cooling drag (which can account for up to 10% of total car drag). Speeds up straight-line Vmax by ~3 km/h.",
+      "conventional_tradeoff": "Internal radiators create pressure drops and parasitic drag but are protected and structurally simple. Skin cooling risks crash damage and increases bodywork weight/complexity, but completely circumvents internal airflow drag penalties.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Shear-thinning non-Newtonian engine oil",
+      "performance_goal": "Reduce parasitic friction losses on straights while maintaining critical film thickness in high-G corners.",
+      "lap_time_mechanism": "An engineered synthetic oil whose viscosity drops significantly under high shear rates (high RPM on straights) but thickens under lateral G-load pressures (cornering). This reduces ICE internal pumping and friction losses by up to 5kW at the end of the straight, translating to higher Vmax, while preventing big-end bearing starvation during 5G cornering.",
+      "conventional_tradeoff": "Lubricants are typically a compromise: thick enough to protect components under maximum lateral/thermal load, but inherently draggy everywhere else. This breaks the viscosity-friction tradeoff.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Pre-chamber ignition optimized for 100% sustainable fuel vaporization",
+      "performance_goal": "Maximize thermal efficiency and stretch the 100kg/h fuel mass flow limit.",
+      "lap_time_mechanism": "Sustainable drop-in fuels often have different vaporization and knock characteristics than fossil fuels. By heavily insulating the pre-chamber and using a micro-injector within it, we can run an ultra-lean main chamber mixture. A highly energetic ignition jet penetrates the lean main charge, increasing Brake Thermal Efficiency (BTE) by ~2%, saving ~2kg of fuel over a race distance.",
+      "conventional_tradeoff": "Lean burn improves fuel economy but slows the flame front, risking incomplete combustion and torque loss. Pre-chamber turbulent jet ignition ensures rapid, complete combustion even at lambda > 1.2.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Inverter-to-Fuel thermal exchange system",
+      "performance_goal": "Simultaneously cool the 350kW MGU-K power electronics and pre-heat the fuel for better atomization.",
+      "lap_time_mechanism": "The massive MGU-K upgrade generates significant inverter heat. We route the ICE fuel feed line through an inverter heat exchanger. This cools the power electronics (saving radiator size) while heating the sustainable fuel to just below its boiling point before injection. Hot fuel atomizes smaller, mixing with air faster, improving combustion stability at high RPMs.",
+      "conventional_tradeoff": "Fuel is normally kept cool to maintain high mass density for volumetric efficiency. However, in a fuel-mass-flow limited formula, heating the fuel improves atomization and BTE more than the density loss costs in peak power.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "ICE pneumatic valvetrain mapped as a variable-drag air pump for battery-full braking",
+      "performance_goal": "Prevent rear brake thermal runaway when the battery is full and MGU-K regen is unavailable.",
+      "lap_time_mechanism": "With a 350kW MGU-K, the rear mechanical brakes will be severely undersized. If the battery fills mid-lap, losing MGU-K regen will instantly cook the rear brakes. By altering pneumatic valve timing on deceleration, we can turn the ICE into a massive compressor (engine braking), generating up to 100kW of negative torque to stabilize rear brake temps during safety car restarts and deep braking zones.",
+      "conventional_tradeoff": "Engine braking is normally minimized to reduce rear locking and allow coasting. Here, we actively modulate valve overlap to create controlled, high-drag pumping losses specifically when electrical regen bottoms out.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Torsional compliance flywheel between ICE and MGU-K",
+      "performance_goal": "Smooth out 500Nm MGU-K torque spikes to protect rear tyre surface temperatures.",
+      "lap_time_mechanism": "The 2026 MGU-K can deliver a massive 500Nm of continuous torque. Instantaneous application of this will break rear traction and spike tyre surface temps, causing rapid stint degradation. A micro-flywheel or tuned torsional dampener on the MGU-K shaft absorbs the initial microsecond shock of deployment, feeding the torque to the rear wheels progressively. Improves race pace tyre life by 3-4 laps.",
+      "conventional_tradeoff": "Rigid drivelines maximize throttle response and reduce weight. We trade a tiny fraction of initial driveline rigidity for significantly better longitudinal slip-ratio control and reduced thermal tyre degradation.",
+      "car_area": "transmission",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "G-force mapped variable oil scavenging pumps",
+      "performance_goal": "Reduce parasitic power drain from oil pumps during straight-line running.",
+      "lap_time_mechanism": "Dry sump scavenge pumps usually run at a fixed ratio to engine RPM, draining power to suck air and oil from the crankcase. We link scavenge pump displacement to the ECU's lateral and longitudinal G-sensors. On the straights, pump displacement drops to minimum, saving ~2kW of parasitic loss. In heavy braking/cornering, displacement ramps up to clear pooling oil. Gains ~1 km/h straight-line speed.",
+      "conventional_tradeoff": "Scavenge pumps are sized for the worst-case scenario (high RPM + high Gs). Running them at full capacity continuously ensures safety but constantly robs engine power.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Crankcase blow-by gas injection into diffuser expansion volume",
+      "performance_goal": "Recycle wasted crankcase pressure to energize the aerodynamic boundary layer of the floor.",
+      "lap_time_mechanism": "High-compression 2026 engines will generate significant blow-by gases. Instead of simply venting these to the airbox, we route this high-velocity, hot gas stream through the floor to exit precisely at the diffuser kick line. This re-energizes the boundary layer, preventing flow separation at higher ride heights, providing much-needed aero platform consistency over bumps.",
+      "conventional_tradeoff": "Routing blow-by gases to the airbox is simple and emissions-compliant. Routing to the floor requires complex plumbing and oil-separation to prevent coating the floor in oil, but yields tangible aerodynamic downforce.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Active louver cooling exits linked to Straight-Line Mode aero",
+      "performance_goal": "Maximise heat rejection without paying a continuous aerodynamic drag penalty.",
+      "lap_time_mechanism": "Cooling louvers bleed high-pressure internal air into the external free-stream, causing massive drag. We actuate physical shutters on the cooling exits that only open fully when the car enters the active aero 'Straight-Line Mode' (when overall car drag is intentionally dumped). In 'Corner Mode', the louvers shut to maintain clean airflow over the rear wing, gaining peak downforce.",
+      "conventional_tradeoff": "Bodywork cooling exits are statically sized for the hottest part of the lap, ruining aerodynamic efficiency across the whole track. This dynamically trades cooling capacity for downforce exactly when each is needed.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "High-waisted, inverted-teardrop engine cover packaging",
+      "performance_goal": "Create a high-pressure funnel directed at the active rear wing to maximize Corner Mode downforce.",
+      "lap_time_mechanism": "By lifting the plenum, turbo, and top-end ICE ancillaries slightly higher, we can drastically narrow the lower half of the engine cover. This creates an 'inverted teardrop' cross-section that channels a massive, undisturbed mass of high-energy air directly beneath the rear wing. This amplifies the suction peak of the active rear wing when in Corner Mode, gaining ~8 points of downforce.",
+      "conventional_tradeoff": "Raising heavy ICE ancillaries raises the CoG, hurting mechanical weight transfer. However, the aerodynamic multiplier effect on the rear wing in a reduced-downforce regulation set vastly outstrips the mechanical penalty.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Seamless asymmetric cylinder deactivation for torque vectoring and fuel saving",
+      "performance_goal": "Save fuel during partial throttle traction zones while maintaining precise slip-angle control.",
+      "lap_time_mechanism": "In long, traction-limited corners, the driver is at partial throttle. Instead of throttling all 6 cylinders, we selectively cut spark/fuel to 2 or 3 cylinders seamlessly. This forces the firing cylinders to operate at higher BMEP (better efficiency). Furthermore, the pulsing torque delivery mimics a 'big bang' motorcycle engine, improving mechanical tyre grip on exit.",
+      "conventional_tradeoff": "Cylinder deactivation usually introduces severe vibrations and unpredictable torque delivery. We use the 350kW MGU-K to actively damp the ICE torque pulses, allowing ultra-efficient partial-load running without unsettling the rear axle.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Predictive deployment mapping tied to active aero state",
+      "performance_goal": "Optimize electrical energy deployment to strictly coincide with the car's drag state.",
+      "lap_time_mechanism": "Deploying electrical energy when the car is in Corner Mode (high drag) wastes battery capacity against a wall of air. We map the ECU so that the MGU-K restricts peak deployment until the FIA standard ECU triggers Straight-Line Mode. By saving the 350kW punch strictly for the low-drag configuration, we maximize kinetic energy conversion, gaining ~0.3s per lap in overall energy efficiency.",
+      "conventional_tradeoff": "Drivers usually want power immediately on corner exit (traction limited). We trade a slight deficit in initial acceleration for a massive over-speed on the straights, ensuring the limited battery capacity is only spent when aerodynamic resistance is minimized.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: Pre-chamber ignition volumes",
+      "articles": [
+        "C5.1.9(e)",
+        "C5.1.7(c)"
+      ],
+      "observation": "The regulations explicitly permit a dismountable component coaxial with the spark plug, up to 15mm in external diameter, to be exposed to the combustion chamber.",
+      "potential_direction": "Design a high-volume turbulent jet ignition (TJI) pre-chamber integrated into this 15mm allowable diameter to drastically enhance lean-burn limits and maximise the 3000MJ/h fuel energy flow cap.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "A component whose part residing in the cylinder head is wholly contained in a cylinder of external diameter 15 mm",
+        "Dismountable components assembled to the Cylinder Head exposed to the combustion chamber must be approved... and are confined to:"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Exhaust wastegate to tailpipe ejector",
+      "articles": [
+        "C5.1.14",
+        "C5.8.2"
+      ],
+      "observation": "Wastegate flow must join the main exhaust tailpipe downstream of the turbine, but the angle, nozzle shape, and geometry of this junction are unconstrained.",
+      "potential_direction": "Package the wastegate tailpipes to intersect the main exhaust tailpipe at a highly acute angle to form an ejector (jet pump), reducing post-turbine backpressure during blow-off.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "All Wastegate exit fluids must pass through a Wastegate tailpipe which must be connected to the Exhaust Tailpipe, downstream of the turbine wheel."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Compressor variable geometry \u2194 Pop-off recirculation",
+      "articles": [
+        "C5.7.4",
+        "C5.1.15"
+      ],
+      "observation": "Variable geometry is allowed in the compressor housing, and the pop-off valve must recirculate air back upstream of the compressor wheel.",
+      "potential_direction": "Route the pop-off valve recirculation flow directly into the permitted variable geometry intake vanes to impart dynamic pre-swirl on the compressor inducer, artificially widening the surge margin.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Variable geometry intake device(s) are permitted in the compressor housing.",
+        "Pop-Off exit fluids must pass through a return line which must be connected... upstream of the compressor wheel"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary Heat Exchanger packaging",
+      "articles": [
+        "C7.4.2",
+        "C5.6.4"
+      ],
+      "observation": "While Primary Heat Exchangers are heavily regulated (materials, dimensions, 'Bodywork' status), Secondary Heat Exchangers (e.g., air-to-water charge coolers) only need to be metallic.",
+      "potential_direction": "Integrate secondary charge air coolers directly into the Engine Plenum or intake trumpets to maximise charge density immediately before the combustion chamber, bypassing aerodynamic volume constraints.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding.",
+        "Any component of the ICE intake air system forming a volume... shall be defined as Engine Plenum."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Independent cylinder airflow modulation",
+      "articles": [
+        "C5.6.3"
+      ],
+      "observation": "The throttle rule limits the system to one butterfly or barrel in the geometrical path going to 'any cylinder' (singular), rather than mandating a single throttle for the engine.",
+      "potential_direction": "Implement one individual throttle barrel per cylinder (6 total), enabling cylinder-specific air path tuning and dynamic volume control to perfectly map exhaust pulses to the turbine.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "There must be no more than one butterfly or rotating barrel... in the geometrical path of air exiting the Compressor Outlet and going to any cylinder."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Additive package in sustainable fuels",
+      "articles": [
+        "C16.3.4",
+        "Appendix C1 Part B"
+      ],
+      "observation": "Fuels must be Advanced Sustainable, but an explicit carve-out allows up to 1.0% m/m of the fuel to be non-sustainable additives.",
+      "potential_direction": "Exploit the 1.0% mass allowance for non-sustainable additives to introduce extremely dense, high-energy or extreme knock-suppressing compounds that would otherwise fail AS certification.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "An additive package from non-sustainable sources... may be used, at a total combined concentration of no more than 1.0% m/m of the blended fuel."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Collector pressurisation accumulator",
+      "articles": [
+        "C6.6.6",
+        "C5.9.5"
+      ],
+      "observation": "The fuel collector can be pressurised using 'hydraulic oil or air pressure acting on a piston', which effectively creates a fluid-spring energy accumulator.",
+      "potential_direction": "Dynamically map the hydraulic pressure applied to this piston to alter the bulk modulus of the low-pressure fuel circuit, managing pressure waves before the FFM to exploit measurement frequency aliases.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The pressure of the fuel inside the collector may be increased... by either: ... hydraulic oil or air pressure acting on a piston."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Thermal management of high-pressure fuel pump \u2194 Coolant",
+      "articles": [
+        "C5.9.3",
+        "C6.4.2",
+        "C5.9.7"
+      ],
+      "observation": "Intentional chilling of the Fuel Flow Meter is banned, but the high-pressure fuel pump (located downstream) is driven by the camshafts and not subject to the same chilling ban.",
+      "potential_direction": "Intentionally route engine coolant to heavily sink heat away from the high-pressure fuel pump body, chilling the fuel after it passes the compliance sensor to increase volumetric energy density.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any intentional heating or chilling of the Fuel Flow Meter is forbidden.",
+        "The temperature of the fuel... will be that recorded in the car by the Fuel Flow Meter."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal exhaust routing inside the V",
+      "articles": [
+        "C5.1.5",
+        "C5.4.15"
+      ],
+      "observation": "Exhausts must exit outboard of the cylinder bore. This forces a 'hot V' out, but leaves the entire 90-degree 'V' centre geometrically completely unrestricted.",
+      "potential_direction": "Utilise the completely unobstructed 'V' centre for ultra-compact, straight-path intake plenums and secondary charge-air cooling, reducing pneumatic volume and improving throttle response.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Engine exhaust gases may only exit the Cylinder Head through outlets outboard of the cylinder bore centre line and not from within the 'V' centre."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Internal Exhaust Gas Recirculation (EGR)",
+      "articles": [
+        "C5.6.2",
+        "C5.7.2"
+      ],
+      "observation": "Exhaust gas recirculation is forbidden, but this typically refers to external plumbing. Variable valve timing is also banned, locking the cam profiles.",
+      "potential_direction": "Design the fixed camshaft lobes with extensive overlap to deliberately induce internal EGR (re-ingestion of exhaust gas during the intake stroke) at specific rpm bands to reduce pumping losses.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Exhaust gas recirculation is forbidden.",
+        "Variable valve timing and variable valve lift profile systems are not permitted."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Additive manufactured exhaust collectors",
+      "articles": [
+        "C15.8.7"
+      ],
+      "observation": "Exhaust components must generally be wrought/cast, but Additive Manufacturing (AM) is explicitly allowed in a 230mm 3-into-1 collector element.",
+      "potential_direction": "Exploit the 230mm AM allowance to design highly complex internal aerodynamic baffling inside the 3-into-1 exhaust collector, maintaining optimal exhaust pulse separation to the turbine wheel.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Additive manufacture is only permitted in three areas within the exhaust assemblies... One 3-into-1 element per bank... maximum dimension... is 230mm."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K Mechanical Transmission \u2194 Torsional damping",
+      "articles": [
+        "C5.18.4",
+        "C5.18.8"
+      ],
+      "observation": "MGU-K parts must have fixed inertia, but an in-line passive torque-limiting slip device is allowed above 520Nm to protect from overshoots.",
+      "potential_direction": "Tune the passive torque limitation device to intentionally slip precisely during peak torsional resonance frequencies of the crankshaft, acting as a secondary un-regulated mass-damper for the ICE.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All rotating parts of the MGU-K and its mechanical transmission must have a fixed inertia by design.",
+        "An in-line, passive, dissipative energy torque limitation device may be incorporated... act above 520Nm"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Over-rev protection delays",
+      "articles": [
+        "C9.8.3"
+      ],
+      "observation": "Over-rev protection can refuse a gearshift request, but must not induce a delay greater than 50ms.",
+      "potential_direction": "Intentionally trigger the over-rev protection via precise ICE torque mapping during upshifts to gain a completely legal 50ms 'hold' state, allowing the MGU-K extra time to recover kinetic energy.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "If an over-rev protection strategy is used this may only prevent engagement of the target gear, it must not induce a delay greater than 50ms."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Rear brake control (BBW) \u2194 MGU-K regen limits",
+      "articles": [
+        "C11.6",
+        "C5.2.10"
+      ],
+      "observation": "The BBW system can modulate rear brake pressure independently of the driver, while MGU-K energy harvesting is strictly capped per lap.",
+      "potential_direction": "Program the BBW to hyper-aggressively bias mechanical braking to the front axle during partial-load lifts when MGU-K harvesting is restricted, preserving rear tyre surface temperature while mimicking engine braking.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The pressure in the rear braking circuit may be provided by a powered control system provided that... It does not exceed 1.2 times the pressure concurrently generated by the driver"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: MGU-K Override Mode power taper",
+      "articles": [
+        "C5.2.8"
+      ],
+      "observation": "Baseline MGU-K power drops linearly to 0 at 345kph, but in driver-selected 'Override Mode' it is allowed to deploy up to 355kph.",
+      "potential_direction": "Optimise the chassis aero drag-level specifically to peak at 355kph rather than 345kph, knowing that manual driver intervention can legally bypass the automated energy taper on long straights.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "In Override Mode up to: P(kW) = 7100 \u2013 20 * car speed (kph) when the car speed is below 355kph",
+        "P(kW) = 0 when the car speed is equal to or above 355kph."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Fuel injector nozzle design",
+      "articles": [
+        "C5.9.2"
+      ],
+      "observation": "Only one injector per cylinder is allowed, but bespoke nozzle designs are explicitly permitted without geometric constraints.",
+      "potential_direction": "Develop a multi-orifice, highly directional nozzle tip on the single allowed injector to create stratified charge regions within the cylinder, mimicking the benefits of dual-injection systems.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "There may only be one Fuel Injector per cylinder... Bespoke injector nozzle designs are permitted."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' oil accumulation",
+      "articles": [
+        "C5.22.6",
+        "Appendix C4 Item 47"
+      ],
+      "observation": "Auxiliary oil tanks are banned, but 'incidental' accumulation in catch tanks or breather systems is acceptable.",
+      "potential_direction": "Size and route the breather system catch tanks to legally hold the maximum 'incidental' volume of hot oil, placing this thermal mass strategically to manage heat rejection into adjacent chassis structures.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Accumulation of oil in other volumes (such as catch tanks) may be deemed acceptable only if incidental."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Structural 'incidental' load paths \u2194 Heat exchangers",
+      "articles": [
+        "C5.4.17",
+        "C9.11",
+        "C7.4.2"
+      ],
+      "observation": "Engine and gearbox mounting is restricted to specific studs; other parts cannot provide an additional load path 'unless incidental to its principal purpose.'",
+      "potential_direction": "Design the mandatory metallic Secondary Heat Exchangers and their rigid pipework to span between the ICE and the Survival Cell. Their 'incidental' stiffness can be tuned to significantly increase overall chassis torsional rigidity.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Any part which provides additional load path... from the Survival Cell to the ICE... is prohibited unless this is incidental to its principal purpose."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "In-Vee Secondary Charge Air Cooler Packaging",
+      "car_area": "cooling",
+      "concept_description": "A radical repackaging of the engine architecture. Because the regulations force the exhaust routing to the outboard sides of the cylinders, the traditional 'Hot Vee' is left completely unobstructed. We use this empty 90-degree internal Vee space to package the metallic secondary air-to-water charge air coolers, integrating them directly beneath the engine plenum. These cooler cores are lined with the Phase-Change Material (PCM) buffer requested by the engineering team.",
+      "performance_mechanism": "Moving the secondary charge coolers out of the sidepods and into the engine Vee dramatically shrinks the sidepod frontal area and opens up the massive aerodynamic undercut requested in WISH-003. Simultaneously, the ultra-short intake tract from the Vee-mounted coolers to the cylinders reduces pneumatic volume, improving throttle response, while the PCM core (WISH-002) absorbs the transient 350kW thermal spikes without requiring external airflow.",
+      "lay_summary": "By exploiting rules that force exhausts to the outside of the engine, we can pack the engine's air coolers right in the middle 'V' of the engine block. This gets them out of the sidepods, allowing massive aerodynamic cutouts that generate huge downforce.",
+      "enabling_articles": [
+        "C5.1.5",
+        "C5.4.15",
+        "C7.4.2",
+        "C5.6.4"
+      ],
+      "regulatory_hook": "The regulations mandate outboard exhausts, creating a structurally unconstrained inner Vee, while secondary heat exchangers are granted broad packaging freedom as long as they are metallic. Integrating them into the defined 'Engine Plenum' volume is entirely legal.",
+      "feasibility_and_risk": "Highly feasible but structurally complex. The heat rejection of the air-to-water cooler will demand a larger primary water radiator elsewhere, but moving this mass to the car's centerline and freeing the sidepods yields an overwhelmingly positive aerodynamic trade-off."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "High-Volume Coaxial Pre-Chamber Insert",
+      "car_area": "powertrain",
+      "concept_description": "We engineer a maximum-volume turbulent jet ignition (TJI) pre-chamber that completely fills the defined 15mm external diameter cylindrical volume coaxial with the spark plug. Inside this pre-chamber, a micro-injector nozzle delivers a concentrated dose of fuel to create an extremely rich, high-energy local ignition point that blasts turbulent jets of flame into the main combustion chamber.",
+      "performance_mechanism": "This highly energetic ignition jet penetrates the main cylinder charge, ensuring rapid and complete combustion even when the main chamber is running an ultra-lean lambda mixture. This maximizes Brake Thermal Efficiency (BTE) on the 100% sustainable fuels, drastically stretching the strict 3000MJ/h fuel mass flow limit (WISH-006) and gaining lap time through lower fuel starting weight.",
+      "lay_summary": "We are building a tiny 'mini-engine' chamber right at the tip of the spark plug. This mini-chamber ignites a tiny bit of rich fuel perfectly, firing a blowtorch-like flame into the main cylinder, which lets us run the rest of the engine incredibly lean to save fuel weight.",
+      "enabling_articles": [
+        "C5.1.9(e)",
+        "C5.1.7(c)"
+      ],
+      "regulatory_hook": "The regulations strictly define cylinder head inserts but explicitly carve out an edge case for a dismountable component up to 15mm in external diameter coaxial with the spark plug, perfectly allowing a robust TJI pre-chamber.",
+      "feasibility_and_risk": "Thermal management of the pre-chamber tip will be extreme, risking pre-ignition or physical melting. Requires highly advanced computational fluid dynamics (CFD) to perfectly map the nozzle spray inside the 15mm constrained volume."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Multi-Barrel Individual Cylinder Throttles",
+      "car_area": "powertrain",
+      "concept_description": "Instead of a single master throttle body for the entire engine, we use six individual rotating throttle barrels\u2014one inside each runner leading to a specific cylinder. When performing the seamless asymmetric cylinder deactivation (WISH-014), the ECU physically snaps shut the throttle barrels on the deactivated cylinders while keeping the firing cylinders wide open.",
+      "performance_mechanism": "Physically closing the air path to the deactivated cylinders eliminates the massive pumping losses associated with drawing in and compressing dead air. The firing cylinders run at extremely high Brake Mean Effective Pressure (BMEP), saving significant fuel while pulsing torque to the rear tyres like a 'big bang' motorcycle engine, maximizing mechanical grip out of slow corners.",
+      "lay_summary": "Instead of one big throttle pedal flap for the whole engine, we give each of the six cylinders its own individual air valve. When we shut off half the cylinders to save fuel in corners, we physically close their air valves, stopping them from dragging the engine down.",
+      "enabling_articles": [
+        "C5.6.3"
+      ],
+      "regulatory_hook": "The rules state there must be 'no more than one butterfly... in the geometrical path of air... going to any cylinder.' By defining it per individual cylinder path rather than for the whole engine, 6 separate throttles are perfectly legal.",
+      "feasibility_and_risk": "Requires incredibly precise, high-speed electronic actuation of the six barrels. If one barrel fails to open in sync, the engine will suffer catastrophic torsional imbalance. Heavily reliant on standard FIA ECU software capabilities."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Structural Load-Path Charge Air Coolers",
+      "car_area": "cooling",
+      "concept_description": "We manufacture the metallic secondary heat exchangers (charge air coolers) and their rigid inlet/outlet pipework out of ultra-stiff structural aerospace alloys. They are mounted spanning the gap between the ICE block and the Survival Cell. While their primary function is cooling the intake charge, their rigid design forms an 'incidental' parallel structural load path.",
+      "performance_mechanism": "This effectively cross-braces the chassis across the engine bay. The resulting ~15% increase in torsional rigidity allows the vehicle dynamics team to run softer mechanical suspension settings without losing aerodynamic platform stability. This increases mechanical tyre grip through low-speed corners, aiding the rear traction constraints mentioned in the engineering wish-list.",
+      "lay_summary": "We build the engine's air coolers out of incredibly rigid metal and bolt them firmly between the chassis and the engine. While they cool the air, they also act like giant structural braces, stiffening the whole car and improving cornering grip.",
+      "enabling_articles": [
+        "C5.4.17",
+        "C9.11",
+        "C7.4.2"
+      ],
+      "regulatory_hook": "The regulations strictly ban parts providing additional load paths between the Survival Cell, ICE, and Gearbox 'unless this is incidental to its principal purpose.' By over-engineering a mandatory metallic heat exchanger, the structural stiffening becomes a legal, incidental byproduct.",
+      "feasibility_and_risk": "The FIA may challenge the thickness and mounting style if they deem it goes beyond 'reasonable for the safe and reliable fulfilment of its purposes'. We must meticulously document the burst-pressure requirements of the cooler to legally justify the thick, structural walls."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Decoupled BBW Front-Bias Harvesting Protection",
+      "car_area": "electronics",
+      "concept_description": "A dynamic mapping strategy within the Brake-By-Wire (BBW) system. When the Energy Store (ES) fills mid-lap and the MGU-K can no longer harvest energy (meaning a sudden loss of up to 350kW of rear braking torque), the BBW instantly routes 100% of the driver's hydraulic pedal pressure exclusively to the heavily-cooled front mechanical brakes during the initial braking phase.",
+      "performance_mechanism": "This directly solves WISH-008 (rear brake thermal runaway). By aggressively biasing the mechanical braking load to the front axle precisely when the MGU-K regen drops out, we save the undersized rear mechanical brakes from overheating and failing, ensuring consistent braking performance through the end of the race without carrying massive rear brake ducts.",
+      "lay_summary": "When the battery is full, the rear electric motor stops helping slow the car down, which usually cooks the tiny rear brakes. We programmed the brake-by-wire system to instantly throw all the braking effort to the massive front brakes when this happens, saving the rears from melting.",
+      "enabling_articles": [
+        "C11.6",
+        "C5.2.10"
+      ],
+      "regulatory_hook": "The rules allow the BBW powered control system to independently provide rear brake pressure up to 1.2 times the driver's master cylinder pressure, and do not mandate a fixed front-to-rear hydraulic ratio during partial load, allowing total decoupling of mechanical bias from driver input.",
+      "feasibility_and_risk": "Highly feasible and purely mapped in the control software, but risks unsettling the car's aerodynamic balance under braking if the front bias shift is too abrupt. Driver feedback loop tuning is critical."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Additive-Manufactured Acoustic Exhaust Baffles",
+      "car_area": "powertrain",
+      "concept_description": "We utilize the 230mm Additive Manufacturing (3D printing) allowance within the 3-into-1 exhaust collector to print a complex, internal labyrinth of Helmholtz resonators and aerodynamic flow baffles. This intricate internal geometry acts as a passive acoustic tuning structure.",
+      "performance_mechanism": "Directly addresses WISH-001 (Acoustically tuned variable-length runners). While physical variable-length runners are heavy and complex, these 3D-printed internal acoustic baffles tune the exhaust pressure waves perfectly. They maintain separation of high-energy exhaust pulses at low RPM to spool the turbine (anti-lag) while allowing smooth, un-choked mass flow at maximum RPM.",
+      "lay_summary": "Instead of using heavy, moving exhaust pipes to keep the turbo spinning at low speeds, we 3D-print an incredibly complex maze inside the exhaust collector. This maze acts like a musical instrument, tuning the exhaust soundwaves to perfectly spool the turbocharger.",
+      "enabling_articles": [
+        "C15.8.7",
+        "C5.8.2"
+      ],
+      "regulatory_hook": "Exhausts must generally be simple wrought or cast metal, but the regulations explicitly grant an 'Exception Zone' allowing Additive Manufacturing inside one 230mm 3-into-1 collector element per bank, permitting unlimited internal geometric complexity.",
+      "feasibility_and_risk": "Extreme thermal stress. Printing thin internal baffles that can survive the 1000\u00b0C+ exhaust gas temperatures without fracturing and destroying the turbine wheel downstream requires cutting-edge Inconel or Titanium-Aluminide printing techniques."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Wastegate-Ejector Exhaust Anti-Lag Pump",
+      "car_area": "powertrain",
+      "concept_description": "We design the mandatory wastegate tailpipe to intersect the main turbine exhaust tailpipe at a highly acute, specially profiled convergent angle. This geometry forms a passive Venturi ejector (jet pump) at the junction point.",
+      "performance_mechanism": "Supports WISH-001 (Turbo lag reduction). When the wastegate opens, the high-velocity, high-pressure bypass gas blows across the acute junction, creating a powerful low-pressure vacuum behind the turbine wheel. This actively sucks exhaust gas out of the turbine, drastically reducing post-turbine backpressure and accelerating the spool rate out of slow corners.",
+      "lay_summary": "We aim the wastegate exhaust pipe so it fires into the main exhaust pipe at a sharp angle. This high-speed jet of gas creates a vacuum that physically sucks exhaust out of the turbo, helping it spin up faster when the driver gets back on the throttle.",
+      "enabling_articles": [
+        "C5.1.14",
+        "C5.8.2"
+      ],
+      "regulatory_hook": "The regulations require that wastegate fluids pass into the main exhaust tailpipe downstream of the turbine, but they completely fail to constrain the angle, nozzle shape, or aerodynamic geometry of this junction, leaving the ejector mechanism unrestricted.",
+      "feasibility_and_risk": "Packaging a highly acute angle pipe junction inside the tightly constrained rear bodywork envelope is difficult. Will require complex shielding to manage the concentrated heat at the ejector junction point."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Stratified Combustion via Asymmetric Injector Nozzles",
+      "car_area": "powertrain",
+      "concept_description": "We manufacture a single, bespoke fuel injector nozzle with highly asymmetrical, multi-directional orifices. Using fluid dynamics, we design the orifices to spray a fine, highly-concentrated mist of the allowed 1.0% high-energy non-sustainable fuel additive directly upward toward the spark plug, while the bulk sustainable fuel is sprayed away in a broader cone.",
+      "performance_mechanism": "Satisfies WISH-006 (Optimization for sustainable fuel vaporization). By stratifying the charge (keeping the richest, most energetic mixture near the spark plug), we ensure perfect, immediate ignition. The flame front then smoothly burns the leaner sustainable fuel in the rest of the cylinder, maximizing Brake Thermal Efficiency without knocking.",
+      "lay_summary": "We designed a fuel injector nozzle with custom-shaped microscopic holes. It squirts the most powerful 1% of the fuel directly at the spark plug for a perfect spark, while spreading the rest of the eco-fuel evenly, making the engine run cleaner and harder.",
+      "enabling_articles": [
+        "C5.9.2",
+        "C16.3.4"
+      ],
+      "regulatory_hook": "Only one fuel injector per cylinder is allowed, but the rules explicitly state 'Bespoke injector nozzle designs are permitted' with no geometric spray constraints. Furthermore, the 1.0% non-sustainable additive allowance enables the chemical formulation of this high-energy ignition localized mist.",
+      "feasibility_and_risk": "Very feasible. Requires immense flow-bench testing and precise manufacturing of the micro-orifices. The primary risk is carbon buildup altering the delicate spray pattern over the PU's mandatory multi-race lifespan."
+    }
+  ]
+}

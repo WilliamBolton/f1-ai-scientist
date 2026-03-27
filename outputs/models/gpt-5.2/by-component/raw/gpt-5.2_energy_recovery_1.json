@@ -1,0 +1,703 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "MGU-K + inverter efficiency lift via ultra-low-loss switching and reduced AC path length",
+      "performance_goal": "Increase usable electrical deployment per lap and reduce thermal load so we can run smaller cooling apertures and sustain 350 kW longer in race conditions.",
+      "lap_time_mechanism": "Raise combined inverter+MGU-K electrical-to-mechanical efficiency by ~2\u20134% at 200\u2013350 kW through higher-efficiency power modules, minimized busbar inductance, and shorter phase leads (inverter physically closer to MGU-K). Gains come as (a) more wheel power for same ES energy, (b) less heat rejection enabling less cooling drag, and (c) less torque derate in hot races\u2014especially valuable on long full-throttle sections and in traffic.",
+      "conventional_tradeoff": "High power density typically increases switching loss and heat flux, forcing bigger radiators and conservative derates; close packaging near the engine increases ambient temperature and reliability risk. We want high efficiency and high power density simultaneously by attacking parasitics (inductance/resistance) and thermal interfaces, not just adding cooling.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "High-C, low-resistance ES that supports aggressive regen without tyre/brake instability",
+      "performance_goal": "Harvest more energy per heavy-brake event without compromising rear stability, enabling stronger deployment later in the lap and better race pace on high-deg tracks.",
+      "lap_time_mechanism": "Lower ES internal resistance and increase allowable charge power so peak regen acceptance rises (target +20\u201340% higher charge power for 1\u20132 s bursts). More harvested energy reduces the need to burn fuel for straight-line speed and allows stronger electric \u2018fill\u2019 after slow corners. Also reduces brake energy that must be dissipated as heat, stabilizing brake temps and reducing cooling drag.",
+      "conventional_tradeoff": "Cells optimized for energy density often can\u2019t accept high charge power without heat and degradation; cells optimized for power are heavier and volumetrically inefficient. We want a chemistry/pack design that gives power acceptance without a mass/volume penalty (e.g., hybrid cell selection, tabless current collection, optimized module parallelism).",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Predictive brake-by-wire + regen blending using tyre \u03bc estimation and aero-mode awareness",
+      "performance_goal": "Maximize regen every lap while keeping the car easy to brake at the limit in quali and consistent in race\u2014especially during Corner Mode\u2194Straight-Line Mode transitions.",
+      "lap_time_mechanism": "Use real-time tyre friction estimation, vertical load estimation, and active-aero state prediction to schedule MGU-K negative torque and hydraulic rear pressure so rear slip stays at target (e.g., 8\u201312% at peak) while regen is pushed to the stability boundary. This lifts average harvested energy and reduces front tyre overwork from conservative brake balance, improving corner entry rotation and front tyre life.",
+      "conventional_tradeoff": "Teams often choose stability margin by limiting regen or using fixed maps to avoid snap instability when grip changes (wind, kerbs, aero switch). We want to break the \u2018regen vs drivability\u2019 compromise with model-predictive blending that anticipates grip and aero state changes rather than reacting late.",
+      "car_area": "electronics",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Torque-fill strategy to replace MGU-H: anti-lag-by-control with turbo transient compensation",
+      "performance_goal": "Restore throttle response and corner-exit traction despite no MGU-H, improving lap time in stop-start sections and reducing rear tyre thermal spikes.",
+      "lap_time_mechanism": "Coordinate MGU-K positive torque with throttle, wastegate, ignition/airpath control to maintain near-constant wheel torque during turbo spool transients (target: cut time-to-90% wheel torque after apex by ~0.1\u20130.2 s per slow corner). Smoother torque reduces wheelspin events, lowers rear surface temperature peaks, and improves both quali exit and race tyre life.",
+      "conventional_tradeoff": "Traditional anti-lag/engine-based transient tricks cost fuel, exhaust temperatures, and reliability; pure electric fill costs ES energy and can shorten deployment later. We want a strategy that minimizes net energy cost by using short, precisely timed fills coupled to combustion control that accelerates spool efficiently.",
+      "car_area": "powertrain",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Energy deployment map that co-optimizes with active aero states for minimum-lap-time, not maximum-power",
+      "performance_goal": "Exploit Straight-Line Mode/Corner Mode characteristics so we spend electrical energy where it buys the most lap time and protects tyres in race traffic.",
+      "lap_time_mechanism": "Couple ES power limits, state-of-charge trajectory, and aero mode schedule into a single optimizer: deploy more in low-drag Straight-Line Mode where acceleration-to-Vmax sensitivity is highest, and selectively deploy in Corner Mode only when it reduces time-to-throttle and stabilizes rear slip. Target: reduce \u2018wasted\u2019 deployment at high drag/high wheelspin points and shift energy to earlier acceleration phases, improving both quali and stint consistency.",
+      "conventional_tradeoff": "Conventional maps treat aero and ERS as separate layers, leading to suboptimal use (deploying into drag, harvesting when aero is unstable). We want to break the separation: aero mode is effectively a powertrain multiplier and must be in the same loop.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Launch and restart: closed-loop clutch + rear tyre slip control integrated with ES power delivery",
+      "performance_goal": "Improve starts and Safety Car restarts by delivering maximum tractive effort without overheating rears or triggering oscillations.",
+      "lap_time_mechanism": "Use wheel torque control blending ICE torque, MGU-K torque, and clutch torque to track an optimal slip ratio as grip builds. Fast torque bandwidth from MGU-K is used as the \u2018actuator\u2019 to damp driveline oscillations and manage wheelspin. Expected gain: positions at start and restart, plus less rear tyre temperature spike that harms first-lap degradation.",
+      "conventional_tradeoff": "Launch control often compromises between aggressive torque (wheelspin/thermal damage) and conservative torque (lost meters). We want to break it by using the MGU-K as a stabilizing actuator rather than only a power adder, with robust estimation of tyre \u03bc on dirty vs clean tarmac.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "MGU-K mechanical integration with reduced torsional compliance and lower driveline losses",
+      "performance_goal": "Improve both regen stability and deployment efficiency, especially during rapid torque sign changes in braking/traction transitions.",
+      "lap_time_mechanism": "Stiffen and damp the MGU-K-to-crank mechanical path (and associated geartrain/couplings) to reduce torsional wind-up and oscillations. This enables tighter regen blending (less \u2018surge\u2019), improves brake feel repeatability, and reduces mechanical losses during high power transfer. Net: better corner entry confidence and slightly higher effective ERS power at wheels.",
+      "conventional_tradeoff": "Lightweight couplings and compact geartrains can introduce compliance and resonance; making it stiff adds mass and packaging complexity. We want stiffness and damping without mass by smarter architecture (shorter shafts, optimized gear mesh, tuned torsional damper location).",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "High-voltage architecture with fault-tolerant segmentation to allow aggressive operation near limits",
+      "performance_goal": "Run closer to thermal and electrical limits in quali and in hot races without conservative derates triggered by single-point risk.",
+      "lap_time_mechanism": "Segment ES and HV distribution so localized temperature rise or a weak module doesn\u2019t force global power reduction. Fault-tolerant design maintains near-peak deployment/regen with graceful degradation. Performance impact is indirect but large over a season: fewer power cap events, more consistent stint pace, less need for cooling margin.",
+      "conventional_tradeoff": "Single-string architectures are simpler and lighter but require big safety margins. Redundancy and segmentation add mass and complexity. We want to break \u2018reliability vs performance\u2019 by designing segmentation that adds minimal mass but materially increases usable operating envelope.",
+      "car_area": "electronics",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Battery thermal system: two-stage cooling (liquid + phase-change buffer) to flatten ES temperature swings",
+      "performance_goal": "Maintain ES cells in the optimal temperature window across quali out-lap, traffic, and Safety Car, preventing both power derate and accelerated degradation.",
+      "lap_time_mechanism": "Use a high-conductivity cold plate with a small phase-change thermal buffer sized for peak events (launch, repeated heavy regen). This decouples instantaneous heat generation from radiator heat rejection, allowing smaller radiator sizing and tighter bodywork. Also stabilizes internal resistance, improving both regen acceptance and deployment consistency.",
+      "conventional_tradeoff": "Pure liquid cooling requires radiator capacity sized to peaks, driving inlet area and drag; pure phase-change adds mass. We want to break the \u2018cooling drag vs temperature control\u2019 compromise by using phase-change only for transient peaks and liquid for average load.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Inverter/PE cooling: dedicated microchannel cold plate with heat-reuse into fuel/fluids where beneficial",
+      "performance_goal": "Reduce cooling aperture demand and keep power electronics in the high-efficiency temperature band over a stint.",
+      "lap_time_mechanism": "Apply microchannel cold plates with very low thermal resistance under power modules, then route waste heat into a controlled secondary loop that can pre-condition other fluids (where it improves overall efficiency) before final rejection. Lower junction temperature reduces switching losses and avoids torque derate; smaller cooling exits reduce drag and improve aero consistency in dirty air.",
+      "conventional_tradeoff": "Separate loops simplify control but require larger total heat exchanger area and more openings; aggressive cooling adds pressure drop and pump power. We want to break \u2018thermal safety margin vs aero drag\u2019 by improving heat transfer coefficients and smartly cascading heat sinks.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Charge-air cooling packaged for minimum drag: exploit sidepod inlet-to-engine cover exit pressure gradient",
+      "performance_goal": "Lower compressor outlet temperature without large sidepod inlets, enabling more ignition margin/leaner operation and better race fuel efficiency.",
+      "lap_time_mechanism": "Target ~10\u201315\u00b0C lower charge temp at high ambient/altitude tracks via an intercooler geometry and ducting that uses strong pressure recovery at sidepod inlet and low-pressure extraction at engine cover/rear exit. Cooler charge increases knock margin, allowing more efficient combustion and steadier torque delivery\u2014reducing reliance on electrical \u2018fill\u2019 and improving stint pace.",
+      "conventional_tradeoff": "Big intercoolers need big inlets (drag) and long ducting (pressure loss). We want to break \u2018charge cooling vs aero packaging\u2019 by minimizing duct length, maximizing pressure recovery, and improving core effectiveness per frontal area.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Bodywork/sidepod philosophy: ultra-compact \u2018split-cooling\u2019 with aggressive coke-bottle and controlled exits",
+      "performance_goal": "Reduce drag and improve rear aero quality while keeping PU/ERS temperatures stable in traffic and wet conditions.",
+      "lap_time_mechanism": "Adopt a packaging concept that separates heat exchangers by function and temperature level: place high-temp radiators where massflow is reliable; place low-temp (electronics/ES) where duct control is strongest; use controllable exit geometry to align wake and improve diffuser feeding. Net gain is lap time via reduced cooling drag, improved aero consistency with yaw/dirty air, and less sensitivity to overheating that forces lift-and-coast.",
+      "conventional_tradeoff": "Conventional sidepods prioritize cooling robustness with large, simple flow paths, sacrificing aero efficiency. We want to break \u2018cooling robustness vs aero efficiency\u2019 with a layout that keeps massflow stable but shapes exits to work with the rear body and floor.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Rear brake thermal/regen co-design: shift braking energy into MGU-K while stabilizing disc temps",
+      "performance_goal": "Increase recoverable energy and reduce brake cooling drag without compromising brake bite and consistency.",
+      "lap_time_mechanism": "Design brake hardware, ducting, and BBW control to tolerate higher rear regen fractions while keeping discs in the optimal window (avoid glazing/cold bite under Safety Car; avoid fade in traffic). Less brake duct opening reduces drag; more stable rear temps improves entry confidence and allows later braking.",
+      "conventional_tradeoff": "Small ducts reduce drag but cause temperature instability; high regen reduces disc heating, risking cold brakes and variable bite. We want to break \u2018more regen vs brake consistency\u2019 by treating disc temperature as a controlled state (via ducting, materials, and control maps).",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Corner-exit traction: high-bandwidth wheel torque shaping to reduce rear tyre thermal degradation",
+      "performance_goal": "Improve race pace by reducing rear tyre surface overheating and graining while maintaining peak quali acceleration.",
+      "lap_time_mechanism": "Use MGU-K torque as a fast \u2018torque shaper\u2019 to smooth ICE torque oscillations and limit high-frequency slip spikes at the contact patch. This reduces micro-slip heating events that drive rear surface temperature overshoot. Expect improved stint consistency and less drop-off in the final third of stints, especially on traction-limited circuits.",
+      "conventional_tradeoff": "Maximum torque delivery often creates short wheelspin bursts that look small in average slip metrics but cook the tyre surface. Softening maps protects tyres but costs lap time. We want to break it by keeping peak torque but removing the damaging high-frequency components via fast closed-loop control.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Wet/low-grip energy control: regen limit and deployment smoothing linked to aquaplaning risk and visibility constraints",
+      "performance_goal": "Make the car faster and safer in wet conditions by keeping it predictable under braking and throttle while still harvesting meaningful energy.",
+      "lap_time_mechanism": "Implement grip-adaptive caps on regen torque and deployment ramps based on estimated water level (from wheel dynamics and driver inputs) to avoid rear lock/instability and snap oversteer when grip changes. Better stability allows later braking and earlier throttle even in wet, and reduces the need to run ultra-conservative regen maps that waste energy and compromise straight-line speed.",
+      "conventional_tradeoff": "Wet maps often drastically reduce regen and soften power, sacrificing pace for stability. We want to break \u2018wet stability vs energy efficiency\u2019 by using real-time grip classification and fast torque shaping rather than blanket reductions.",
+      "car_area": "electronics",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: ERS-K actuation hardware architecture (actuator type/count, location) \u2194 aero packaging",
+      "articles": [
+        "C3.10.10(p)",
+        "C3.11.6(e)",
+        "C5.17.7",
+        "C5.20.2",
+        "C8.2.1",
+        "Appendix C4 (items 39-44)"
+      ],
+      "observation": "The regs tightly police electrical power/energy but are comparatively loose on physical architecture of high-power electronics (CU-K, DC-DC, PDB, pump drivers), so long as HV is within RV-PU-ERS / ESME and control is via FIA SECU. This creates a wide packaging/design space: distributed low-voltage power electronics, thermal paths, structural mounting, and EM shielding can be used to improve mass distribution, cooling efficiency, and possibly aero packaging of bodywork/cooling exits (without being 'bodywork').",
+      "potential_direction": "Architect a highly integrated ESME with CU-K + DC-DC + LV PDB/pump drivers (C5.17.8) to create a single thermally-managed module; use structural mounts/thermal shielding links across the C5.2.14(d) airgap as dual-purpose heat paths while remaining 'minimal and essential'.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cThe CU-K must be fitted inside the ES Main Enclosure\u2026\u201d",
+        "\u201cThe links allowed to cross the airgap separation volume include\u2026 cooling system components, mechanical support(s)\u2026 EMC screening\u2026 and any other sensor\u2026\u201d",
+        "\u201cAll components\u2026 adjustable bodywork\u2026 must be controlled by the FIA Standard ECU.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: HV containment volumes (RV-PU-ERS/ESME) \u2194 Survival Cell definition creates structural/packaging leverage",
+      "articles": [
+        "C5.4.16",
+        "C5.17.7",
+        "Appendix C2 \u00a73 (RV-PU-ERS construction)",
+        "Appendix C1 (Survival Cell definition)",
+        "C12.2.2(d)"
+      ],
+      "observation": "RV-PU-ERS is an extruded polygon trimmed by RS-PU-FWD-ERS (Appendix C2 \u00a73), while the Survival Cell must fully enclose RS-PU-ERS (C12.2.2(d)) and its lower plate of the Energy Store assembly is defined as part of the Survival Cell (Appendix C1). This couples ERS packaging to chassis structural design: by shaping the ESME/lower plate and its interfaces (still within RV-PU-ERS) you can influence Survival Cell internal geometry, mounting hardpoints, and stiffness paths, while formally remaining within ERS containment rules.",
+      "potential_direction": "Use the 'lower plate of ES assembly' being Survival Cell to create a quasi-structural keel/diaphragm that simultaneously meets ERS enclosure needs and improves torsional stiffness / load paths, while keeping 'additional load path' constraints for ICE/gearbox separate (C5.4.17/C9.11).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe lower plate of the Energy Store assembly is considered to be part of the Survival Cell.\u201d",
+        "\u201cThe Survival Cell must fully enclose RS-PU-ERS.\u201d",
+        "\u201cHV connections and ERS-K Phase Conductors\u2026 must be installed entirely within RV-PU-ERS.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'High Voltage permitted outside RV-PU-ERS' narrow exception could be expanded via interpretation of powerbox boost converter",
+      "articles": [
+        "C5.20.2(a)",
+        "Appendix C4 item 41 (Powerbox)",
+        "Appendix C1 Part B (High Voltage definition)"
+      ],
+      "observation": "C5.20.2 generally bans HV outside RV-PU-ERS but allows HV inside the powerbox where a boost converter can generate up to 80V DC. Because 'High Voltage' is defined as >60V DC, this creates a narrow but real exception that may allow a non-ERS HV-ish sub-bus outside RV-PU-ERS (up to 80V) for aggressive LV distribution (pumps/fans/actuators) with lower currents than 12V systems, provided it is not connected as HV DC bus energy and not classed as ERS.",
+      "potential_direction": "Implement an 80V distribution network outside RV-PU-ERS (within the powerbox scope) for ancillaries and chassis systems, reducing mass of conductors and improving transient response, while ensuring no energy flow interfaces violate C5.11.2 and C5.2.14.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cNo High Voltage is permitted outside of the RV-PU-ERS, except\u2026 the High Voltage inside the power box where the boost converter can generate up to 80V DC.\u201d",
+        "\u201cHigh Voltage\u2026 Maximum Working Voltage is >\u2026 60 V DC.\u201d",
+        "\u201cPower Box Unit\u2026 drive the High Pressure Fuel pump, injection and ignition system.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: 'non-ERS energy storage' limit is qualitative; potential micro-storage segmentation outside PU perimeter",
+      "articles": [
+        "C5.2.18",
+        "C5.19.3",
+        "C8.4.2(d)",
+        "C5.11.2"
+      ],
+      "observation": "Non-ERS stored energy is capped (\"should not be higher than 300kJ\" and 20kJ/lap >2kW recovery), but classification boundaries are vague: what counts as 'Power Unit' vs car systems, and what counts as 'recovered per lap' outside ERS, especially if energy buffers are distributed and charged from steady-state sources. C5.19.3 says any non-ERS energy storage is an ancillary, but doesn't eliminate it. The 'should' wording is softer than 'must', creating enforcement/interpretation risk rather than clear prohibition.",
+      "potential_direction": "Develop distributed non-ERS buffers (supercaps on LV buses for actuators/pumps) sized and operated to stay under 300kJ while smoothing power draw peaks, improving thermal/packaging and possibly allowing smaller alternator-equivalent loads on PU-CE without impacting ERS accounting.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cWith the exception of the ERS, the cumulative amount of energy stored in the Power Unit should not be higher than 300kJ.\u201d",
+        "\u201cAny non-ERS energy storage\u2026 will be considered an ancillary\u2026\u201d",
+        "\u201cWith the exception of batteries of less than 100 kJ\u2026 electrical energy may not flow from any ancillary\u2026 into\u2026 the ERS High Voltage DC bus.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: DC sensor topology policing \u2194 allowable auxiliary links crossing CU-K airgap",
+      "articles": [
+        "C5.2.14(a)-(h)",
+        "C5.17.7",
+        "C5.17.8",
+        "C8.4.2"
+      ],
+      "observation": "Energy policing relies on two DC sensors placed outside sealed perimeters and a design requirement that all ES and CU-K energy flows be measured (C5.2.14). But C5.2.14(d) allows multiple 'links' across the CU-K airgap (cooling, mechanical supports, LV looms, interlocks, sensors, EMC). That creates an interface where careful partitioning of circuits and where they connect (ES-side vs CU-K-side) could affect what is 'directly measured' and how auxiliary consumption is categorized, especially for circuits 'connected on ES side' (C5.2.17) and BMS draws.",
+      "potential_direction": "Architect auxiliary circuits so that unavoidable HV-side parasitic loads are shifted to the CU-K DC sensor side (where appropriate) while keeping ES-side BMS draw under 50W (C5.2.17), using only 'minimal and essential' cross-airgap links to avoid FIA challenge under C5.2.14(b)/(g).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cOne DC sensor\u2026 ES High Voltage negative\u2026 The other\u2026 CU-K\u2026 positive\u2026\u201d",
+        "\u201cElectrical energy may not flow\u2026 without being directly measured by one of the two DC sensors\u2026\u201d",
+        "\u201cThe links allowed to cross the airgap\u2026 include\u2026 low voltage looms\u2026 interlock loop\u2026 EMC screening\u2026\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: ES auxiliary circuits power allowance (50W) + 'normal operating conditions' table creates a compliance boundary",
+      "articles": [
+        "C5.2.17",
+        "C5.2.14(e)",
+        "Appendix C1 Part B (ERS Auxiliary Circuit definition)"
+      ],
+      "observation": "C5.2.17 caps ES-side auxiliary circuit instantaneous power drawn by the BMS directly from cells to 50W total, but only references 'auxiliary circuits' and the ES-side of the ES DC sensor. Separately, C5.2.14(e) requires dossier min/max currents 'under normal operating conditions'. This creates a defined (and possibly gameable) boundary between 'normal' and other conditions, and between what is 'BMS directly from cells' vs loads routed via DC-DC or via CU-K side. The policing is architecture-dependent and partly dossier-declared.",
+      "potential_direction": "Define 'normal operating conditions' narrowly in the dossier while ensuring safety-critical but rare modes are outside 'normal'; route most housekeeping loads via controlled branches not counted as BMS direct draw, leaving BMS direct draw within 50W.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cWhen\u2026 on the track\u2026 auxiliary circuits\u2026 connected on the ES side\u2026 drawn by the BMS directly from the ES cells must not exceed 50W\u2026\u201d",
+        "\u201cDetails\u2026 shall include\u2026 maximum and minimum values of the electrical current\u2026 under normal operating conditions.\u201d",
+        "\u201cERS Auxiliary Circuit\u2026 does not form part of the High Voltage DC Bus current flow path\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: ES state-of-charge window (\u0394SOC 4MJ) policing depends on definition of SOC and measurement points",
+      "articles": [
+        "C5.2.9",
+        "C5.2.14(a)-(b)",
+        "C5.17.7"
+      ],
+      "observation": "\u0394SOC limit is simple (max-min \u2264 4MJ) but the regs don't specify the SOC estimator method here\u2014only that energy into/out of ES via HV DC bus is measured at ES negative pole. If the ES contains internal balancing loads and internal energy redistribution (BMS), and only net energy across the measured bus counts, there is potential to shape 'apparent' SOC movement versus real cell-level swing, while still meeting safety requirements (cell voltage/temperature signals to ADR per C5.17.5).",
+      "potential_direction": "Use aggressive intra-pack balancing/redistribution strategies to keep net bus energy swing within \u0394SOC while allowing different cell groups to swing more, optimizing internal resistance/temperature management\u2014subject to FIA scrutiny of safety telemetry (C5.17.5).",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThe difference between the maximum and the minimum state of charge of the ES may not exceed 4MJ\u2026\u201d",
+        "\u201cOne DC sensor must be connected to the ES\u2026 to measure all electrical energy into and out of the Energy Store\u2026\u201d",
+        "\u201cThe status\u2026 must be based at least on\u2026 cells voltage, cells temperature\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS-K harvest limit measured at CU-K HV DC bus \u2194 mechanical transmission torque limiter device",
+      "articles": [
+        "C5.2.10",
+        "C5.18.4",
+        "C5.2.11",
+        "C5.2.19"
+      ],
+      "observation": "Harvest limit is measured electrically at CU-K HV DC bus (8.5MJ/lap) while mechanical torque limits and a passive dissipative torque-limitation device are separately regulated. The torque limiter is allowed to temporarily change speed ratio above 520Nm (crank-referenced) for protection. This creates a coupling: a device that clips mechanical transients could permit more aggressive regen control (higher torque demand peaks) while ensuring measured electrical harvest stays within limits and drivetrain shock is managed\u2014especially if losses are increased intentionally in transients (dissipative).",
+      "potential_direction": "Design the allowed passive dissipative torque limiter (C5.18.4) to broaden allowable regen torque transients (for braking stability/energy capture in short windows) without exceeding 500Nm steady limit and while smoothing driveline loads; accept dissipative losses to remain within electrical harvest policing.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cEnergy harvested\u2026 measured at the CU-K HV DC Bus, must not exceed 8.5MJ in each lap\u2026\u201d",
+        "\u201cAn in-line, passive, dissipative energy torque limitation device\u2026 temporarily allows the speed ratio to change\u2026\u201d",
+        "\u201cThe MGU-K mechanical torque magnitude may not exceed 500Nm.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: allowable negative MGU-K torque on grid for 'active damping strategy'\u2014scope ambiguity",
+      "articles": [
+        "C5.2.19",
+        "C5.2.12",
+        "C8.2.1"
+      ],
+      "observation": "On the grid, MGU-K torque may only be negative except for torque requested by an 'MGU-K active damping strategy' whose sole purpose is to protect the MGU-K mechanical transmission. 'Active damping' scope is undefined (frequency content, torque amplitude, energy budget) and could potentially be used for driveline conditioning (e.g., gear lash positioning, torsional resonance management) that incidentally benefits launch consistency, while still claiming sole protective purpose.",
+      "potential_direction": "Implement an 'active damping' torsional control mode pre-start that conditions driveline torsion state (lash take-up, oscillation minimization) with minimal net positive work, to improve launch repeatability while staying within the protective framing.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cMGU-K torque may only be negative\u2026 except for torque requested by an MGU-K active damping strategy\u2026\u201d",
+        "\u201cDuring a standing start\u2026 MGU-K may only be used once the car has reached 50 km/h.\u201d",
+        "\u201cAll components of the Power Unit\u2026 must be controlled by the FIA Standard ECU.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: ancillary batteries <100kJ allowed for ERS start-up/shut-down; enforcement relies on 'prevented from supplying energy under normal ERS operation'",
+      "articles": [
+        "C5.11.2",
+        "C5.17.1",
+        "C8.7.1"
+      ],
+      "observation": "A small battery (<100kJ) is explicitly allowed for safety/control during ERS start-up and shut-down, with the requirement it be prevented from supplying energy under normal ERS operation. The 'normal ERS operation' boundary is not formally defined in C5.11.2. This creates an exception zone for how much and when such a battery can support control electronics, contactors, pre-charge, comms, or even emergency cooling during transitions, potentially enabling more aggressive main ES isolation strategies.",
+      "potential_direction": "Use the permitted <100kJ battery to power high-reliability contactor actuation, isolation monitoring, and emergency coolant pump run-on during ERS shutdown events, allowing tighter main ES protections and potentially reduced mass in primary wiring/contactor spec.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cWith the exception of batteries of less than 100 kJ\u2026 used for safety and control purposes during ERS start-up and shut-down\u2026\u201d",
+        "\u201cThe shutdown process must take no longer than two seconds\u2026\u201d",
+        "\u201cThe driver\u2026 must be able to cut off the electrical circuits to the ignition\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: MGU-K mechanical transmission location changes minimum ICE/MGU-K mass requirements \u2192 packaging trade space",
+      "articles": [
+        "C5.5.1",
+        "C5.18.7",
+        "Appendix C4 items 27-28"
+      ],
+      "observation": "Minimum ICE mass depends on where the MGU-K mechanical transmission speed ratio is located (in RV-PU-ERS vs RV-PU-ICE or split), and the MGU-K minimum mass changes similarly. This allows deliberate allocation of geartrain elements to shift minimum mass obligations between ICE and MGU-K categories, potentially enabling more favorable CG, structural integration, or thermal management\u2014without changing total PU minimum mass (185kg).",
+      "potential_direction": "Choose a split transmission (part in ICE, part in ERS) to land at 132kg ICE min and 18kg MGU-K min, then use ballast placement freedom within each mass group to tune PU CoG and car weight distribution.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cIf part of the speed ratio\u2026 in both\u2026 ICE and\u2026 ERS the total mass of the ICE\u2026 no less than 132.0kg.\u201d",
+        "\u201cIf part of the speed ratio\u2026 in both\u2026 ICE and\u2026 ERS the total mass of the MGU-K must be no less than 18.0kg.\u201d",
+        "\u201cThe overall mass of the PU must be a minimum of 185 kg.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: PU CoG constraint excludes multiple items; opportunity to move heavy ancillaries outside counted set while still inside PU",
+      "articles": [
+        "C5.5.3",
+        "Appendix C4 (PU mass group column notes)",
+        "C5.17.8"
+      ],
+      "observation": "PU CoG must be above Z=200 but only counts items listed as \u201cICE\u201d and \u201cTC\u201d in the PU MASS GROUP column of Appendix C3, excluding multiple items (intake components, ICE-mounted electrical, SCM, powerbox, 'general electrical devices outside ESME', etc.). This creates an edge case: relatively heavy PU-related components can be positioned low to help car CoG without affecting the PU CoG policing metric, provided they fall in excluded item categories.",
+      "potential_direction": "Package heavier 'excluded' electrical devices (e.g., item 43 general electrical devices outside ESME; powerbox item 41) and pumps/drivers low in chassis to reduce car CoG while keeping counted ICE/TC CoG above Z=200.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThe centre of gravity of the Power Unit must be above Z=200. The parts considered are listed as \u2018ICE\u2019 and \u2018TC\u2019\u2026 with the exception of items\u2026\u201d",
+        "\u201cGeneral electrical devices outside or on the ESME\u2026\u201d",
+        "\u201cIn addition\u2026 the following elements may also be fitted within the ES Main Enclosure: \u2026 Low voltage PDB\u2026 pump Driver units\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS shutdown + 15min powered status systems requirement drives independent energy source design",
+      "articles": [
+        "C5.17.1",
+        "C5.17.3",
+        "C5.17.5"
+      ],
+      "observation": "ERS shutdown definition is based on absence of HV on CU-K side of contactors and across CU-K capacitors/outside RV-PU-ERS, yet status lights and BMS-managed safety systems must remain powered and working for 15 minutes after shutdown and be connected to an energy source independent of ES. This pushes toward a dual-power safety architecture; how it is implemented (battery, supercap, isolated DC-DC) is not prescribed\u2014creating a broad design space with reliability and packaging implications.",
+      "potential_direction": "Implement an isolated, redundant low-voltage safety power domain (independent energy source) that also powers essential sensing and communications, enabling more aggressive contactor opening strategies and faster HV decay while meeting 15min requirements.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cThe system will be considered shutdown when no High Voltage will be present\u2026 on the CU-K side of the ES main contactors\u2026\u201d",
+        "\u201cMust remain powered for at least 15 minutes following the start of the shutdown process.\u201d",
+        "\u201cThe systems\u2026 must be connected to a source of energy independent of the ES\u2026\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: ERS cooling system architecture (pumps, routing, heat exchangers) \u2194 aero bodywork apertures",
+      "articles": [
+        "Appendix C4 items 58-61",
+        "C7.4",
+        "C3.1(a)(ii)",
+        "C3.16.9",
+        "C3.16.11-13"
+      ],
+      "observation": "ERS cooling elements are largely classification/packaging-defined (some in PU perimeter, some not), but the regulations do not prescribe radiator/heat-exchanger placement, orientation, or flow routing, only materials/process constraints for primary/secondary heat exchangers (C7.4). Bodywork apertures for cooling (sidepod inlet, EC louvres/rocket etc.) are area/visibility/flux constrained but flexible in placement via translatable/rotatable aperture RVs (C3.16 general), enabling novel cooling exit strategies tailored to ERS thermal needs.",
+      "potential_direction": "Use mixed primary/secondary heat exchanger strategies (e.g., secondary liquid-liquid loops) to move main heat rejection to bodywork regions with more permissive apertures (EC Rocket rear efflux, louvres), freeing sidepod inlet size/placement for aero.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cSecondary Heat Exchangers must be constructed from metallic materials\u2026\u201d",
+        "\u201cSidepod Inlet\u2026 area 80,000\u2026 [0\u00b0, \u00b180\u00b0, \u00b135\u00b0]\u2026 Must lie\u2026 above Z = 275.\u201d",
+        "\u201cEC Rocket\u2026 May consist of up to two apertures per side\u2026\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: compressor intake variable-geometry device permitted; potential control/energy interactions without MGU-H",
+      "articles": [
+        "C5.7.4",
+        "C5.6.1",
+        "C5.3.7",
+        "C5.11.1"
+      ],
+      "observation": "Variable geometry intake device(s) are permitted in the compressor housing (C5.7.4), even though other variable geometry is banned. With no MGU-H, compressor operating point management matters for both ICE efficiency and possibly transient response that affects ERS-K deployment strategy (driver demand maps, power limits). The rules don't specify actuation method here, but variable geometry elsewhere is restricted; this is a carve-out that could be leveraged for transient boost control to reduce reliance on ES energy for acceleration.",
+      "potential_direction": "Use compressor inlet VGI to reduce turbo lag and flatten compressor map response, enabling more consistent ERS-K power scheduling under C5.2.8 speed-dependent deployment cap, with less battery swing (\u0394SOC 4MJ).",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u201cVariable geometry intake device(s) are permitted in the compressor housing.\u201d",
+        "\u201cThe Compressor Inlet must extend upstream of any part of any variable geometry device\u2026\u201d",
+        "\u201cWith the exception of\u2026 devices that extract energy from the engine intake air system\u2026 are forbidden.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: ERS-K power cap vs vehicle speed (C5.2.8) \u2194 gearbox ratios nomination (C9.6) enables 'speed shaping' strategies",
+      "articles": [
+        "C5.2.8",
+        "C9.6.2",
+        "C5.12.4-5"
+      ],
+      "observation": "ERS-K propulsive power is a function of car speed, with hard cut at 345kph (or 355kph override). Gear ratio nomination is fixed largely for season. While speed is real, teams can influence speed trajectories and time spent in regions of higher ERS allowance via gearing and engine mapping within constraints, effectively shaping where ERS does most work. This is an interface between transmission choices and energy deployment limits that is not explicitly policed as an 'energy strategy'.",
+      "potential_direction": "Select gear ratios and torque demand shaping to keep the car slightly below the steep power-allowance cliffs (near 340/345kph or 355kph override) on key straights, maximizing ERS contribution without violating speed-based caps.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cAdditionally\u2026 the electrical DC power\u2026 used to propel the car may not exceed\u2026 P(kW)=1800\u20135*car speed\u2026\u201d",
+        "\u201cEach F1 Team must nominate the forward gear ratios\u2026 at\u2026 the first Competition\u2026\u201d",
+        "\u201cthe driver maximum power demand cannot be increased during any\u2026 power limited\u2026 period, except\u2026 overtake mode\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'single output shaft co-axial with crankshaft' + MGU-K mechanical link rules leave freedom in coupling topology",
+      "articles": [
+        "C5.4.5",
+        "C5.18.2",
+        "C5.18.3",
+        "C5.18.5"
+      ],
+      "observation": "PU may transmit torque to gearbox only via a single output shaft co-axial with crankshaft, and MGU-K rotating parts must be permanently mechanically linked to ICE with fixed speed ratio. However, the exact topology of the mechanical coupling (gear/belt/chain, split path, location of shafts within RVs) is not prescribed beyond single shaft to MGU-K transmission and connection point ahead of XPU=100. This allows creative packaging (e.g., coaxial geartrain vs offset, integrated torsional compliance) to manage vibrations and efficiency.",
+      "potential_direction": "Design an integrated coaxial MGU-K drive with tuned torsional compliance and minimized gear mesh losses, while using the allowed torque limiter device (C5.18.4) as the only non-fixed-speed-ratio element in transients.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u201cThe Power Unit may only transmit torque\u2026 by means of a single output shaft\u2026 co-axial with the crankshaft.\u201d",
+        "\u201cMGU-K rotating parts must be permanently mechanically linked\u2026 with a fixed speed ratio\u2026\u201d",
+        "\u201cAll mechanical power\u2026 must pass through a single shaft to the MGU-K transmission.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: CU-K low-voltage to high-voltage power flow allowed up to 2W (instantaneous) except auxiliary circuits\u2014edge for signaling/conditioning",
+      "articles": [
+        "C5.2.14(f)",
+        "C8.2.3",
+        "C8.4.2"
+      ],
+      "observation": "C5.2.14(f) allows up to 2W instantaneous power flow from CU-K logic/driver boards (LV) into CU-K power stage (HV), with exception of auxiliary circuits. This is intended as safety, but it creates a narrow allowance that might be exploited for HV-side sensing injection, signal conditioning, or impedance shaping that could affect measurement fidelity/noise margins (not sensor tampering per C8.18) and thus control stability at high switching frequencies.",
+      "potential_direction": "Use permitted \u22642W LV\u2192HV coupling for robust HV-side measurement excitation/diagnostics (e.g., active impedance measurement for insulation monitoring, or noise-cancelling gate-driver support) while staying clearly within 'verifiable by inspection' constraints.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u201cWith exception of auxiliary circuits, electrical energy with an instantaneous power higher than 2W may not flow from CU-K logic\u2026 into\u2026 power stage\u2026\u201d",
+        "\u201cIn general, there must be no active or passive electronic component in the control loom\u2026 Exceptions\u2026 approved by the FIA\u2026\u201d",
+        "\u201cAny data acquisition\u2026 must be\u2026 electrically isolated from any Control Electronics\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: maximum stored energy on ERS electronics (1000J) vs capacitor placement relative to 'shutdown' definition",
+      "articles": [
+        "C5.2.16",
+        "C5.17.1"
+      ],
+      "observation": "ERS electronics (excluding ES) are limited to 1000J cumulative stored energy. Shutdown is defined by no HV present on CU-K side of contactors, across any capacitor belonging to CU-K or outside RV-PU-ERS. This coupling creates an incentive to distribute capacitance (for switching, filtering) within the ES (allowed energy storage) versus in CU-K electronics (limited energy) and to locate any necessary capacitance such that shutdown decay is compliant while maintaining power quality under 350kW.",
+      "potential_direction": "Shift DC-link energy buffering into ES-side structures (within ES/allowed storage) and minimize CU-K-side capacitance to ease shutdown compliance, while using higher switching frequency and filtering strategies to maintain MGU-K current ripple limits (not explicitly regulated).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u201cWith exception of the ES, the cumulative amount of stored energy on ERS electronic components\u2026 should not be higher than 1000J.\u201d",
+        "\u201cShutdown when no High Voltage will be present\u2026 across any capacitor belonging to the CU-K\u2026\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: MGU-K debris containment requirement specifies outcome not method; packaging can be leveraged for mass/stiffness/thermal",
+      "articles": [
+        "C5.17.10",
+        "C15.9.1",
+        "C5.18.1"
+      ],
+      "observation": "Significant debris from failure of MGU-K and its mechanical transmission must be contained by/within the housing(s) hosting those parts, but the method/material is largely free (subject to materials rules). This creates a design space to use containment housings as structural/thermal members (mounts to Survival Cell/ICE) and potentially as aerodynamic packaging enablers by shrinking external protective structures.",
+      "potential_direction": "Design a multifunction MGU-K housing: burst containment + structural mount + heat spreader to cooling loop, staying within allowed materials (C15.9.1) and mounting constraints (C5.18.1).",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u201cAny significant debris\u2026 must be contained by and within the housing(s) hosting those parts.\u201d",
+        "\u201cAll metallic casings for the energy recovery and storage systems must be manufactured in aluminium-based alloy\u2026\u201d",
+        "\u201cThe MGU-K must be mechanically fixed to the Survival Cell, the ICE or both.\u201d"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Single integrated 'ESME powerbrick' mounted at the MGU\u2011K: CU\u2011K + DC\u2011DC + HV filter + microchannel cold plate in one enclosure",
+      "car_area": "energy_recovery",
+      "concept_description": "Package the CU-K power stage, gate drivers, DC-DC, HV busbars, and the minimum required HV sensing inside the ESME as a single mechanically stiff module that mounts directly onto (or immediately adjacent to) the MGU-K housing. Use laminated busbars (very low inductance) and ultra-short 3\u2011phase conductors from CU-K to MGU-K, plus an integrated metal-matrix-composite baseplate (allowed for power electronics cooling base plate) with microchannels. The module is designed as a 'powerbrick' with a shared cold plate and a tight EM enclosure, minimizing loop area and phase lead length compared with a conventional separated inverter-in-chassis layout with long phase cables.",
+      "performance_mechanism": "At 200\u2013350 kW, inverter efficiency is strongly hit by (a) switching loss (function of device current ripple/overshoot) and (b) conduction loss and AC copper loss in long phase leads. Shrinking the electrical loop inductance (laminated busbars + short phase leads) reduces voltage overshoot and ringing so we can run faster, lower-loss switching transitions without needing heavy snubbers, and it cuts RMS ripple current. Shorter phase leads also reduce I\u00b2R and skin/proximity losses. Net effect is a credible ~2\u20134% lift in combined CU\u2011K+MGU\u2011K electrical\u2011to\u2011mechanical efficiency at high power, plus lower heat rejection peaks, enabling smaller cooling apertures and less derate in hot races (directly addressing WISH\u2011001 and supporting WISH\u2011010/012).",
+      "lay_summary": "Move the inverter and its cooling into a compact module right next to the MGU\u2011K, with ultra-short high-current connections. That cuts electrical losses and heat, so we get more usable electric power and can run smaller cooling openings.",
+      "enabling_articles": [
+        "C5.17.7",
+        "C5.17.8",
+        "C5.4.16",
+        "C5.2.14(d)",
+        "C15.9.1",
+        "C5.18.1",
+        "Appendix C4 (items 39-44)"
+      ],
+      "regulatory_hook": "C5.17.7/5.17.8 mandate CU\u2011K and DC\u2011DC location inside the ESME but do not prescribe their relative placement or architecture; C5.2.14(d) explicitly allows essential links (including phase conductors and cooling components) across the CU\u2011K airgap. C15.9.1 allows MMC specifically for a power-electronic cooling base plate, enabling an aggressive integrated cold plate design.",
+      "feasibility_and_risk": "Buildable but high integration risk: serviceability, vibration, and ambient temperature near the engine/turbo. EM compatibility and insulation monitoring robustness must be excellent given high dV/dt. Airgap compliance (C5.2.14(d)) and FIA approval of sensor installation (C5.2.14(c)) are critical; expect FIA scrutiny that the module still clearly separates CU\u2011K from other consumers. Cost and manufacturing complexity (microchannels + MMC baseplate) are non-trivial under the cost cap (not provided here)."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "ESME lower-plate as a structural diaphragm + thermal spreader (ERS\u2013chassis interface co-design)",
+      "car_area": "energy_recovery",
+      "concept_description": "Exploit the fact the Energy Store assembly lower plate is considered part of the Survival Cell to create a stiff, ribbed aluminium lower plate that acts as (1) the ES enclosure base, (2) a chassis torsional diaphragm tying the Survival Cell\u2019s lower surfaces, and (3) a heat spreader feeding the ES cold plate(s). The ES modules mount to this plate via high-conductivity interfaces; coolant manifolds are integrated into the plate\u2019s ribbing (or bonded inserts) while keeping all HV elements inside RV\u2011PU\u2011ERS. The plate geometry is optimized to increase torsional stiffness locally around the ERS mass and to reduce ES thermal gradients under regen bursts.",
+      "performance_mechanism": "A stiffer, better-located diaphragm reduces chassis twist under combined braking + aero load, which improves brake-by-wire predictability and rear stability near the regen boundary (supporting WISH\u2011003/013). Thermally, a large spreader plate lowers peak cell temperatures and equalizes module temperatures, reducing internal resistance and enabling higher short-burst charge power without hitting temperature/voltage limits (WISH\u2011002/009). The structural integration also saves separate brackets and local reinforcements, freeing mass for ballast or cooling system improvements.",
+      "lay_summary": "Turn the battery enclosure\u2019s base into a real chassis structure that also helps spread heat. That makes the car more consistent under hard braking and keeps the battery in a better temperature window for stronger regen and deployment.",
+      "enabling_articles": [
+        "C12.2.2(d)",
+        "Appendix C1 (Survival Cell definition)",
+        "C5.4.16",
+        "C5.17.7",
+        "Appendix C2 \u00a73 (RV-PU-ERS construction)"
+      ],
+      "regulatory_hook": "Because the Survival Cell must enclose RS\u2011PU\u2011ERS (C12.2.2(d)) and the ES lower plate is defined as part of the Survival Cell (Appendix C1), we can legitimately co-design the ES baseplate as a structural element, provided all ERS items remain inside their reference volumes (C5.4.16/C5.17.7).",
+      "feasibility_and_risk": "Feasible with careful crash/safety sign-off: the plate becomes a safety-critical structure, so material choice, joining, and damage tolerance matter. Thermal manifolding must avoid creating leak paths into the Survival Cell. Legal risk: FIA may view aggressive ribs/manifolds as non-essential unless clearly part of ES assembly and Survival Cell. Requires early integration with chassis homologation and ERS containment documentation."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "DC-link energy moved ES-side: 'cell-adjacent' film capacitor raft inside ESME to cut CU\u2011K stored-energy and switching loss",
+      "car_area": "electronics",
+      "concept_description": "Instead of a large CU\u2011K-side DC-link capacitor bank (limited by the 1000 J ERS electronics stored energy guidance), place a distributed, low-inductance film-capacitor raft physically adjacent to the ES contactors/ES bus inside the ESME, on the ES side of the main contactors, and connect to the CU\u2011K through very low-inductance HV busbars crossing the CU\u2011K airgap. The CU\u2011K power stage is then designed to rely on this ES-side DC-link stiffness plus smaller local decoupling at the module, reducing CU\u2011K capacitor energy while keeping current ripple low.",
+      "performance_mechanism": "A stiffer DC link reduces ripple current through semiconductors and the MGU\u2011K, lowering switching and copper losses and improving efficiency (WISH\u2011001). Locating capacitance closer to the ES also shortens high-di/dt loops, reducing EMI filtering burden and allowing cleaner gate-drive waveforms (less overshoot \u2192 less loss). Compliance-wise, it also makes shutdown easier because less capacitance belongs to CU\u2011K/outside RV\u2011PU\u2011ERS (supporting faster HV decay margins under C5.17.1).",
+      "lay_summary": "Put more of the inverter\u2019s energy buffering on the battery side, where it\u2019s allowed, and keep the inverter itself \u2018lighter\u2019 on capacitors. That improves electrical efficiency and makes high-voltage shutdown easier to manage.",
+      "enabling_articles": [
+        "C5.2.16",
+        "C5.17.1",
+        "C5.17.7",
+        "C5.2.14(d)"
+      ],
+      "regulatory_hook": "C5.2.16 constrains stored energy on ERS electronics (excluding ES), and C5.17.1 defines shutdown based on HV across CU\u2011K capacitors/outside RV\u2011PU\u2011ERS. By shifting buffering into the ES side within the ESME (C5.17.7) and using permitted essential links across the CU\u2011K airgap (C5.2.14(d)), we stay within the rules while improving power quality.",
+      "feasibility_and_risk": "Technically feasible but requires very careful definition of what capacitors \u2018belong\u2019 to CU\u2011K versus ES, and how they are documented in the FIA dossier/approval process (C5.2.14(c)). Packaging and safety: capacitor raft must be mechanically secured and cooled; film caps add volume. Potential FIA interpretation risk if they deem the capacitor raft functionally part of CU\u2011K and thus subject to the 1000 J guidance."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Two-stage ES thermal management with phase-change 'regen buffer tiles' integrated into module sidewalls",
+      "car_area": "cooling",
+      "concept_description": "Implement a battery thermal system where the primary path is a liquid cold plate for steady heat rejection, but add localized phase-change material (PCM) tiles in the module sidewalls/end-plates near current collectors and hottest cells. These PCM tiles are thin, encapsulated, and thermally bonded to the module frame so they absorb short bursts (1\u20133 s) of regen heat without requiring the radiator to be sized for peak. The PCM is selected for a melt point matching the desired cell operating window; the liquid loop then re-solidifies it over the lap.",
+      "performance_mechanism": "High-C charge acceptance is limited by instantaneous temperature rise and local hot spots that increase resistance and trigger BMS power limits. PCM buffering flattens peak temperature excursions during repeated heavy braking, enabling higher short-burst charge power (+20\u201340% for 1\u20132 s) without oversizing radiators (WISH\u2011002/009). With smaller cooling apertures, we reduce drag and improve aero consistency in traffic (WISH\u2011012), and we reduce ES derate events over a stint.",
+      "lay_summary": "Add a small heat \u2018sponge\u2019 inside the battery so it can absorb short regen heat spikes. That allows stronger harvesting and smaller cooling openings without cooking the cells.",
+      "enabling_articles": [
+        "Appendix C4 (items 58-61)",
+        "C7.4",
+        "C5.17.7"
+      ],
+      "regulatory_hook": "The regs constrain heat exchanger materials/tech (C7.4) but do not prescribe ES internal thermal architecture; ES and its enclosure must be within the ESME in RV\u2011PU\u2011ERS (C5.17.7). This leaves freedom to implement internal phase-change buffering as part of the ES assembly.",
+      "feasibility_and_risk": "Feasible; PCM integration is common in high-power electronics but must meet fire safety, leakage, and crash integrity requirements (not fully covered in excerpts). Mass and volume penalty must be tightly controlled. If PCM slows warm-up in cold conditions, BMS logic must manage it (software is allowed but not the novelty here)."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "80 V 'mid-voltage' ancillary network (outside RV\u2011PU\u2011ERS) to cut LV copper mass and stabilize pump/fan transients",
+      "car_area": "electronics",
+      "concept_description": "Build a dedicated 80 V DC distribution bus for non-ERS ancillaries (coolant pumps, valve actuators, fan motors where allowed, control solenoids), powered by the powerbox boost converter, with local point-of-load converters near each consumer. Use smaller-gauge wiring and shorter transient current pulses compared to 12 V. Segment the bus with solid-state fusing and isolated DC-DCs so faults do not collapse the entire network. Keep the 80 V bus electrically and physically separate from the ERS HV DC bus with clear inspection-visible architecture.",
+      "performance_mechanism": "At the same power, raising distribution voltage reduces current, cutting I\u00b2R loss and allowing smaller, lighter copper looms\u2014useful mass saving and lower heat soak into surrounding structures (supports WISH\u2011010/012 indirectly). Higher bus voltage also improves dynamic response for pump motors (less voltage droop), letting us run tighter thermal control margins (WISH\u2011009/010) without oversizing hardware, and reducing the need for conservative ERS derates due to ancillary-induced overheating (WISH\u2011008).",
+      "lay_summary": "Run the car\u2019s pumps and other electrics on an 80\u2011volt network instead of 12 V. That reduces cable weight and voltage drop, and helps cooling systems respond faster without needing big safety margins.",
+      "enabling_articles": [
+        "C5.20.2(a)",
+        "Appendix C4 item 41 (Powerbox)",
+        "Appendix C1 Part B (High Voltage definition)",
+        "C5.19.3",
+        "C8.2.1"
+      ],
+      "regulatory_hook": "C5.20.2(a) explicitly allows voltage up to 80 V DC inside the powerbox boost converter, and \u2018High Voltage\u2019 is defined as >60 V DC\u2014creating a specific exception zone for a non-ERS mid-voltage system if kept within the powerbox scope and not connected as ERS HV bus energy.",
+      "feasibility_and_risk": "Engineering-feasible, but legality hinges on FIA interpretation of what may be distributed outside RV\u2011PU\u2011ERS at up to 80 V versus \u2018inside the powerbox\u2019 only; expect upfront clarification required. Must ensure no energy can flow into ERS HV poles (C5.11.2 directionality) and that all control remains via SECU (C8.2.1). Additional insulation and connector standards add complexity."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Fault-tolerant segmented ES: dual subpacks with independent contactors and thermal zones inside one ESME",
+      "car_area": "energy_recovery",
+      "concept_description": "Design the ES as two electrically isolated subpacks inside the same ESME, each with its own contactor pair, fuse, current sensing, and thermal control zone, feeding a common HV DC bus through an approved combining architecture. Under normal conditions both subpacks operate in parallel for low resistance; under a detected module overtemp/imbalance, the BMS can isolate one subpack and continue at reduced peak power without a full-car derate. The HV combining is done with fully documented, inspection-visible buswork inside RV\u2011PU\u2011ERS.",
+      "performance_mechanism": "Internal resistance and thermal weak links force conservative power caps because a single hot module can dictate BMS limits. Segmentation provides graceful degradation: we can run closer to the edge in quali/hot races (WISH\u2011008) and sustain higher regen acceptance because a localized issue doesn\u2019t collapse the whole pack. In normal operation, parallel subpacks reduce effective resistance (WISH\u2011002), improving both harvest and deployment efficiency, and lowering heat generation (supports smaller cooling apertures per WISH\u2011001/009/012).",
+      "lay_summary": "Split the battery into two independent halves that can be isolated if one section gets hot or weak. That lets us run more aggressively without the whole system backing off, and it improves regen and deployment consistency.",
+      "enabling_articles": [
+        "C5.17.7",
+        "C5.20.2",
+        "C5.17.5",
+        "C5.2.14(a)-(c)"
+      ],
+      "regulatory_hook": "The regulations tightly limit total power/energy but do not prescribe internal ES topology beyond requiring a BMS and safety elements inside the ESME (C5.17.7, C5.20.2). As long as all energy flows to/from the ES are measured by the DC sensors and the architecture is FIA-approved (C5.2.14), segmented internal topology is permitted.",
+      "feasibility_and_risk": "Feasible but complex: more contactors, fusing, and interlocks increase mass and packaging. Combining architecture must avoid introducing uncontrolled current paths that complicate DC sensor compliance (C5.2.14(b)). Must ensure BMS safety telemetry to ADR remains robust (C5.17.5). FIA may require extensive documentation/testing for unusual ES architecture."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Passive dissipative torque-limiter tuned for regen transients: broaden stable negative-torque bandwidth",
+      "car_area": "transmission",
+      "concept_description": "Use the allowed in-line passive dissipative torque limitation device in the MGU\u2011K mechanical link as a tuned, multi-stage element (e.g., viscous shear + friction ramp) that only engages above the 520 Nm crank-referenced threshold. The device is optimized to clip high-frequency torque spikes during rapid brake-by-wire/regen blending events, effectively acting as a mechanical low-pass filter while remaining a fixed speed ratio device under normal conditions. Pair the mechanical device with a stiffer, shorter MGU\u2011K geartrain layout to reduce wind-up.",
+      "performance_mechanism": "Rapid torque sign changes can excite torsional resonances, forcing conservative regen ramps to avoid rear instability and driveline shock (WISH\u2011003/007/013). By mechanically clipping only the overshoot component above 520 Nm, the control system can request more aggressive negative torque near the grip boundary with less risk of spike-induced lockup or oscillation. This increases achievable regen in short windows without violating steady torque limits (C5.2.11) and improves braking repeatability, translating to later braking and better energy recovery (WISH\u2011002/003/013).",
+      "lay_summary": "Add a passive mechanical \u2018shock absorber\u2019 in the MGU\u2011K drive that only works on torque spikes. That lets us harvest more aggressively under braking while keeping the rear stable and protecting the drivetrain.",
+      "enabling_articles": [
+        "C5.18.4",
+        "C5.2.11",
+        "C5.2.10",
+        "C5.18.2",
+        "C5.18.3"
+      ],
+      "regulatory_hook": "C5.18.4 explicitly permits a passive dissipative torque-limiting device that temporarily changes speed ratio above 520 Nm solely for protection, while torque magnitude remains limited (C5.2.11) and harvest is policed electrically at the CU\u2011K HV bus (C5.2.10). This combination enables a protection-focused mechanical filter that expands the controllable transient envelope.",
+      "feasibility_and_risk": "Mechanically feasible but must be demonstrably passive and protective-only to satisfy FIA intent; calibration must ensure it never \u2018acts\u2019 below 520 Nm crank-referenced. Adds rotational inertia and potential efficiency loss; needs careful durability validation. Any perception it is used for performance rather than protection risks a legality challenge."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Coaxial, ultra-short MGU\u2011K drive with integrated torsional damper inside containment housing",
+      "car_area": "energy_recovery",
+      "concept_description": "Adopt a coaxial coupling topology where the MGU\u2011K sits concentrically around a short gear element on the crank axis (or immediately adjacent with minimal offset), minimizing the length of the single shaft mandated to carry all MGU\u2011K mechanical power. Integrate a tuned torsional damper (elastomer/metal spring pack) and bearing support into the MGU\u2011K containment housing, which is designed as a stiff aluminium structure with embedded cooling jackets. The goal is a very stiff mechanical path with controlled damping without long, compliant shafts.",
+      "performance_mechanism": "Shortening the mechanical path reduces torsional compliance and gear mesh losses, improving deployment efficiency and regen controllability (WISH\u2011001/007). Controlled damping reduces oscillations during BBW + regen blending, allowing closer-to-limit regen without rear \u2018surge\u2019 (WISH\u2011003/013). The multifunction containment housing also improves thermal management of the MGU\u2011K, reducing copper loss rise with temperature and preventing derates in traffic (WISH\u2011001/010).",
+      "lay_summary": "Rearrange the MGU\u2011K drive so it\u2019s mechanically compact and stiff, with damping built into its housing. That improves efficiency and makes braking/regen transitions smoother and more predictable.",
+      "enabling_articles": [
+        "C5.4.5",
+        "C5.18.2",
+        "C5.18.3",
+        "C5.18.5",
+        "C5.17.10",
+        "C15.9.1",
+        "C5.18.1"
+      ],
+      "regulatory_hook": "The regs require a single output shaft coaxial with the crank (C5.4.5) and a fixed speed ratio permanent link to the ICE (C5.18.2/3), but they do not prescribe the exact geartrain topology or packaging beyond the single-shaft requirement. Debris containment is outcome-based (C5.17.10), allowing the housing to be engineered as a structural/thermal member in aluminium alloy (C15.9.1).",
+      "feasibility_and_risk": "Feasible but packaging around crank axis is tight; may compete with engine accessory placement and crash structures. Containment housing must meet burst requirements and homologation documentation needs. NVH tuning is non-trivial; wrong damper tuning can amplify resonance. Manufacturing complexity moderate-high."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Gear-ratio 'speed shaping' to stay in the ERS power-allowed band on key straights",
+      "car_area": "transmission",
+      "concept_description": "Select the season-nominated forward ratios and final drive with the explicit goal of avoiding spending time above ~340 kph where ERS propulsive power allowance collapses sharply, while still meeting top-speed needs via low-drag Straight-Line Mode. Combine with an MGU\u2011K/inverter designed for high efficiency at the resulting common operating points (e.g., frequent 280\u2013335 kph deployment band). This is a physical ratio choice and driveline setup philosophy, not just a map.",
+      "performance_mechanism": "Because ERS propulsive power is capped by vehicle speed (C5.2.8), time spent above the steep cutoff region reduces how much of the lap can benefit from electric power. Ratios that keep the car slightly below the cutoff in DRS-like Straight-Line Mode can increase the integrated ERS contribution to acceleration and reduce reliance on ICE-only operation at the end of straights. That improves lap time particularly on tracks with long straights and improves energy budget flexibility (supports WISH\u2011005 and makes WISH\u2011001/002 more valuable).",
+      "lay_summary": "Pick gear ratios so the car spends more time in the speed range where electric power is still allowed, instead of sitting in the \u2018no-ERS\u2019 zone at the very top end. That can make acceleration down long straights better over a whole lap.",
+      "enabling_articles": [
+        "C5.2.8",
+        "C9.6.2",
+        "C5.12.4-5"
+      ],
+      "regulatory_hook": "ERS propulsive power is explicitly a function of car speed (C5.2.8), while gear ratios are nominated with limited in-season changes (C9.6.2). The rules don\u2019t restrict optimizing ratios around the speed-based ERS cap\u2014so long as driver-demand limits are respected (C5.12.4-5).",
+      "feasibility_and_risk": "Highly feasible (pure transmission design choice), but it is track-mix sensitive: too-short ratios can increase shifts/traction issues and may hurt fuel consumption or thermal load. Sporting/PU driveability constraints and any additional FIA directives on override modes could affect realized benefit (not included here)."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Compressor inlet variable-geometry (VGI) for transient boost control to reduce ES torque-fill demand",
+      "car_area": "powertrain",
+      "concept_description": "Implement a fast-actuated variable geometry intake device in the compressor housing to manage compressor surge margin and spool behavior during throttle transients (no MGU\u2011H). Use it to temporarily increase compressor inlet restriction/angle to raise compressor work and stabilize operation at low flow, then open to maximize efficiency as flow builds. The device is physically in the compressor inlet per the allowance, with a robust actuator and position feedback integrated into the turbo assembly.",
+      "performance_mechanism": "Without MGU\u2011H, corner-exit response relies on wastegate/airpath/ignition tricks and/or ES energy via MGU\u2011K torque fill (WISH\u2011004). VGI can improve turbo transient response and avoid surge, delivering earlier boost for the same exhaust energy, reducing the magnitude and duration of electric torque fill needed. That preserves ES energy for where it yields more lap time (WISH\u2011005) and reduces rear tire thermal spikes from abrupt torque steps (WISH\u2011014).",
+      "lay_summary": "Use a permitted variable-geometry device at the compressor inlet to help the turbo respond faster without an MGU\u2011H. That means less battery energy is needed to \u2018fill\u2019 torque on corner exit, improving driveability and energy use over the lap.",
+      "enabling_articles": [
+        "C5.7.4",
+        "C5.6.1",
+        "C5.3.7",
+        "C5.11.1"
+      ],
+      "regulatory_hook": "C5.7.4 explicitly permits variable geometry intake device(s) in the compressor housing even though other variable geometry is generally restricted. Using it purely to manage compressor operating point and transients fits within the turbocharger definition constraints (C5.3.7).",
+      "feasibility_and_risk": "Feasible but demanding: high-temperature, high-speed environment, actuator durability, and failure-safe behavior are critical. Control will be via SECU (C8.2.1 in the mapping) and must avoid any interpretation as an energy-extraction device from intake air (C5.3.7). Requires careful aerodynamic design to avoid hurting peak efficiency."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "15-minute independent safety power domain upgraded into a 'micro-UPS' for ERS cooling run-on and contactor reliability",
+      "car_area": "electronics",
+      "concept_description": "Design the independent post-shutdown energy source (required to power BMS-managed safety systems) as a robust micro-UPS: a small battery/supercap module with isolated DC-DCs that can also power (a) insulation monitoring diagnostics, (b) contactor actuation/pre-charge logic, and (c) a small, dedicated coolant pump run-on for the CU\u2011K/ES cold plate during shutdown and post-stop heat soak. This micro-UPS is physically separate from the ES (and excluded from PU CoG count per C5.5.3 exceptions list item 44), mounted low for car CoG benefits.",
+      "performance_mechanism": "The direct lap-time gain is from enabling tighter thermal margins: if we can guarantee controlled cooldown/run-on during shutdown and pit stops, we can run the ES and power electronics closer to limits on-track with less fear of post-run heat soak damage, reducing conservative derates (WISH\u2011008/010). It also improves operational robustness\u2014fewer failures/forced lift-and-coast due to thermal stress and more consistent peak deployment availability across a season.",
+      "lay_summary": "Build a small independent power pack that keeps key safety electronics alive after shutdown and can also run a small cooling pump during heat soak. That improves reliability and lets us run the main ERS system closer to its limits without backing off.",
+      "enabling_articles": [
+        "C5.17.5",
+        "C5.17.3",
+        "C5.17.1",
+        "C5.5.3",
+        "C5.11.2"
+      ],
+      "regulatory_hook": "C5.17.5 requires BMS-managed safety systems to remain powered 15 minutes after shutdown from a source independent of the ES, but does not prescribe the architecture. C5.5.3 explicitly excludes the independent energy source (item 44) from PU CoG policing, allowing flexible (low) placement without affecting the measured PU CoG constraint.",
+      "feasibility_and_risk": "Feasible; essentially an aerospace-style redundant power domain. Must be clearly prevented from supplying energy to ERS HV poles during normal operation (C5.11.2) and must not blur into prohibited ancillary-to-ERS energy flow. Adds some mass and complexity; cooling pump run-on must not violate any parc ferm\u00e9 or operational limits (sporting regs not provided)."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "PU CoG 'excluded items' packaging: move heavy electrical ancillaries low without tripping PU CoG metric",
+      "car_area": "energy_recovery",
+      "concept_description": "Deliberately concentrate heavier, PU-related but PU-CoG-excluded items\u2014such as the powerbox (item 41), general electrical devices outside ESME (item 43), and the independent energy source (item 44)\u2014as low and central as possible (e.g., keel-side within chassis volume), while keeping the counted ICE/TC mass CoG above Z=200. This is a full packaging plan: short LV harness runs to the ESME and to pumps/actuators, and local shielding/thermal isolation to protect electronics from floor heat.",
+      "performance_mechanism": "Lower car CoG improves tire load distribution in transient maneuvers and reduces required roll stiffness for a given platform control, which helps traction and braking stability\u2014especially when pushing regen close to the limit (WISH\u2011003/013/014). It also supports tighter sidepod/cooling packaging because the electronics are no longer competing for high-sidepod volume (WISH\u2011012). The key is that we gain these benefits without violating the PU CoG policing constraint because these items are excluded from the PU CoG calculation.",
+      "lay_summary": "Place certain heavy electrical boxes as low as possible to lower the car\u2019s centre of gravity, while keeping the measured engine/turbo CoG within the rule. That improves handling and helps free up volume for tighter cooling and bodywork packaging.",
+      "enabling_articles": [
+        "C5.5.3",
+        "Appendix C4 (PU mass group column notes)",
+        "C5.17.8"
+      ],
+      "regulatory_hook": "C5.5.3 defines the PU CoG calculation and explicitly excludes items including the powerbox (41), general electrical devices outside ESME (43), and the independent energy source (44). That creates legal packaging freedom to place these masses low to benefit vehicle dynamics without affecting the regulated PU CoG metric.",
+      "feasibility_and_risk": "Packaging-feasible but must manage ground clearance, crash protection, water ingestion, and thermal soak. Harness and connector reliability near the floor is a concern. The FIA could scrutinize classification of components as \u2018excluded\u2019; must align with Appendix C4 definitions and homologation dossiers."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Split-location MGU\u2011K transmission to exploit minimum mass allocation: use mandated mass as 'useful mass' for stiffness and damping",
+      "car_area": "energy_recovery",
+      "concept_description": "Choose a split MGU\u2011K mechanical transmission location (part in RV\u2011PU\u2011ICE and part in RV\u2011PU\u2011ERS) intentionally to land on the 132 kg ICE min and 18 kg MGU\u2011K min category, then engineer the required minimum mass into functionally beneficial features: thicker-walled gear carrier for stiffness, integrated damper inertia, and structural mounting lugs that close load paths to the Survival Cell. Rather than carrying the minimum mass as dead ballast, it becomes \u2018productive\u2019 mass that improves torsional behavior and thermal stability.",
+      "performance_mechanism": "The mass minima are unavoidable; using them to increase stiffness and damping reduces torsional oscillation and improves regen/deployment smoothness (WISH\u2011007/003), while improved mechanical efficiency and reduced vibration-induced losses support WISH\u2011001. The split architecture can also help packaging: shifting parts between RVs can free local space for shorter phase leads/cooling routing (supports IDEA\u2011001/008 synergies).",
+      "lay_summary": "Since the rules force minimum masses for the engine and MGU\u2011K depending on where the drive gears sit, we can choose the split that lets us turn that required mass into a stiffer, better-damped drive. That improves drivability under regen and slightly improves efficiency.",
+      "enabling_articles": [
+        "C5.5.1",
+        "C5.18.7",
+        "Appendix C4 items 27-28"
+      ],
+      "regulatory_hook": "C5.5.1 and C5.18.7 tie minimum ICE and MGU\u2011K masses to where the MGU\u2011K mechanical transmission speed ratio is located. The regulations do not dictate how that minimum mass must be realized, enabling a design that uses required mass to improve stiffness/damping rather than as inert ballast.",
+      "feasibility_and_risk": "Feasible but requires very careful mass accounting and clear delineation of which components belong to which reference volume and mass group for compliance. Added structural mass may hurt total car mass if not offset elsewhere. Any architecture change impacts homologation and may have knock-on effects on serviceability."
+    },
+    {
+      "idea_id": "IDEA-014",
+      "headline": "Non-ERS micro-storage on LV buses (\u2264300 kJ) for actuator/pump peak shaving without touching ERS accounting",
+      "car_area": "electronics",
+      "concept_description": "Add distributed supercapacitor modules on the low-voltage (or 80 V mid-voltage if IDEA\u2011005) ancillary buses near high transient loads (coolant pumps, BBW hydraulic pump if applicable, aero actuators). These buffers are charged slowly from the same bus and supply peak currents locally during regen-heavy phases and during rapid mode transitions. The design is explicitly non-ERS: electrically isolated from the ERS HV DC bus, with hard one-way guarantees that prevent any energy flow toward ERS poles.",
+      "performance_mechanism": "Peak-shaving reduces alternator-equivalent electrical loads and voltage droop during critical moments, improving actuator response and keeping pump speeds stable, which tightens thermal control and brake-by-wire consistency (supports WISH\u2011003/009/010/013). It also reduces the need to oversize wiring and converters for peak currents, saving mass and reducing heat. Importantly, it helps maintain stable auxiliary power while the main ES is at high charge/discharge rates, improving overall system reliability near limits (WISH\u2011008).",
+      "lay_summary": "Use small supercaps around the car to supply short bursts of power to pumps and actuators. That keeps voltages stable and lets systems respond faster without oversizing the whole electrical network.",
+      "enabling_articles": [
+        "C5.2.18",
+        "C5.19.3",
+        "C8.4.2(d)",
+        "C5.11.2"
+      ],
+      "regulatory_hook": "C5.2.18\u2019s non-ERS stored energy limit is qualitative ('should' not exceed 300 kJ) and C5.19.3 classifies non-ERS storage as an ancillary rather than banning it. As long as the buffers are isolated and cannot feed energy toward ERS HV DC bus poles (C5.11.2) and remain separate from control electronics power per C8.4.2(d), this architecture is permitted.",
+      "feasibility_and_risk": "Feasible; supercaps are mature. Key risk is regulatory interpretation/enforcement of the 'should not be higher than 300kJ' wording and how FIA measures or audits distributed storage. Must ensure isolation is absolute and verifiable, and that these supplies never power Control Electronics/actuators in a way that violates C8.4.2(d) separation rules."
+    }
+  ]
+}

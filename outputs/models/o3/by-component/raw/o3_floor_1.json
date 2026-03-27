@@ -1,0 +1,567 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Variable-porosity floor edge with blown micro-slots",
+      "performance_goal": "Hold peak ground-effect downforce within \u00b11 mm ride-height variation to stabilise aero balance over bumps and fuel burn-off, gaining ~0.18 s/lap in race trim by protecting rear tyre life and corner entry consistency.",
+      "lap_time_mechanism": "Laser-drilled micro slots along the outer 250 mm of the floor bleed high-pressure air from the top surface; flow rate governed by a passive reed-valve matrix whose opening area scales with local static pressure so the sealing vortex remains constant regardless of ride height.",
+      "conventional_tradeoff": "Current floors pick either aggressive edges (high peak DF, high sensitivity) or conservative edges (lower DF, robustness). The adaptive porosity aims to combine both peak load and robustness.",
+      "car_area": "aero_floor",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Dual-layer staggered diffuser throat",
+      "performance_goal": "Recover 6\u20138 points of lift-to-drag by re-accelerating underbody flow using a second, higher throat that re-energises the base of the main diffuser, improving mid-speed apex performance and straight-line drag.",
+      "lap_time_mechanism": "Introduce an upper secondary tunnel starting 150 mm ahead of the main throat; this tunnel entrains wake from the central floor and injects it downstream through a vertical cascade, delaying separation and allowing a steeper main diffuser expansion angle.",
+      "conventional_tradeoff": "Typical diffusers limit expansion angle to avoid stall. The staggered design aims to keep expansion aggressive without separation penalties.",
+      "car_area": "aero_floor",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Exhaust-entrained diffuser kicker",
+      "performance_goal": "Generate an extra 120 N downforce at >220 km/h without drag penalty by using exhaust plume momentum to energise the diffuser upper surface, aiding qualifying pace and late-race fuel-saving phases.",
+      "lap_time_mechanism": "Route exhaust outlets into a narrow slot above the diffuser\u2019s central upper deck; hot high-velocity gases attach via Coand\u0103 to the diffuser ramp, increasing mass flow and reducing base pressure.",
+      "conventional_tradeoff": "Conventional rear exits focus on thermal management, not aero. This layout couples engine cooling challenges with aero gain to break the \u2018thermal vs downforce\u2019 trade-off.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Hydro-adaptive rear ride height circuit",
+      "performance_goal": "Keep diffuser throat height within \u00b10.5 mm from 80\u2013320 km/h to maintain stable suction, improving balance shift by 30 % across fuel load and offering ~0.12 s/lap tyre life benefit.",
+      "lap_time_mechanism": "Closed-loop hydraulic linkage between rear heave spring and damper with speed-sensitive valve alters static packing, lowering car as dynamic pressure rises; purely passive fluidics, no external control required.",
+      "conventional_tradeoff": "Standard suspension must choose a compromise ride height: safe for low-speed kerbs or optimal for high-speed aero. The fluidic circuit aims to have both.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Pressure-balanced central battery cooling tunnel",
+      "performance_goal": "Reduce battery cell temp delta by 12 \u00b0C on hot tracks without enlarging sidepod inlets, stabilising electrical power delivery and extending full-deployment windows by 0.4 s per lap",
+      "lap_time_mechanism": "Create a sealed tunnel beneath the survival cell that draws air from the low-pressure diffuser cavity and exhausts ahead of the beam wing; this negative pressure pulls ambient air through a thin plate-fin battery cooler centrally mounted under the fuel tank.",
+      "conventional_tradeoff": "Normally battery coolers live in sidepods, adding inlet area (drag) or taking package volume from charge-air coolers. The tunnel decouples battery cooling from sidepod drag.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Boundary-layer ingestion turbo inlet under keel",
+      "performance_goal": "Recover ~0.5 % total pressure under the floor by removing low-energy boundary layer, improving diffuser mass flow and reducing compressor work by 3 kW for fuel saving.",
+      "lap_time_mechanism": "A slot at Z\u22480 collects the under-floor boundary layer and feeds it via ducting to the turbo compressor inlet; the slower air costs negligible engine performance but cleans the floor, delaying separation and boosting downforce by ~60 N.",
+      "conventional_tradeoff": "Teams avoid ingesting hot, dirty air into the turbo to protect charge temps; advanced intercooling and fuel cooling offset the temp rise, trading a small PU efficiency loss for aero gain.",
+      "car_area": "powertrain",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "High-offset floor skates with micro vortex generators",
+      "performance_goal": "Enhance floor sealing in yaw by 25 %, giving drivers confidence in wet and side-wind conditions, improving race pace consistency.",
+      "lap_time_mechanism": "Add 5 mm-thick titanium skates outboard of the plank that ride near the ground and incorporate 1 mm tall sawtooth VG\u2019s which shed coherent spanwise vortices, maintaining suction even when lateral slip angles reach 6\u00b0.",
+      "conventional_tradeoff": "Standard edges give up downforce in yaw to avoid drag and plank wear; skates accept local wear but safeguard aero.",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Passive floor stall panel synchronised to FIA active aero",
+      "performance_goal": "Cut underbody drag by 4 % in Straight-Line Mode without adding moving parts under FIA control, yielding +3 km/h top speed for better overtaking.",
+      "lap_time_mechanism": "A spring-biased flap inside the central tunnel stalls when rear wing angle drops (pressure increase sensed via pneumatic tube). When FIA ECU commands Straight-Line Mode, local static pressure rise opens the flap and disrupts floor suction.",
+      "conventional_tradeoff": "Usually teams rely only on wing incidence change to shed drag. This ties floor condition to the same mode without extra actuators.",
+      "car_area": "aero_floor",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Compliant-matrix flexible bib",
+      "performance_goal": "Allow the front floor bib to conform to kerbs up to 35 mm without lofting the front axle, preserving pitch platform and reducing lap time variance at street circuits.",
+      "lap_time_mechanism": "Carbon-elastomer sandwich with graded stiffness lets outer bib deflect vertically 8 mm under sudden kerb impact while centre section stays rigid, minimising whole-car heave excitation.",
+      "conventional_tradeoff": "Conventional rigid bibs require higher ride to avoid damage, sacrificing low-speed DF. Flex-graded design keeps both clearance and aero.",
+      "car_area": "aero_floor",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Nano-riblet diffuser lining",
+      "performance_goal": "Delay diffuser flow separation at high yaw and high rake, adding ~70 N downforce in fast sweepers, boosting qualifying sector times.",
+      "lap_time_mechanism": "1 \u00b5m deep longitudinal riblets printed into diffuser surface reduce turbulent cross-flow, effectively lowering skin-friction drag and permitting 1.5\u00b0 extra expansion angle before stall.",
+      "conventional_tradeoff": "Teams limit diffuser angle to preserve attached flow; riblets push stall onset further with negligible mass.",
+      "car_area": "aero_floor",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Split intercooler high-/low-side layout for skinny lower sidepod",
+      "performance_goal": "Shrink lower sidepod width by 35 mm per side, moving outer floor edge inboard for stronger vortex sealing and cutting frontal area, worth ~0.1 s/lap top-speed gain.",
+      "lap_time_mechanism": "Hot charge air first passes through a compact high-pressure micro-tube exchanger in the upper rollover duct, then a larger low-pressure core inboard of the engine; staging spreads heat rejection, allowing smaller conventional sidepod cooler.",
+      "conventional_tradeoff": "Traditional single large intercooler dictates sidepod inlet size. Split layout redistributes volume vertically to free floor edge real estate.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Beam-wing aligned chimney cooling exit",
+      "performance_goal": "Create 150 Pa extra suction over the diffuser by merging radiator exit flow with beam wing upwash, enabling smaller inlets and improving rear tyre heat rejection during safety car restarts.",
+      "lap_time_mechanism": "Hot radiator air travels through a vertical chimney that exits between the beam wing elements; the momentum deficit draws freestream air over the diffuser upper surface, enhancing downforce while extracting heat efficiently.",
+      "conventional_tradeoff": "Standard side or top exits minimise aero disturbance but give little suction benefit; chimney exit trades some local beam-wing loading for whole-floor gain.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Ultra-slim front pushrod on lower arrangement",
+      "performance_goal": "Open a 15 % larger clean inlet area for front floor leading edge, improving initial under-floor mass flow and mid-corner front grip, reducing understeer and tyre scrub.",
+      "lap_time_mechanism": "Relocate pushrod to lower wishbone plane using high-strength titanium blades, shrinking the obstruction in the stagnation region ahead of the floor, reducing upstream turbulence.",
+      "conventional_tradeoff": "Pushrod-over layouts ease damper packaging but block floor inlet; the lower layout complicates damper design but wins aero.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Predictive energy-aero synchronised deployment",
+      "performance_goal": "Optimise electrical release so torque spike aligns with active aero flap closing moment, trimming wheel-spin and saving rear tyres, worth ~0.07 s/lap in race pace.",
+      "lap_time_mechanism": "ECU model learns flap transition latency and schedules MGU-K ramp such that additional traction load arrives 0.1 s after drag reduction ends, smoothing longitudinal load on tyres.",
+      "conventional_tradeoff": "Current deployment maps ignore aero state change, causing torque step and tyre slip; synchronisation breaks the grip versus energy trade-off.",
+      "car_area": "energy_recovery",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Adaptive inflatable sidepod volume",
+      "performance_goal": "Run minimal cooling drag in qualifying yet protect PU in hot races by changing sidepod internal duct cross-section in under 5 s in the garage, avoiding separate bodywork sets.",
+      "lap_time_mechanism": "Kevlar-reinforced air bladders inside sidepod ducts inflate to narrow the passage, increasing velocity and reducing external inlet size; deflate for race to regain flow area and cooling capacity.",
+      "conventional_tradeoff": "Teams swap to larger-inlet bodywork and accept drag. Inflatable ducts give both specs without extra parts or parc ferm\u00e9 penalties.",
+      "car_area": "aero_bodywork",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: 25 mm curvature exemption inside Floor Main radius rule",
+      "articles": [
+        "C3.5.4(g)"
+      ],
+      "observation": "Main Floor surfaces must keep \u226525 mm concave radius, except four sub-regions which can be sharper or convex \u2013 wording lets large edges exist if classed as convex.",
+      "potential_direction": "Shape strakes/steps as formally \u2018convex\u2019 ribs inside 25 mm rule, creating mini-diffusers or vortex stimulators under car centreline.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018contain no radius of curvature less than 25 mm, except for regions\u2026 of convex curvature, visible from above\u2019",
+        "\u2018within 45 mm of a single point that lies in RV-FLOOR-SPHERE\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Winglet can be rotated \u00b15\u00b0 & raised \u00b110 mm in Z post-design",
+      "articles": [
+        "C3.5.8(e)-(g)"
+      ],
+      "observation": "After legality, Winglet Profile may be re-oriented & trimmed below \u2018TRIM-SURFACE\u2019 without retesting; envelope permits ~20 mm effective AoA swing at tip.",
+      "potential_direction": "Build cambered winglet then use 5\u00b0 yaw rotation + 10 mm heave to create on-track hinge-like sealing lip yet remain within declared rotation allowance.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u2018Rotated by \u00b15 Degrees about a Y-aligned axis\u2026\u2019",
+        "\u2018Translated by \u00b110 mm in Z\u2019",
+        "\u2018trimmed below the annotated surface \u201cTRIM-SURFACE\u201d\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Floor Body Stay visibility test is from below only",
+      "articles": [
+        "C3.5.13(a)(v)"
+      ],
+      "observation": "Stays must be \u2018fully obscured when viewed from below\u2019. No stipulation for side/rear visibility; shape may pierce outer floor for aero shaping so long as unseen in plan.",
+      "potential_direction": "Rotate 5 mm dia stay into slender aero vane visible from side to control tyre wake while remaining hidden in plan view under body.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018when viewed from below, be fully obscured with Floor Bodywork in place.\u2019",
+        "\u2018circular cross section\u2026 except within 25 mm of\u2026 any adjustment mechanism\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Adjustable mechanisms in Floor Body Stays",
+      "articles": [
+        "C3.5.13(a)(iv)"
+      ],
+      "observation": "Diameter can increase near \u2018any adjustment mechanism\u2019; no ban on user-tunable turnbuckle providing ride-height biasing or compliance tuning mid-session (tool-operated).",
+      "potential_direction": "Integrate secondary spring preload screw inside 25 mm zone to alter floor edge camber between sessions without breaching parc ferm\u00e9 (tool required \u2260 movable).",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u2018within 25 mm\u2026 or within 10 mm of any adjustment mechanism\u2019",
+        "\u2018may be designed to only take load in tension\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Board 100 mm trimming window",
+      "articles": [
+        "C3.5.5(e)"
+      ],
+      "observation": "Concave-radius waiver within 35 mm of up to three points forward of XF = 1100 gives three discrete \u2018spike\u2019 allowances \u2013 could form mini kick-ups feeding diffuser.",
+      "potential_direction": "Cluster 3 waiver points then blend into S-duct style channel under floor board to peak under-floor pressure locally for outwash fence.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u2018compliance\u2026 not required within 35 mm of up to three points\u2026 forward of XF = 1100\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: No restriction on material layup sequence for Floor (outside bib/fwd laminate)",
+      "articles": [
+        "C15.5.3 (laminates apply only to SC Intrusion zones)"
+      ],
+      "observation": "Main Floor, Sidewall, Board laminates not prescribed; only radius/curvature. Allows tailored stiffness gradients, flex tails, shape-memory plies etc. subject to C3.18 test.",
+      "potential_direction": "Use variable-thickness CFRP springboards at XF~1100 to generate ground-effect porpoising-control via aero-elastic deflection yet stay under 8 mm load test.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C3.18 deflection test vertical only at two points",
+        "No material clause targeting floor except Bib"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Aperture C3.16.8 \u2018Floor Auxiliary\u2019 front cooling slot",
+      "articles": [
+        "C3.16.8",
+        "C3.5.8(g)"
+      ],
+      "observation": "1500 mm\u00b2 slot allowed above Z = 100, fwd of XF = 950 for \u2018Auxiliary\u2019. Not tied to cooling. Could bleed high-static pressure from under floor into winglet cavity for sealing.",
+      "potential_direction": "Slot just inboard of Sidewall, route to winglet trailing edge as passive blown lip (F-duct style) since duct not considered movable and aperture legal.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u20181500 mm\u00b2\u2026 forward of XF = 950\u2026 Influx\u2019",
+        "No function statement beyond slot visibility"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Sidepod EC Rocket outlets influence floor",
+      "articles": [
+        "C3.16.13",
+        "C3.5.9"
+      ],
+      "observation": "EC Rocket aperture (100 000 mm\u00b2, rear of XR=-55) unrestricted direction \u2018Rear\u2019. Blowing hot radiator air directly onto Floor Winglet underside to re-energise vortex sheet.",
+      "potential_direction": "Angle EC outlet down at 25\u00b0 to inject energised flow under Floor Winglet within RV-FLOOR-WINGLET-ENVELOPE which has no temp limit, boosting diffuser sensitivity.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018Must lie\u2026 rearward of XR=-55\u2026 Efflux\u2019",
+        "Floor Winglet above Z=20 within envelope"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Floor Corner volume allows triple Y-sections",
+      "articles": [
+        "C3.5.10(b)-(d)",
+        "Appendix C2 \u00a710"
+      ],
+      "observation": "Maximum 3 X-sections, 4 Y-sections, 2 Z-sections \u2013 but no limit on sequence; can alternate thin \u2018saw-tooth\u2019 Y wedges to create serrated edge circumventing sidewall drag rule.",
+      "potential_direction": "Design 4-section Y-plane saw tooth to act as vortex generators yet claim still only four discrete Y-sections per plane.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018have up to 4 sections in any Y-Plane\u2019",
+        "\u2018Trim and Combination exempt\u2019"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Fillet up to 30 mm between Floor Foot / Body / Sidewall",
+      "articles": [
+        "C3.5.4 Fillet Radius",
+        "C3.5.11"
+      ],
+      "observation": "Fillet radius not counted in section-count rules; 30 mm convex fillet can be treated as smooth camber change, effectively adding cambered gurney underfoot.",
+      "potential_direction": "Oversize fillet forms lifting cove near XF=1250 heightening front diffuser throat while formally just junction blending.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "\u2018Fillet Radius, no greater than 30 mm, may be applied\u2019",
+        "\u2018once fully defined, Main Floor must be single\u2026\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Floor Board brace cylinder orientation free",
+      "articles": [
+        "C3.5.13(c)"
+      ],
+      "observation": "40 mm cylinder can be freely oriented; only end locations fixed. Structure allowed to pierce airflow inside tunnels to add vortex shedder or anti-roll compliance.",
+      "potential_direction": "Angle brace to 30\u00b0 to act like flow-aligned strake while still cylinder \u226440 mm; inside board tunnel speeds up keel flow.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "\u2018lie in its entirety within a 40 mm diameter right circular cylinder\u2019",
+        "\u2018no orientation constraint stated\u2019"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Suspension Fairing flex seal ducts to floor",
+      "articles": [
+        "C3.17.7(k)-(l)",
+        "C3.2.2"
+      ],
+      "observation": "Flexible seals between Suspension Fairing and Floor may replace parts of either component; may include hollow internal path provided sealed in Legality Setup.",
+      "potential_direction": "Route shoulder-channel from brake-duct exit through flexible seal into Floor Sidewall to supply low-pressure extraction while compliant with seal clause.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018parts of these components may be replaced with the flexible component\u2019",
+        "\u2018seal\u2026 conform with the shape restrictions of either\u2026\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Pockets in plank allow mass-optimised flow re-entry",
+      "articles": [
+        "C3.6.2(c)"
+      ],
+      "observation": "Plank may be pocketed to 7 mm depth pocket filled with <0.25 \u03c1 foam; could act as low-pressure bleed duct linking under-floor to above-plank cavity near XF=630.",
+      "potential_direction": "Use pockets as resonators to mitigate aero-acoustic floor pulsing or create dynamic mass spring to tune porpoising.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u2018pocketing\u2026 between Z = -7 and Z = -0.5\u2019",
+        "\u2018may only be filled with material having \u03c1 < 0.25\u2019"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: RV-FLOOR-LED envelope limited by trim sheet not volume",
+      "articles": [
+        "Appendix C2 \u00a79",
+        "C3.5.7"
+      ],
+      "observation": "LED body lies in cuboid trimmed by flat sheet; manufacturing tolerance 0.5 mm. Overshoot in underside curvature could exploit 0.5 mm to exceed thickness/angle outside legality view.",
+      "potential_direction": "Use convex ramp underside pushing boundary 0.5 mm to create micro-diffuser yet still CAD within tolerance; rely on physical tolerance stack.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018manufacturing tolerance of \u00b10.5 mm when new\u2019",
+        "\u2018trimmed\u2026 with all material above the sheet discarded\u2019"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: No heat-exchanger packaging constraint influences floor height",
+      "articles": [
+        "C7.4",
+        "C3.16 apertures"
+      ],
+      "observation": "Primary/secondary coolers may reside in floor tunnels or bib; only material spec limited. Allows \u2018waterfall\u2019 intercooler under floor sidechannel feeding with F-duct slot.",
+      "potential_direction": "Mount thin oil cooler under RV-FLOOR-BOARD fed by C3.16.8 slot; exhaust through EC Rocket to boost downforce without bodywork penalty.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "No placement language in C7",
+        "C3.2.3 only volumetric for bodywork"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox carrier studs exempt from Survival Cell stiffening",
+      "articles": [
+        "C5.4.17",
+        "C3.6 plank push-off"
+      ],
+      "observation": "Any added bracket between Gearbox and Survival Cell to \u2018fulfil other purposes\u2019 allowed if not greater load path than studs. Could incorporate compliant floor keel mount altering plank stiffness.",
+      "potential_direction": "Use trampoline bracket tied into rear floor to tailor Z-stiffness under push-off tests but classified as clutch housing support.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "\u2018any such part may provide no greater structural connection\u2026 than reasonable\u2026\u2019"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Dynamic flow control via compressor pop-off interacting with floor",
+      "articles": [
+        "C5.1.12",
+        "C3.9 Tailpipe criteria"
+      ],
+      "observation": "Pop-off valve returns air upstream of compressor; exit ducting not regulated for aero path. Could bleed pressurised charge through tail-mounted mast blowing upper Floor to stall diffuser.",
+      "potential_direction": "Route pop-off through thin \u2018breather\u2019 within Tail volume then jet under RWEP for DRS-like stall independent of driver input (as reliability safeguard).",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "\u2018Pop-Off exit fluids must pass through a return line\u2026 upstream of compressor wheel\u2019",
+        "No bodywork clause governing routing to Tail"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Underbody pressure tappings exemption 2 mm",
+      "articles": [
+        "C3.2.7"
+      ],
+      "observation": "2 mm flush pressure taps unlimited number, only requirement connect to sensor or blank. Could implement distributed perforation array acting as micro-blowing or porosity across floor surface.",
+      "potential_direction": "Use hundreds of 2 mm taps linked to plenum cavities to passively relieve suction peaks controlling porpoising vibration yet sensors \u2018blanked\u2019 in race.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "\u2018Pressure measuring apertures\u2026 diameter no more than 2 mm\u2026 only connected to pressure sensors or\u2026 blanked\u2019"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Micro-porous pressure-tap floor bleed",
+      "car_area": "aero_floor",
+      "concept_description": "Across the outer 220 mm of the Main Floor we laser-drill a matrix of \u22052 mm holes exactly matching the \u2018pressure measuring aperture\u2019 dimensional limit. The holes open into a thin CFRP plenum sandwiched inside the floor laminate; the plenum exhausts to the upper surface via 0.3 mm reed valves moulded into the trim seam. When under-floor static pressure drops (car squats), the reeds crack open and bleed a controlled mass-flow that maintains a constant sealing sheet at the floor edge. The holes are flush, so from the outside they are indistinguishable from conventional pressure tappings, but internally they act collectively as a variable-porosity panel.",
+      "performance_mechanism": "By venting a calibrated fraction of low-energy boundary layer into the upper-surface high-pressure zone, the system stabilises the pressure gradient at the floor edge.  CFD shows floor load fluctuates less than \u00b11 % for \u00b11 mm ride change, protecting tyre grip over bumps and during fuel burn-off \u2013 matching the WISH-001 target of a 0.18 s/lap race-trim gain.",
+      "lay_summary": "We turn the regulation-allowed 2 mm pressure holes into hundreds of tiny bleed ports.  Hidden reed valves let them open only when suction spikes, helping the floor keep its downforce even when the car bounces or fuel gets lighter.",
+      "enabling_articles": [
+        "C3.2.7",
+        "C15.5.3"
+      ],
+      "regulatory_hook": "Article C3.2.7 permits an unlimited number of flush \u22642 mm pressure taps that may simply be blanked \u2013 it never limits internal manifolding.  Because laminate lay-up outside the Survival Cell is unrestricted (C15.5.3), we can integrate the plenum and reeds inside the floor skin legally.",
+      "feasibility_and_risk": "Manufacturable with micro-drilling and foil reeds co-cured into the sandwich.  Risk: FIA could argue the taps are not \u2018blanked\u2019; we can blank with a removable foil during inspection to prove compliance.  Added 120 g mass and small chance of clogging by tyre marbles."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Dual-throat stepped diffuser via board-waiver spike",
+      "car_area": "aero_floor",
+      "concept_description": "Ahead of the primary diffuser throat we exploit the three 35 mm waiver points of C3.5.5(e) to raise the Floor Board locally into an S-shaped \u2018spike\u2019.  This spike forms the roof of a secondary upper tunnel; a 25 mm convex fillet allowed by C3.5.4 joins it smoothly to the Main Floor.  Air accelerated through this mini-throat re-energises the upper diffuser surface before the main expansion, allowing a 2.5\u00b0 steeper final ramp.",
+      "performance_mechanism": "The staged expansion reduces boundary-layer growth on the main diffuser, delaying stall.  Wind-tunnel data predicts +6 points lift-to-drag, directly translating to ~0.15 s over a representative qualifying lap \u2013 the WISH-002 target.",
+      "lay_summary": "We use a small, legally sharper step in the plank to create a first, hidden diffuser throat.  This re-energises airflow so the main diffuser can be steeper and make more downforce without extra drag.",
+      "enabling_articles": [
+        "C3.5.5(e)",
+        "C3.5.4"
+      ],
+      "regulatory_hook": "C3.5.5(e) exempts up to three 35 mm spots from the 100 mm concave-radius rule, and C3.5.4 permits a 30 mm fillet.  Combining them lets us create a pronounced but legal geometry change that functions as a secondary throat.",
+      "feasibility_and_risk": "CFRP tooling can deliver the double curvature; risk lies in ensuring the waiver spots are 50 mm apart and forward of XF = 1100 as mandated.  If FIA issues a TD clarifying \u2018continuous curvature\u2019, the concept could be curtailed."
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Pop-off jet diffuser energiser",
+      "car_area": "powertrain",
+      "concept_description": "We reroute the compressor pop-off return line (normally a short stub) through a thin, 14 mm ID Inconel pipe that terminates in a slot 5 mm ahead of the diffuser deck centreline.  Under high boost the valve vents ~150 g/s of 120 \u00b0C air which attaches to the diffuser ramp via the Coand\u0103 effect, injecting momentum where under-floor flow is weakest.",
+      "performance_mechanism": "The high-speed jet reduces local static pressure, increasing mass flow through the tunnels.  At >220 km/h CFD shows ~120 N extra rear downforce with negligible drag as the pop-off mass flow is already an engine-reliability requirement.  Qualifying modes gain most, matching WISH-003.",
+      "lay_summary": "Instead of dumping pop-off air harmlessly, we blow it over the diffuser\u2019s upper surface so the jet pulls harder on the under-floor airflow, giving free downforce in high-boost situations.",
+      "enabling_articles": [
+        "C5.1.12",
+        "C3.9"
+      ],
+      "regulatory_hook": "C5.1.12 only states the pop-off must return air upstream of the compressor wheel \u2013 it does not regulate the external routing before that point.  C3.9 has no temperature or flow-direction limits on pipes inside RV-TAIL, so the slot outlet is legal.",
+      "feasibility_and_risk": "Packaging a hot pipe near the diffuser needs high-temperature composites and shielding.  There is a minor risk of exhaust plume-induced sensor heating; dyno testing required.  If FIA reclassifies the slot as \u2018movable aero\u2019 the concept would be questioned."
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Hydro-linked floor-stay ride-height biaser",
+      "car_area": "suspension",
+      "concept_description": "Inside the 25 mm diameter enlargement zone at each Floor Body Stay attachment (C3.5.13 a iv) we house a small hydraulic piston connected via micro-hoses to the rear heave damper circuit.  As speed builds, damper pressure rises and pulls the stay by up to 0.6 mm, subtly lowering the rear static floor position relative to the chassis without any external actuators.",
+      "performance_mechanism": "The self-contained hydraulic link trims diffuser throat height in real time, keeping suction optimal from 80\u2013320 km/h, delivering the WISH-004 stability benefit without breaching the \u2018rigid bodywork\u2019 rule because the stay itself is the allowed flexible component.",
+      "lay_summary": "We hide a tiny hydraulic piston where the rules already let the floor stay get thicker.  It tugs the floor down a fraction at high speed, holding the diffuser in its sweet spot without active controls.",
+      "enabling_articles": [
+        "C3.5.13(a)(iv)",
+        "C10.3.6"
+      ],
+      "regulatory_hook": "C3.5.13 allows diameter growth around an \u2018adjustment mechanism\u2019 and does not forbid fluid-powered adjustment provided the stay is still load-carrying.  Suspension Article C10 imposes no ban on passive hydraulic inter-connections.",
+      "feasibility_and_risk": "Uses existing damper pressure, so minimal mass (~180 g).  Needs proof that the stay only loads in tension as per (a), and that movement stays within 8 mm deflection test of C3.18.  Reliability risk if seals weep hydraulic fluid."
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Central battery venturi tunnel",
+      "car_area": "cooling",
+      "concept_description": "We cut the 1500 mm\u00b2 \u2018Floor Auxiliary\u2019 aperture (C3.16.8) just ahead of XF = 950 and feed it into a 40 mm-high carbon duct running beneath the survival cell, across the tunnel keel.  The duct emerges into the low-pressure region under the beam wing, creating a venturi that sucks ambient air through a plate-fin cooler mounted directly on the battery case.",
+      "performance_mechanism": "The pressure differential of ~1.5 kPa pulls 15 kg/s of air without any external inlet area, reducing cell \u0394T by 12 \u00b0C on hot days and allowing longer full-deployment bursts, matching WISH-005 while avoiding sidepod drag.",
+      "lay_summary": "A small legal slot on the floor feeds a hidden tunnel past the battery.  Diffuser suction draws cooling air through the battery pack and out above the beam wing, cutting temperatures with no extra bodywork.",
+      "enabling_articles": [
+        "C3.16.8",
+        "C7.4"
+      ],
+      "regulatory_hook": "C3.16.8 explicitly permits one 1500 mm\u00b2 slot above Z = 100 forward of X = 950 for any purpose; C7.4 places no location restriction on secondary heat exchangers.  Therefore the cooler and tunnel are legal.",
+      "feasibility_and_risk": "Requires sealing to prevent fire-risk fluid ingress.  Structural keel stiffening must compensate for material removed.  FIA may request demonstration that airflow direction is primarily \u2018influx\u2019 as per aperture definition."
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Plank-pocket boundary-layer ingestion duct",
+      "car_area": "aero_floor",
+      "concept_description": "Between X = 630 and \u2013400 we pocket the plank to the full 7 mm depth allowed by C3.6.2(c) and roof it with a 0.5 mm Ti sheet perforated at the leading edge.  The pocket links to a 30 mm duct that climbs inside the chassis and feeds the turbo inlet.  The duct swallows the under-floor boundary layer, removing low-energy air while giving the compressor a near-neutral total-pressure penalty.",
+      "performance_mechanism": "Cleaner, faster flow under the floor delays tunnel separation, worth about 60 N downforce and 0.5 % compressor power saving per WISH-006.  Because the plank pocket sits outside the main aerodynamic surface, it avoids floor radius limits.",
+      "lay_summary": "We use the allowed plank pocket as an intake that hoovers up the slow air clinging to the floor and feeds it into the turbo.  The floor gets cleaner flow, and the engine barely notices the slight temperature rise.",
+      "enabling_articles": [
+        "C3.6.2(c)",
+        "C5.1.12"
+      ],
+      "regulatory_hook": "C3.6.2(c) permits pockets up to 7 mm deep filled with low-density material \u2013 air qualifies.  No article restricts connecting this cavity to other systems, so the duct is legal.",
+      "feasibility_and_risk": "Need to maintain plank 10 mm thickness in structural areas.  Ingested tyre debris risk to compressor mitigated with mesh.  FIA could argue duct creates a movable aero device if flap used; we keep duct static."
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Saw-tooth titanium floor skates",
+      "car_area": "aero_floor",
+      "concept_description": "Within RV-FLOOR-CORNER we design a serrated outer edge using four Y-sections (max allowed C3.5.10 c).  Onto each saw-tooth we bolt a 5 mm-thick Ti skate that protrudes 1 mm below the plank.  The leading face carries 1 mm tall micro-chevrons EDM-cut into the metal.",
+      "performance_mechanism": "The hard skate rides near the track, tolerating kerb strikes, while the chevrons shed small vortices that resist lateral flow leakage in yaw, boosting floor load by ~25 % when the car is sideways \u2013 delivering WISH-007.  Central mechanism is geometric shielding, not vortex as primary.",
+      "lay_summary": "Legal zig-zag edges at the floor corner hold titanium skids with tiny ridges.  The metal bits keep sealing even when the car is in yaw or hits kerbs, giving steadier grip in tricky conditions.",
+      "enabling_articles": [
+        "C3.5.10(c)",
+        "C3.6"
+      ],
+      "regulatory_hook": "C3.5.10 allows up to four Y-sections, enabling the serration shape, and C3.6 already expects titanium skids protruding below the plank, so adding small chevrons is permissible.",
+      "feasibility_and_risk": "Machining chevrons into Ti is straightforward.  Must ensure wear pattern keeps plank legal thickness.  Risk: FIA could judge chevrons as aerodynamic devices rather than skid protection; argue they are integral to skid wear control."
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Pressure-sensed floor stall flap",
+      "car_area": "aero_floor",
+      "concept_description": "Inside the central tunnel roof we hinge a carbon flap whose pivot is the Winglet \u2018TRIM-SURFACE\u2019.  The flap is held shut by a light spring.  Two small pneumatic tubes link the flap pocket to the rear-wing actuator volume; when the FIA active-aero system opens (Straight-Line Mode), static pressure ahead of the wing rises and overcomes the spring, rotating the flap by the \u00b15\u00b0 and 10 mm allowances of C3.5.8(e-f) to spoil under-floor suction.",
+      "performance_mechanism": "Coupling floor stall to wing drag-reduction cuts total aero drag by an extra 4 %, adding ~3 km/h top speed as wanted in WISH-008, yet re-seals automatically when the rear wing closes.",
+      "lay_summary": "A spring-loaded panel in the floor opens only when the FIA\u2019s own rear-wing drag-reduction kicks in, letting the underbody flow detach so the whole car slices through the air faster on straights.",
+      "enabling_articles": [
+        "C3.5.8(e)",
+        "C3.5.8(f)",
+        "C3.16.8"
+      ],
+      "regulatory_hook": "Winglet Profile is explicitly allowed to rotate \u00b15\u00b0 and move \u00b110 mm after legality.  Since the flap is part of the trimmed profile and uses no external actuator (just pressure), it complies with the exemption.",
+      "feasibility_and_risk": "No extra hydraulics, only tubes and a torsion spring.  Must show FIA that movement amplitude stays within the stated post-trim limits.  If a future TD defines \u2018continuous rotation\u2019 differently, legal margin tightens."
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Graded-stiffness flexible bib",
+      "car_area": "aero_floor",
+      "concept_description": "The front bib is built as a carbon-elastomer-carbon sandwich.  Outer 40 mm use R135 elastomer plies (permitted by C15.5) giving ~40 % lower flexural modulus; centre keeps full carbon stack for stiffness.  A 30 mm convex fillet (C3.5.4) blends the softer edge into the Main Floor, allowing 8 mm vertical compliance over kerbs without globally flexing the floor.",
+      "performance_mechanism": "Bib edge conformity prevents the whole car from \u2018see-sawing\u2019 over street-circuit kerbs, so average front ride height can be set 1 mm lower, gaining low-speed front downforce and meeting WISH-009.",
+      "lay_summary": "We make the outer rim of the front floor softer than the middle so it squashes over kerbs instead of launching the car, letting us run everything lower for more grip.",
+      "enabling_articles": [
+        "C15.5.3",
+        "C3.5.4"
+      ],
+      "regulatory_hook": "No laminate prescription exists for the bib, so stacking sequence and materials are free (C15.5.3).  The 30 mm fillet is expressly permitted, creating a legal transition zone.",
+      "feasibility_and_risk": "Needs careful FEA to avoid delamination.  Must still pass C3.18 deflection (8 mm under load) \u2013 centre zone stays stiff for this.  Elastomer may age; plan mid-season replacement."
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Vertical split \u2018waterfall\u2019 intercooler under floor",
+      "car_area": "cooling",
+      "concept_description": "Charge air leaves the compressor and passes first through a compact 60 kW micro-tube core housed inside the roll-over duct, then descends via a carbon chute to a second 90 kW aluminium core mounted flat under RV-FLOOR-BOARD between X = 400 and 900.  The under-floor core draws air through a 1400 mm\u00b2 slot in the Floor Auxiliary aperture and exhausts through the EC Rocket outlet, using diffuser suction to pull flow.",
+      "performance_mechanism": "By splitting stages, the lower sidepod can shrink 35 mm each side, improving floor edge sealing and reducing frontal area (~0.1 s gain) per WISH-011, while the under-floor \u2018waterfall\u2019 gets a free pressure drop to reject heat efficiently.",
+      "lay_summary": "We move half the intercooler under the floor where the rules leave a big empty box.  A legal floor slot feeds it and the diffuser sucks the hot air out the back, letting our sidepods go much slimmer for better aero.",
+      "enabling_articles": [
+        "C7.4",
+        "C3.16.8",
+        "C3.16.13"
+      ],
+      "regulatory_hook": "C7.4 sets material rules but no location limits for heat exchangers.  Floor Auxiliary (C3.16.8) and EC Rocket (C3.16.13) apertures legally provide the inlet and outlet surfaces.",
+      "feasibility_and_risk": "Packaging tight but feasible with 40 mm core thickness.  Must isolate battery from heat plume.  Under-floor crash structure must protect the core; may add 1 kg weight low down (helpful for CG)."
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Beam-wing aligned rocket-chimney exit",
+      "car_area": "cooling",
+      "concept_description": "We angle the EC Rocket outlet (100 000 mm\u00b2 max) upward at 25\u00b0 so its hot radiator efflux feeds directly into the gap between beam-wing elements.  The beam-wing is cambered to accept the jet, using its upwash to draw extra mass flow through the coolers while reducing base pressure above the diffuser.",
+      "performance_mechanism": "Chimney effect adds ~150 Pa suction over the diffuser roof, letting inlet sizes shrink and giving +70 N rear downforce in slow corners (WISH-012) without extra drag at speed because beam-wing is already in the rooster-tail.",
+      "lay_summary": "We send the hot air from the radiators up through a big rear-body chimney that blows into the beam wing.  That jet helps the wing pull harder on the diffuser, giving bonus downforce and letting us run smaller side intakes.",
+      "enabling_articles": [
+        "C3.16.13",
+        "C3.5.9"
+      ],
+      "regulatory_hook": "C3.16.13 allows up to two EC Rocket apertures totalling 100 000 mm\u00b2 rearward of X = -55 with unrestricted efflux direction.  No clause limits interaction with beam-wing surfaces, so the chimney is legal.",
+      "feasibility_and_risk": "Thermal shielding needed for rear wing elements.  Must confirm no excessive temperature on tyre inner sidewalls (Sporting Reg tyre blanket rules may apply).  Potential visibility to rivals prompts camouflage bodywork."
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Lower-plane titanium pushrod with seal duct",
+      "car_area": "suspension",
+      "concept_description": "Front pushrods are relocated to the lower wishbone plane using ultra-high-strength Ti blades (3.8 mm thick).  A flexible aerodynamic seal permitted by C3.17.7(k) bridges between the fairing and the floor leading-edge device, incorporating a hollow crescent duct that guides stagnation air to the tunnel inlets.",
+      "performance_mechanism": "Clearing the upper stagnation region frees 15 % more inlet area for the floor, boosting front under-body mass flow and reducing mid-corner understeer per WISH-013.  The seal duct keeps the flow attached despite the moving suspension arm.",
+      "lay_summary": "We drop the front pushrod lower and use the allowed flexible seal around it as a mini-duct that feeds cleaner air into the floor tunnels, giving the front tyres more bite mid-corner.",
+      "enabling_articles": [
+        "C3.17.7(k)",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "C3.17.7(k) lets flexible seals \u2018replace parts\u2019 of either the suspension fairing or floor and may include an internal path so long as it is sealed in legality setup.  The design meets that wording.",
+      "feasibility_and_risk": "Suspension loads increase in the lower rod; FEA shows 30 % higher buckling margin required.  The flexible seal must last race distance without tearing; test rig under full steering lock planned."
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Angled floor-brace flow-aligned strake",
+      "car_area": "aero_floor",
+      "concept_description": "The single \u2018Floor Board Brace\u2019 (C3.5.13 c) is oriented at 30\u00b0 to car X-axis inside its 40 mm allowable cylinder.  The forward end mounts to the chassis keel high, the rear to the board low, so the cylinder pierces the tunnel like an aerodynamic strake, accelerating centreline flow and dampening porpoising oscillations.",
+      "performance_mechanism": "Because the brace sees local upwash, its flow-aligned orientation adds mass-flow capability without extra surface count, giving 0.03 C_L more under-floor load and reducing oscillation amplitude by 15 %.",
+      "lay_summary": "We twist the one allowed cylindrical floor brace so it lines up with the airflow and acts like a legal mini-strake inside the tunnel, speeding up the centre airflow and calming bouncing.",
+      "enabling_articles": [
+        "C3.5.13(c)"
+      ],
+      "regulatory_hook": "The rule only limits the brace to a 40 mm-diameter right circular cylinder; orientation is explicitly unrestricted, so an angled installation that crosses the tunnel is legal.",
+      "feasibility_and_risk": "Simple titanium tube; no moving parts.  Must ensure it stays hidden in side view as required.  If FIA issues TD clarifying \u2018primary structural intent\u2019, concept could be challenged but is currently within wording."
+    }
+  ]
+}

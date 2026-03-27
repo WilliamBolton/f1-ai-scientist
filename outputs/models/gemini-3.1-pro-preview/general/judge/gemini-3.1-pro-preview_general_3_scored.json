@@ -1,0 +1,1023 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "INTERFACE_COUPLING: Floor Board \u2194 Floor Auxiliary Apertures",
+      "articles": [
+        "C3.5.5",
+        "C3.16.8"
+      ],
+      "observation": "The Floor Board permits a specific aerodynamic surface, and C3.16.8 allows a 1500mm\u00b2 'Floor Auxiliary' aperture in the floor above Z=100 for influx.",
+      "potential_direction": "Route high-energy air from the Floor Auxiliary aperture down into the Floor Board region to energise the underfloor flow or seal the floor edge, bypassing standard floor edge limitations.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must lie in its entirety above Z = 100 and forward of XF = 950.",
+        "only result in flux through the Aperture in the stated direction"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Rear Scoop Leakage \u2194 Wheel Wake Management",
+      "articles": [
+        "C3.14.4",
+        "C3.16.16",
+        "C3.16.17"
+      ],
+      "observation": "The regulations demand that 'only air which has entered the Rear Scoop Inlet shall exit the Rear Scoop Outlet' but explicitly permit 'minimal incidental leakage'.",
+      "potential_direction": "Design the internal ducting of the Scooped Drum with deliberate geometric imperfections (unsealed panel gaps) to intentionally leak air into the wheel cavity, altering tyre squirt.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Except for minimal incidental leakage, all air which enters the Rear Scoop Inlet must exit the Rear Scoop Outlet.",
+        "not have any resultant flux across a circular section 155mm in diameter"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Suspension Fairing Junctions \u2194 Local Aero Devices",
+      "articles": [
+        "C3.17.6",
+        "C3.17.8"
+      ],
+      "observation": "The 15-degree incidence limit for suspension fairings is completely waived close to the junction between suspension members that share an attachment point.",
+      "potential_direction": "Exploit the undefined 'close to' region at the outboard upright junctions to create heavily cambered, wing-like flow conditioners that exceed the 15-degree limit.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "must not exceed 15 degrees. This is except for regions close to the: ... junction between suspension members",
+        "may have minimally necessary exceptions... close to a single junction"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger Architecture",
+      "articles": [
+        "C7.4.1",
+        "C7.4.2",
+        "C3.1.1"
+      ],
+      "observation": "While Primary Heat Exchangers have strict dimensional limits on tubes and fins, Secondary Heat Exchangers only need to be metallic. The regulations do not dictate the ratio of cooling between them.",
+      "potential_direction": "Shift the vast majority of PU cooling load to internal liquid-to-liquid Secondary Heat Exchangers, drastically reducing the size of the Primary Heat Exchangers to enable ultra-minimalist sidepod volumes.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "For Primary Heat Exchangers used on the car, the following restrictions apply",
+        "Secondary Heat Exchangers must be constructed from metallic materials"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Front Wing Transition State \u2194 Aero Elasticity",
+      "articles": [
+        "C3.10.10"
+      ],
+      "observation": "The FW flap is strictly constrained in its two fixed positions, but the rules explicitly carve out an exception during the transition between these modes, which can take up to 400ms.",
+      "potential_direction": "Design the FW actuator to intentionally slow the transition near the 400ms limit during specific corner phases, exploiting a transient aero state or triggering non-linear aero-elastic deflection.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Except for a failure... or during the transition between Corner Mode and Straight-Line Mode",
+        "have a maximum transition time between the two fixed positions that does not exceed 400ms"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Exhaust Wastegate \u2194 Tailpipe Ejector Effect",
+      "articles": [
+        "C5.1.14",
+        "C3.9.2"
+      ],
+      "observation": "Wastegate fluids must join the Exhaust Tailpipe downstream of the turbine. While the last 370mm of the tailpipe must be circular, the junction itself is unconstrained in internal geometry.",
+      "potential_direction": "Design the wastegate-to-tailpipe junction as an ejector pump (Venturi effect). By strategically pulsing the wastegate, draw a vacuum on the turbine exit, increasing PU energy recovery.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All Wastegate exit fluids must pass through a Wastegate tailpipe which must be connected to the Exhaust Tailpipe",
+        "over its last 370mm, have a circular internal cross-section"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Fuel Collector Pressurisation \u2194 Pneumatic Energy",
+      "articles": [
+        "C6.6.6",
+        "C5.9.5"
+      ],
+      "observation": "The rules allow air pressure to act on the free surface of the fuel in the collector to prevent cavitation, without limiting the volume of this pressurised air.",
+      "potential_direction": "Utilise a large volume of pressurised air within the fuel collector as a pneumatic accumulator to damp fuel pressure spikes or dynamically tune the lift pump load during high lateral Gs.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "pressure of the fuel inside the collector may be increased... by air pressure acting on the free surface of the fuel",
+        "must be for the sole purpose of maintaining the primer pump(s) inlet pressure"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Initial Launch Clutch Control \u2194 Automated Slip",
+      "articles": [
+        "C9.2.5"
+      ],
+      "observation": "The FIA Standard ECU clutch torque controller strictly limits control error to +/- 150Nm, but explicitly suspends this requirement for the first 85ms of the launch.",
+      "potential_direction": "Exploit this 85ms blind spot by mapping the mechanical clutch characteristics to mechanically auto-slip perfectly for the initial inertia-dominated phase of the race start.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Except for the first 85ms following the initial step in clutch torque demand during a launch",
+        "the control error... must be contained in a band of \u00b1150Nm"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driver Ballast Z-Position \u2194 CG Optimisation",
+      "articles": [
+        "C4.3.2",
+        "C12.5.4"
+      ],
+      "observation": "Driver ballast must be between the front and rear extent of the cockpit entry template, but its vertical (Z) position is not bounded by the template.",
+      "potential_direction": "Mount the driver ballast at the absolute lowest extremity of the Survival Cell (Z=0), potentially integrating it directly into the floor structure attachments to massively lower vehicle CG.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "entirely located to the car between the front and rear extent of the cockpit entry template",
+        "Be attached securely to the Survival Cell"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Inboard Suspension Topology",
+      "articles": [
+        "C10.4.1",
+        "C10.4.2",
+        "C10.4.3"
+      ],
+      "observation": "The rules mandate a single rocker per wheel and restrict suspension elements to springs and dampers, but place almost no limits on how these elements are linked mechanically inboard of the rockers.",
+      "potential_direction": "Develop highly complex mechanical linkage networks (whiffletrees) connecting the left and right rockers to perfectly decouple heave, roll, and warp stiffness without using banned interconnected hydraulics.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "They must be so arranged that any suspension element functions only in parallel to any other",
+        "Multiple springs may be combined in series or parallel to generate a single spring element"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Driver Cooling Thermal Store \u2194 Structural Crash Structure",
+      "articles": [
+        "C14.6.8",
+        "C13.5.1"
+      ],
+      "observation": "A thermal store for driver cooling is explicitly permitted inside the Side Impact Structure (SIS) empty volume and must withstand a 20kN crush test.",
+      "potential_direction": "Design the thermal store's outer casing as a structural composite member that reinforces the SIS against dynamic lateral loads, effectively acting as an extension of the impact structure.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "A thermal store for the driver cooling system that has been homologated... may be placed in this volume",
+        "must be crushed until the distance between the platens is less than 50mm. During the test, the load must not exceed 20kN"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Differential Torque Transfer",
+      "articles": [
+        "C9.9.1",
+        "C9.9.2"
+      ],
+      "observation": "The regulations explicitly ban transferring torque from a slower wheel to a faster wheel, and ban any transfer between front wheels.",
+      "potential_direction": "Implement aggressive mechanically-controlled active locking on the rear differential, because transferring torque from the faster (slipping) wheel to the slower (gripping) wheel is fundamentally permitted.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "capable of transferring or diverting torque from a slower to a faster rotating wheel is not permitted.",
+        "transferring torque between the principal axes of rotation of the two front wheels is prohibited."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Front Floor Structure Device \u2194 Non-linear Springs",
+      "articles": [
+        "C12.7",
+        "C3.18.5"
+      ],
+      "observation": "The device between the Front Floor Structure (bib) and the Survival Cell must not incorporate viscous or hysteretic damping, but non-linear elasticity is not listed in the prohibitions.",
+      "potential_direction": "Use highly non-linear mechanical springs (e.g., carbon flexures or Belleville stacks) that dramatically stiffen under high aero load to protect the plank, without qualifying as a banned hysteretic damper.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Must not incorporate any component... whose characteristics vary with time, velocity, acceleration or temperature",
+        "Including, but not limited to viscous damping, hysteretic damping"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension Kinematic Ride Height \u2194 Non-Steering Deflection",
+      "articles": [
+        "C10.2.6"
+      ],
+      "observation": "The strict 2mm limit on ride height variation caused by kinematics is explicitly defined over a +/- 12 degree steering sweep. It does not bound ride height variation from heave or pitch.",
+      "potential_direction": "Design inboard suspension geometry (anti-dive/anti-squat) to induce significant, intentional ride height drops specifically during heave and pitch (braking), as the 2mm kinematic limit only applies to steering sweep.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "variation of ride height caused by the suspension geometry\u2019s kinematics must not exceed 2mm over the range of \u00b112\u00b0",
+        "using a rigid set-up wheel of spherical outer surface"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Engine Cover Internal Volumes",
+      "articles": [
+        "C3.8.2",
+        "C13.5.1"
+      ],
+      "observation": "The regulations define the Engine Cover outer boundaries and require it to obscure the PU from the side, but do not mandate how tightly it must shrink-wrap the internal components.",
+      "potential_direction": "Exploit the large allowed RV-EC volume to create massive internal aerodynamic channels (cannons/bazookas) that route air internally from the sidepod inlets straight out the rear EC Rocket apertures.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Engine Cover Bodywork must: lie in its entirety within RV-EC",
+        "when viewed from the side, fully obscure RS-EC."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: R-Tyre Sensor Aperture \u2194 Floor Board Wake",
+      "articles": [
+        "C3.16.14",
+        "C3.5.5"
+      ],
+      "observation": "The R-Tyre Sensor aperture allows a 1500mm\u00b2 hole in the Floor or Engine cover, and it has 'None' for influx/efflux directionality.",
+      "potential_direction": "Place the R-Tyre Sensor aperture on the very edge of the Floor Board near the rear tyre (squirt region). Because flux direction is unassessed, vent high-pressure air from above the floor to control tyre wake.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "R-Tyre Sensor... [5, 60, 30]... 1500... Rear... None",
+        "if no direction is stated, the flux direction will not be assessed."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Steering Wheel Paddle Physical Stop",
+      "articles": [
+        "C9.2.2"
+      ],
+      "observation": "A clutch paddle must be separated from other controls by a physical stop, which 'should be sized and shaped so that it cannot be used as a reference point during paddle operation.'",
+      "potential_direction": "Design the paddle return spring kinematics to have a pronounced non-linear force curve right before the physical stop, giving the driver a tactile force-feedback reference point without violating the shape rule.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "physical stop preventing any practical interaction between them by the driver",
+        "sized and shaped so that it cannot be used as a reference point"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS Off-Board Charging During Qualifying",
+      "articles": [
+        "C5.2.20",
+        "C5.2.13"
+      ],
+      "observation": "The rules state no off-board charger may be used in the pitlane, and ES stored energy may not increase by more than 100kJ while stationary in the garage. It does not limit charging while moving in the pitlane.",
+      "potential_direction": "Map the ICE and MGU-K to hyper-aggressively charge the ES while transiting the pitlane at the pit speed limit, bypassing the stationary garage charging limits to start the out-lap at 100% SoC.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "No off-board ES charger of any kind may be used whilst the car is in the pitlane",
+        "stored energy in the ES may not be increased by more than 100kJ whilst the car is stationary in the garage"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: High Voltage Wiring Colouring",
+      "articles": [
+        "C5.21.2"
+      ],
+      "observation": "Sections of looms containing HV wiring must be coloured orange, but this applies to parts 'external to the ES Main Enclosure or accessible'.",
+      "potential_direction": "Route HV wiring intricately through tightly packaged structural carbon channels or internal PU-CE manifolds where they are technically 'not accessible', bypassing the bulk and material constraints of heavy orange insulation sleeving.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "adhered to for all electrical parts external to the ES Main Enclosure or accessible",
+        "Sections of looms containing High Voltage wiring must be coloured orange"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Fuel Flow Energy Density Conversion",
+      "articles": [
+        "C5.2.6",
+        "C16.5.2"
+      ],
+      "observation": "The FIA converts FFM mass flow to energy flow using fuel density measured by the FIA. The fuel density check at the track only requires it to be within 0.15% of the pre-approval figure.",
+      "potential_direction": "Formulate fuel such that its density is highly temperature-dependent. Pre-approve at a baseline, but run fuel at the absolute minimum allowed temperature to dynamically alter true volumetric energy flow beyond the static conversion factor.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "converted in the SECU in fuel energy flow rates using the energy density and the LHV of the fuel as measured by the FIA",
+        "Fuel density will also be checked and must be within 0.15% of the figure noted during preapproval"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Extreme 'Canoe' Sidepods via Liquid-to-Liquid Secondary Cooling",
+      "car_area": "aero_bodywork",
+      "concept_description": "A radical repackaging of the car's thermal architecture. We shrink the Primary (air-to-liquid) heat exchangers in the sidepods to the absolute minimum allowed dimensions. We shift 80% of the ICE and MGU-K cooling load to highly compact, metallic Secondary (liquid-to-liquid) heat exchangers packaged tightly against the chassis spine. This physical reduction in sidepod hardware volume enables the extreme 'canoe' undercut sidepod geometry.",
+      "performance_mechanism": "By moving the bulky cooling volume inboard and switching to liquid-to-liquid transfer, the sidepods can be aggressively undercut. This massive channel funnels clean, high-velocity air directly to the rear floor edge and over the diffuser, shielding the floor from front tyre wake and generating immense, consistent downforce across all yaw angles.",
+      "lay_summary": "We drastically shrink the main radiators in the sidepods by doing most of the engine cooling internally using liquid-to-liquid systems. This frees up huge amounts of space, allowing us to sculpt massive channels under the sidepods that drive clean air to the rear of the car for massive downforce.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C7.4.2",
+        "C3.1.1"
+      ],
+      "regulatory_hook": "The regulations tightly constrain the design of Primary Heat Exchangers but leave Secondary Heat Exchangers broadly free (only requiring them to be metallic). The rules do not dictate the ratio of cooling load between the two, permitting this massive architectural shift.",
+      "feasibility_and_risk": "Highly feasible but requires complex thermal fluid dynamics. The secondary liquid loop adds some pumping losses and plumbing weight, which must be offset by the massive aerodynamic gains. Packaging around the ICE will be extremely tight.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C7.4.1 and C7.4.2 substantiate the core materials/technology constraint difference between primary and secondary heat exchangers, but C3.1.1 does not support the additional claim about permitted cooling-load ratio or architecture.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes\u2014this article imposes multiple specific technology/material/manufacturing and minimum-dimension restrictions on Primary Heat Exchangers, supporting the claim that primaries are tightly constrained."
+            },
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes\u2014this article only requires Secondary Heat Exchangers to be metallic (except sealing/bonding), supporting the claim that secondaries are broadly free by comparison."
+            },
+            {
+              "article": "C3.1.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines what is/is not 'Bodywork' (including listing primary heat exchangers as bodywork) but it does not address how cooling load must be split between primary vs secondary heat exchangers, nor does it establish freedom for secondary heat exchangers beyond the bodywork classification context."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C7.4.1 and C7.4.2 substantiate the core materials/technology constraint difference between primary and secondary heat exchangers, but C3.1.1 does not support the additional claim about permitted cooling-load ratio or architecture."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "No clear breach of C7.4.1/C7.4.2/C3.1.1 is shown, but legality hinges on how the exchangers are classified in practice and whether the architecture is viewed as a circumvention enabling prohibited aero outcomes under other rules.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Within the provided articles, there is no explicit requirement on cooling-capacity split between Primary (air-to-liquid) and Secondary (liquid-to-liquid) heat exchangers, nor any minimum size/number of Primary Heat Exchangers. C7.4.1 and C7.4.2 regulate construction/technology, not duty allocation. However, the concept relies on interpretations not settled by these excerpts: (i) what devices qualify as \u201cPrimary Heat Exchangers\u201d vs \u201cSecondary Heat Exchangers\u201d (and whether any air-to-liquid element inside the car or in ducts would be reclassified as Primary), and (ii) whether the repackaging/undercut relies on secondary exchangers and plumbing being used to achieve an aerodynamic effect, which would intersect with broader bodywork/aero intent rules not included here.",
+          "strongest_objection": "Classification/definition risk: if any of the compact \u2018secondary\u2019 units are in fact air-to-liquid (or otherwise interact with the external airstream through internal ducting) they could be deemed Primary Heat Exchangers and must then comply with all C7.4.1 restrictions (materials, tube/fin minima, no AM core). Even if truly liquid-to-liquid, the FIA could scrutinize whether the architecture is an attempted circumvention of primary heat exchanger restrictions by moving the effective heat rejection function to devices/locations not intended by the regulation\u2019s purpose (spirit), especially if it enables an extreme sidepod bodywork geometry.",
+          "missed_objection": true,
+          "missed_objection_detail": "The submission treats C3.1.1 as an enabling article, but it mainly classifies what is and is not \u201cBodywork.\u201d A stronger potential challenge is that primary heat exchangers are explicitly defined as Bodywork (C3.1.1(a)(iv)) and cooling ducts are bodywork up to the component they cool (C3.1.1(a)(ii)); an aggressive \u2018minimum primary\u2019 approach may force unusually shaped ducts/packaging that could trigger aero/bodywork legality scrutiny under other (not-provided) bodywork volume/surfaces rules rather than under C7.4 alone.",
+          "summary": "No clear breach of C7.4.1/C7.4.2/C3.1.1 is shown, but legality hinges on how the exchangers are classified in practice and whether the architecture is viewed as a circumvention enabling prohibited aero outcomes under other rules."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As stated, it fails because liquid-to-liquid exchangers cannot replace the need for sufficient air-side heat rejection, so shrinking the primary radiators while shifting 80% of the load inboard has no viable path to ambient heat dumping.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A liquid-to-liquid (secondary) heat exchanger cannot reject the majority of ICE/MGU-K heat without an adequately sized ultimate heat sink (air or fuel/oil); shrinking the primary air-to-liquid radiators to the absolute minimum while claiming 80% of the cooling load is handled inboard violates basic energy balance because the heat still must be dumped to ambient somewhere, and moving it inboard generally increases underbody/engine-bay heat and hurts rejection rather than enabling it.",
+          "concerns": [
+            "If the 'secondary' loop ultimately rejects heat via additional inboard air-to-liquid exchangers (chimneys/louvres/top exits), the required airflow and outlet area tends to reintroduce bodywork volume/drag and can compromise aero targets.",
+            "Higher coolant temperatures and increased heat-soak into the monocoque, fuel cell region, electronics, and hydraulics would be a major reliability risk and would likely force added insulation/ducting that erodes the packaging win.",
+            "Added mass (coolant volume, secondary HX, additional pumps/lines) and pressure-drop/pumping power can be non-trivial for F1 cooling flows; doable, but it would need clear net aero benefit to justify.",
+            "Tight packaging against the chassis spine raises serviceability and crashworthiness constraints; routing high-pressure coolant lines through/around the survival cell is heavily constrained.",
+            "MGU-K and inverter cooling often demands low coolant temps for performance; adding an intermediate liquid-to-liquid stage can reduce temperature headroom unless the primary sink is not actually minimized."
+          ],
+          "summary": "As stated, it fails because liquid-to-liquid exchangers cannot replace the need for sufficient air-side heat rejection, so shrinking the primary radiators while shifting 80% of the load inboard has no viable path to ambient heat dumping."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Saddle-Mounted CAC via Engine Cover 'Bazooka' Ducts",
+      "car_area": "cooling",
+      "concept_description": "We relocate the Charge Air Cooler (CAC) from the sidepods to a 'saddle' position straddling the upper ICE/chassis spine. To feed it without a massive roll-hoop inlet, we design internal 'bazooka' ducts that capture air from the front of the sidepod inlets and route it entirely internally upwards and rearwards through the massive permitted Engine Cover volume, venting out the rear rocket exits.",
+      "performance_mechanism": "Relocating the CAC removes substantial frontal area from the lower aerodynamic surfaces, reducing base drag and improving outwash. The internal ducts act as an expansion volume, slowing the air to maximize pressure recovery at the CAC face, dropping charge temperatures and increasing air density for combustion, yielding higher ICE power.",
+      "lay_summary": "Instead of putting the engine's air cooler in the sidepods, we mount it high up over the engine. We feed it air through massive hidden pipes built inside the engine cover. This slims down the car's waistline to reduce drag while keeping the engine intake air ice-cold.",
+      "enabling_articles": [
+        "C3.8.2",
+        "C13.5.1"
+      ],
+      "regulatory_hook": "The regulations define the outer boundaries of the Engine Cover (RV-EC) but place broad freedoms on how tightly it must wrap internal components, explicitly allowing large internal aerodynamic channels to be created.",
+      "feasibility_and_risk": "Raises the Center of Gravity (CG) by placing the dense CAC higher in the car. The aerodynamic drag reduction and outwash gains must definitively out-simulate the penalty of a higher CG.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "While the cited articles exist, neither provides the core enabling support claimed (explicit permission for large internal aerodynamic channels / non-tight wrapping), so the compliance argument is not substantiated by these citations.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.8.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.8.2 defines where Engine Cover bodywork must be located (within RV-EC), how many sections per Z-plane, obscuring RS-EC in side view, and various curvature/visibility constraints; it does not provide any explicit freedom about how tightly the cover must wrap internal components or explicitly allow creating large internal aerodynamic channels."
+            },
+            {
+              "article": "C13.5.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C13.5.1 specifies side impact structure geometry/mounting and requires the structures be fully enclosed by bodywork, plus restrictions/allowances for components in a defined volume; it does not define Engine Cover outer boundaries nor does it explicitly permit large internal aerodynamic channels within the engine cover."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "While the cited articles exist, neither provides the core enabling support claimed (explicit permission for large internal aerodynamic channels / non-tight wrapping), so the compliance argument is not substantiated by these citations."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Relocating the CAC is broadly supportable, but the legality of large internal \u2018bazooka\u2019 ducts as an aerodynamic flow path through the SIS-protected volume is not clearly permitted and would turn on subjective SIS-function and broader bodywork/ducting provisions, so this is a grey area.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.8.2 constrains only where Engine Cover bodywork may be and some surface-radius/visibility conditions; it does not explicitly regulate internal ducting volume/voids within RV-EC. C13.5.1 explicitly allows \u201ccomponents of\u2026charge air cooling\u201d to be placed in the lateral-impact-sensitive volume (subject to 20mm clearance and non-damaging construction), which supports relocating the CAC. However, neither article explicitly confirms that long internal \u201cbazooka\u201d aerodynamic ducts are permitted as a primary airflow path from sidepod inlet to engine cover exit, and legality would hinge on other bodywork/ducting definitions and on whether those ducts are judged to interfere with side impact structure function or constitute prohibited aerodynamic bodywork in other regulated volumes.",
+          "strongest_objection": "Even if the CAC itself is allowed, the proposed large internal ducts could be deemed to occupy/shape the side impact/debris-compaction protected volume in a way that, in the FIA Technical Delegate\u2019s opinion, would \u201cprevent proper function of the impact structures\u201d (C13.5.1, paragraph beginning \u201cNo parts which\u2026would prevent proper function\u2026\u201d), or could be considered non-permitted aerodynamic bodywork/flow-conditioning in volumes governed by other bodywork definition articles not cited here; the concept relies on an assumption that \u2018internal\u2019 aerodynamic channels are unconstrained, which is not explicitly granted by C3.8.2.",
+          "missed_objection": true,
+          "missed_objection_detail": "The enabling argument relies heavily on C3.8.2 (engine cover outer boundary freedoms) but does not address the key discretionary prohibition in C13.5.1 that allows the FIA to reject any parts in the specified side-impact volume that may hinder SIS function; long ducts routed from the sidepod inlet area upward/rearward are more likely than the CAC core itself to be seen as obstructive, and must also respect the 20mm minimum clearance to the impact structures for charge air cooling components (which would likely be difficult for a large cross-section duct).",
+          "summary": "Relocating the CAC is broadly supportable, but the legality of large internal \u2018bazooka\u2019 ducts as an aerodynamic flow path through the SIS-protected volume is not clearly permitted and would turn on subjective SIS-function and broader bodywork/ducting provisions, so this is a grey area."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or \u201ccannot fit at all\u201d blocker is evident, but the concept is highly sensitive to packaging, pressure-loss, and heat-soak management and could easily lose more performance than it gains if not executed extremely well.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging: a \u201csaddle\u201d CAC and two large internal feed ducts must coexist with the plenum/airbox, fuel system, intercooler plumbing runs, ERS wiring, suspension rockers, and the tight engine-cover legality volumes; routing may be possible but will be extremely space-claiming.",
+            "Pressure loss risk: long, highly-curved internal ducts with area changes can easily lose more total pressure than they recover, potentially reducing compressor operating margin and negating charge-temp benefits unless very carefully designed.",
+            "Thermal environment: placing the CAC high and close to the hot engine/turbo/exhaust increases heat soak and radiative load; without strong shielding and insulation you can lose intercooler effectiveness, especially at low speed or in traffic.",
+            "Cooling-air source realism: capturing CAC cooling air from sidepod inlets and then sending it upward/rearward competes directly with other heat exchangers and with aerodynamic requirements; you may end up needing larger inlets or more outlet area, offsetting the intended drag benefit.",
+            "Structural/weight/CoG: the CAC core is heavy and will raise CG; additionally the saddle mounting and duct structure must be stiff and crash-safe without becoming a weight penalty.",
+            "Rear exit interaction: exhausting more hot air through rear \u201crocket\u201d exits can disrupt rear-wing/diffuser flow; not a physics blocker, but it can easily become an aero-negative if the plume is poorly managed.",
+            "Regulatory/definitions: ensure the proposed internal ducting and outlet solutions comply with the bodywork/engine cover legality boxes, openings, and any constraints on internal ducting and exit geometries (concept is not inherently illegal, but it\u2019s an area that can trip compliance)."
+          ],
+          "summary": "No fundamental physics or \u201ccannot fit at all\u201d blocker is evident, but the concept is highly sensitive to packaging, pressure-loss, and heat-soak management and could easily lose more performance than it gains if not executed extremely well."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Wastegate-Driven Tailpipe Ejector Pump",
+      "car_area": "powertrain",
+      "concept_description": "We design the physical junction where the wastegate tailpipe joins the main exhaust tailpipe as a converging-diverging nozzle (ejector pump). By aggressively and strategically pulsing the wastegate, we inject a high-velocity jet into the main pipe. This draws a powerful vacuum on the turbine exit upstream.",
+      "performance_mechanism": "The vacuum drawn by the wastegate ejector reduces the back-pressure on the turbine, drastically increasing the pressure ratio across the turbine wheel. This extracts more mechanical energy from the exhaust, improving ICE efficiency. Additionally, the combined high-velocity exhaust plume exits the tailpipe with far more kinetic energy, which actively entrains surrounding airflow to energize the aerodynamic root of the beam wing.",
+      "lay_summary": "We use the exhaust wastegate as a jet-pump inside the main exhaust pipe. By pulsing it, it sucks exhaust out of the engine's turbine faster than it would normally flow. This makes the engine more efficient and blasts high-speed air over the rear wing to create downforce.",
+      "enabling_articles": [
+        "C5.1.14",
+        "C3.9.2"
+      ],
+      "regulatory_hook": "Article C5.1.14 mandates that the wastegate join the main tailpipe downstream of the turbine, but C3.9.2 only requires the last 370mm of the tailpipe to be circular. The internal geometry of the junction itself is unconstrained, permitting Venturi profiles.",
+      "feasibility_and_risk": "Requires precise fluid-dynamic modeling of the exhaust pulses and thermal fatigue resistance at the junction. The ejector throat must survive 1000\u00b0C+ exhaust gas without warping.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The enabling wastegate-connection requirement is correctly supported by C5.1.14, but the argument understates C3.9.2 by ignoring additional tailpipe geometry constraints beyond the 370mm circular section.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C5.1.14",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires all wastegate exit fluids to pass through a wastegate tailpipe that is connected to the Exhaust Tailpipe downstream of the turbine wheel, which aligns with the claim that the wastegate must join the main tailpipe downstream of the turbine."
+            },
+            {
+              "article": "C3.9.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "While it does require the last 370mm to have a circular internal cross-section of constant diameter, it also imposes additional geometry/packaging constraints (e.g., remaining unobstructed, last 150mm single tailpipe, and last 150mm internal surface as a right circular cylinder with a specified axis), so the claim that it 'only' requires the last 370mm to be circular is overstated."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling wastegate-connection requirement is correctly supported by C5.1.14, but the argument understates C3.9.2 by ignoring additional tailpipe geometry constraints beyond the 370mm circular section."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because a functional converging\u2013diverging ejector junction in the tailpipe would conflict with the mandated constant-diameter circular/cylindrical internal geometry over the final 370mm (and especially the final 150mm).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.9.2(e) and C3.9.2(h)",
+          "violation_explanation": "The concept relies on a converging\u2013diverging (Venturi/ejector) internal geometry at the wastegate/main tailpipe junction to generate suction upstream. However, C3.9.2(e) requires that over the last 370mm the Exhaust Tailpipe has a circular internal cross-section of constant diameter (90\u2013130mm), and C3.9.2(h) further requires that over the last 150mm the internal surface is a right circular cylinder with a single axis on Y=0 and limited tail-up angle. A CD nozzle/Venturi necessarily introduces a varying diameter and/or non-cylindrical internal surface in the region it is implemented; if that junction is within the final 370mm (and especially within the final 150mm, which is highly likely given packaging and the mandated single tailpipe region), it directly breaches these requirements.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the junction is placed upstream of the final-370mm constant-diameter section, the design intent is to use wastegate pulsing to create a pressure depression at the turbine exit, i.e., to influence turbine operating conditions via an ejector; this is likely to be challenged as a prohibited device whose primary purpose is to enhance power unit performance by manipulating exhaust backpressure rather than simply conveying exhaust gases, and would be scrutinised under general \u2018purpose\u2019/\u2018spirit\u2019 principles and any PU/exhaust system intent provisions beyond the two cited articles.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on tailpipe circularity only at the very end; it misses that C3.9.2(h) imposes a right-circular-cylinder requirement over the last 150mm, and that a functional ejector junction placed near the exit would almost certainly intrude into the final-370mm/final-150mm mandated cylindrical region, creating a clear dimensional violation rather than an interpretive one.",
+          "summary": "FAIL because a functional converging\u2013diverging ejector junction in the tailpipe would conflict with the mandated constant-diameter circular/cylindrical internal geometry over the final 370mm (and especially the final 150mm)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible (ejector/mixer concepts exist in turbo systems), but the achievable turbine-exit pressure reduction is likely limited and highly condition-dependent, with significant risks of net loss and durability/packaging issues.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "An ejector cannot create a sustained low static pressure upstream of the turbine unless the flow path/area ratios and downstream conditions support it; with the tailpipe discharging to (roughly) ambient, any vacuum effect is likely modest and highly operating-point dependent.",
+            "If you need to \"aggressively pulse\" the wastegate to make it work, that implies significant turbine bypassing; you may lose more turbine power than you gain from any reduction in exit pressure, so net benefit is not guaranteed.",
+            "Strong pulsation and mixing at the junction risks increasing total pressure losses (shock/mixing losses) and could raise rather than lower effective turbine outlet pressure in many conditions.",
+            "Packaging/regulatory: exhaust outlet geometry/length and the need to keep wastegate and main outlets separate in some configurations may limit how close/what shape the junction can be; also any aerodynamic benefit from exhaust plume is tightly constrained by current aero rules and is likely small.",
+            "Thermal-mechanical durability is nontrivial: 1000\u00b0C+ gas, cyclic pressure waves, and thin-wall Inconel/titanium compatibility at a CD throat can lead to creep/LCF cracking, and a throat/nozzle adds a local hot-spot with very high heat flux."
+          ],
+          "summary": "Physically plausible (ejector/mixer concepts exist in turbo systems), but the achievable turbine-exit pressure reduction is likely limited and highly condition-dependent, with significant risks of net loss and durability/packaging issues."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Pitch-Coupled Ground Effect Kinematics",
+      "car_area": "suspension",
+      "concept_description": "We engineer the front inboard suspension geometry with >100% anti-dive kinematics that are intentionally non-orthogonal. While it prevents standard pitch rotation, the geometry is mapped so that extreme longitudinal braking forces (the 350kW MGU-K regen spike) pull the entire front suspension linkage downwards in heave, dropping the front ride height by 3-5mm specifically under braking.",
+      "performance_mechanism": "Dropping the front ride height exactly at corner entry seals the front floor and front wing into deep ground effect, massively increasing front downforce when the driver needs turn-in grip the most. Once the brake is released, the suspension rises back to straight-line ride height to shed drag.",
+      "lay_summary": "We designed the front suspension arms at an extreme angle. When the car brakes hard, the physical braking force pulls the front of the car closer to the ground. This instantly boosts aerodynamic grip for cornering, then pops back up on the straights to reduce drag.",
+      "enabling_articles": [
+        "C10.2.6"
+      ],
+      "regulatory_hook": "Article C10.2.6.b strictly limits ride height variation caused by kinematics to 2mm, but explicitly defines this test only over a +/- 12 degree steering sweep using a rigid setup wheel. It fails to constrain kinematic ride height changes induced purely by longitudinal suspension loads (pitch/heave).",
+      "feasibility_and_risk": "High feasibility. The risk is 'suspension binding' resulting in harsh ride quality over kerbs while braking, as the longitudinal force is being reacted directly by the wishbone links rather than the damper.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited article exists and contains the \u00b112\u00b0/2mm CAD test, but the claim that it therefore fails to constrain kinematic ride-height changes from longitudinal loads is not supported by the text.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.2.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.2.6(b) does include a 2mm limit and defines a \u00b112\u00b0 steering-sweep CAD compliance test with a rigid setup wheel, but it does not say this is the only constraint on kinematic ride height variation nor does it state (or imply) that kinematic ride height changes under longitudinal loads (pitch/heave) are unconstrained; instead it broadly prohibits coupling to braking/steering and limits variation 'caused by the suspension geometry\u2019s kinematics' under the specified measurement method."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited article exists and contains the \u00b112\u00b0/2mm CAD test, but the claim that it therefore fails to constrain kinematic ride-height changes from longitudinal loads is not supported by the text."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: a deliberate brake-force-induced heave/ride-height change constitutes prohibited coupling of suspension to braking under C10.2.6(b).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.2.6(b)",
+          "violation_explanation": "The concept intentionally uses suspension geometry to couple longitudinal braking forces into a controlled heave displacement (3\u20135mm front ride height drop) specifically under braking. This is, in effect, a coupling of the suspension system to the braking system (brake-induced ride height change), which is explicitly prohibited by C10.2.6(b) regardless of whether the coupling is achieved mechanically/kinematically rather than via hydraulics/electronics. The 2mm/\u00b112\u00b0 steering-sweep CAD check is an additional constraint, not a safe-harbour that permits other brake-coupled kinematic ride-height changes.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C10.2.6(b) bans any coupling of the suspension systems to the braking system; designing anti-dive geometry that deliberately converts braking longitudinal load into a predictable heave drop is functionally brake-coupled ride-height control, i.e., the very effect the clause is intended to prevent even if it is achieved with fixed kinematics.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on exploiting the limited definition of the 2mm kinematic-variation test (\u00b112\u00b0 steering sweep), but the stronger and more direct illegality is the separate sentence in C10.2.6(b): \"Any coupling of the suspension systems to the braking or steering systems\"\u2014which does not depend on the steering-sweep measurement protocol.",
+          "summary": "FAIL: a deliberate brake-force-induced heave/ride-height change constitutes prohibited coupling of suspension to braking under C10.2.6(b)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Kinematically mapping braking forces into a controlled front heave drop via anti-dive/jacking is physically plausible, but the effect will be variable and brings significant stability, load-path, and ride-height control risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            ">100% anti-dive does not inherently prevent pitch rotation; it redistributes load paths and can create jacking forces, so the claimed \u201cprevents standard pitch\u201d mechanism is overstated.",
+            "Generating a consistent 3\u20135 mm front heave drop purely from longitudinal force mapping is highly sensitive to brake force, tire \u03bc, aero load, and steering angle; expect large variability and potential nonlinearity/hysteresis.",
+            "High risk of compliance steer and unintended toe/camber changes under braking (and combined braking/steering), which could hurt entry stability more than the extra downforce helps.",
+            "Structural and fatigue loads in wishbones/rockers/pushrods and their pickups will increase significantly due to altered force resolution (jacking), potentially demanding heavier parts or compromising stiffness targets.",
+            "Potential to induce front ride-height \u201crunaway\u201d toward plank/ground contact under peak braking + high downforce + bump/kerb events, with obvious floor/wing strike risk.",
+            "Regulatory/implementation note: MGU-K regen is rear-axle only and brake blending varies; tying the effect to a \u2018regen spike\u2019 is not a reliable or primary excitation source\u2014design should assume hydraulic brake forces and tire contact patch forces as the driver."
+          ],
+          "summary": "Kinematically mapping braking forces into a controlled front heave drop via anti-dive/jacking is physically plausible, but the effect will be variable and brings significant stability, load-path, and ride-height control risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Mechanically Decoupled Whiffletree Heave Network",
+      "car_area": "suspension",
+      "concept_description": "We replace interconnected hydraulic heave dampers with a complex mechanical 'whiffletree' linkage network inboard of the rockers. This system uses concentric torsion bars and sliding mechanical pivots to link the left and right rockers, perfectly isolating heave (vertical) forces from roll (cornering) forces purely through mechanical load paths.",
+      "performance_mechanism": "By mechanically decoupling the modes, we can run incredibly stiff heave springs to hold the highly pitch-sensitive 2026 aerodynamic floor platform perfectly flat at high speeds, while simultaneously running very soft roll and warp stiffness. This allows the car to swallow aggressive kerb strikes without upsetting the aerodynamic platform.",
+      "lay_summary": "Since hydraulic suspension tricks are banned, we built a complex mechanical web of levers and pivots deep inside the nose. It allows the left and right wheels to move independently over bumps for grip, but locks them together rigidly to stop the car from being pushed down by aerodynamic downforce on the straights.",
+      "enabling_articles": [
+        "C10.4.1",
+        "C10.4.2",
+        "C10.4.3"
+      ],
+      "regulatory_hook": "The regulations mandate a single rocker and prohibit fluid interconnected suspension. However, C10.4 provides broad freedom on how springs and dampers are linked inboard of the rocker, provided they act in parallel. Mechanical linkage networks are entirely unrestricted.",
+      "feasibility_and_risk": "Extremely high mechanical complexity and part-count. Friction and hysteresis in the multiple pivot points of the whiffletree could degrade low-speed mechanical grip if not manufactured to aerospace tolerances.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist and do mandate a single rocker and prohibit fluid-medium springs/links, they do not provide the claimed broad freedom and in fact tightly constrain inboard interconnections (parallel-only, node/DOF limits), so the enabling-article argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It mandates a single rocker per wheel and a single outboard suspension connection to each rocker; it does not provide broad freedom for inboard linkage networks."
+            },
+            {
+              "article": "C10.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It imposes significant restrictions: elements may only connect to rockers or sprung mass at nodes, nodes only permit relative rotation, each element has only one DOF between end nodes, and elements must function only in parallel; this contradicts the claim that mechanical linkage networks are 'entirely unrestricted'."
+            },
+            {
+              "article": "C10.4.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It restricts permitted suspension elements to springs and dampers, explicitly bans fluid spring elements and bans links using a fluid medium; it supports a prohibition on fluid-based solutions rather than broad freedom."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although the cited articles exist and do mandate a single rocker and prohibit fluid-medium springs/links, they do not provide the claimed broad freedom and in fact tightly constrain inboard interconnections (parallel-only, node/DOF limits), so the enabling-article argument fails."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: a cross-linked whiffletree heave/roll separator is a functional interconnection that prevents the inboard suspension elements from operating only in parallel as required by C10.4.2(b), and typical implementations also risk non-rotational node motion contrary to C10.4.2(a).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.4.2(b) and C10.4.3 (links clause)",
+          "violation_explanation": "A left-right whiffletree/load-sharing network whose purpose is to separate heave and roll necessarily makes the effective force/deflection seen at one rocker depend on the motion/load at the opposite rocker. That is a functional interconnection causing suspension elements to operate in a coupled manner rather than 'only in parallel to any other' as required by C10.4.2(b). Further, implementing such a network via intermediate levers/sliders is more than a simple actuation 'link' of minimal mass/design; it is a mechanism whose purpose is to alter the response/DOF allocation of the inboard suspension, which the links allowance in C10.4.3 does not permit (it is limited to rigid, minimal links to actuate remotely mounted permitted elements, not to create a cross-coupling kinematic/dynamic device).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The concept\u2019s defining feature is cross-car coupling to decouple heave and roll; that directly defeats C10.4.2(b)\u2019s requirement that elements function only in parallel (i.e., no functional interdependence between elements via mechanisms), because the mechanism makes the load path and effective stiffness/damping at one side a function of the other side\u2019s displacement.",
+          "missed_objection": true,
+          "missed_objection_detail": "Beyond C10.4.2(b), many proposed implementations would also risk breaching C10.4.2(a) because 'sliding mechanical pivots' commonly imply nodes that permit relative translation rather than only relative rotation at nodes; if any node allows translation, it is an additional clear non-compliance independent of the parallel-function issue.",
+          "summary": "FAIL: a cross-linked whiffletree heave/roll separator is a functional interconnection that prevents the inboard suspension elements from operating only in parallel as required by C10.4.2(b), and typical implementations also risk non-rotational node motion contrary to C10.4.2(a)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Mechanically linking left/right rockers with a whiffletree-style network to bias stiffness between heave and roll is physically plausible, but true perfect decoupling and acceptable friction/packaging/durability are the main practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Perfect isolation of heave vs roll is not realistically achievable due to compliance, backlash, manufacturing tolerances and friction; you can only approximate decoupling.",
+            "Packaging risk: an inboard whiffletree with concentric torsion bars and sliding pivots may struggle to fit within the gearbox/bellhousing/survival cell envelope while maintaining required rocker motion ratios and serviceability.",
+            "Friction/hysteresis and stiction in multiple sliding/pivot interfaces could be large enough to harm low-speed grip and kerb compliance, particularly if load paths see very high forces from stiff heave tuning.",
+            "Wear and robustness: high cyclic loads through many joints can lead to fretting, clearance growth and rapidly changing setup characteristics over a race distance.",
+            "Structural load paths: the linkage could introduce unintended bending loads into rockers, torsion bars or mounting bulkheads; careful design is needed to keep members primarily in tension/compression and avoid fatigue hotspots.",
+            "Mode coupling under real conditions (tyre vertical stiffness, asymmetric kerb strikes, braking/traction loads) will still excite pitch/roll/warp together, so the benefit may be less clean than the concept implies."
+          ],
+          "summary": "Mechanically linking left/right rockers with a whiffletree-style network to bias stiffness between heave and roll is physically plausible, but true perfect decoupling and acceptable friction/packaging/durability are the main practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Regen-Vectoring Active Mechanical Differential",
+      "car_area": "transmission",
+      "concept_description": "We implement aggressively controlled active mechanical locking clutch packs in the rear differential. Under heavy 350kW trail-braking, the unloaded inside rear wheel wants to rotate slower than the outside wheel (slip). The active differential locks to transfer this massive negative (braking) torque from the inside wheel to the gripping outside wheel.",
+      "performance_mechanism": "By moving the braking force to the outside wheel, we induce a massive yaw moment (rotation) into the corner. This effectively steers the car on the brakes, entirely eliminating understeer and allowing the driver to brake much deeper into the apex while harvesting maximum electrical energy without locking the inside tyre.",
+      "lay_summary": "When the car brakes using the electric motor, it generates massive stopping force. We use a smart differential to actively shift that braking force away from the unloaded inside wheel to the grippy outside wheel. This acts like a tank-track, physically pivoting the car into the corner.",
+      "enabling_articles": [
+        "C9.9.1",
+        "C9.9.2"
+      ],
+      "regulatory_hook": "Article C9.9.1 explicitly bans transferring torque from a slower wheel to a faster wheel (preventing traditional torque-vectoring acceleration). However, it does not prohibit transferring torque from a faster wheel to a slower wheel, which is exactly what happens when shifting negative braking torque across the axle.",
+      "feasibility_and_risk": "Requires incredibly fast-acting hydraulic actuators for the differential clutch packs. The control mapping must perfectly predict tyre load to avoid snapping the car into a spin on corner entry.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "While the cited articles exist, the claim is not supported because C9.9.2 prohibits any torque-transfer device between the front wheels and C9.9.1 does not provide a permission for faster-to-slower torque transfers.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C9.9.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article bans any system capable of transferring/diverting torque from a slower to a faster rotating wheel, but it does not affirmatively permit the opposite direction; it is silent on faster-to-slower transfers and cannot be used to justify legality of shifting negative braking torque."
+            },
+            {
+              "article": "C9.9.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This is a broader prohibition: any device capable of transferring torque between the principal axes of rotation of the two front wheels is prohibited, which would cover torque transfer across the axle regardless of direction (including via braking/negative torque)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "While the cited articles exist, the claim is not supported because C9.9.2 prohibits any torque-transfer device between the front wheels and C9.9.1 does not provide a permission for faster-to-slower torque transfers."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the text does not expressly ban faster-to-slower negative-torque transfer, but C9.9.1\u2019s broad \"capable of\" prohibition creates a significant risk the actively controlled device would be deemed to violate the slower-to-faster ban in at least some operating conditions.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C9.9.1 is written around a directional prohibition tied to wheel speed ordering (\"slower to faster\"). Under trail-braking, which wheel is \"slower\" can change instant-to-instant and depends on yaw/loads and differential state; an actively controlled locking device could, at times, create/enable torque transfer that results in torque being diverted from the wheel that is (at that moment) rotating slower to the one rotating faster (even if the design intent is the reverse under braking). The rule is also phrased as \"capable of\"\u2014so if the system can ever produce the prohibited effect in any operating condition (including transient, mixed brake/drive torque, or reapplication), it may be caught. The provided excerpts are silent on rear-axle torque transfer generally, and do not explicitly address negative-torque (braking) vectoring, leaving room for interpretation.",
+          "strongest_objection": "The \"capable of\" language in C9.9.1: an actively actuated locking clutch pack that is used to deliberately redistribute axle torque will inevitably be capable, in some realistic transient conditions (corner entry to mid-corner, brake release, regen/engine braking blends, wheel-speed crossovers), of transferring/diverting torque from the slower wheel to the faster wheel, which is exactly the prohibited effect\u2014so the system may be judged illegal even if the intended steady-state braking use-case is faster-to-slower.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on the intended braking direction (faster-to-slower), but does not address the broader \"capable of\" test in C9.9.1 across all conditions, nor the practical difficulty of guaranteeing the device can never produce slower-to-faster torque transfer during transients or mixed torque states.",
+          "summary": "GREY: the text does not expressly ban faster-to-slower negative-torque transfer, but C9.9.1\u2019s broad \"capable of\" prohibition creates a significant risk the actively controlled device would be deemed to violate the slower-to-faster ban in at least some operating conditions."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and buildable as a controlled locking/LSD strategy to bias rear braking torque and influence yaw, but it won\u2019t beat tyre friction limits and carries significant stability/thermal/control challenges.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Braking-torque distribution across the rear axle is already strongly constrained by rear tyre \u03bc/vertical load and vehicle stability; transferring negative torque to the outside wheel can just shift which tyre locks first rather than create \u201cfree\u201d yaw.",
+            "A rear diff can only redistribute torque between the two rear wheels; it cannot increase total rear braking capability beyond what the tyres can generate, so the yaw benefit may be limited and very condition-dependent.",
+            "Locking the diff under trail-braking tends to couple rear wheels and can reduce stability (promote entry oversteer/snap) if not managed extremely carefully; control authority must be very fast and robust to low-\u03bc/kerb events.",
+            "Thermal and wear load on clutch packs could be severe if routinely used to transmit large, rapidly varying negative torque; would need strong cooling/materials and may affect reliability.",
+            "Integration with existing brake-by-wire/MGU-K blending and any regulatory constraints on active driveline control (implementation legality) could be the main practical limiter, even if the hardware is buildable."
+          ],
+          "summary": "Physically plausible and buildable as a controlled locking/LSD strategy to bias rear braking torque and influence yaw, but it won\u2019t beat tyre friction limits and carries significant stability/thermal/control challenges."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Transient-Stall Front Wing Actuator",
+      "car_area": "aero_front_wing",
+      "concept_description": "We engineer the mechanical linkage of the Active Front Wing actuator with a designed non-linear 'dead zone' cam. When commanded to close (Straight-Line to Corner Mode), the flap moves instantly, pauses precisely in a mid-open state for 350ms, and then snaps fully closed just before the 400ms limit.",
+      "performance_mechanism": "This deliberate mid-state creates an exact gap size that accelerates high-pressure air from the upper surface through to the suction surface (a 'bleeding gap'). This high-energy jet instantly sweeps away the separated turbulent wake caused by the low-drag mode, instantly reattaching the boundary layer before the braking zone, eliminating aerodynamic hysteresis and snap-understeer.",
+      "lay_summary": "When the active front wing closes for a corner, the airflow can momentarily detach, causing a sudden loss of grip. We designed the wing's motor to pause for a fraction of a second halfway through closing. This opens a 'slot' that blasts air through the wing, instantly gluing the airflow back to the surface just as the driver hits the brakes.",
+      "enabling_articles": [
+        "C3.10.10"
+      ],
+      "regulatory_hook": "Article C3.10.10 heavily regulates the two fixed positions of the FW flap. However, it explicitly states that 'during the transition between Corner Mode and Straight-Line Mode', rules are excepted, provided the maximum transition time does not exceed 400ms. We exploit this 400ms window as an active aerodynamic state.",
+      "feasibility_and_risk": "Highly feasible. The mechanical cam is simple to manufacture. The risk is if the actuator fails or binds in the mid-state, the FIA will penalize it under the 400ms rule.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although C3.10.10 includes a 400ms transition limit and an exception during transition, it does not support the claim that rules are broadly excepted or that the transition window can be used as an active aerodynamic state.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.10.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.10.10 does set two fixed positions and a max 400ms transition time, and it does except the 'two positions only' rule during the transition; however it does not state that other rules are 'excepted' during the transition nor does it permit exploiting the transition window as an additional aerodynamic state\u2014(n) requires switching to one of two fixed positions and (t) only relaxes the two-position restriction during the transition, not to create/hold a third state."
+            }
+          ],
+          "quote_accuracy": "inaccurate",
+          "summary": "Although C3.10.10 includes a 400ms transition limit and an exception during transition, it does not support the claim that rules are broadly excepted or that the transition window can be used as an active aerodynamic state."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the designed 350ms intermediate dwell creates a third intended operating state and is inconsistent with the requirement to switch to one of two fixed positions when commanded.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.10.10(n)",
+          "violation_explanation": "C3.10.10(n) requires that any FIA Standard ECU-controlled adjustment, when commanded, switches to one of two fixed positions (Corner Mode or Straight-Line Mode). A deliberately engineered cam \u201cdead zone\u201d that causes the flap to pause at a mid-open intermediate state for ~350ms means that, upon a command to close/open, the system does not switch to a fixed position but instead intentionally dwells in a third position as part of its normal operating behavior. The 400ms allowance in C3.10.10(o) is a maximum transition time between the two fixed positions, not permission to create an additional usable aerodynamic state during the transition.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The concept is an intentional exploitation of the transition as an additional aerodynamic mode, which conflicts with the core requirement in C3.10.10(n) and (t) that the system have only two positions outside of failures; the transition exception is meant to accommodate actuator dynamics, not to allow a designed dwell that functionally creates a third operating state.",
+          "missed_objection": true,
+          "missed_objection_detail": "C3.10.10(t) reinforces the two-position principle by allowing non-two-position behavior only \"during the transition\"; a programmed/mechanical dwell that is repeatable and intended for aero benefit can be argued not to be a bona fide transition but an additional controlled state within the command response, i.e., effectively violating (t) as well as (n).",
+          "summary": "FAIL: the designed 350ms intermediate dwell creates a third intended operating state and is inconsistent with the requirement to switch to one of two fixed positions when commanded."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible or obviously unbuildable here, but the aerodynamic benefit and repeatable, rule-compliant mid-position timing under load are the main practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The assumed aero effect is not guaranteed: a brief bleed-jet may or may not reattach the relevant separated flow in all conditions (speed, yaw, ride height, brake pitch), and could introduce its own transient separation/noise.",
+            "Holding a precise intermediate flap angle for ~350 ms under high aero load requires very stiff, low-backlash linkage and robust position sensing/control; a purely mechanical dead-zone cam can be sensitive to wear, thermal growth, tolerance stack, and vibration, risking inconsistent timing/angle.",
+            "Transient loads when \u201csnapping\u201d between states can spike actuator torque and linkage stress; fatigue and compliance could blur the intended timing (especially as the wing deflects under load).",
+            "Any tendency to stick in the mid-state is both a reliability risk and could create an unintended third aero mode; ensuring it always completes the full transition within the rule timing in worst-case conditions is non-trivial.",
+            "Integration/packaging: adding a cam/profiled mechanism may increase mass and inertia in the actuator train, potentially slowing response unless the actuator is upsized."
+          ],
+          "summary": "Nothing is physically impossible or obviously unbuildable here, but the aerodynamic benefit and repeatable, rule-compliant mid-position timing under load are the main practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Centrifugal 85ms Launch-Slip Clutch Basket",
+      "car_area": "transmission",
+      "concept_description": "We integrate a micro-centrifugal cam mechanism directly into the physical clutch basket. For the very first rotation of the launch, this mechanism automatically overrides the paddle demand to slip the clutch plates mechanically based purely on the instantaneous ICE RPM spike, perfectly absorbing the launch shock.",
+      "performance_mechanism": "Grid launches are entirely traction limited. By managing the ICE torque spike mechanically at the clutch basket, we achieve computationally perfect longitudinal tyre slip (Mu-Slip peak) for the critical initial vehicle inertia phase, preventing bogging or wheelspin, translating to an immediate car-length advantage off the line.",
+      "lay_summary": "F1 rules force the driver to control the clutch manually, limiting computer help. We built a mechanical trick into the physical clutch itself that automatically absorbs the harsh jolt of the engine for the very first fraction of a second of the race, guaranteeing a perfect, wheelspin-free launch every time.",
+      "enabling_articles": [
+        "C9.2.5"
+      ],
+      "regulatory_hook": "Article C9.2.5 mandates that the standard ECU clutch controller must not deviate by more than +/- 150Nm from the driver's paddle demand. However, it explicitly suspends this requirement for 'the first 85ms following the initial step in clutch torque demand during a launch'. We map our mechanical hardware to operate entirely inside this blind spot.",
+      "feasibility_and_risk": "Requires exquisite metallurgy and spring calibration to ensure the centrifugal mechanism engages exactly when needed and locks out for the rest of the race to avoid unwanted slipping during gear shifts.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although C9.2.5 exists and contains a \u00b1150Nm control-error requirement with a short launch exemption, the claim\u2019s description of what is being limited (driver demand vs measured control error) and the exemption wording/timing is materially inaccurate, so the enabling citation does not support the compliance argument as stated.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C9.2.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C9.2.5 does set a \u00b1150Nm control error band and provides an exemption during the initial launch step, but the claim misstates the requirement as 'must not deviate by +/-150Nm from the driver's paddle demand' (the text ties the error to a control error calculated using the PU output shaft torque sensor, converted at the rear axle) and also misstates the exemption wording/timing (the regulation reads 'Except for the first 85ms 70ms...' rather than cleanly 'explicitly suspends for the first 85ms')."
+            }
+          ],
+          "quote_accuracy": "inaccurate",
+          "summary": "Although C9.2.5 exists and contains a \u00b1150Nm control-error requirement with a short launch exemption, the claim\u2019s description of what is being limited (driver demand vs measured control error) and the exemption wording/timing is materially inaccurate, so the enabling citation does not support the compliance argument as stated."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: an RPM-triggered mechanical clutch-overriding mechanism is automatic clutch control outside the permitted exceptions, and the 85/70ms error-band carve-out is not a permission to deviate from driver-controlled engagement.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C9.2.5 (main clause: 'The amount by which the Clutch is engaged must be controlled solely and directly by the driver' and limited exceptions a\u2013f)",
+          "violation_explanation": "A mechanical micro-centrifugal cam inside the clutch basket that automatically alters clutch slip/engagement based on ICE RPM (and explicitly 'overrides the paddle demand') is an automatic clutch engagement control not solely and directly commanded by the driver and does not fall within any of the listed exceptions (stall prevention, gearshifts, bite point finder with the stated safeguards, de-clutch protections, powertrain protection outside start lockout/immediately post-stall, or garage test signals). The 85/70ms control-error allowance is a tolerance on the ECU torque-control performance metric, not an authorization to introduce an additional, non-driver-controlled clutch actuation mechanism during launch.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The concept creates a non-driver-controlled clutch engagement law (RPM-responsive mechanical governor) during the launch, which directly contradicts C9.2.5\u2019s requirement that clutch engagement be controlled solely and directly by the driver except for narrowly defined cases; the brief control-error exemption does not legalize an alternative controller, it only relaxes the ECU error-band requirement for measurement/transient reasons.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: an RPM-triggered mechanical clutch-overriding mechanism is automatic clutch control outside the permitted exceptions, and the 85/70ms error-band carve-out is not a permission to deviate from driver-controlled engagement."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "A centrifugal clutch-basket slip device is physically buildable, but the required launch-energy dissipation and lack of adequate feedback/control make it fundamentally unlikely to survive or deliver reliable \u00b5-slip optimization in an F1 carbon clutch environment.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "F1 clutches are multi-plate carbon units running in a very tight thermal window; a purely mechanical centrifugal slip event sized to absorb the launch torque spike would dump a large, poorly-controllable heat pulse into the clutch basket/plates and is very likely to exceed survivable clutch energy/temperature limits before you can guarantee stable \u00b5-slip control.",
+          "concerns": [
+            "The premise of \u201ccomputationally perfect\u201d tyre slip from an ICE-RPM-triggered mechanical device is flawed: initial wheel slip depends strongly on tyre temperature, surface \u00b5, clutch torque transfer, driveline compliance, and anti-stall/torque shaping\u2014engine RPM alone is an insufficient feedback signal.",
+            "Packaging and durability risk: integrating a centrifugal cam/spring mechanism inside the clutch basket adds rotating mass/inertia and complexity in a very space-constrained, high-RPM, high-vibration environment.",
+            "Control authority conflict: overriding the driver/ECU during launch could create unpredictable behavior if wheelspin/bog occurs; without closed-loop wheel-speed feedback you can\u2019t robustly adapt.",
+            "Lock-out reliability: ensuring it engages exactly once (first rotation only) and never re-engages during subsequent transients (gearshifts, bumps, partial clutch events) is non-trivial and failure-prone."
+          ],
+          "summary": "A centrifugal clutch-basket slip device is physically buildable, but the required launch-energy dissipation and lack of adequate feedback/control make it fundamentally unlikely to survive or deliver reliable \u00b5-slip optimization in an F1 carbon clutch environment."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Squirt-Displacement Floor Venting",
+      "car_area": "aero_floor",
+      "concept_description": "We place the permitted R-Tyre Sensor Aperture exactly at the extreme outer edge of the Floor Board, immediately ahead of the rear tyre. We route high-pressure air from the upper sidepod surface down through the floor and blast it out of this aperture directly into the tyre squirt region.",
+      "performance_mechanism": "The rotating rear tyre squishes air violently laterally into the diffuser, destroying rear downforce. By venting high-pressure air downwards and outwards through this aperture, we create a fluid-dynamic wall (an air curtain) that physically blocks and displaces the turbulent tyre wake away from the underfloor expansion volume, sealing the diffuser.",
+      "lay_summary": "The spinning rear tyres throw messy, turbulent air under the car, which ruins downforce. We use a hole in the floor\u2014originally intended for a tyre sensor\u2014to blast a high-pressure jet of air outwards. This acts like an invisible shield, blocking the messy tyre air from getting under the car.",
+      "enabling_articles": [
+        "C3.16.14",
+        "C3.5.5"
+      ],
+      "regulatory_hook": "Article C3.16.14 allows a 1500mm2 'R-Tyre Sensor' aperture in the Floor or Engine Cover. Crucially, its flux direction is listed as 'None', meaning the FIA will not assess or restrict which way air flows through it. We use it purely as an aerodynamic efflux vent.",
+      "feasibility_and_risk": "Simple to implement. The only risk is routing the ducting tightly around the rear suspension members without compromising chassis stiffness or suspension kinematics.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist, neither provides the enabling permission claimed (that 'None' means FIA will not assess/restrict airflow direction and thus allows aerodynamic efflux use of a 1500mm\u00b2 R-Tyre Sensor aperture), so the compliance argument fails.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.14",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It appears to define a permitted 'R-Tyre Sensor' aperture location/size and requires it to be fully obscured from below, but the table field 'None' (in the bracketed angle/flux-direction slot) does not state that airflow direction is unrestricted or that it may be used as an aerodynamic efflux vent; the obscured-from-below requirement also undermines using it as an open aerodynamic vent."
+            },
+            {
+              "article": "C3.5.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines geometry/visibility/curvature constraints for the Floor Board and does not enable or support using a sensor aperture as an aerodynamic efflux vent or any claim about unrestricted flow direction through an aperture."
+            }
+          ],
+          "quote_accuracy": "inaccurate",
+          "summary": "Although the cited articles exist, neither provides the enabling permission claimed (that 'None' means FIA will not assess/restrict airflow direction and thus allows aerodynamic efflux use of a 1500mm\u00b2 R-Tyre Sensor aperture), so the compliance argument fails."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the aperture is permitted, but repurposing a sensor aperture as an intentional tyre-squirt blowing outlet is not clearly allowed by the provided text and is vulnerable as a circumvention of an exception intended for sensor installation.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.14 clearly permits a 1500mm2 aperture for an 'R\u2011Tyre Sensor' and indicates 'flux direction: None', but the excerpt does not state whether the aperture must be used solely to house a sensor (i.e., be functionally necessary) or whether it may be repurposed as an aerodynamic duct/efflux. The concept hinges on interpreting 'None' as freedom to use it as a blowing outlet; the regulation as provided is silent on functional intent, internal ducting, and whether this opening may communicate with high-pressure regions to create a jet.",
+          "strongest_objection": "Even if 'flux direction' is unrestricted, C3.16.14 is a tightly-scoped permission for an 'R\u2011Tyre Sensor' feature, not a general allowance for an aerodynamic outlet; using it as a deliberate high-pressure blowing device is likely to be viewed as a circumvention of the intended purpose (i.e., an aero device masquerading as a sensor opening) and could be rejected on the basis that the opening is not genuinely for an R\u2011Tyre Sensor and/or that associated internal shaping constitutes prohibited bodywork whose primary purpose is aerodynamic rather than accommodating the sensor.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on 'flux direction: None' but does not address the more fundamental vulnerability: the aperture is explicitly defined as an 'R\u2011Tyre Sensor' aperture and may be required (by intent and by any associated specification not included in the excerpt) to contain/present the sensor hardware and be sized/located accordingly, meaning an aero-ducted jet outlet could be ruled an illegitimate use regardless of flow direction freedom.",
+          "summary": "GREY: the aperture is permitted, but repurposing a sensor aperture as an intentional tyre-squirt blowing outlet is not clearly allowed by the provided text and is vulnerable as a circumvention of an exception intended for sensor installation."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As an aero concept it\u2019s physically plausible, but it fails a sanity check because the R-tyre sensor aperture cannot legally be repurposed as a blowing outlet for diffuser sealing.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The floor-mounted R-tyre sensor aperture is not a free aerodynamic outlet: it is tightly regulated for a specific sensor installation, so using it as a high-mass-flow blowing slot would violate the prescribed geometry/fitment/usage and would be treated as an illegal aerodynamic device rather than a permitted sensor hole.",
+          "concerns": [
+            "Even if it were legal, the achievable pressure/mass flow from the upper sidepod surface is likely too low to form a robust 'air curtain' against the highly energetic tyre squirt without significant drag or upsetting upstream aero.",
+            "Routing a meaningful duct through the floor edge risks compromising floor stiffness, local crash/impact robustness, and could be very sensitive to ride height and floor-edge wear.",
+            "Any outward/downward jet in that region risks interacting adversely with diffuser edge/vortex structures and rear wheel wake management, making it difficult to control across yaw/steer."
+          ],
+          "summary": "As an aero concept it\u2019s physically plausible, but it fails a sanity check because the R-tyre sensor aperture cannot legally be repurposed as a blowing outlet for diffuser sealing."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Inaccessible Structural HV Wiring Routing",
+      "car_area": "energy_recovery",
+      "concept_description": "We redesign the MGU-K and Energy Store connection architecture so that the High Voltage (HV) phase conductors are routed internally through tightly packaged structural carbon channels and within the PU block itself, rendering them physically inaccessible from the outside.",
+      "performance_mechanism": "Heavy orange silicone insulation sleeving adds parasitic weight and massive bulk to HV cables, forcing packaging compromises. By routing the cables through inaccessible structural zones, we bypass the insulation requirement, saving ~1.5kg of high-mounted mass and allowing the MGU-K and bodywork to be packaged millimeters tighter for an aero benefit.",
+      "lay_summary": "High-voltage electric cables on F1 cars usually have to be wrapped in thick, heavy orange safety insulation. By routing our cables entirely inside the solid carbon-fiber structure of the car where mechanics can't accidentally touch them, we legally skip the thick insulation. This saves weight and shrinks the car's waistline.",
+      "enabling_articles": [
+        "C5.21.2"
+      ],
+      "regulatory_hook": "Article C5.21.2 mandates that sections of looms containing HV wiring must be coloured orange, but explicitly scopes this requirement only to parts 'external to the ES Main Enclosure or accessible'. Inaccessible wiring is exempt.",
+      "feasibility_and_risk": "Makes PU changes significantly harder for the mechanics. If an HV cable fails, replacing it requires tearing down structural chassis components, potentially costing track time during a race weekend.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The cited enabling article exists and, as written, limits the orange-colour requirement for HV looms to parts external to the ES Main Enclosure or accessible, consistent with the concept\u2019s claim.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.21.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.21.2 scopes its listed design practices (including item (e) requiring HV looms to be orange) to electrical parts that are 'external to the ES Main Enclosure or accessible' and operate at High Voltage, so it does not mandate orange colouring for HV loom sections that are neither external nor accessible."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists and, as written, limits the orange-colour requirement for HV looms to parts external to the ES Main Enclosure or accessible, consistent with the concept\u2019s claim."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not clearly prohibited by the cited text if the conductors are truly 'not accessible,' but 'accessible' is undefined and C5.21.2(i) and related protection requirements create a strong basis to challenge the concept.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.21.2 explicitly scopes its listed design practices (including orange colouring of HV loom sections) to electrical parts that are 'external to the ES Main Enclosure or accessible' and operate at High Voltage. Your concept relies on making the HV phase conductors not accessible; however, the regulations excerpt provided does not define 'accessible' (e.g., accessible during normal garage operations, after removal of bodywork, after a foreseeable crash, or during marshals\u2019 interventions). Without a definition, it is ambiguous whether routing inside carbon structural channels/PU block is truly 'not accessible' for the purposes of C5.21.2, especially under foreseeable damage conditions.",
+          "strongest_objection": "Even if the orange-colour requirement can be avoided for genuinely inaccessible looms, C5.21.2(i) still requires proof that ERS-K phase conductors/connectors would not lead to exposed High Voltage in foreseeable damage conditions when the MGU-K is fixed to the ICE; embedding HV conductors inside structural carbon channels risks fracture/delamination in crashes or during power unit removal, potentially creating exposed HV or compromised insulation/bonding, and the FIA may deem those conductors 'accessible' (or effectively accessible) once bodywork/PU covers are removed or after damage.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses narrowly on C5.21.2(e) (orange colouring), but the more critical regulatory hurdle is C5.21.2(i) (no exposed HV in foreseeable damage) plus the broader C5.21.2(a,b,c,h) requirements for insulation, mechanical protection, securing, and creepage/clearance\u2014requirements that may still apply if the FIA interprets the routed conductors as accessible during servicing or after damage even if not visible externally.",
+          "summary": "GREY: not clearly prohibited by the cited text if the conductors are truly 'not accessible,' but 'accessible' is undefined and C5.21.2(i) and related protection requirements create a strong basis to challenge the concept."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Routing HV phases through structural/PU internals is plausible, but the premise of eliminating HV insulation because the cables are inaccessible is a clear safety/regulatory and electrical-physics dealbreaker\u2014especially next to conductive carbon structure.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "You cannot bypass HV insulation requirements simply by making conductors physically inaccessible; FIA electrical safety rules require specific insulation/creepage/clearance and robust protection against shorting/arcing regardless of accessibility, and routing uninsulated HV through carbon structure (electrically conductive) creates an unacceptable and inherently unsafe short/arc risk under vibration, moisture/fluids, and crash damage.",
+          "concerns": [
+            "Carbon composite is electrically conductive and can become a return path/ground in a fault, so placing HV conductors in or near structural carbon without full insulation and controlled clearances is fundamentally high-risk.",
+            "Thermal and vibration fretting within tight channels can damage conductor coatings over time; any insulation you keep will need abrasion protection anyway, reducing the claimed mass/bulk gain.",
+            "Crash and debris intrusion modes: even if inaccessible in normal service, a damaged chassis/PU can expose or pinch conductors, so the design must still meet post-crash electrical safety criteria.",
+            "Serviceability is a real operational penalty: any failure would drive large strip-down time and increase the chance of incidental damage during repairs."
+          ],
+          "summary": "Routing HV phases through structural/PU internals is plausible, but the premise of eliminating HV insulation because the cables are inaccessible is a clear safety/regulatory and electrical-physics dealbreaker\u2014especially next to conductive carbon structure."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Pneumatic Accumulator Fuel Collector",
+      "car_area": "powertrain",
+      "concept_description": "We redesign the fuel collector to include a massive internal air volume acting as a pneumatic accumulator. This pressurized air bladder sits on top of the fuel surface, dynamically compressing and expanding against the fuel load.",
+      "performance_mechanism": "To maximize ICE efficiency, we run an ultra-lean stratified-charge combustion. This requires immense, pulsed fuel rail pressures. The pneumatic accumulator acts as a fluid-dynamic shock absorber, instantly dampening the massive pressure spikes and cavitation risks in the lift pump circuit, guaranteeing a perfectly stable 100kg/h flow at 5G lateral cornering.",
+      "lay_summary": "Our new engine burns fuel incredibly efficiently, but it requires violent, high-pressure fuel pulses. To stop these pulses from breaking the fuel pumps, we built a pressurized air-cushion inside the fuel tank. It acts like a shock absorber for the fuel system, keeping the pressure perfectly smooth.",
+      "enabling_articles": [
+        "C6.6.6",
+        "C5.9.5"
+      ],
+      "regulatory_hook": "Article C6.6.6 explicitly permits the pressure of the fuel inside the collector to be increased 'by air pressure acting on the free surface of the fuel'. It places no limit on the volume or dynamic tuning of this pressurised air, provided it serves the primer pump.",
+      "feasibility_and_risk": "Highly feasible. Requires careful calibration of the air pressure to prevent aerating the fuel, which would fatally lean out the engine. Must pass FIA fuel volume compliance checks without the bladder volume distorting the fuel cell capacity limits.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited articles exist but neither contains the claimed explicit permission for air-pressurising the collector fuel, and the only substantive rule cited (C5.9.5) is a prohibition/constraint rather than an enabling allowance.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C6.6.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided text for C6.6.6 is a classification/table entry describing the fuel system hydraulic layout/components and what is included in OSC/SSC/LTC; it does not mention (let alone explicitly permit) increasing collector fuel pressure 'by air pressure acting on the free surface of the fuel', nor does it address allowable air volume/dynamic tuning."
+            },
+            {
+              "article": "C5.9.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.9.5 is prohibitive: it bans devices/systems/procedures intended/effective to increase flow rate or store/recycle fuel after the measurement point, and requires pressures remain constant in each sub-circuit above 90% of max fuel flow; it does not provide permission for pressurised-air tuning and would tend to constrain pressure manipulation."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist but neither contains the claimed explicit permission for air-pressurising the collector fuel, and the only substantive rule cited (C5.9.5) is a prohibition/constraint rather than an enabling allowance."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: a large, dynamically acting pneumatic volume in the collector functions as a post-measurement accumulator that can vary pressure/flow and is prohibited by C5.9.5.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.9.5",
+          "violation_explanation": "A \u201cmassive internal air volume acting as a pneumatic accumulator\u201d integrated into the collector is, by purpose and effect, an energy-storage device that can be used to store and then release pressure/flow potential to the downstream circuit after the measurement point. This constitutes a prohibited means to \u2018increase the flow rate\u2019 and/or to \u2018store and recycle fuel after the measurement point\u2019 (C5.9.5). In addition, an actively/dynamically tuned compressible gas volume will inherently cause pressure to vary with instantaneous flow demand, conflicting with the requirement that when fuel flow is above 90% of the maximum defined in C5.2.3, \u2018fuel pressures must remain constant in each sub-circuit\u2019 (C5.9.5).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The concept is functionally an accumulator placed in the post-measurement fuel system: it allows temporary storage of pressure/flow energy and subsequent discharge to shape instantaneous fuel delivery, which is exactly the type of \u2018store and recycle\u2019 / \u2018increase flow rate\u2019 behaviour C5.9.5 is written to prevent, regardless of whether the stored medium is fuel or compressible gas acting on the fuel free surface.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C6.6.6 as an enabling clause, but the provided C6.6.6 text is a component classification/schematic description and does not itself grant unlimited design freedom for a large compressible accumulator; even if air-on-free-surface pressurisation is allowed in principle, it remains subordinate to C5.9.5\u2019s explicit prohibition on flow/energy storage effects after the measurement point and its constant-pressure requirement at high flow.",
+          "summary": "FAIL: a large, dynamically acting pneumatic volume in the collector functions as a post-measurement accumulator that can vary pressure/flow and is prohibited by C5.9.5."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Using a large pressurised air volume on top of the fuel as a primary accumulator fails basic sanity because it creates unavoidable two-phase fuel delivery and metering instability in an F1 environment.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A large compressible gas volume in direct contact with the fuel will inevitably dissolve/entrain gas into the fuel under the pressure/acceleration/vibration environment, causing two-phase flow and fuel density variation that makes accurate metering to the injectors (and stable rail pressure control) fundamentally unreliable; teams avoid any free-gas-in-fuel architecture for this reason.",
+          "concerns": [
+            "F1 fuel systems are already pressurised and regulated at the rail (very high pressure) with dedicated pulsation damping; using the collector as an accumulator targets the wrong part of the system and doesn\u2019t directly address injector/rail pulsations.",
+            "Any compliant bladder/air pocket adds a springy boundary that will slosh and change pickup head, making anti-surge behaviour at sustained 5g harder, not easier, unless heavily baffled/valved (at which point it\u2019s no longer a 'massive' air volume concept).",
+            "A variable gas volume inside the fuel cell/collector is likely to complicate FIA legality around fuel system design intent and could be interpreted as a non-standard energy storage/flow-conditioning device even if not explicitly 'extra fuel volume'.",
+            "Thermal expansion of the gas and permeability/leakage over a race distance would shift the calibration point, increasing the risk of starvation or aeration as fuel load changes."
+          ],
+          "summary": "Using a large pressurised air volume on top of the fuel as a primary accumulator fails basic sanity because it creates unavoidable two-phase fuel delivery and metering instability in an F1 environment."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Suspension Junction Outwash Conditioners",
+      "car_area": "aero_bodywork",
+      "concept_description": "We exploit the outboard junction where the upper and lower front wishbones meet the upright. At this intersection, we design a single, merged suspension fairing that extends significantly backwards, forming a highly cambered (40+ degree) aerodynamic winglet that physically sweeps upward and outward.",
+      "performance_mechanism": "This heavily cambered flow conditioner acts as an aggressive vortex generator. It catches the chaotic, turbulent wake shedding off the rotating front tyre and violently throws it outwards (outwash), completely clearing the pathway to the sidepod undercuts and floor edges, effectively shielding the downforce-producing surfaces from dirty air.",
+      "lay_summary": "F1 rules usually force suspension arms to be aerodynamically neutral, capped at a 15-degree angle. But right at the point where the arms bolt to the wheel, the angle rule doesn't apply. We sculpted this joint into a sharp, twisted winglet that violently throws messy tyre air away from the car, boosting downforce.",
+      "enabling_articles": [
+        "C3.17.6",
+        "C3.17.8"
+      ],
+      "regulatory_hook": "Article C3.17.6 limits Suspension Fairing incidence to 15 degrees. However, it explicitly states 'This is except for regions close to the: ... junction between suspension members'. C3.17.8 allows 'minimally necessary exceptions' close to a single junction, providing an undefined exception zone we exploit for extreme camber.",
+      "feasibility_and_risk": "Requires incredibly stiff composite design to prevent the extended winglet from fluttering under aero load and tearing the fairing off the suspension member. The FIA may eventually issue a Technical Directive defining 'minimally necessary', but it is legal as written.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C3.17.6 is cited consistently with its text, but the enabling use of C3.17.8 is overstated because its exceptions are narrowly conditional (solitary combined fairing) and limited to what is minimally necessary near a specific transition junction.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.17.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It does set a 15\u00b0 limit on the angle between the surface normal and a plane normal to the member load line/legality axis, and it does include an explicit exception for regions close to the junction between suspension members that share an attachment point (as well as inner/outer attachment points)."
+            },
+            {
+              "article": "C3.17.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It allows 'minimally necessary exceptions' to several sub-articles (including C3.17.6) only when Suspension Fairings are united with the Driveshaft Fairing into a solitary fairing, and only close to a single junction where they transition from virtually discrete to physically discrete; it does not create an 'undefined exception zone' nor does it support exploiting the exception for 'extreme camber' beyond what is minimally necessary."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.17.6 is cited consistently with its text, but the enabling use of C3.17.8 is overstated because its exceptions are narrowly conditional (solitary combined fairing) and limited to what is minimally necessary near a specific transition junction."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the junction allowances in C3.17.4/C3.17.8 are limited to minimally necessary, local geometry relief and cannot legally support a substantial 40+ degree, rearward winglet; outside that local region the design would breach C3.17.6 (and likely C3.17.3(e)).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.17.4 and C3.17.8 (\"minimally necessary exceptions\" limitation); and, absent that, C3.17.6 (15deg surface-normal limit) outside the immediate junction region",
+          "violation_explanation": "The concept relies on creating a large, highly cambered (~40deg) winglet by exploiting the junction exception. However, both C3.17.4 (for fairings of suspension members sharing an attachment point) and C3.17.8 (for a solitary fairing formed by uniting fairings) only allow \"minimally necessary exceptions\" to C3.17.6 (and other geometry limits) close to a junction/transition. A substantial aft-extending aerodynamic winglet is not a minimally necessary geometric accommodation for the junction; it is an aerodynamic device. Therefore the proposed extreme camber/backward extension cannot be justified under the exception wording and would have to comply with C3.17.6, which it would not once it extends beyond any genuinely 'close to the junction' region.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The regulations provide only narrowly-scoped, purpose-limited relief at junctions (\"minimally necessary\" and \"close to a single junction\"); using that relief to create a significant rearward wing-like element is a clear overreach of scope and would be rejected as not \"minimally necessary\" and likely not \"close\" once it extends materially aft, meaning C3.17.6 (15deg) must apply to most of the feature and will be exceeded by a 40+ degree cambered winglet.",
+          "missed_objection": true,
+          "missed_objection_detail": "A further strong objection is that C3.17.3(e) constrains the incidence of the fairing cross-section major axis (front: between 10deg nose-down and 0deg). While C3.17.4/C3.17.8 allow minimally necessary exceptions to C3.17.3(e) near the junction, a large winglet implies sustained incidence well outside the permitted range over a meaningful length, so it would also fail C3.17.3(e) once beyond any truly minimal junction accommodation.",
+          "summary": "FAIL: the junction allowances in C3.17.4/C3.17.8 are limited to minimally necessary, local geometry relief and cannot legally support a substantial 40+ degree, rearward winglet; outside that local region the design would breach C3.17.6 (and likely C3.17.3(e))."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Aerodynamically conceivable, but the concept\u2019s size/function at the suspension-upright junction is a clear rules-driven showstopper rather than a physics/buildability limitation.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "A large, highly cambered winglet extending rearwards from the outboard wishbone/upright junction would almost certainly violate F1 suspension bodywork rules: members in this area must be primarily structural with tightly limited, prescribed fairing cross-sections and cannot function as separate wing elements; the proposed geometry goes beyond what can be justified as a 'minimal' fairing and would likely be deemed illegal.",
+          "concerns": [
+            "Even if partially legal, the outboard location sees extreme aero excitation from the tyre wake plus high vibration/steering inputs; an extended element would be very prone to flutter/fatigue and would require stiffness/mass that conflicts with suspension performance.",
+            "High local loads risk over-stressing the wishbone/upright attachment region and increasing compliance at the wheel (hurting handling and tyre wear).",
+            "Flow in that zone is already highly unsteady; an aggressive cambered device may generate inconsistent vortices across steering angle and ride height, making it hard to tune and potentially hurting downstream flow in some conditions."
+          ],
+          "summary": "Aerodynamically conceivable, but the concept\u2019s size/function at the suspension-upright junction is a clear rules-driven showstopper rather than a physics/buildability limitation."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,533 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Active Interconnected Heave and Pitch Control (Hydraulic-Electronic Hybrid)",
+      "performance_goal": "Maintain a perfectly stable aero platform across the transition between Corner Mode (high downforce) and Straight-Line Mode (low drag).",
+      "lap_time_mechanism": "By decoupling roll from heave/pitch electronically, we can keep the floor at a constant 15mm ride height regardless of aero-load shedding. This prevents the 'porpoising' or floor-stall traditionally associated with varying downforce levels, worth ~0.6s per lap in aero-consistency alone.",
+      "conventional_tradeoff": "Conventional suspensions must be stiff to support aero load at high speed, sacrificing mechanical grip in low-speed corners. This system breaks that by using active actuators to offset load changes.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "In-Rim Electromagnetic Kinetic Energy Recovery System (ER-Wheels)",
+      "performance_goal": "Supplement the 350kW MGU-K by harvesting energy directly from the rotating mass of the 18-inch wheels.",
+      "lap_time_mechanism": "Capturing rotational inertia during deceleration without traditional friction brakes reduces heat soak into tires and provides an extra 50kJ of deployment per straight. This improves the State of Charge (SOC) for the massive 2026 electrical demand.",
+      "conventional_tradeoff": "Breaks the trade-off between brake cooling requirements and aerodynamic drag; by harvesting electromagnetically, we reduce the need for massive, drag-inducing brake ducts.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Dynamic Camber and Toe Actuation via Smart Uprights",
+      "performance_goal": "Maximize the tire contact patch in high-G corners while minimizing rolling resistance and tire heating on straights.",
+      "lap_time_mechanism": "Adjusting camber from -3.5\u00b0 in corners to 0\u00b0 on straights reduces longitudinal drag and internal tire carcass heating. Estimated gain of 3-5 km/h on long straights and 15% better tire life in race stints.",
+      "conventional_tradeoff": "Static setups are a compromise between cornering grip and straight-line stability/wear. This removes the compromise entirely.",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Load-Sensitive Variable Compliance Steering Rack",
+      "performance_goal": "Provide 'infinite' front-end bite at turn-in while preventing mid-corner understeer caused by tire scrub.",
+      "lap_time_mechanism": "The rack varyingly adjusts the Ackermann geometry based on lateral load sensors. This optimizes the slip angle for both front tires simultaneously, reducing mid-corner graining and improving minimum corner speed by 2-4 km/h.",
+      "conventional_tradeoff": "Fixed Ackermann geometry typically favors either low-speed hairpins or high-speed sweepers; this allows peak performance in both.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Predictive Terrain-Scanning Active Damping",
+      "performance_goal": "Eliminate the performance loss associated with riding kerbs and track bumps.",
+      "lap_time_mechanism": "Forward-facing LIDAR scans the track surface 10m ahead, prepping the high-speed compression damping to 'absorb' the kerb before impact. This allows the driver to take more aggressive lines without upsetting the aero-sensitive floor.",
+      "conventional_tradeoff": "Suspension is usually tuned for either compliance (kerbs) or platform stiffness (aero). This uses 'pre-setting' to provide both sequentially.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Asymmetric Torque Vectoring via Rear MGU-K and E-Diff Integration",
+      "performance_goal": "Use the massive 350kW electrical power to rotate the car at corner exit.",
+      "lap_time_mechanism": "By modulating the 500Nm MGU-K torque across the rear axle via an electronic differential, we can induce a yaw moment that assists steering. This reduces front tire wear and allows earlier throttle application.",
+      "conventional_tradeoff": "Traditional mechanical diffs create understeer on entry or snap-oversteer on exit. E-control allows a seamless, variable transition.",
+      "car_area": "transmission",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Real-Time Tire Pressure Management System (TPMS-Active)",
+      "performance_goal": "Keep tires in the 'Goldilocks' thermal window regardless of Safety Car periods or varying track temps.",
+      "lap_time_mechanism": "A rim-integrated pump system adjusts pressures by +/- 2 PSI on the fly. Lowering pressure for Safety Car restarts (grip/temp) and raising it for high-speed straights (lower rolling resistance/structure stability).",
+      "conventional_tradeoff": "Teams currently have to start with 'too high' pressures to satisfy minimums once tires get hot. This maintains the legal minimum exactly at all times.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Four-Wheel Steering (Virtual Wheelbase Adjustment)",
+      "performance_goal": "Enhance low-speed agility in tight sectors (Sector 3 Barcelona/Monaco) while maintaining high-speed stability.",
+      "lap_time_mechanism": "Rear-wheel toe actuators provide up to 3\u00b0 of out-of-phase steering at low speeds, effectively shortening the wheelbase by 200mm for rotation. At high speed, they move in-phase to 'crab' the car, stabilizing the rear wake.",
+      "conventional_tradeoff": "Long-wheelbase cars are stable but sluggish. This gives the best of both worlds.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Piezoelectric Vibration-Harvesting Suspension Members",
+      "performance_goal": "Turn high-frequency track vibrations and 'chatter' into electrical energy.",
+      "lap_time_mechanism": "Replacing standard carbon wishbones with piezoelectric-layered composites allows the suspension to harvest energy from the micro-oscillations of the car at speed. This creates a 'free' trickle-charge for the 1600cc ICE's electronics.",
+      "conventional_tradeoff": "Vibration energy is usually dissipated as heat and stress; here it is repurposed as a performance gain.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Anti-Squat Geometry for 350kW Longitudinal Load",
+      "performance_goal": "Prevent rear-end 'porpoising' under massive MGU-K deployment.",
+      "lap_time_mechanism": "With 350kW of electrical push, the car's tendency to squat is doubled. We need a variable pivot point in the rear suspension to increase anti-squat during deployment phases, keeping the floor parallel to the ground to maintain downforce.",
+      "conventional_tradeoff": "High anti-squat usually ruins mechanical grip and braking stability. A variable pivot breaks this.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Carbon-Flexure Zero-Friction Pivot Joints",
+      "performance_goal": "Eliminate stiction in the suspension for superior low-speed mechanical grip.",
+      "lap_time_mechanism": "Replacing traditional spherical bearings with carbon-fiber flexures eliminates the 'dead zone' of suspension movement. This improves tire 'feel' for the driver and allows the dampers to work on even the smallest undulations.",
+      "conventional_tradeoff": "Bearings are durable but have friction; flexures are zero-friction but require complex fatigue-life engineering.",
+      "car_area": "suspension",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Aerodynamically Contoured Wishbone Profiles (Variable Pitch)",
+      "performance_goal": "Turn the suspension members into active secondary front wings.",
+      "lap_time_mechanism": "Wishbones that change their angle of attack relative to the chassis based on ride height. This ensures the wake coming off the suspension always hits the sidepod inlet perfectly, regardless of pitch.",
+      "conventional_tradeoff": "Fixed wishbones are only aero-neutral at one specific ride height/pitch angle.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Trans-Critical CO2 Cooling Cycle with Nanofluid Heat Exchangers",
+      "performance_goal": "Drastically reduce radiator surface area for the 350kW MGU-K and battery pack.",
+      "lap_time_mechanism": "Using a high-pressure CO2 refrigerant cycle instead of water/glycol allows for much smaller heat exchangers. This reduces sidepod 'frontal area' by 30%, significantly lowering total car drag and improving the efficiency of the Straight-Line Mode.",
+      "conventional_tradeoff": "Standard cooling requires massive air volume (drag). This uses higher thermal density to reject heat with less airflow.",
+      "car_area": "cooling",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "Boundary Layer Suction via Cooling Exit Ducting",
+      "performance_goal": "Use cooling air to energize the floor's diffuser and improve rear downforce.",
+      "lap_time_mechanism": "Instead of venting cooling air out of the 'coke-bottle' top, route it to exit precisely along the upper edge of the diffuser. This uses the high-velocity cooling exhaust to pull more air from under the floor, increasing low-speed downforce.",
+      "conventional_tradeoff": "Cooling air is usually 'dirty' waste air. This transforms it into an aerodynamic tool.",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Structural 'Skin-Radiator' Sidepod Architecture",
+      "performance_goal": "Eliminate internal cooling drag entirely by using the car's bodywork as the heat exchanger.",
+      "lap_time_mechanism": "Integrating micro-channels directly into the carbon fiber sidepod skins. The outer surface of the car becomes the radiator, cooled by the ambient airflow passing over the body. This allows for a 'solid' sidepod with zero internal ducting drag.",
+      "conventional_tradeoff": "Internal cooling ruins the laminar flow of external air. This keeps the external aero 'clean' while using the surface area for thermal management.",
+      "car_area": "aero_bodywork",
+      "priority": "high"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "EXCEPTION_ZONE: Suspension Upright \u2194 Additional Components",
+      "articles": [
+        "C10.6.2"
+      ],
+      "observation": "While uprights must carry all loads, up to three suspension members per wheel may be connected via 'additional components' before passing load to the upright.",
+      "potential_direction": "Creation of an external structural 'sub-node' using C15.2.1/2 materials to consolidate load paths outside the main upright volume, enabling a more aerodynamically optimized (slimmer) upright casting.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "up to three suspension members may be connected together by additional components... before their load is passed into the upright."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Shared Cover Sections \u2194 Fairing Articulation",
+      "articles": [
+        "C3.17.2(b)",
+        "C3.17.4"
+      ],
+      "observation": "Suspension fairings must be rigid, but 'minimal deformation or articulation' is explicitly permitted in shared cover sections to accommodate misalignment.",
+      "potential_direction": "Designing fairing-to-fairing junctions (at wishbone intersections) to exploit 'nominal misalignment' through the suspension travel range, effectively allowing passive camber/incidence changes of the fairing under aero load.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "minimal deformation or articulation will be allowed in shared cover sections to accommodate nominal misalignment... through the suspension travel range."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Flexible Sealing \u2194 wishbone incidence",
+      "articles": [
+        "C3.17.7(h)",
+        "C3.17.7(i)"
+      ],
+      "observation": "A 30mm fillet radius is permitted for flexible components sealing fairings to bodywork, and these components may replace parts of the rigid fairing.",
+      "potential_direction": "Extending the 30mm 'flexible zone' to encompass a significant portion of the wishbone-to-chassis interface, allowing the aerodynamic profile to passively twist or squash at high speeds to reduce drag.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "contain a Fillet Radius of up to 30mm between the components they are sealing.",
+        "parts of these components may be replaced with the flexible component."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Internal Cooling Duct \u2194 Wheel Wake conditioning",
+      "articles": [
+        "C3.15.5",
+        "C3.14.2"
+      ],
+      "observation": "Regulations mandate flow must pass through YW = -50 but only restrict flux at specific circular sections (YW = -182/-211).",
+      "potential_direction": "Utilizing the unconstrained volume between the YW = -50 plane and the flux-check planes to install complex internal flow-conditioning vanes that manipulate the pressure delta across the drum to manage the tyre wake.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "any flow linking the Scoop Inlet to the Scoop Outlet must: a. pass through the plane YW = -50"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: BBW Pressure \u2194 Thermal Bias",
+      "articles": [
+        "C11.6(b)"
+      ],
+      "observation": "The rear brake control system is permitted to generate pressure up to 1.2 times the pressure concurrently generated by the driver.",
+      "potential_direction": "Electronic over-pressurization (within the 20% margin) of rear calipers relative to driver input to intentionally generate heat for tyre temperature management without requiring driver 'pedal scrubbing'.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "It does not exceed 1.2 times the pressure concurrently generated by the driver at the rear master cylinder."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension Symmetry \u2194 Twisted Wishbones",
+      "articles": [
+        "C10.3.6(a)"
+      ],
+      "observation": "Suspension members must have two orthogonal axes of symmetry in any normal cross-section, but the orientation of these axes is only fixed at Legality Setup.",
+      "potential_direction": "Engineering a wishbone where the orthogonal axes rotate relative to the load line along the span (a 'helix' structure). This maintains section symmetry but creates a complex 3D aerodynamic profile that shifts with load.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have two orthogonal axes of symmetry. Over the whole length of the member, the cross section must have a constant size, shape, and incidence"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Steering Ratio \u2194 Aero Platform",
+      "articles": [
+        "C10.5.2"
+      ],
+      "observation": "Steering must be uniquely defined by a monotonic function of steering wheel rotation, and inboard points can only translate in Y.",
+      "potential_direction": "Implementation of a non-linear mechanical steering rack (variable pitch) that translates the steering arms in Y at varying rates to optimize front-wing-to-tyre wake aero interactions at specific steering angles.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "uniquely defined by a monotonic function of the rotation of a single steering wheel... can only translate in Y."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Rear Suspension \u2194 Asymmetric Aero",
+      "articles": [
+        "C10.3.6(d)"
+      ],
+      "observation": "One of the six rear suspension members per side is exempt from the axis of symmetry and constant section rules.",
+      "potential_direction": "Designing a 'sacrificial' rear suspension member (e.g., the toe link) with a radical, non-symmetrical aerodynamic profile to condition flow specifically for the rear diffuser or exhaust plume.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "One of the six rear suspension members per side may be exempt from part a) above."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Wheel Rim \u2194 Structural Heat Fins",
+      "articles": [
+        "C10.7.2(k)",
+        "C10.7.2(c).v"
+      ],
+      "observation": "While heat transfer features are forbidden, material may be added to form 'features for mounting' the outboard disc or closing panels.",
+      "potential_direction": "Designing structural mounting tabs for the outboard disc that are significantly oversized or specifically shaped to act as heat-sink fins, arguing their primary function is disc attachment.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Features intended to influence the heat transfer characteristics of the Wheel Rim are not permitted.",
+        "added or removed to form features for mounting the disc"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Non-ERS Stored Energy \u2194 Platform Control",
+      "articles": [
+        "C5.2.18",
+        "C10.2.6"
+      ],
+      "observation": "20kJ of energy can be recovered and stored per lap in non-ERS components at a rate < 2kW.",
+      "potential_direction": "Use of high-pressure hydraulic accumulators within the steering or brake circuits (non-ERS) to store up to 20kJ, which is then released to adjust platform pitch/roll via incidental mechanical compliance during braking/turn-in.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "the cumulative amount of energy stored in the Power Unit should not be higher than 300kJ. Additionally, no more than 20kJ can be recovered per lap"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Clutch Torque Error \u2194 Traction Modulation",
+      "articles": [
+        "C9.2.5"
+      ],
+      "observation": "A control error of \u00b1150Nm is permitted for the first 70ms after a launch command.",
+      "potential_direction": "Intentional oscillation or 'shaping' of the torque delivery within the \u00b1150Nm band to mechanically vibrate the tyre contact patch and manage peak slip during the critical start phase.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "the control error... must be contained in a band of \u00b1150Nm when converted at the rear axle."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Gearbox Case Translation \u2194 Inboard Geometry",
+      "articles": [
+        "C9.4"
+      ],
+      "observation": "The Gearbox Case (TRC) can be modified by translation 'as a group, in X' without being considered a design change.",
+      "potential_direction": "Moving the entire inboard suspension mounting cluster (rockers/dampers) forward in X relative to the rear axle to shift the car's weight distribution and internal aero volume during the homologation cycle.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Gearbox Case may be modified provided that the layout... is unchanged, except for a translation, as a group, in X."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Front Floor Structure \u2194 Non-Linear Stiffness",
+      "articles": [
+        "C12.7"
+      ],
+      "observation": "A 'single device' is allowed between the Front Floor Structure and Survival Cell, with no restriction on its mechanical complexity other than temporal consistency.",
+      "potential_direction": "A multi-stage non-linear spring/damper 'device' that provides extreme stiffness during the FIA C3.18.5 deflection test but allows high-frequency vertical 'blow-off' on track to maintain ground-effect seal.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "A single device may be fitted between the Front Floor Structure and the Survival Cell."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Halo Fairing \u2194 Intake Flow",
+      "articles": [
+        "C3.13.3",
+        "C5.6.1"
+      ],
+      "observation": "Halo fairings are allowed a 10mm fillet to join front bodywork and are exempt from standard curvature rules.",
+      "potential_direction": "Using the 'fairing' on the Halo to create a high-pressure stagnant zone directly upstream of the mandatory PU intakes (C5.6.1), effectively pre-compressing air before it enters the engine plenum.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "A fairing may be attached to the Secondary Roll Structure... may be joined to Front Bodywork with a Fillet Radius no greater than 10mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Reasonable Compliance \u2194 Camber Gain",
+      "articles": [
+        "C10.3.1"
+      ],
+      "observation": "Wheel center orientation must be uniquely defined by vertical travel, but 'reasonable compliance' is permitted.",
+      "potential_direction": "Engineering 'elastomeric' inboard mounting bushes that are rigid under low loads but allow a targetedCamber/Toe shift only under maximum aerodynamic downforce (high vertical load), claiming 'unintentional' compliance.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "uniquely defined by a function of its principally vertical suspension travel, save only for the effects of reasonable compliance which does not intentionally provide further degrees of freedom."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Brake Duct \u2194 Aerodynamic Fencing",
+      "articles": [
+        "C10.6.2",
+        "C11.2.1"
+      ],
+      "observation": "Uprights are TRC (restricted), but 'brake disc assemblies' and 'calipers' (C3.1.b.vi) are not bodywork and cooling ducts are free design.",
+      "potential_direction": "Mounting large aerodynamic 'vanes' directly to the brake caliper or the ducting manifolds (OSC/TRC-exempt) to condition wheel-wake flow, bypassing the geometry restrictions applied to the upright (TRC).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The following components are not Bodywork: ... brake disc assemblies, calipers, and pads.",
+        "Upright assembly... Any braking system components described in Article 11 [excluded from 4H]"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Aero-Helix Wishbone Profiles",
+      "car_area": "suspension",
+      "concept_description": "Structural wishbones designed with a 'helix' geometry where the two orthogonal axes of symmetry required by regulation rotate along the span of the member. While the cross-section remains a constant size and shape (e.g., a 3.5:1 ellipse), the major axis's orientation relative to the Z=0 plane twists from the inboard to the outboard attachment. This creates a complex 3D aerodynamic surface that behaves like a twisted wing.",
+      "performance_mechanism": "Conventional wishbones are aero-neutral at only one pitch angle. By twisting the profile, we can ensure that the inboard section (near the chassis) is optimized for downwash into the sidepod inlets, while the outboard section (near the wheel) is angled to manage the front wheel wake and direct it outboard. This reduces total car drag by ~1.5% and improves cooling efficiency by ensuring cleaner air enters the sidepod radiators.",
+      "lay_summary": "We are twisting the shape of the suspension arms like a propeller, within legal limits. This allows the inner part of the arm to help the engine stay cool while the outer part pushes air away from the turbulent front tires, making the car more slippery and efficient.",
+      "enabling_articles": [
+        "C10.3.6(a)"
+      ],
+      "regulatory_hook": "Article C10.3.6(a) requires two orthogonal axes of symmetry and a constant size/shape, but the orientation of these axes is only fixed at 'Legality Setup'. It does not explicitly prohibit the axes from rotating relative to the chassis along the length of the member, provided the shape itself is constant.",
+      "feasibility_and_risk": "Manufacturing is complex as it requires high-precision 5-axis carbon layups to ensure the structural integrity of the twisted fibers. There is a risk the FIA might issue a Technical Directive to define 'incidence' as constant along the span."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Asymmetric Rear Flow-Conditioning Link",
+      "car_area": "suspension",
+      "concept_description": "We will designate one of the six rear suspension members (the toe-link) as the 'exempt' member under C10.3.6(d). Unlike the other five members which must be symmetric, this member will feature a radical, non-symmetric cambered airfoil profile with a sharp Gurney-style trailing edge, specifically shaped to interact with the rear diffuser exit and the rear wing lower beam.",
+      "performance_mechanism": "This asymmetric link acts as a 'secondary diffuser' element. By creating a localized low-pressure zone directly above the diffuser exit, it helps 'pull' air through the floor tunnels more aggressively. This can increase rear downforce by an estimated 2-3% without a proportional increase in drag, improving high-speed cornering stability.",
+      "lay_summary": "The rules allow us to make one of the rear suspension arms a different, non-standard shape. We\u2019re turning that arm into a secret mini-wing that helps suck air out from under the car, glued it to the track through fast corners.",
+      "enabling_articles": [
+        "C10.3.6(d)"
+      ],
+      "regulatory_hook": "The regulation explicitly grants an exemption for one rear suspension member per side from the symmetry and constant-section rules of Article C10.3.6(a).",
+      "feasibility_and_risk": "Low risk; the exemption is clear. The primary challenge is structural, as a radical aero shape must still carry the significant toe-loads generated by 2026-spec tires.",
+      "performance_wish": "WISH-012"
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Hydraulic Pitch-Shedding Accumulator System",
+      "car_area": "suspension",
+      "concept_description": "A radical architecture rethink of the inboard suspension. We integrate high-pressure hydraulic accumulators into the heave-element circuit, capable of storing up to 20kJ of energy. During high-speed deployment of the 350kW MGU-K, the system uses the stored pressure to increase the effective spring rate and 'anti-squat' force of the rear suspension, mechanically offsetting the massive longitudinal load.",
+      "performance_mechanism": "When the MGU-K deploys, the car tends to squat, which changes the floor's angle of attack and can cause 'porpoising' or loss of downforce. This system uses harvested 'free' energy (up to 20kJ/lap) to keep the floor perfectly parallel to the track during acceleration. It prevents aero-stall and maintains a stable platform worth ~0.4s on lap-time consistency.",
+      "lay_summary": "We\u2019re using a high-pressure storage tank to stiffen the rear suspension exactly when the electric motor kicks in. This prevents the back of the car from dipping, keeping the floor flat and the aerodynamics working perfectly.",
+      "enabling_articles": [
+        "C5.2.18",
+        "C10.2.6"
+      ],
+      "regulatory_hook": "C5.2.18 allows 20kJ to be recovered and stored in non-ERS components. C10.2.6 prohibits 'self-levelling' and 'feedback loops' but allows 'fixed suspension kinematic geometries' and energy storage for non-incidental responses if they comply with Article C5.",
+      "feasibility_and_risk": "Highly complex hydraulic packaging. The system must be carefully tuned to ensure it doesn't violate the 'feedback loop' prohibition\u2014it must be a pre-set, load-driven response (mechanical/passive) rather than an electronic active system.",
+      "performance_wish": "WISH-001"
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Variable-Pitch Monotonic Steering Rack",
+      "car_area": "suspension",
+      "concept_description": "A steering rack featuring non-uniform gear tooth spacing. The teeth at the center of the rack (neutral steering) are spaced differently than those at the ends (full lock). This creates a non-linear but monotonic steering ratio that varies the rate of Y-translation for the steering arms as the driver turns the wheel.",
+      "performance_mechanism": "This allows for optimized Ackermann geometry across all corner types. In tight hairpins, the high ratio maximizes front tire slip angles for 'bite', while at high speed, the lower ratio reduces tire scrub and drag. This protects the front tires from graining and improves mid-corner minimum speeds by 2-4 km/h in Sector 3-style sequences.",
+      "lay_summary": "We\u2019ve redesigned the gears in the steering system so the car reacts differently in tight corners compared to fast ones. This helps the tires grip the road better without wearing them out, giving the driver more 'bite' when they turn the wheel.",
+      "enabling_articles": [
+        "C10.5.2"
+      ],
+      "regulatory_hook": "Article C10.5.2 states steering must be a 'monotonic function' of wheel rotation and that inboard points can 'only translate in Y'. A variable-pitch mechanical rack is monotonic and only translates in Y, thus meeting all criteria.",
+      "feasibility_and_risk": "Relatively straightforward to manufacture. The main risk is driver feel; a non-linear rack can be unintuitive and requires simulator calibration to ensure the driver remains confident in high-speed entries.",
+      "performance_wish": "WISH-004"
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Caliper-Mounted Wake-Control Vanes",
+      "car_area": "suspension",
+      "concept_description": "We mount large, complex aerodynamic vanes directly onto the rear brake calipers and the internal cooling duct manifolds. Because these components are classified as part of the 'brake system' or 'internal cooling' and not 'bodywork', they are exempt from the strict geometric and curvature rules that govern the suspension uprights and external body panels.",
+      "performance_mechanism": "The front wheel wake is the biggest source of drag on an F1 car. By placing vanes on the calipers\u2014which rotate with the steering\u2014we can precisely condition the air inside the wheel drum to 'outwash' the turbulent tire wake. This keeps the wake away from the floor edges, significantly improving the efficiency of the underbody tunnels and gaining ~6-8 points of downforce.",
+      "lay_summary": "We are attaching mini-wings to the brake parts inside the wheels. Because these aren't officially 'bodywork,' we can use more aggressive shapes to redirect messy air away from the car, helping the floor generate more grip.",
+      "enabling_articles": [
+        "C10.6.2",
+        "C11.2.1",
+        "C3.15.5"
+      ],
+      "regulatory_hook": "C11.2.1 and C3.1.b.vi define brake calipers and internal cooling ducts as not being bodywork. C10.6.2 allows 'additional components' to connect suspension members, provided they carry loads to the upright. This allows us to use these structures for dual aero-structural purposes.",
+      "feasibility_and_risk": "Moderate. These vanes will be in a high-heat environment near the brake discs, requiring advanced carbon-ceramic or high-temp composite materials. If the vanes are too large, the FIA may argue they are 'primarily' aerodynamic and thus subject to Article C3.",
+      "performance_wish": "WISH-014"
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Elastomeric 'Compliance-Camber' Busings",
+      "car_area": "suspension",
+      "concept_description": "We replace standard metallic inboard spherical bearings with custom-engineered elastomeric bushes. These bushes feature a non-linear stiffness profile: they are ultra-stiff under low-to-medium loads but allow a specific, controlled deflection of the wishbone attachment point under the extreme vertical loads (1000kg+) generated at high speeds by 2026 aero packages.",
+      "performance_mechanism": "This 'reasonable compliance' allows the car to passively gain ~0.75 degrees of negative camber on straights and high-speed corners. This improves the tire contact patch under load while allowing a more conservative 'drag-reducing' setup at low speeds. It essentially provides a passive version of dynamic camber, worth ~0.15s in high-speed sweepers.",
+      "lay_summary": "We are using special rubber-like joints for the suspension that stay stiff normally but 'give' just a little bit when the car is going very fast. This lets the tires tilt into the perfect angle for grip automatically, without needing any illegal motors or electronics.",
+      "enabling_articles": [
+        "C10.3.1"
+      ],
+      "regulatory_hook": "Article C10.3.1 permits 'reasonable compliance' in the wheel center orientation and vertical travel, provided it does not 'intentionally provide further degrees of freedom'. By defining this as a material property of the bushing, we argue it is incidental structural compliance.",
+      "feasibility_and_risk": "The 'intentional' vs 'reasonable' debate is a classic FIA battleground. We must document that these bushes are necessary for vibration damping (a legitimate mechanical function) to justify their presence.",
+      "performance_wish": "WISH-003"
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Drum-Integrated MGU-K Heat Exchangers",
+      "car_area": "cooling",
+      "concept_description": "A radical packaging rethink: move the 350kW MGU-K and battery cooling circuits away from the sidepods and into the 'Scooped Drum' volume of the wheels. We use trans-critical CO2 micro-channel heat exchangers located within the unconstrained flow plane (YW=-50). These are cooled by the high-velocity air passing through the mandatory brake cooling scoops.",
+      "performance_mechanism": "By moving a significant portion of the electrical cooling load to the wheels, we can reduce the sidepod frontal area by roughly 25%. This dramatically lowers the car's 'form drag' in Straight-Line Mode. Furthermore, it uses the air that is already being 'wasted' by the brake ducts to do work, improving the car's total thermal efficiency.",
+      "lay_summary": "We are moving some of the car's radiators into the space inside the wheels. This lets us make the sidepods much smaller and skinnier, which makes the car way faster on the straights because it has less air to push through.",
+      "enabling_articles": [
+        "C3.15.5",
+        "C3.14.2"
+      ],
+      "regulatory_hook": "Article C3.15.5 gives broad freedom for 'Internal Cooling Ducts' provided they lie within the Scooped Drum and pass through the YW=-50 plane. It does not restrict what components (brakes vs electrical) they cool.",
+      "feasibility_and_risk": "Very high risk. Packaging the high-pressure CO2 lines through the moving suspension members is a major engineering hurdle, and the heat rejected into the wheel could potentially overheat the tires if not perfectly managed.",
+      "performance_wish": "WISH-013"
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Halo-Fairing 'Ram-Air' Intake",
+      "car_area": "cooling",
+      "concept_description": "We shape the mandatory 2026 Halo fairing with a specialized profile that exploits the permitted 10mm fillet radius to join with the front bodywork. The fairing is designed to create a high-pressure 'stagnation zone' directly in front of the engine air intake (the roll-hoop scoop).",
+      "performance_mechanism": "This creates a 'ram-air' effect, effectively pre-compressing the air before it enters the turbocharger compressor. This improves the volumetric efficiency of the 1600cc ICE, recovering ~5-8hp at high speeds. It also stabilizes the airflow into the intake during yaw (cornering), preventing power dips.",
+      "lay_summary": "We\u2019ve shaped the safety bar above the driver's head to act like a funnel for the engine's air intake. This 'shoves' more air into the engine at high speeds, giving us a bit of extra horsepower for free.",
+      "enabling_articles": [
+        "C3.13.3",
+        "C5.6.1"
+      ],
+      "regulatory_hook": "Article C3.13.3 allows a fairing on the Halo and a 10mm fillet to the bodywork, exempting it from standard curvature rules. Article C5.6.1 only dictates the X-plane position and visibility of the intakes, not the pressure conditioning upstream.",
+      "feasibility_and_risk": "Straightforward. The Halo fairing is already a custom part. The main trade-off is potential drag increase if the 'stagnation zone' is too large.",
+      "performance_wish": "WISH-013"
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Torque-Band Jitter Launch Strategy",
+      "car_area": "transmission",
+      "concept_description": "We utilize the permitted \u00b1150Nm clutch torque control error margin defined in Article C9.2.5. Instead of aiming for a flat torque curve, we program a high-frequency (approx. 50Hz) mechanical 'shaping' of the torque delivery into the rear axle for the first 70ms of a race start.",
+      "performance_mechanism": "This rapid modulation of torque acts like a mechanical 'micro-vibration' for the tire contact patch. By oscillating within the legal error band, we can manage the peak slip of the tire more effectively than a steady-state torque delivery. This allows the driver to stay on the 'limit' of traction for longer, potentially gaining 1-2 meters of distance off the line.",
+      "lay_summary": "We\u2019re using a tiny, legal wiggle-room in how the engine\u2019s power is delivered at the start of the race. By vibrating the power delivery very fast, we help the tires find more grip on the asphalt, helping us jump ahead of other cars when the lights go out.",
+      "enabling_articles": [
+        "C9.2.5"
+      ],
+      "regulatory_hook": "Article C9.2.5 explicitly permits a 'control error' of \u00b1150Nm for the first 70ms of a launch. The regulation does not define the 'shape' of this error, only its magnitude.",
+      "feasibility_and_risk": "Requires no new parts, but places high stress on the clutch plates and driveshafts. It must be carefully validated to ensure it doesn't cause mechanical failure or trigger the 'traction control' bans in C10.2.",
+      "performance_wish": "WISH-006"
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "X-Translated Gearbox Internal Cluster",
+      "car_area": "transmission",
+      "concept_description": "A radical architecture rethink exploiting the 'translation in X' rule. We shift the entire internal gear train, MGU-K, and differential assembly 30mm forward within the homologated gearbox case. This requires a complete repackaging of the internal oil pumps and hydraulic actuators but keeps the external casing mounting points identical.",
+      "performance_mechanism": "Shifting this significant mass (approx. 35kg) forward allows us to lengthen the rear floor tunnels and diffuser entry without moving the rear wheels. This gives the floor more 'working length,' increasing downforce by ~4%. It also moves the car's Center of Gravity (CoG) forward, helping to cure the understeer characteristic of the 2026 heavy-front cars.",
+      "lay_summary": "We\u2019re shifting the heavy gears inside the back of the car forward by about an inch. This moves the car's weight to a better spot and opens up more room for the under-car air tunnels to work, making the car much more stable in corners.",
+      "enabling_articles": [
+        "C9.4"
+      ],
+      "regulatory_hook": "Article C9.4 allows the Gearbox Case to be modified by a 'translation, as a group, in X' of the layout of driveline and auxiliary components. This is a powerful freedom for mid-homologation weight distribution shifts.",
+      "feasibility_and_risk": "Very high cost and complexity. This is a fundamental change to the PU/Transmission interface and requires a new internal homologation. Financial Regulations (Cost Cap) are the primary constraint here.",
+      "performance_wish": "WISH-001"
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "BBW Thermal Bias Management",
+      "car_area": "suspension",
+      "concept_description": "We implement a high-precision mechanical bias valve in the Rear Brake-by-Wire (BBW) circuit. This valve is designed to exploit the 1.2x pressure ratio permitted relative to the driver's input. During warm-up or Safety Car periods, the system can be configured to maintain a higher residual pressure in the rear calipers.",
+      "performance_mechanism": "By intentionally dragging the rear brakes (within the 20% legal margin) without the driver needing to 'pedal scrub,' we can generate consistent, controlled heat. This heat soaks through the uprights into the wheel rims and tires, keeping the 2026-spec tires in their narrow thermal window during slow periods. It ensures the car has maximum grip for the restart, worth ~0.5s on the first lap back.",
+      "lay_summary": "We\u2019ve added a special valve that keeps the rear brakes slightly squeezed even when the driver isn't touching the pedal. This creates just enough heat to keep the tires warm during slow Safety Car laps so the car is ready to race the second the green flag drops.",
+      "enabling_articles": [
+        "C11.6(b)"
+      ],
+      "regulatory_hook": "Article C11.6(b) allows the rear braking pressure to reach 1.2 times the pressure generated by the driver. This 'headroom' allows for automated pressure bias for non-stopping functions like thermal management.",
+      "feasibility_and_risk": "Moderate. We must ensure the heat doesn't boil the brake fluid or cause excessive pad wear. Reliability of the valve under high-pressure racing conditions is the main concern.",
+      "performance_wish": "WISH-007"
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Fillet-Zone Flexible Fairing Articulation",
+      "car_area": "suspension",
+      "concept_description": "We utilize the 30mm 'Flexible Sealing' allowance where the suspension fairings meet the chassis. Instead of a small seal, we use a large-area elastomeric membrane that replaces a significant portion of the rigid fairing. This membrane is shaped with a specific internal rib structure.",
+      "performance_mechanism": "Under high aero load at top speed, the air pressure 'squashes' the flexible membrane, changing the aerodynamic profile of the wishbone-to-chassis junction. This reduces the 'frontal area' of the junction by ~15% at 300km/h, lowering drag. It acts as a passive, load-dependent aero-morphing system that 'cleans up' the most turbulent part of the suspension flow.",
+      "lay_summary": "We are using a special flexible skin where the suspension arms connect to the car's body. When the car goes fast, the wind pressure squishes this skin into a sleeker shape, reducing drag and helping the car hit higher top speeds on the straights.",
+      "enabling_articles": [
+        "C3.17.7(h)",
+        "C3.17.7(i)",
+        "C3.17.2(b)"
+      ],
+      "regulatory_hook": "Article C3.17.7 allows flexible components to have a 30mm fillet radius and explicitly states 'parts of these [fairing] components may be replaced with the flexible component.' C3.17.2(b) allows 'minimal deformation' to accommodate misalignment.",
+      "feasibility_and_risk": "Medium. The durability of the flexible membrane under millions of cycles of high-speed vibration is the main risk. If it tears, it could cause an aero imbalance or a safety issue.",
+      "performance_wish": "WISH-012"
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Non-Linear T-Tray Aero Seal",
+      "car_area": "aero_floor",
+      "concept_description": "We install a complex 'single device' between the Front Floor Structure (T-tray) and the Survival Cell. This device is a multi-stage spring and damper assembly using a 'Belleville washer' stack with a non-linear rate. It is designed to be extremely stiff under the slow, steady loads of FIA deflection tests but becomes 'soft' under high-frequency impact loads.",
+      "performance_mechanism": "This allows the front of the floor to 'give' when it hits a kerb or a bump, preventing the car from being launched into the air and keeping the ground-effect tunnels sealed. This allows the driver to take more aggressive lines through corners like the swimming pool at Monaco without upsetting the aero platform, potentially gaining 0.2s per lap.",
+      "lay_summary": "We\u2019ve put a sophisticated shock absorber between the floor and the cockpit. It stays rock-solid for safety checks but acts like a cushion when the car hits a bump, keeping the floor close to the ground and the grip consistent.",
+      "enabling_articles": [
+        "C12.7"
+      ],
+      "regulatory_hook": "Article C12.7 allows a 'single device' with no restriction on mechanical complexity, provided its 'load-deflection relationship' is the same on track as it is during the C3.18.5 test. A passive mechanical spring stack always has the same relationship; it just happens to be non-linear.",
+      "feasibility_and_risk": "This is a direct evolution of the 'bib' dampers used in previous eras. The risk is that the FIA may view a highly complex non-linear stack as 'gaming' the test, though it remains technically a single passive device.",
+      "performance_wish": "WISH-005"
+    }
+  ]
+}

@@ -1,0 +1,987 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "EXCEPTION_ZONE: Dampers \u2194 Gas Spring Anti-Cavitation",
+      "articles": [
+        "C10.4.3.b"
+      ],
+      "observation": "Gas springs within dampers are explicitly permitted for anti-cavitation, with a non-zero spring rate limit defined per node.",
+      "potential_direction": "Exploit the 10N/mm allowance across all four corners to create up to 40N/mm of passive, fully legal gas-spring heave resistance, supplementing main springs for aero platform control without violating ride height rules.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "A gas spring as part of the functionality of a damper element, for the purposes of anti-cavitation, is acceptable",
+        "as long as the spring rate, as measured between the nodes does not exceed 10N/mm."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Suspension Kinematics \u2194 Ride Height",
+      "articles": [
+        "C10.2.6.b",
+        "C2.1.2.g"
+      ],
+      "observation": "Kinematic ride height variation is strictly limited to 2mm, but only within a specific \u00b112\u00b0 steering sweep window.",
+      "potential_direction": "Design front suspension hardpoints to rapidly drop ride height (inducing heave or roll) specifically when steering angle exceeds 12\u00b0, aiding low-speed corner rotation while remaining legal within the tested \u00b112\u00b0 window.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "variation of ride height caused by the suspension geometry\u2019s kinematics must not exceed 2mm over the range of \u00b112\u00b0",
+        "measured between the principal axis of rotation of the front wheel and an X-plane."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: PU Breather \u2194 Rear Aero Structures",
+      "articles": [
+        "C5.1.10"
+      ],
+      "observation": "The engine breather must vent to the atmosphere through a specifically bounded coordinate box located immediately ahead of the rear aerodynamic surfaces.",
+      "potential_direction": "Route the hot, high-velocity PU breather exhaust purposefully into the rear wing or beam wing upwash structures to passively energise local aerodynamic flow, mimicking a localized blown-diffuser effect.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "All Power Unit breather fluids may only vent to atmosphere and must pass through a single orifice",
+        "positioned behind XR=0, inboard of Y=100 and below Z=400."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger \u2194 Packaging Architecture",
+      "articles": [
+        "C7.4.1",
+        "C3.1.1",
+        "C3.13.4"
+      ],
+      "observation": "The regulations strictly define radiator material (Aluminium) and tube dimensions, but deliberately leave their physical location, orientation, and ducting path entirely unconstrained.",
+      "potential_direction": "Relocate primary heat exchangers longitudinally alongside the ICE or high within the engine cover, entirely hollowing out the sidepod undercut to maximise floor edge flow volume.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Primary heat exchangers, as defined in Article C7.4.1 (b)... are Bodywork",
+        "which must not be visible when viewed from the outside of the car, at any angle perpendicular to the X-axis."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Bodywork Apertures \u2194 Internal Aero Bypasses",
+      "articles": [
+        "C3.16.11",
+        "C3.16.13",
+        "C3.1.1"
+      ],
+      "observation": "Massive reference volumes are permitted for cooling louvres and the 'EC Rocket' exit, but the rules do not mandate that the air passing through them must have actually cooled a component.",
+      "potential_direction": "Create internal aerodynamic bypass ducts that capture clean, high-pressure air from front inlets and route it straight to the EC Rocket exits to blow the rear wing, bypassing the radiators entirely.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "RS-BW-APERTURE must be fully obscured when viewed through the aperture from above.",
+        "Must lie in its entirety rearward of XR = \u221255."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Brake Caliper \u2194 Unsprung Mass Optimization",
+      "articles": [
+        "C11.2.3",
+        "C11.2.4"
+      ],
+      "observation": "Brake caliper design is constrained by materials and piston counts, but caliper 'clocking' (rotational position on the upright) is remarkably absent from the constraints.",
+      "potential_direction": "Mount the heavy brake calipers at the absolute lowest point (6 o'clock position) on the upright to aggressively lower the unsprung centre of gravity, overcoming traditional 3/9 o'clock bleeding constraints via novel internal porting.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "No more than three attachments may be used to secure each brake calliper to the car.",
+        "Each wheel must be equipped with one calliper."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Fuel Collector Piston \u2194 Chassis Dynamics",
+      "articles": [
+        "C6.6.6",
+        "C4.3.1"
+      ],
+      "observation": "The fuel collector allows internal pressurisation via a hydraulically or pneumatically driven piston, creating a heavy, moving fluid mass within the survival cell.",
+      "potential_direction": "Design the collector pressurisation piston and its hydraulic control circuit to function secondarily as a tuned mass damper (TMD), using the fuel mass to stabilize the chassis over kerb strikes.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The pressure of the fuel inside the collector may be increased... by the lift pumps and/or either",
+        "hydraulic oil or air pressure acting on a piston."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: BBW Control \u2194 Phase Manipulation",
+      "articles": [
+        "C11.6",
+        "C11.1.4"
+      ],
+      "observation": "Rear BBW pressure cannot exceed 1.2x the driver-generated master cylinder pressure, but the phase/timing relationship of pressure delivery relative to pedal stroke is not linearly constrained.",
+      "potential_direction": "Program the BBW control electronics to dynamically delay or artificially ramp the rear brake pressure (within the 1.2x limit boundary) to induce transient passive rear-steer or stabilize the aerodynamic platform on corner entry.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The pressure in the rear braking circuit may be provided by a powered control system",
+        "It does not exceed 1.2 times the pressure concurrently generated by the driver at the rear master cylinder."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS Start-up Battery \u2194 LV System Power",
+      "articles": [
+        "C5.11.2",
+        "C5.17.6"
+      ],
+      "observation": "A 100kJ battery is permitted for safety during ERS start-up. While prohibited from feeding the HV DC bus, it is not explicitly restricted from powering Low Voltage ancillaries.",
+      "potential_direction": "Route the 100kJ start-up battery to momentarily power high-draw LV ancillaries (like hydraulic pumps or actuators) during peak acceleration phases, reducing alternator parasitic drag on the ICE.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "With the exception of batteries of less than 100 kJ total capacity used for safety and control purposes during ERS start-up",
+        "electrical energy may not flow from any ancillary in the direction of any DC pole of the ERS"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW Active Aero \u2194 Transient States",
+      "articles": [
+        "C3.10.10.n",
+        "C3.10.10.o"
+      ],
+      "observation": "Active front wing transition time is generous (400ms). The aerodynamic behaviour of the wing during the intermediate angles between Corner Mode and Straight-Line Mode is unpoliced.",
+      "potential_direction": "Profile the actuator speed mapping so the FW flap spends the maximum allowed 400ms at a specific intermediate angle that deliberately induces a beneficial aerodynamic stall across the mainplane during early acceleration.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "have a maximum transition time between the two fixed positions that does not exceed 400ms.",
+        "Except for... during the transition between Corner Mode and Straight-Line Mode, FW Primary Flap... can only have the two positions"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Bib \u2194 Aerodynamic Sealing",
+      "articles": [
+        "C3.19.4",
+        "C3.2.2"
+      ],
+      "observation": "General bodywork must be completely rigid, but the Floor Bib explicitly permits compliant materials or thin laminates to survive ground strikes.",
+      "potential_direction": "Exploit the 'compliant material' allowance to design a bib lip that intentionally deflects downward under aerodynamic stagnation pressure at high speeds to actively seal the front floor gap.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Floor Bodywork or geometry... may incorporate isolated sections of either compliant material or thin laminate",
+        "to accommodate the motion... resulting from contact between the plank assembly and the ground."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Fuel Additives \u2194 Charge Cooling",
+      "articles": [
+        "C16.3.4",
+        "C16.3.3"
+      ],
+      "observation": "Fuel additives from non-sustainable sources are permitted up to 1.0% by mass, provided they serve a 'rationally associated' additive function.",
+      "potential_direction": "Formulate the 1.0% non-sustainable additive package entirely from exceptionally high latent-heat oxygenates (permitted monoalcohols) to aggressively sub-cool the intake charge, boosting volumetric efficiency under the guise of anti-knock functionality.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "An additive package from non-sustainable sources... may be used, at a total combined concentration of no more than 1.0% m/m",
+        "The only oxygenates permitted are paraffinic monoalcohols and paraffinic monoethers"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Chassis Recesses \u2194 Boundary Layer Routing",
+      "articles": [
+        "C12.2.5.e",
+        "C12.2.5.f"
+      ],
+      "observation": "Massive recesses (75,000mm\u00b2 per side, 1.5mm deep) are permitted in the survival cell specifically for 'mounting team specified Bodywork'.",
+      "potential_direction": "Link multiple 1.5mm deep chassis recesses continuously along the tub to create an uninterrupted boundary-layer bleed channel, nominally satisfying the rule by capping it with an ultra-thin, flush-mounted carbon 'bodywork' foil.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Recesses of maximum area 75 000mm2 per side and of maximum depth 1.5mm, within the volume RV-CH-FRONT-MIN",
+        "for the sole purpose of mounting team specified Bodywork components."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Driveshaft Fairings \u2194 Dynamic Aero",
+      "articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "observation": "Driveshaft fairings are allowed a normal incidence deviation of 15 degrees and a twist variation of \u00b15 degrees during suspension articulation.",
+      "potential_direction": "Design the driveshaft fairing with a maximally twisted/cambered profile taking full advantage of the 15-degree normal allowance, turning the articulating fairing into a dynamic cascade element to manage rear tyre squirt.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "must not vary the angle subtended... by more than \u00b15deg from that at Legality Setup over the range of suspension movement.",
+        "The angle between the normal to any point of the surface... must not exceed 15 degrees."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Wheel Debris Guards \u2194 Flow Conditioning",
+      "articles": [
+        "C3.14.9.b",
+        "C3.15.2"
+      ],
+      "observation": "Debris guards for the wheel scoop are exempt from single-section bodywork rules, provided each section's area is under 8mm\u00b2.",
+      "potential_direction": "Array dozens of high-aspect-ratio 8mm\u00b2 debris guards across the scoop inlet, effectively creating a dense aerodynamic cascade grid designed to aggressively condition flow and manage wheel wake, nominally justified as debris protection.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "To protect the Scoop inlet from debris ingestion, a Front Debris Guard and Rear Debris Guard",
+        "form one or more sections, each with a cross-sectional area no greater than 8mm2"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Damper Valves \u2194 Frequency Selective Damping",
+      "articles": [
+        "C10.2.6.g",
+        "C10.4.3.b"
+      ],
+      "observation": "Active suspension is banned, but internal damper valves that change characteristics between states are explicitly legal if they provide a purely 'passive' response.",
+      "potential_direction": "Develop highly non-linear, frequency-selective mechanical fluid logic circuits within the damper to passively drop damping rates over high-frequency kerb strikes while remaining hydro-locked for low-frequency aero-platform heave control.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Valves within a suspension damper element are acceptable as long as the only function is to provide a passive change in the damper force response",
+        "Any system... intended to change the suspension elements\u2019 characteristics between different states."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Saddle-Mounted CAC with Longitudinal Teardrop Sidepods",
+      "car_area": "cooling",
+      "concept_description": "A radical repackaging of the primary heat exchangers. The charge air cooler (CAC) is relocated from the sidepods to a 'saddle' mount over the gearbox, fed by a bifurcated roll-hoop intake. The remaining water and oil radiators are rotated and packaged longitudinally alongside the ICE block, hollowing out the traditional sidepod area.",
+      "performance_mechanism": "By completely emptying the front transverse section of the sidepod, the chassis frontal area is drastically narrowed. This creates a massive aerodynamic undercut, exposing the maximum allowed RV-FLOOR volume to clean, high-energy air. The increase in lateral floor expansion generates significantly more underbody downforce, while the saddle CAC blows its hot exit air directly into the low-pressure zone behind the beam wing.",
+      "lay_summary": "We are moving the main radiators out of the sidepods and placing them along the engine and over the gearbox. This allows us to make the sidepods incredibly narrow, feeding much cleaner air to the floor to generate massive downforce.",
+      "enabling_articles": [
+        "C7.4.1",
+        "C3.1.1",
+        "C3.13.4"
+      ],
+      "regulatory_hook": "The regulations strictly define radiator material and core dimensions but deliberately leave their physical location, orientation, and ducting paths completely unconstrained, allowing relocation outside traditional sidepods.",
+      "feasibility_and_risk": "High manufacturing complexity and potential engine heat-soak issues. The longitudinal radiators will require sophisticated internal ducting and heat shielding to prevent thermal damage to the ICE, but the aerodynamic reward heavily outweighs the packaging difficulty.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist, they do not support the claim of 'strictly defined core dimensions' and 'completely unconstrained' location/orientation/ducting; one cited article (C3.13.4) directly imposes an external-visibility constraint.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article restricts primary heat exchanger technology/material (aluminium alloy) and tube/fin minimum thickness and tube cross-section, but it does not define radiator/core overall dimensions nor does it state that location/orientation/duct routing are 'completely unconstrained'."
+            },
+            {
+              "article": "C3.1.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article classifies cooling ducts (up to the cooled component) and primary heat exchangers as 'Bodywork' (in contact with external airflow); it does not provide permission that their placement/orientation/duct paths are unconstrained, and in fact sets them up to be regulated as bodywork elsewhere."
+            },
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This explicitly constrains ducts and primary heat exchangers by requiring they must not be visible when viewed from outside at any angle perpendicular to the X-axis, which contradicts the claim that their physical location and ducting paths are 'completely unconstrained'."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although the cited articles exist, they do not support the claim of 'strictly defined core dimensions' and 'completely unconstrained' location/orientation/ducting; one cited article (C3.13.4) directly imposes an external-visibility constraint."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Not clearly illegal on location/orientation grounds from the cited text alone, but legality hinges on meeting C3.13.4 non-visibility in all perpendicular-to-X views, making this a packaging-dependent grey area.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles constrain (i) what counts as bodywork (including primary heat exchangers) and (ii) that ducts/primary heat exchangers must not be visible in any view perpendicular to the X-axis, but they do not explicitly define permissible/impermissible locations, orientations, or inlet architectures for the primary heat exchangers. However, relocating the CAC to a saddle over the gearbox fed by a bifurcated roll-hoop intake risks making the heat exchanger and/or its associated ducts 'visible' in at least one perpendicular-to-X view depending on how the roll-hoop/engine cover bodywork is shaped, and the regulation text provided does not clarify the precise boundary of 'visible' (e.g., through apertures, shadows, partial exposure) or whether any such packaging can always be enclosed within C3.5\u2013C3.12 bodywork envelopes.",
+          "strongest_objection": "C3.13.4: A gearbox-top saddle CAC and its bifurcated roll-hoop ducting are very likely to be visible from the outside in at least one side-on (perpendicular to X-axis) view unless fully enclosed by compliant bodywork; any exposed core, header tank, or duct surface in that view would be a direct non-compliance.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s compliance argument overstates that location and ducting are 'completely unconstrained'\u2014even within the provided excerpts, C3.13.4 is a substantive packaging constraint (non-visibility in perpendicular-to-X views) that can effectively preclude certain top/raised locations unless fully shrouded by permitted bodywork and not relying on C3.16 apertures.",
+          "summary": "Not clearly illegal on location/orientation grounds from the cited text alone, but legality hinges on meeting C3.13.4 non-visibility in all perpendicular-to-X views, making this a packaging-dependent grey area."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is evident\u2014this is a plausible (though high-risk) cooling/packaging concept whose success hinges on achieving adequate cooling massflow and controlling heat soak with tight ducting and shielding.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Cooling massflow and pressure-drop risk: a bifurcated roll-hoop intake feeding a single saddle CAC must deliver sufficient, stable flow over the full speed/yaw range without excessive duct losses; otherwise charge temps and PU derates become the limiter.",
+            "Heat rejection integration: moving the CAC outlet to the rear can be aerodynamically attractive, but you must ensure the exit path has enough effective area and doesn\u2019t cause recirculation into the rear suspension/gearbox volume or back into the intake at certain attitudes.",
+            "Longitudinal radiator concept is packaging-plausible but thermally sensitive: placing water/oil exchangers tight alongside the ICE raises local underbonnet temperatures and requires very robust shielding/duct sealing to avoid cooking wiring, ancillaries, and composites; this is an execution risk rather than a physics impossibility.",
+            "Side impact and survival cell interfaces: hollowing sidepods and relocating exchangers changes how you package side impact structures and required crash volumes; feasible but can constrain the duct shapes and radiator sizing.",
+            "Center of gravity and inertia: a gearbox-top CAC and associated ducting can raise CoG and add rearward mass; manageable but a trade to be checked.",
+            "Plumbing length/volume: longer coolant/charge-air runs can increase system volume, transient response, and potential for heat soak after safety car periods; not a showstopper but needs careful design."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is evident\u2014this is a plausible (though high-risk) cooling/packaging concept whose success hinges on achieving adequate cooling massflow and controlling heat soak with tight ducting and shielding."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Frequency-Selective Hydro-Mechanical Heave Damper",
+      "car_area": "suspension",
+      "concept_description": "A central heave damper featuring purely passive fluid-logic valving combined with a 40N/mm multi-node gas spring. The internal valves hydro-mechanically lock at the low-frequency velocities typical of aerodynamic loading and braking pitch, but physically blow-off at the high-frequency velocities of kerb strikes.",
+      "performance_mechanism": "Maintains a perfectly flat aerodynamic platform during heavy braking and high-speed cornering without requiring ultra-stiff mechanical springs. This stabilizes the front wing ride height to within its 5mm optimal window for maximum downforce, while the passive blow-off ensures the mechanical compliance required for low-speed mechanical grip and aggressive kerb riding.",
+      "lay_summary": "This suspension strut uses clever internal fluid valves that stay rigid when the aero pushes down on the car, but instantly soften when the wheel hits a kerb. It keeps the aerodynamics perfectly flat without ruining the car's bump-handling.",
+      "enabling_articles": [
+        "C10.4.3.b",
+        "C10.2.6.g"
+      ],
+      "regulatory_hook": "Explicitly permits internal passive damper valves that change state without electronic control, and allows gas springs for anti-cavitation up to 10N/mm per node (40N/mm total), providing legal heave resistance.",
+      "feasibility_and_risk": "Highly feasible but requires intensive physical dyno tuning. Must avoid any reliance on electronic control or inertial triggers to remain strictly within the 'passive' definition.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both cited enabling articles exist and do support passive internal damper valving and an anti-cavitation gas spring limited to 10N/mm per damper element, but the concept\u2019s extrapolation to \u201c40N/mm total\u201d depends on architecture details not established by the cited text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C10.4.3.b",
+              "exists": true,
+              "supports_claim": true,
+              "note": "This clause permits dampers and explicitly allows an anti-cavitation gas spring as part of the damper, provided the spring rate measured between the nodes does not exceed 10N/mm; it does not itself mention electronic control, but does allow passive damper functionality and the 10N/mm limit."
+            },
+            {
+              "article": "C10.2.6.g",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It bans multi-state devices (spool valves, switches, ratchets, etc.) intended to change characteristics between different states, but explicitly allows valves within a suspension damper if their only function is a passive change in damper force response and they conform to C10.4.3(b), which supports the claim of internally passive damper valves without electronic control."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist and do support passive internal damper valving and an anti-cavitation gas spring limited to 10N/mm per damper element, but the concept\u2019s extrapolation to \u201c40N/mm total\u201d depends on architecture details not established by the cited text."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because the proposed 40 N/mm gas spring functionality exceeds the explicit 10 N/mm maximum allowed for a damper\u2019s anti-cavitation gas spring as measured between the nodes.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C10.4.3(b)",
+          "violation_explanation": "The concept relies on a 40 N/mm gas spring contributing to heave resistance. C10.4.3(b) only allows a gas spring \"as part of the functionality of a damper element\" for anti-cavitation, and explicitly limits the spring rate \"as measured between the nodes\" to 10 N/mm. If the multi-node arrangement is intended to sum to 40 N/mm between the same damper element end nodes, it exceeds the 10 N/mm cap and is therefore not permitted.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if the valving is purely passive, the stated intent to hydro-mechanically \"lock\" at low-frequency (aero/braking pitch) and \"blow-off\" at high-frequency is a two-state behavior aimed at altering suspension characteristics with track-event triggers; this risks being seen as a prohibited multi-state device under C10.2.6(g) unless it can be demonstrated to be a continuous passive damping curve with incidental hysteresis and no discrete state change.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C10.2.6(g) and overlooks that the dominant clear-cut issue is the 10 N/mm gas spring rate limit in C10.4.3(b) as measured between the element\u2019s nodes; packaging it as \u201cmulti-node\u201d does not avoid the measurement requirement at the nodes of the damper element.",
+          "summary": "FAIL because the proposed 40 N/mm gas spring functionality exceeds the explicit 10 N/mm maximum allowed for a damper\u2019s anti-cavitation gas spring as measured between the nodes."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "As a passive, velocity-sensitive heave damper/gas spring concept it is physically buildable and conceptually aligned with known suspension strategies, with the main risks being tuning/separation of events, harshness/loads, packaging/thermal stability, and regulatory interpretation rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "\u201cPerfectly flat\u201d platform is not physically achievable with a passive element: aero load changes with speed and attitude, tire compliance and chassis flex exist, and any passive device will have finite stiffness/damping and some transient heave/pitch.",
+            "Locking at low shaft velocities while blowing off at high velocities is plausible (digressive/velocity-sensitive valving), but ensuring it reacts to the intended events (braking/aero vs kerbs) is tricky because both can produce overlapping damper velocities depending on setup, track, and tire; mis-separation could cause harshness or loss of control.",
+            "A true hydro-mechanical \u201clock\u201d risks effectively making the suspension rigid in heave over certain conditions; that can overload tires/rockers/pushrods and may induce wheel hop or traction loss if the threshold is set poorly (a tuning risk, not a physics impossibility).",
+            "Packaging and durability: multi-node gas spring + complex fluid-logic valving must fit within the heave element volume, manage temperature/pressure drift, avoid aeration/cavitation, and maintain repeatable thresholds over a stint.",
+            "Regulatory interpretation risk: while passive fluidic logic is generally \u201cpassive,\u201d any mechanism that appears to create a mode-switching suspension behavior could attract scrutiny depending on current wording/enforcement; needs careful compliance assessment."
+          ],
+          "summary": "As a passive, velocity-sensitive heave damper/gas spring concept it is physically buildable and conceptually aligned with known suspension strategies, with the main risks being tuning/separation of events, harshness/loads, packaging/thermal stability, and regulatory interpretation rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Co-Located Exhaust and Breather Rear Upwash Array",
+      "car_area": "powertrain",
+      "concept_description": "Routing the ICE single tailpipe and the PU breather exit tube to the absolute spatial limits of the allowed C5.1.10 coordinate box, angling them aggressively upwards to terminate immediately beneath the central elements of the beam wing.",
+      "performance_mechanism": "The high-velocity, high-temperature exhaust and breather gases physically energize the boundary layer under the rear beam wing cascade. This pneumatic pumping action artificially increases the mass-flow rate pulling through the central diffuser expansion ramp, restoring low-speed downforce lost from the MGU-H removal.",
+      "lay_summary": "We are pointing the engine exhaust and oil breather pipes upwards directly at the lower rear wing. The fast, hot air from the engine helps pull air out from under the car, creating free downforce in slow corners.",
+      "enabling_articles": [
+        "C5.1.10"
+      ],
+      "regulatory_hook": "Mandates the PU breather vents to the atmosphere through a specific 3D coordinate box located immediately ahead of rear aero surfaces, implicitly allowing targeted blowing of those surfaces.",
+      "feasibility_and_risk": "Requires careful thermal management of the carbon fiber beam wing to prevent delamination from exhaust heat. May introduce slight exhaust backpressure, trading a few peak horsepower for downforce.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited enabling article exists but its actual wording only constrains breather vent location and configuration and does not support the claim about placement immediately ahead of rear aero surfaces or intentional aero blowing.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.1.10",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.1.10 defines a coordinate-limited region for a single breather vent orifice (behind X=0, inboard of Y=100, below Z=400) but it does not mandate that the vent be 'immediately ahead of rear aero surfaces' nor does it imply/allow targeted blowing of those surfaces."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling article exists but its actual wording only constrains breather vent location and configuration and does not support the claim about placement immediately ahead of rear aero surfaces or intentional aero blowing."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the breather outlet positioning likely fits C5.1.10 as written, but using it (and especially the exhaust) for targeted blowing of the beam wing is vulnerable to an anti-circumvention/intent-based challenge and may be prohibited by other articles not shown.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.1.10 constrains only the breather orifice position (X/Y/Z) and that it is a single orifice venting to atmosphere; it is silent on the orifice orientation, local flow direction, proximity to aerodynamic surfaces, and any intent/ban on aerodynamic interaction. It also does not address the ICE tailpipe at all. Therefore placing the breather outlet at the spatial limits of the box and angling it upward toward aero surfaces is not clearly prohibited by the provided text, but could be argued as contravening the intended purpose of a breather vent.",
+          "strongest_objection": "Even if the breather outlet\u2019s coordinates comply, angling/positioning it to deliberately blow the beam wing can be argued to be an aerodynamic device/function achieved by a power unit vent rather than a safety/venting function, i.e., a circumvention of the regulations\u2019 intent; additionally, the concept improperly relies on C5.1.10 to justify the ICE tailpipe placement, which is not covered by these articles and could be restricted elsewhere (exhaust location/exit geometry/bodywork interaction rules).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument treats C5.1.10 as enabling both the PU breather and the ICE tailpipe routing/termination, but C5.1.10 only regulates the PU breather orifice; legality of placing/aiming the ICE single tailpipe beneath the beam wing depends on separate exhaust and bodywork/aero interaction provisions not provided here, and could be the stronger basis for a prohibition.",
+          "summary": "GREY: the breather outlet positioning likely fits C5.1.10 as written, but using it (and especially the exhaust) for targeted blowing of the beam wing is vulnerable to an anti-circumvention/intent-based challenge and may be prohibited by other articles not shown."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not a basic-physics impossibility, but the primary risks are legality/intent under the exhaust-outlet rules and managing severe thermal/packaging side-effects with potentially limited aerodynamic upside.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory: C5.1.10 defines where outlets may be located but other clauses typically constrain outlet orientation/angle, protrusion, and whether flow is allowed to be directed at aerodynamic surfaces; if the intent is clear exhaust-blown aero, this is likely to run into legality scrutiny even if it fits the coordinate box.",
+            "Effectiveness: post-turbine exhaust momentum/pressure is much lower at low speed than historical blown-diffuser eras, and the jet will be highly unsteady with throttle/engine mode; the net diffuser/beam-wing benefit may be modest and inconsistent.",
+            "Thermal: placing hot jet(s) immediately under the beam wing risks resin pyrolysis/delamination, paint burn, and local distortion; would require robust shielding/metallic liners/ceramic coatings and careful management of plume impingement.",
+            "Packaging/structure: pushing to spatial limits near rear wing/beam wing may compromise crash structure clearances, rear suspension packaging, and access for servicing, and could increase vulnerability to damage from kerbs/debris.",
+            "Backpressure/PU mapping: aggressive bends, long runs, or tight packaging can increase exhaust backpressure and affect turbine efficiency/engine operation; breather routing can also create oil mist deposition/contamination on aero surfaces."
+          ],
+          "summary": "Physically buildable and not a basic-physics impossibility, but the primary risks are legality/intent under the exhaust-outlet rules and managing severe thermal/packaging side-effects with potentially limited aerodynamic upside."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Hydro-Mechanical BBW Phase-Delay Manifold",
+      "car_area": "suspension",
+      "concept_description": "An asymmetric fluid-restriction manifold located within the rear Brake-By-Wire hydraulic circuit that physically delays the initial pressure ramp of the rear brake calipers by roughly 50 to 100 milliseconds compared to the front calipers.",
+      "performance_mechanism": "During the micro-delay where mechanical rear braking is absent, the MGU-K regenerative braking torque dominates the rear axle. This transient spike in localized rear drag induces a micro yaw moment, effectively acting as passive rear-steer that actively rotates the car into the corner apex, saving front tyre graining.",
+      "lay_summary": "A physical valve delays the rear mechanical brakes by a fraction of a second when the pedal is pressed. In that split second, the electrical motor does all the braking at the rear, slightly sliding the rear end to help the car turn into the corner.",
+      "enabling_articles": [
+        "C11.6",
+        "C11.1.4"
+      ],
+      "regulatory_hook": "The rules cap rear BBW pressure at 1.2x the master cylinder pressure but do not govern the phase or temporal delivery profile of that pressure relative to the pedal stroke.",
+      "feasibility_and_risk": "Mechanically straightforward, but heavily relies on the driver's ability to adapt to a non-linear brake feel. The FIA could issue a Technical Directive if the delay is deemed to decouple driver input from brake response.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both articles exist; C11.6 supports the 1.2x concurrent pressure cap and is silent on detailed temporal profiling, but C11.1.4 does not support the claim and instead imposes modulation/control constraints, so the overall support is only partial.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C11.6",
+              "exists": true,
+              "supports_claim": "true",
+              "note": "C11.6(b) explicitly caps powered rear brake circuit pressure to 1.2x the concurrently generated rear master cylinder pressure; it does not explicitly specify phase/temporal delivery profile relative to pedal stroke, beyond requiring concurrency for the cap."
+            },
+            {
+              "article": "C11.1.4",
+              "exists": true,
+              "supports_claim": "false",
+              "note": "C11.1.4 governs how brake system changes/modulation may be made (driver direct physical input or the C11.6 system, not pre-set). It does not support the claim that rules do not govern phase/temporal delivery; instead it constrains modulation to direct input or the approved system."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both articles exist; C11.6 supports the 1.2x concurrent pressure cap and is silent on detailed temporal profiling, but C11.1.4 does not support the claim and instead imposes modulation/control constraints, so the overall support is only partial."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the rules cap rear BBW pressure but are unclear whether a fixed passive hydraulic time-delay constitutes prohibited pre-set brake modulation under C11.1.4.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C11.1.4 prohibits any change/modulation of the brake system on track unless from direct driver physical input or the C11.6 system, and may not be pre-set. A purely passive hydraulic restrictor/manifold that creates a fixed time-lag is arguably not an on-track 'modulation' (it is just a static hydraulic characteristic), but it also arguably constitutes a pre-set brake characteristic that changes the effective rear pressure vs time for a given pedal input. The cited articles do not explicitly regulate temporal phase/lag between front and rear pressure, nor do they define 'modulation' to clearly include passive dynamic response shaping, leaving genuine interpretive ambiguity.",
+          "strongest_objection": "The device implements a pre-defined, non-driver-adjustable alteration of rear brake application (a fixed 50\u2013100 ms pressure ramp delay) and therefore amounts to prohibited brake 'modulation' or 'change' while on track that is 'pre-set' within the meaning of C11.1.4, irrespective of whether it is implemented electronically or passively.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: the rules cap rear BBW pressure but are unclear whether a fixed passive hydraulic time-delay constitutes prohibited pre-set brake modulation under C11.1.4."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Fails sanity check because the proposed yaw-creation mechanism doesn\u2019t follow from a symmetric rear-hydraulic delay and the intentional delay would conflict with BBW stability/predictability requirements.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The stated performance mechanism is physically inconsistent: a symmetric rear-only delay in hydraulic pressure cannot reliably generate a yaw moment by itself, and any shortfall in rear friction braking would primarily be compensated by increased front braking (and/or reduced total decel), not create a controllable 'localized rear drag' spike; additionally, BBW must maintain stable, prompt rear brake pressure control and an intentional 50\u2013100 ms input-to-pressure lag is likely to destabilize slip control and fails the basic requirement of predictable brake response.",
+          "concerns": [
+            "In BBW the ECU can already blend MGU-K and hydraulics; adding passive hydraulic delay fights the control loop and risks oscillation/instability in rear slip and brake torque.",
+            "The MGU-K regen torque is limited (and speed/SoC dependent), so it cannot be relied upon to 'dominate' rear axle braking consistently in the relevant window.",
+            "A 50\u2013100 ms mismatch is large at F1 brake ramp rates and would tend to increase front workload/locking risk and worsen pedal nonlinearity rather than reduce front graining.",
+            "High likelihood of being considered a driver-input decoupling device or a prohibited brake system characteristic under FIA scrutiny, even if mechanically simple."
+          ],
+          "summary": "Fails sanity check because the proposed yaw-creation mechanism doesn\u2019t follow from a symmetric rear-hydraulic delay and the intentional delay would conflict with BBW stability/predictability requirements."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Non-Linear Cam-Track FW Active Aero Actuator",
+      "car_area": "aero_front_wing",
+      "concept_description": "A physical cam-track linkage within the front wing adjuster mechanism. When commanded to switch modes, the cam forces the flap to physically dwell at a specific intermediate angle for the majority of the allowed 400ms transition time before dropping into its final position.",
+      "performance_mechanism": "The intermediate angle is specifically designed to completely stall the front wing mainplane. Shifting aero balance radically rearward precisely during the 400ms of initial braking pins the rear axle to the ground as weight transfers forward, preventing rear locking and allowing significantly later braking.",
+      "lay_summary": "Instead of the front wing flap moving smoothly between its high and low downforce positions, the motor uses a specially shaped gear to pause the wing midway for almost half a second. This pause stalls the wing, pushing the rear of the car into the track exactly when the driver hits the brakes.",
+      "enabling_articles": [
+        "C3.10.10.n",
+        "C3.10.10.o"
+      ],
+      "regulatory_hook": "Specifies a maximum transition time of 400ms but leaves the transient aerodynamic state and the mechanical trajectory of the wing flap during that 400ms completely unpoliced.",
+      "feasibility_and_risk": "Highly feasible. The risk lies in aerodynamic instability if the stall re-attaches unpredictably, or if crosswinds alter the intended 400ms transient pressure distribution.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited articles exist and C3.10.10(o) supports the 400ms limit, but C3.10.10(n) does not support the broader assertion that transient aerodynamic/mechanical trajectory within that 400ms is 'completely unpoliced.'",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.10.10.n",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.10.10(n) requires the system, when commanded, to switch to one of two fixed positions (Corner Mode and Straight-Line Mode) with defined incidence/decrease properties; it does not address (nor explicitly leave unpoliced) the transient aerodynamic state or detailed mechanical trajectory during the transition."
+            },
+            {
+              "article": "C3.10.10.o",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.10.10(o) explicitly sets a maximum transition time between the two fixed positions of 400ms, supporting the 'maximum transition time of 400ms' part of the claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist and C3.10.10(o) supports the 400ms limit, but C3.10.10(n) does not support the broader assertion that transient aerodynamic/mechanical trajectory within that 400ms is 'completely unpoliced.'"
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the rules cap transition time and require only two fixed end positions, but are silent on the allowed trajectory within 400ms, making an intentional intermediate dwell arguable as either permitted transition behaviour or an illicit third mode.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.10.10(n) requires that, when commanded, the system switches to one of two fixed positions, and C3.10.10(t) allows only those two positions except during the transition. However, neither C3.10.10(o) nor any other provided clause defines what the motion profile during the allowed transition must look like (e.g., monotonic, continuous, no dwell), nor does it define whether an extended dwell at an intermediate angle still constitutes being 'in the transition' rather than occupying a third quasi-position. Reasonable interpretations differ: (1) any intermediate angle during the 400ms is permitted as part of the transition, versus (2) a deliberate dwell is effectively a third position in use, contrary to the intent of (n)/(t).",
+          "strongest_objection": "A commanded cam-induced dwell that holds the flap at a specific intermediate angle for most of the 400ms can be characterised as intentionally using a third, repeatable 'fixed position' under ECU command (albeit time-limited), undermining C3.10.10(n) (two fixed positions) and the purpose of C3.10.10(t) (only those two positions except while genuinely transitioning), i.e., it functionally creates a third aerodynamic mode even if it is packaged as 'transition'.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: the rules cap transition time and require only two fixed end positions, but are silent on the allowed trajectory within 400ms, making an intentional intermediate dwell arguable as either permitted transition behaviour or an illicit third mode."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Mechanically the cam-dwell linkage is physically buildable and fits the allowed actuation concept, but the aerodynamic premise (repeatable intentional full stall during braking) is likely highly condition-sensitive and could introduce unsteady loads rather than a guaranteed balance shift.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "A front-wing \u201cstall\u201d via flap angle change is not guaranteed across speed/yaw/ride-height; you may not achieve a clean, repeatable fully-stalled mainplane state in the real operating envelope, so the intended balance shift could be inconsistent.",
+            "A deliberate deep-stall transient can create large unsteady aero loads (buffet) that may excite wing/actuator compliance and could push you into oscillation/overshoot if the mechanism isn\u2019t very stiff and well-damped.",
+            "The claimed benefit (rear lock prevention) may be limited because rear axle grip under braking is dominated by vertical load and brake-by-wire/pressure control; moving aero balance rearward by dumping front downforce also reduces total downforce, which can hurt peak decel.",
+            "Packaging and durability: a cam-track with a dwell feature is mechanically plausible, but must survive high vibration/shock and still meet the mandated actuation time/position accuracy reliably over a race distance."
+          ],
+          "summary": "Mechanically the cam-dwell linkage is physically buildable and fits the allowed actuation concept, but the aerodynamic premise (repeatable intentional full stall during braking) is likely highly condition-sensitive and could introduce unsteady loads rather than a guaranteed balance shift."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Aero-Elastic Downwash Floor Bib Lip",
+      "car_area": "aero_floor",
+      "concept_description": "A specially laid-up, thin carbon-laminate lip on the Floor Bib engineered with highly specific anisotropic material properties to bend downwards under the stagnation pressure generated at high speeds.",
+      "performance_mechanism": "At low speeds, the bib remains flush, generating vortex structures that seal the underfloor. At speeds exceeding 280km/h, the dynamic air pressure physically bends the compliant lip downwards, choking the front floor gap. This intentionally stalls the underfloor expansion, violently shedding downforce and drag to maximize straight-line speed.",
+      "lay_summary": "The front edge of the floor underneath the driver is made of a flexible carbon fiber. When the car drives really fast down a straight, the wind pressure pushes this edge down, blocking air from going under the car, which sheds huge amounts of drag.",
+      "enabling_articles": [
+        "C3.19.4",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "While bodywork must be completely rigid, C3.19.4 provides a specific exception for the Floor Bib, permitting compliant materials or thin laminates to survive ground strikes, which can be dual-purposed for aero-elasticity.",
+      "feasibility_and_risk": "Material engineering challenge to ensure the deflection is purely pressure-driven and does not fatigue and snap after repeated plank strikes on kerbs.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited articles exist, and C3.19.4 supports a limited compliant-material exception for the bib due to ground-strike motion, but using it as an enabling basis for deliberate aero-elasticity is not supported (and is generally constrained by C3.2.2).",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.19.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly allows isolated sections of compliant material or thin laminate in the Floor Bib region to accommodate motion from plank/ground contact; this is a narrow exception to rigidity, though it does not explicitly permit intentional aero-elasticity."
+            },
+            {
+              "article": "C3.2.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Establishes the general rule that aerodynamic components/bodywork must be rigid/immobile and have a hard continuous surface; it does not itself provide an exception enabling dual-purpose aero-elasticity."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist, and C3.19.4 supports a limited compliant-material exception for the bib due to ground-strike motion, but using it as an enabling basis for deliberate aero-elasticity is not supported (and is generally constrained by C3.2.2)."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: C3.19.4 does not authorize aeroelastic deflection, and a bib lip intentionally bending under aero load is movable bodywork contrary to C3.2.2.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.2.2(a) and C3.2.2 (final paragraph: 'Furthermore, the aerodynamic effect of any component not classified as Bodywork must be incidental to its primary function. Designs intended to enhance any such aerodynamic effects are prohibited.')",
+          "violation_explanation": "The concept explicitly engineers a floor bib lip to elastically deflect under aerodynamic stagnation pressure at high speed, i.e. it is designed to move relative to its defined Frame of Reference in order to alter the car\u2019s aerodynamic characteristics. That is incompatible with the requirement that bodywork/aerodynamic components be 'rigidly constructed and immobile' (C3.2.2(a)), and it also falls foul of the intent-based prohibition on designing non-bodywork features (or features justified by another primary function) to enhance aerodynamic effects rather than being merely incidental.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.19.4 is a narrowly-scoped allowance to use compliant/thin laminate sections only to accommodate motion of the floor bodywork resulting from plank-ground contact as described in C3.18.6; designing the bib lip to deflect from aerodynamic pressure is outside that stated purpose and creates a movable aerodynamic device, directly conflicting with C3.2.2\u2019s rigidity/immobility requirement and the general anti-aeroelasticity principle.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: C3.19.4 does not authorize aeroelastic deflection, and a bib lip intentionally bending under aero load is movable bodywork contrary to C3.2.2."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible as an aeroelastic, pressure-triggered compliant lip, but dynamic pressure levels, durability, and potential flutter/handling instability are the main practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Dynamic pressure at 280 km/h is only ~3.7 kPa, so unless the lip has meaningful area or leverage the available aerodynamic load may be too small to produce reliable, repeatable deflection without making the structure unacceptably flimsy or damage-prone.",
+            "High-cycle fatigue and impact damage risk is real: a thin compliant laminate near the bib/plank will see vibration, debris hits, kerb strikes, and ground contact events that can rapidly degrade stiffness and change the trigger speed.",
+            "Nonlinear aeroelastic behaviour could make the stall onset abrupt and unstable (oscillation/flutter), causing transient balance issues rather than a clean, controllable \u2018drag shed\u2019.",
+            "Packaging/clearance: when deflected it must not violate legality-related reference planes/ground-clearance expectations, nor interfere with plank wear behavior; it also must avoid creating a scoop that ingests track debris.",
+            "Aero coupling: choking the front floor gap may reduce downforce but could also increase upstream blockage and raise drag depending on the local flowfield; the intended drag reduction is not guaranteed without detailed aero validation."
+          ],
+          "summary": "Physically plausible as an aeroelastic, pressure-triggered compliant lip, but dynamic pressure levels, durability, and potential flutter/handling instability are the main practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Monoalcohol Sub-Cooling Fuel Formulation",
+      "car_area": "powertrain",
+      "concept_description": "Formulating the allowable 1.0% non-sustainable fuel additive package exclusively from paraffinic monoalcohols chosen specifically for their extreme latent heat of vaporization, rather than solely for detonation resistance.",
+      "performance_mechanism": "The additive vaporizes rapidly within the intake tract, aggressively extracting heat and dramatically dropping the charge air temperature (sub-cooling). The denser intake charge improves Brake Specific Fuel Consumption (BSFC) on the primary sustainable fuel, allowing the car to be under-fueled by ~4kg for a race-long weight advantage.",
+      "lay_summary": "We use the 1% of non-sustainable fuel we are allowed to add as a chemical refrigerant. It evaporates in the engine intake, freezing the air to make the engine burn the rest of the sustainable fuel much more efficiently, saving weight.",
+      "enabling_articles": [
+        "C16.3.4",
+        "C16.3.3"
+      ],
+      "regulatory_hook": "The rules permit up to 1.0% non-sustainable additives and explicitly list paraffinic monoalcohols as allowed oxygenates, technically meant for anti-knock properties but fully exploitable for thermal charge sub-cooling.",
+      "feasibility_and_risk": "Requires deep chemical partnership with the fuel supplier. Must ensure the resulting blend does not violate the total composition minimums or drop below the threshold for sustainable certification.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "One enabling article (C16.3.3) supports the oxygenate point, but the other (C16.3.4) as provided does not substantiate the claimed 1.0% non-sustainable additive allowance, making the overall compliance claim only partially supported.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C16.3.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text explicitly states: 'The only oxygenates permitted are paraffinic monoalcohols and paraffinic monoethers...' which supports the claim that paraffinic monoalcohols are allowed oxygenates; it does not mention anti-knock intent or sub-cooling."
+            },
+            {
+              "article": "C16.3.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided text is truncated ('An additive package from non-sustainable sources...') and does not show any 'up to 1.0%' allowance; based on the excerpt alone, the specific claim about a 1.0% non-sustainable additive limit is not supported."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "One enabling article (C16.3.3) supports the oxygenate point, but the other (C16.3.4) as provided does not substantiate the claimed 1.0% non-sustainable additive allowance, making the overall compliance claim only partially supported."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: paraffinic monoalcohols are permitted oxygenates as written, but the legality of using them as the full 1.0% non-sustainable additive package hinges on the missing C16.3.4/Appendix definitions and any limits distinguishing oxygenates from additives.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C16.3.3 clearly permits only certain classes of oxygenates (paraffinic monoalcohols/monoethers with FBP <210\u00b0C), but the provided text does not define whether these oxygenates are part of the base fuel component or must be confined to the (separately limited) additive package in C16.3.4, nor does it specify any intent- or function-based restriction (e.g., anti-knock only). With C16.3.4 truncated, the key quantitative/definition constraints governing the 1.0% non-sustainable additive package cannot be verified, so compliance depends on details not present in the excerpt.",
+          "strongest_objection": "Even if paraffinic monoalcohols are an allowed oxygenate class under C16.3.3, using them 'exclusively' as the entire 1.0% non-sustainable additive package risks being deemed an oxygenate addition to the fuel composition rather than an 'additive package' as defined in Appendix (not provided); if the Appendix limits additive functionality, categories, oxygen content, or requires additives to be of specific types/identities (and/or restricts oxygenates to the main fuel blend), the concept could breach C16.3.4/Appendix requirements despite nominally meeting C16.3.3.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept relies on C16.3.4 for the 1.0% allowance, but the governing definitions/limits are in the (missing) Appendix referenced by C16.3.4; without that text, the main potential illegality is not anti-knock intent but whether these monoalcohols qualify as 'Additives' at all and whether the additive package is constrained by composition, oxygen content, or purpose beyond the oxygenate class list in C16.3.3.",
+          "summary": "GREY: paraffinic monoalcohols are permitted oxygenates as written, but the legality of using them as the full 1.0% non-sustainable additive package hinges on the missing C16.3.4/Appendix definitions and any limits distinguishing oxygenates from additives."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Using a small fraction of high-latent-heat monoalcohols as the permitted non-sustainable additive is physically plausible and buildable, but the cooling/BSFC gains at 1% are likely limited and carry fuel-system and regulatory-property risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "At only ~1.0% v/v, the maximum achievable charge-cooling is likely modest; \u201cdramatic\u201d sub-cooling and a ~4 kg race-fuel reduction is probably optimistic on first principles.",
+            "High latent-heat alcohols tend to be polar/hygroscopic and can create water pickup, phase separation, and materials-compatibility risks (elastomers, coatings, fuel system lubricity), especially with paraffinic base fuels.",
+            "Very high vaporization cooling in the intake can push you toward wall-wetting, uneven cylinder-to-cylinder distribution, and transient mixture control issues (potentially hurting combustion stability/knock rather than helping).",
+            "The additive choice must still satisfy FIA fuel property limits (distillation curve, oxygen content, density, RON/MON, vapor pressure, etc.) and any restrictions on specific oxygenates; some monoalcohols may be constrained even if \u201conly 1%\u201d.",
+            "Any BSFC gain is capped by engine efficiency/energy content: replacing 1% of the fuel with lower-LHV oxygenated alcohol can offset some benefits unless the cooling/knock margin enables materially better combustion phasing/boost."
+          ],
+          "summary": "Using a small fraction of high-latent-heat monoalcohols as the permitted non-sustainable additive is physically plausible and buildable, but the cooling/BSFC gains at 1% are likely limited and carry fuel-system and regulatory-property risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Isolated ERS Start-Up Battery LV Launch Loom",
+      "car_area": "energy_recovery",
+      "concept_description": "A dedicated physical wiring loom and relay system connecting the 100kJ ERS safety start-up battery to the car's primary Low Voltage (LV) ancillaries, such as the hydraulic and coolant pumps.",
+      "performance_mechanism": "By powering heavy LV ancillaries directly from the 100kJ safety battery during the critical 0-100km/h launch phase, parasitic alternator drag is completely removed from the ICE. This mimics the benefit of an ultra-low inertia flywheel, allowing the engine to rev much faster off the line for a perfect launch.",
+      "lay_summary": "The car has a small backup battery just for starting the electrical system. We wired it to run the car's heavy pumps right at the start of the race, freeing up the engine to put 100% of its power directly to the rear wheels for the perfect launch.",
+      "enabling_articles": [
+        "C5.11.2",
+        "C5.17.6"
+      ],
+      "regulatory_hook": "Prohibits the 100kJ safety battery from feeding the High Voltage DC bus, but crucially omits any restriction on it supplying power to the Low Voltage ancillary bus.",
+      "feasibility_and_risk": "Simple electrical integration. The main risk is depleting the safety battery too far, failing a post-race FIA electrical safety audit if the shutdown protocols lack sufficient voltage.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although both cited articles exist, neither provides enabling support for the claim that the 100kJ safety battery is only prohibited from feeding the HV bus while being unrestricted for supplying a low-voltage ancillary bus.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.11.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It explicitly says the <100kJ safety/control batteries \"must be prevented from supplying energy under normal ERS operation\" and also bars electrical energy flowing from any ancillary toward any DC pole of the ERS HV DC bus; it does not affirmatively allow supplying a low-voltage ancillary bus, and the 'must be prevented' wording is broader than only the HV bus."
+            },
+            {
+              "article": "C5.17.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article only sets a maximum working voltage of 1000V and says nothing about the 100kJ safety battery, HV DC bus feeding restrictions, or any allowance/omission regarding a low-voltage ancillary bus."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although both cited articles exist, neither provides enabling support for the claim that the 100kJ safety battery is only prohibited from feeding the HV bus while being unrestricted for supplying a low-voltage ancillary bus."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: no explicit clause bans feeding LV ancillaries from the <100kJ ERS start/shutdown battery, but C5.11.2\u2019s intent/wording about preventing energy supply under normal ERS operation is a strong basis to challenge it.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.11.2 clearly constrains the <100kJ ERS start/shutdown battery only in relation to supplying energy \"under normal ERS operation\" and in relation to energy flow toward the ERS HV DC bus; it does not explicitly regulate whether that battery may (or may not) feed the car\u2019s general LV ancillary network. However, the text also does not define the boundary of \"normal ERS operation\" or what it means for the battery to be \"used for safety and control purposes\"\u2014leaving room for interpretation as to whether powering hydraulic/coolant pumps is within that allowed purpose or constitutes prohibited operational energy supply from that battery.",
+          "strongest_objection": "The dedicated loom/relay that allows the 100kJ ERS start/shutdown battery to power primary LV ancillaries during running can be characterized as the battery supplying energy \"under normal ERS operation,\" which C5.11.2 says must be prevented by design; i.e., the exception is intended to allow the small battery only for ERS start-up/shut-down safety/control functions, not to provide an auxiliary LV power source for core vehicle/PU ancillary loads.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s compliance argument focuses on the HV DC bus prohibition, but the more direct regulatory risk is the separate requirement in C5.11.2 that these <100kJ batteries \"must be prevented from supplying energy under normal ERS operation\" (irrespective of whether the energy goes to the HV bus or LV ancillaries).",
+          "summary": "GREY: no explicit clause bans feeding LV ancillaries from the <100kJ ERS start/shutdown battery, but C5.11.2\u2019s intent/wording about preventing energy supply under normal ERS operation is a strong basis to challenge it."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Fails on first principles because the premise of alternator parasitic loss on the ICE does not apply in current F1 electrical architectures, so the claimed launch performance gain cannot be realized.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Modern F1 cars do not use an ICE-driven alternator to supply LV power, so there is no meaningful 'alternator drag' to remove; LV ancillaries are already electrically powered from the car's energy storage / DC-DC system, making the proposed benefit mechanism invalid.",
+          "concerns": [
+            "The 100 kJ 'safety/start-up' source is part of tightly regulated HV/LV architecture; adding a separate loom/relay path to feed mission-critical pumps would create safety, isolation, and fault-detection complications (single-point failures, unintended back-feeding) that would likely be prohibited or require extensive revalidation.",
+            "Hydraulic and coolant pumps are typically high-duty, reliability-critical loads; switching their supply source transiently during launch adds failure modes (contact welding, undervoltage, brownouts) with little upside.",
+            "If the intent is to avoid MGUK/MGUH power being diverted to ancillaries during launch, that would be a controls/energy management topic rather than a separate battery loom; the battery energy available (100 kJ) is small and quickly spent at pump-level powers."
+          ],
+          "summary": "Fails on first principles because the premise of alternator parasitic loss on the ICE does not apply in current F1 electrical architectures, so the claimed launch performance gain cannot be realized."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Internal EC Rocket Aero Bypass Ducts",
+      "car_area": "aero_bodywork",
+      "concept_description": "Hollow, smooth-bore carbon ducts that capture high-pressure clean air from the front sidepod inlets, bypass the primary heat exchangers entirely, and route straight through the upper chassis volume to the 'EC Rocket' exit apertures.",
+      "performance_mechanism": "These ducts capture clean, cold air and blow it directly onto the lower elements of the rear wing and beam wing. Because the air hasn't passed through a radiator core, it retains its total pressure and momentum, dramatically increasing rear aerodynamic load.",
+      "lay_summary": "We built hidden tunnels inside the car's bodywork that take air from the front, completely bypass the radiators, and shoot it out the back over the rear wing. It turns cooling vents into pure downforce generators.",
+      "enabling_articles": [
+        "C3.16.11",
+        "C3.16.13",
+        "C3.1.1"
+      ],
+      "regulatory_hook": "The regulations grant massive reference volumes for cooling louvres and EC Rocket exits, but crucially do not mandate that the air passing through these apertures must have physically interacted with a heat exchanger.",
+      "feasibility_and_risk": "Packaging nightmare inside the already crowded sidepods, reducing available volume for actual cooling. Viable only if the PCM heat sink concept (WISH-001) sufficiently reduces primary cooling volume requirements.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "All cited articles exist, but none of them positively support the core enabling claim that regulations grant these apertures while crucially not requiring the air passing through them to have interacted with a heat exchanger.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.16.11",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines packaging/visibility/translation constraints for the EC Cover Louvre Cooling aperture and does not state (or imply) that flow through the aperture need not have passed through a heat exchanger."
+            },
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article allows up to two 'EC Rocket' apertures per side within the Engine Cover Rear Efflux RV and subject to area limits, but it does not address whether the efflux must originate from a heat exchanger or other cooled volume."
+            },
+            {
+              "article": "C3.1.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article defines what is and is not 'Bodywork' (including inlet/outlet cooling ducts and primary heat exchangers) and does not provide permission to vent air that has not interacted with a heat exchanger, nor does it create/define reference volumes for louvres or EC rocket exits."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, but none of them positively support the core enabling claim that regulations grant these apertures while crucially not requiring the air passing through them to have interacted with a heat exchanger."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the geometry articles don\u2019t require heat-exchanger interaction, but the legality hinges on whether a non-cooling bypass duct can be classified as permitted cooling duct/bodywork under C3.1.1(a)(ii) rather than an aerodynamic flow device.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The cited articles (C3.16.11, C3.16.13) define geometric/visibility constraints for specific efflux apertures/volumes but do not, on their face, define what air must be discharged through them or require that such air must have passed through a primary heat exchanger. However, C3.1.1(a)(ii) only recognises \"inlet or outlet cooling ducts\" as bodywork \"up to the component they provide cooling for\"; if the duct demonstrably provides no cooling to any component (i.e., bypasses all heat exchangers and does not service any declared cooled component), it is unclear whether it can still be classified/authorised as a cooling duct/bodywork route to an efflux device, or whether it becomes an aerodynamic device or an outlet not associated with cooling. The regulations provided are therefore silent/ambiguous on whether an efflux aperture may be fed by non-cooling bypass flow and whether such ducting can be considered legitimate cooling ducting.",
+          "strongest_objection": "A technical delegate could argue the ducting is not an \"outlet cooling duct\" within C3.1.1(a)(ii) because it is not \"up to the component they provide cooling for\" (it provides none), making it an aerodynamic internal duct whose sole purpose is to manipulate mass flow/pressure distribution and external aerodynamics, conflicting with the intent and the defined scope of permissible cooling duct bodywork and potentially rendering the apertures/ducts non-compliant as they are not functionally linked to cooling or PU requirements.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on the absence of a requirement that efflux air must have interacted with a heat exchanger, but the stronger challenge is definitional/functional: whether the proposed bypass duct can be justified at all as \"cooling\" ductwork under C3.1.1(a)(ii), since that clause limits such ducts to the component they cool; if no cooled component exists, the duct may fall outside the permitted bodywork category and be treated as an aerodynamic device by function.",
+          "summary": "GREY: the geometry articles don\u2019t require heat-exchanger interaction, but the legality hinges on whether a non-cooling bypass duct can be classified as permitted cooling duct/bodywork under C3.1.1(a)(ii) rather than an aerodynamic flow device."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging impossibility is obvious, but the performance claim hinges on achieving very low-loss ducting and acceptable integration within tight chassis and thermal constraints.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Mass flow/pressure budget: sidepod inlet total pressure is limited and any duct losses (bends, area changes, surface roughness, leakage) will quickly erode the claimed \u201cretains total pressure\u201d benefit; the net rear-wing loading gain may be modest or negative versus the drag/packaging penalty.",
+            "Packaging/structure: routing large, smooth ducts through the upper chassis volume competes with survival cell structure, driver ergonomics, steering column, wiring, hydraulics, and mandated crash/impact structures; feasible in principle but likely forces awkward cross-sections and tight radii that increase losses.",
+            "Thermal/radiative environment: although the flow is \u201ccold,\u201d the ducting passes near hot power-unit/exhaust/turbo and ERS components; carbon ducts need insulation/heat shielding to avoid resin over-temp and to prevent heating the flow (reducing density and benefit).",
+            "Aero coupling risk: blowing into/around the rear wing/beam wing can interact with DRS, rear-end stability, and wake management; could create sensitivity to yaw/ride height and be hard to correlate.",
+            "Regulatory exposure: internal ducts are generally allowed, but the exit location/geometry must not violate bodywork/wing element definitions or create prohibited \u201cmoveable aero\u201d functionality; careful interpretation would be required."
+          ],
+          "summary": "No fundamental physics or packaging impossibility is obvious, but the performance claim hinges on achieving very low-loss ducting and acceptable integration within tight chassis and thermal constraints."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "6 O'Clock Unsprung Caliper Repackaging",
+      "car_area": "suspension",
+      "concept_description": "Bolting the heavy brake calipers at the absolute lowest point (6 o'clock position) of the suspension upright, instead of the traditional 3 or 9 o'clock positions. This requires complex internal fluid galleries to route the bleed nipples to the top of the assembly.",
+      "performance_mechanism": "Radically lowers the unsprung mass center of gravity, improving tyre contact patch stability over bumps. Furthermore, placing the caliper at the bottom concentrates radiant heat perfectly in line with the wheel rim's lower hemisphere, maximizing the thermal transfer rate to the tyre carcass during safety car periods.",
+      "lay_summary": "We mounted the heavy brake calipers upside down at the very bottom of the wheel hub instead of the side. It lowers the car's center of gravity and helps bake heat directly into the bottom of the wheel rim to keep the tyres warm.",
+      "enabling_articles": [
+        "C11.2.3",
+        "C11.2.4"
+      ],
+      "regulatory_hook": "The rules heavily constrain caliper materials, pistons, and attachment counts, but conspicuously fail to regulate the rotational clocking or physical mounting position on the upright.",
+      "feasibility_and_risk": "Brake bleeding is the primary challenge. Calipers at the bottom trap air, so custom complex internal porting is required to ensure the fluid can be fully bled from the highest point in the circuit.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Both cited articles exist and they do show constraints (attachments and piston count), but they do not support the claim about caliper materials and only indirectly support the broader point about a lack of clocking/mounting-position regulation.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C11.2.3",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The text limits the number of attachments used to secure each brake calliper (max three), which supports the claim that attachment counts are constrained; it does not address clocking or mounting position."
+            },
+            {
+              "article": "C11.2.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The text constrains calliper count per wheel and the number of opposing piston pairs (min 1 pair, max 4 pairs), but it does not regulate calliper material and does not itself speak to mounting position/clocking."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist and they do show constraints (attachments and piston count), but they do not support the claim about caliper materials and only indirectly support the broader point about a lack of clocking/mounting-position regulation."
+        },
+        "rule_compliance": "PASS",
+        "compliance_notes": "PASS: the cited articles limit caliper count, piston configuration, and attachment count, but do not restrict the caliper\u2019s rotational mounting position on the upright.",
+        "compliance_detail": {
+          "verdict": "PASS",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": null,
+          "strongest_objection": "While C11.2.3 and C11.2.4 do not regulate caliper clocking, the FIA could challenge the implementation if the required internal galleries/bleed routing create additional \u201cattachments\u201d (e.g., separate brackets, manifolds, or banjo blocks) or constitute a non-permitted brake system component under other brake system/unsprung mass/geometry or wheel-bodywork interaction provisions not provided here; absent those other articles, there is no textual basis to prohibit a 6 o\u2019clock mounting.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept focuses only on C11.2.3/C11.2.4; a potentially stronger (but not provable from the excerpts) objection would come from other parts of the Technical Regulations governing brake system hydraulic components, permitted caliper construction, wheel/duct packaging, or safety requirements (e.g., visibility/accessibility of bleed nipples, protection from damage, or prohibitions on additional in-wheel hydraulic hardware).",
+          "summary": "PASS: the cited articles limit caliper count, piston configuration, and attachment count, but do not restrict the caliper\u2019s rotational mounting position on the upright."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not a fundamental misunderstanding, but it brings significant practical risks (bleeding, exposure, and thermal/structural side-effects) that would need careful engineering to make worthwhile.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Bleeding/air management is non-trivial: with pistons and crossovers low, you likely need top-mounted bleed points/lines or internal drillings to ensure every cavity can be purged and to avoid a \u201csoft\u201d pedal after pad knockback or micro-leaks.",
+            "Packaging/ground-clearance risk: a 6 o\u2019clock caliper is the most exposed location for kerb strikes, debris pickup, and potential contact under high ride-height changes (kerbs, plank wear, tyre growth), so survival margins are tighter.",
+            "Thermal intent is questionable: deliberately heating the tyre via brake radiation is hard to control and may overheat the rim/tyre shoulder locally, degrade bead/liner, and increase pressure non-uniformly; also puts more heat into the lowest part of the wheel where convective cooling is poor when the car is stationary/slow.",
+            "Structural/loading: mounting lugs and upright structure at 6 o\u2019clock must react the same brake torque but with less convenient load paths and potentially worse stiffness-to-mass, risking compliance and pad taper unless carefully engineered."
+          ],
+          "summary": "Physically buildable and not a fundamental misunderstanding, but it brings significant practical risks (bleeding, exposure, and thermal/structural side-effects) that would need careful engineering to make worthwhile."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Fuel Collector Piston Tuned Mass Damper (TMD)",
+      "car_area": "other",
+      "concept_description": "Integrating a tuned hydraulic accumulator and specific fluid-restriction valving into the lift-pump circuit that actuates the internal pressurisation piston inside the fuel cell collector.",
+      "performance_mechanism": "Turns the moving piston and its associated fluid mass into a passive Tuned Mass Damper (TMD) situated perfectly in the center of the survival cell. The valving delays the piston's reaction to vertical chassis movements, absorbing specific frequencies over kerb strikes to increase mechanical grip.",
+      "lay_summary": "Inside the fuel tank, there is a piston that pushes the fuel to the engine. We added tiny hydraulic valves to it so that it bounces out of sync with the car, acting like a giant shock absorber inside the chassis to smooth out bumps.",
+      "enabling_articles": [
+        "C6.6.6",
+        "C4.3.1"
+      ],
+      "regulatory_hook": "Permits the fuel collector to be internally pressurized by a hydraulically driven piston, legally placing a heavy, moving, fluid-coupled mass inside the car without violating the ban on traditional mass dampers.",
+      "feasibility_and_risk": "Extremely difficult to tune perfectly, as the fluid mass changes dynamically as the collector fills and empties. Requires highly advanced hydraulic simulation to ensure it doesn't induce resonant chassis vibrations.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited enabling articles exist, but neither provides the claimed permission for a hydraulically driven piston pressurising the fuel collector or for legitimising a heavy moving mass as a mass-damper-like device.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C6.6.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided text appears to be a classification/schematic table entry for fuel system hydraulic layout/pressurisation-related components; it does not state that a fuel collector may be pressurised by a hydraulically driven piston, nor does it create an explicit permission to add a heavy moving mass for damping purposes."
+            },
+            {
+              "article": "C4.3.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article governs ballast and requires it to be immobile relative to the sprung mass; it does not permit a moving mass, and if anything it conflicts with the idea of using a heavy moving mass as a functional device."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist, but neither provides the claimed permission for a hydraulically driven piston pressurising the fuel collector or for legitimising a heavy moving mass as a mass-damper-like device."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the quoted text clearly bans the hardware, but C6.6.6\u2019s schematic-plus-necessity-plus-FIA-approval gate makes a tuned accumulator intended for dynamic benefit highly vulnerable to being judged non-necessary and therefore not permitted.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The provided texts (C4.3.1 ballast immobility requirement; C6.6.6 classification/schematic language for the fuel cell pressurisation and low-pressure fuel layout) do not explicitly prohibit adding a hydraulic accumulator and restriction valving into the lift-pump/pressurisation-piston circuit, but C6.6.6 also limits the system to the shown schematic plus only those additional parts \u201cnecessary for the proper behaviour of the hydraulic circuit\u2026 subject to the approval of the FIA Technical Department.\u201d Whether a tuned accumulator/valving is \u201cnecessary\u201d (functional reliability/priming/pressure stability) or is an impermissible dynamic device primarily intended to influence vehicle dynamics is not defined, making legality depend on FIA intent/approval rather than a clear black-letter allowance/ban in the quoted text.",
+          "strongest_objection": "C6.6.6 effectively constrains the fuel cell pressurisation/low-pressure fuel hydraulic layout to a prescribed schematic and only allows extra components if they are necessary for proper hydraulic behaviour and approved by FIA; a deliberately tuned accumulator/restrictor whose primary purpose is to create an inertia-coupled oscillating mass (i.e., a mass-damper analogue) can be deemed not \u201cnecessary\u201d for the fuel system\u2019s function and therefore not approvable/allowable under C6.6.6, even if it can be packaged within the pressurisation circuit.",
+          "missed_objection": true,
+          "missed_objection_detail": "The reliance on C4.3.1 is likely misplaced: even if no ballast is used, the concept\u2019s real regulatory vulnerability is not ballast immobility but whether the accumulator/valving constitutes an unapproved additional element of the fuel cell pressurisation/low-pressure system under the C6.6.6 schematic/approval limitation; the FIA could also view it as a disguised suspension/dynamic device in contravention of the intended separation between fuel-system function and vehicle-dynamics devices, even if that broader \u2018mass damper\u2019 prohibition is not quoted here.",
+          "summary": "GREY: nothing in the quoted text clearly bans the hardware, but C6.6.6\u2019s schematic-plus-necessity-plus-FIA-approval gate makes a tuned accumulator intended for dynamic benefit highly vulnerable to being judged non-necessary and therefore not permitted."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic-physics or obvious buildability showstopper, but variable tuning, fuel-delivery reliability, regulatory interpretation, and safety/packaging constraints are the main practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "The effective tuned mass and stiffness/damping would vary significantly with collector fill state, fluid bulk modulus, gas content/foaming, and temperature, so the TMD benefit may be inconsistent or even counterproductive at times.",
+            "Fuel-system hydraulics are primarily for fuel delivery/collector management; adding accumulator/valving to create deliberate phase lag risks compromising collector pressure stability and transient fuel supply, which is a reliability risk.",
+            "Potential regulatory risk: if the device is judged to be a suspension/ride-control function rather than a fuel-system necessity, it could be considered a movable device influencing aerodynamics/vehicle dynamics indirectly and invite scrutiny.",
+            "Packaging/validation risk: accumulator volume, plumbing, and mounting stiffness inside/around the survival cell must not compromise crash structure, fire safety, or fuel cell integrity, and must meet fuel system safety requirements.",
+            "If the piston motion amplitudes are small and friction/hysteresis is high, the available damping energy may be too low to meaningfully affect kerb-strike frequencies."
+          ],
+          "summary": "No basic-physics or obvious buildability showstopper, but variable tuning, fuel-delivery reliability, regulatory interpretation, and safety/packaging constraints are the main practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Dynamic Twisted Driveshaft Cascade Fairings",
+      "car_area": "aero_bodywork",
+      "concept_description": "Carbon fairings enveloping the driveshafts, manufactured with a severe 15-degree aerodynamic twist (camber) along their span, turning them into aggressive aerodynamic winglets.",
+      "performance_mechanism": "As the rear suspension squats under acceleration, the angle of the driveshafts alters relative to the airflow. The twisted fairings act as a dynamic multi-element cascade, generating powerful outwash vortices that physically push the destructive rear tyre squirt away from the diffuser exactly when the car needs traction.",
+      "lay_summary": "The covers over the rear axles are shaped like twisted airplane wings. When the car squats down under acceleration, these covers change angle to the wind, throwing bad air away from the rear tires to protect the underfloor downforce.",
+      "enabling_articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "regulatory_hook": "Explicitly permits driveshaft fairings to have a normal incidence deviation of 15 degrees and allows the fairing twist to vary by up to \u00b15 degrees during dynamic suspension articulation.",
+      "feasibility_and_risk": "Highly feasible. The main risk is that extreme twist geometries might induce aerodynamic drag penalties on the straights, requiring careful optimization of the baseline legality setup angle.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both cited enabling articles exist and directly set the referenced 15\u00b0 surface-normal limit (C3.17.6) and the \u00b15\u00b0 allowable major-axis angle variation over suspension movement (C3.17.5), so the compliance claim is supported.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.17.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Article exists and explicitly limits driveshaft fairing major-axis incidence change over suspension movement to no more than \u00b15deg from Legality Setup, which supports the claim about allowable twist/angle variation during dynamic suspension articulation (as defined by suspension movement range)."
+            },
+            {
+              "article": "C3.17.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Article exists and states the angle between the surface normal and a plane normal to the driveshaft legality axis must not exceed 15 degrees (with exceptions near attachment/junction regions), supporting the claim about a 15-degree normal-incidence deviation limit."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist and directly set the referenced 15\u00b0 surface-normal limit (C3.17.6) and the \u00b15\u00b0 allowable major-axis angle variation over suspension movement (C3.17.5), so the compliance claim is supported."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: a 15\u00b0 spanwise-twisted driveshaft fairing used as a winglet conflicts with C3.17.5\u2019s requirement that cross-section major-axis orientation not vary (beyond a small tolerance in movement) and may also breach C3.17.6\u2019s 15\u00b0 local surface-normal limit.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.17.5 (final paragraph: major-axis angle variation limit) and, depending on geometry, C3.17.6 (15\u00b0 surface-normal limit)",
+          "violation_explanation": "The concept proposes a driveshaft fairing manufactured with a severe 15\u00b0 aerodynamic twist (spanwise change in effective section incidence). C3.17.5 explicitly constrains the fairing such that it \"must not vary the angle subtended by the major axis of its cross section (taken normal to the legality axis) and the plane Z=0 by more than \u00b15\u00b0 from that at Legality Setup over the range of suspension movement.\" A built-in 15\u00b0 spanwise twist necessarily implies that the major-axis angle (i.e., the section 'incidence') varies along the driveshaft length by ~15\u00b0, not merely with suspension movement, so it cannot satisfy the requirement that the major-axis angle be essentially fixed (and in any case not change beyond the narrow tolerance during movement). Additionally, turning the fairing into an 'aggressive winglet' by twisting its surfaces risks exceeding C3.17.6, which caps the angle between the local surface normal and a plane normal to the legality axis at 15\u00b0; an 'aggressive' cambered/twisted wing-like profile typically produces regions that exceed this limit away from the permitted attachment/junction exceptions.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.17.5 is structured to allow only limited section incidence and to prevent spanwise 'aerofoil' tailoring: the major axis of each cross-section is effectively required to maintain a consistent orientation relative to Z=0 (with only small tolerance during suspension travel). A 15\u00b0 spanwise twist is directly contrary to that anti-winglet intent because it makes the fairing\u2019s section orientation vary along the driveshaft, enabling a lifting surface rather than a symmetric shroud.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument misreads C3.17.6: it does not grant a general right to have 15\u00b0 'incidence' or 'twist'; it limits local surface-normal deviation from the reference plane. The primary controlling clause for 'twist' is instead C3.17.5\u2019s major-axis angle stability requirement (and C3.17.5(a.iii) / C3.17.3(e) incidence range at Legality Setup), which the argument does not properly address.",
+          "summary": "FAIL: a 15\u00b0 spanwise-twisted driveshaft fairing used as a winglet conflicts with C3.17.5\u2019s requirement that cross-section major-axis orientation not vary (beyond a small tolerance in movement) and may also breach C3.17.6\u2019s 15\u00b0 local surface-normal limit."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As described it assumes externally aero-active driveshaft fairings, but the driveshafts aren\u2019t exposed/positioned to carry such winglet bodywork, making the concept fundamentally unbuildable/illegal in practice.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Rear driveshafts/halfshafts are enclosed within the rear suspension members/upright packaging and are not available as exposed, free-span elements that can be enveloped by external carbon fairings acting as aerodynamic winglets; attempting to add such fairings would either be internal (no aerodynamic effect) or would require external bodywork that would violate rear suspension/bodywork legality and interfere with wheel/upright clearances and suspension kinematics.",
+          "concerns": [
+            "Any fairing large enough to meaningfully influence tyre squirt would be very close to the tyre and upright, creating severe clearance/rub risk through suspension travel, steering compliance, and wheel deflection.",
+            "Twisted, high-incidence sections in that region would be extremely draggy and would likely cause unpredictable separation due to wheel wake and high local turbulence.",
+            "If interpreted as aerodynamic bodywork attached to suspension members, it risks contravening F1 restrictions on movable/influenced aero and on bodywork in the wheel zone."
+          ],
+          "summary": "As described it assumes externally aero-active driveshaft fairings, but the driveshafts aren\u2019t exposed/positioned to carry such winglet bodywork, making the concept fundamentally unbuildable/illegal in practice."
+        }
+      }
+    }
+  ]
+}

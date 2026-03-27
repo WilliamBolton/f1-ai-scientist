@@ -1,0 +1,1497 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: floor \u2018visible from above or below\u2019 + multi-component trimming enables internal labyrinth skinning",
+      "articles": [
+        "C3.5.4(e)",
+        "C3.2.5",
+        "C3.4.1",
+        "Appendix C1 (Aerodynamic Surfaces)"
+      ],
+      "observation": "Main Floor must be a single volume and \u2018fully visible from either above or below\u2019 (C3.5.4e). But that criterion is about occlusion, not \u2018no internal cavities\u2019 or \u2018no enclosed ducts\u2019. Combined with Trim-and-Combination rules, you can build internal voids if every local surface is visible from at least one direction (above or below). Aerodynamic Surfaces are only those in External Air Stream; internal surfaces can be highly contoured without curvature limits that apply to aero surfaces.",
+      "potential_direction": "Create a floor internal plenum/void architecture where underside features remain visible from below while upper internal features are visible from above (via local openings/steps), yielding stiffness/flow-conditioning without being \u2018Aerodynamic Surfaces\u2019.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Main Floor must: \u201cbe fully visible from either above or below, such that any surface obscured from one direction is visible from the other.\u201d",
+        "\u201cA \u2018Trim and Combination\u2019 operation\u2026 Once parts are trimmed and combined\u2026 must result in a single volume.\u201d",
+        "\u201cAerodynamic Surfaces\u2026 after\u2026 Final Assembly\u2026 but before the application of Apertures.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: floor curvature minima have tight carve-outs that can be used as \u2018feature anchors\u2019",
+      "articles": [
+        "C3.5.4(g)(i-iv)",
+        "Appendix C2 (RV-FLOOR-SPHERE)",
+        "C3.18.6"
+      ],
+      "observation": "Main Floor aero surfaces have min curvature radius 25mm, but four specific exception regions exist (5mm from boundary; within 45mm of a point in RV-FLOOR-SPHERE; within 10mm of outboard floor flex load points; within 5mm of fillet radii). These are geometry \u2018anchors\u2019 that can legally host sharper concave/convex shaping than the rest of the floor.",
+      "potential_direction": "Place high-gradient curvature features (micro-ramps, local throat shaping, vortex \u2018launch\u2019 creases) within the RV-FLOOR-SPHERE neighborhood and around mandated load application points, then blend out under 25mm+ curvature elsewhere.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Main Floor Aerodynamic Surfaces must: \u201ccontain no radius of curvature less than 25mm, except for regions\u2026\u201d",
+        "Exception includes: \u201cwithin 45mm of a single point that lies in RV-FLOOR-SPHERE.\u201d",
+        "Exception includes: \u201cvisible from above\u2026 within 10mm of the load application points defined in\u2026 C3.18.6.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: floor-body stays \u2018not visible from below\u2019 + allowed adjustment mechanism creates hidden aero/structural actuator packaging",
+      "articles": [
+        "C3.5.13(a)(iv-v)",
+        "C3.3.1(c)",
+        "C3.2.2",
+        "C3.18.6"
+      ],
+      "observation": "Up to three Floor Body Stays are allowed, 5mm dia except near ends or within 10mm of any adjustment mechanism, and must be fully obscured when viewed from below. \u2018Visibility\u2019 criteria in digital checking permits surfaces parallel to viewing direction if infinitesimal angle would comply (C3.3.1c). Combined, you can package a relatively bulky adjustment mechanism (within 10mm zone) and conceal it from below via floor geometry, while using it to tune pre-load or floor support behaviour.",
+      "potential_direction": "Integrate a compact, serviceable adjustment mechanism near the stay ends to set floor pre-load/support stiffness (static), while ensuring it is obscured from below by local floor \u2018shelves\u2019 that exploit the visibility interpretation allowance.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Floor Body Stay: \u201cdiameter no more than 5mm\u2026 except\u2026 within 10mm of any adjustment mechanism.\u201d",
+        "Floor Body Stay must: \u201cwhen viewed from below, be fully obscured with Floor Bodywork in place.\u201d",
+        "Visible-from-direction: \u201cmay include surfaces parallel\u2026 provided\u2026 could instead be drawn at an infinitesimally small\u2026 angle\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: outboard floor deflection test allows sealed \u2018rod holes\u2019\u2014opportunity for tuned compliance + local sealing strategy",
+      "articles": [
+        "C3.18.6",
+        "C3.19.4",
+        "C3.3.2(d)",
+        "C3.5.11(n)"
+      ],
+      "observation": "Outboard floor test requires 2.3mm rod holes and mandates they be sealed upper and lower whenever on circuit. This creates an explicit allowance for through-holes and sealing elements in a highly sensitive region, and C3.19.4 separately allows compliant/thin laminate in bib-stay region for floor motion. The sealing implementation (materials, geometry) is not specified beyond \u2018sealed\u2019.",
+      "potential_direction": "Design the mandated rod-hole sealing as a controlled-compliance, low-leak seal that also manages local pressure equalisation between floor layers (without being an \u2018aperture\u2019 under C3.16, since it must be sealed on track).",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.18.6: \u201cBodywork must have holes to allow a 2.3mm diameter rod to pass through\u2026 All holes required must be sealed\u2026\u201d",
+        "C3.19.4: \u201cmay incorporate isolated sections of either compliant material or thin laminate to accommodate the motion\u2026\u201d",
+        "Floor Bodywork Assembly: \u201cwhen viewed from below, fully obscure RS-FLOOR-BODY.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: engine cover \u2018no surface parallel to X-plane\u2019 ahead of XR=-55\u2014micro-camber loophole via infinitesimal angle",
+      "articles": [
+        "C3.8.2(h)",
+        "C3.3.1(c)"
+      ],
+      "observation": "Engine cover bans surfaces parallel to an X-plane ahead of XR=-55. However, the legality checking explicitly tolerates \u2018surfaces parallel to that direction\u2019 if they could be drawn at an infinitesimally small included angle and still comply. That effectively invites \u201calmost-parallel\u201d planarization.",
+      "potential_direction": "Create quasi-horizontal (near X-plane-parallel) shelf-like engine cover geometry with tiny camber/angle to satisfy (h), enabling controlled separation/attachment or flow turning while still looking \u2018flat\u2019 functionally.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Engine Cover: \u201cthere must be no surface parallel to an X-Plane ahead of XR = \u221255.\u201d",
+        "Digital checking: \u201csurfaces parallel\u2026 provided\u2026 could instead be drawn at an infinitesimally small\u2026 angle\u2026\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: \u2018no bridging sprung mass to ground\u2019 is explicit, but wheel-bodywork/suspension flexible seals can approximate quasi-skirts without being \u2018a device\u2019",
+      "articles": [
+        "C3.2.2",
+        "C3.17.7",
+        "C3.14.2(b-c)",
+        "Appendix C1 (Aerodynamic Seal)"
+      ],
+      "observation": "Ground-bridging is prohibited, but flexible seals are expressly allowed between suspension/driveshaft fairings and wheel bodywork/front bodywork/engine cover/tail/gearbox/rear wing pylon, and wheel drums have allowed seals at axle and rim interfaces. The rules constrain shape integrity \u2018as much as possible\u2019 but don\u2019t define leakage targets. This opens a path to aggressive sealing at multiple interfaces to reduce cross-flow into/out of wheel wakes and underfloor edges without a literal ground skirt.",
+      "potential_direction": "Develop multi-stage flexible sealing at wheel-bodywork/suspension fairing interfaces to minimize wheel-wake ingestion into floor edge, using allowed fillet radius up to 30mm as sealing volume, tuned for steering/suspension travel.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C3.2.2: \u201cAny device\u2026 designed to bridge the gap between the sprung part of the car and the ground is strictly prohibited.\u201d",
+        "C3.17.7: \u201cminimal flexible components may be fitted\u2026 to permit suspension travel while maintaining an Aerodynamic Seal.\u201d",
+        "Drum: \u201cmay be fitted with a flexible seal\u2026 between the Drum and the Wheel Rim.\u201d"
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: rear wing separators must allow profile relationship change only while in motion\u2014creates a compliance \u2018clutch\u2019 design space",
+      "articles": [
+        "C3.11.7(b)(iv-v)",
+        "C3.11.6(c-h)"
+      ],
+      "observation": "Rear Wing Separators are mandatory (3\u20135 pairs) and must be designed so relationship between volumes can only change whilst car is in motion in accordance with RW adjuster (C3.11.6). This is essentially an approved bearing/constraint element with a functional kinematic condition (\u2018only while in motion\u2019) but without a prescribed mechanism for how motion is detected or ensured.",
+      "potential_direction": "Engineer separators as low-friction, load-bearing \u2018kinematic locks\u2019 whose clearance/engagement depends on vibration/airload states present only in motion (still meeting the letter that profile relationship only changes in motion).",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "Separators: \u201crelationship between volumes\u2026 can only change whilst the car is in motion in accordance to Article C3.11.6.\u201d",
+        "Separators: \u201caligned to provide a bearing across at least 40mm2 when the distance\u2026 is at its closest position.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: FW/RW profile \u2018spherical gauge\u2019 min gaps create controllable chordwise \u2018valve\u2019 via thickness exemptions",
+      "articles": [
+        "C3.10.1(l)",
+        "C3.11.1(g)",
+        "C3.3.1(a)"
+      ],
+      "observation": "Front wing adjacent profile spacing must be 5\u201315mm by spherical gauge; rear wing 8\u201312mm. This leaves scope to create non-uniform gaps that pass gauge checks but produce strong sensitivity to small deflections, especially given flexibility tests are point-load and limited locations. The rules police deflection magnitudes, not distributed deformation modes within allowed limits.",
+      "potential_direction": "Shape inter-element gap distributions so that within allowed deflection envelopes (C3.18.2/10) the effective slot flow \u2018valves\u2019 strongly, gaining non-linear aero response while still meeting min/max gap by spherical gauge at all spans.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "FW: \u201cminimum distance\u2026 between adjacent\u2026 volumes must be between 5mm and 15mm when measured with a spherical gauge.\u201d",
+        "RW: \u201cminimum distance\u2026 must be between 8mm and 12mm\u2026 measured with a spherical gauge.\u201d",
+        "Digital: \u201cdesigned to the edge of a Reference Volume\u2026 only when\u2026 can be demonstrated\u2026 does not rely on lying exactly on this limit\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: aperture flux direction policing only applies when a direction is stated\u2014use \u2018None\u2019 direction apertures for multi-direction breathing",
+      "articles": [
+        "C3.16(h)",
+        "C3.16.4",
+        "C3.16.11",
+        "C3.16.15"
+      ],
+      "observation": "Apertures must \u2018only result in flux through the Aperture in the stated direction\u2019\u2014but \u2018if no direction is stated, the flux direction will not be assessed\u2019 (C3.16(h)). Several apertures have direction \u2018None\u2019 (e.g., FW Adjuster C3.16.4; EC Louvre Cooling C3.16.11; RSU IB C3.16.15). This creates a legal class of apertures where bi-directional flow (in/out depending on pressure) is not direction-policed.",
+      "potential_direction": "Use \u2018direction=None\u2019 apertures as pressure-relief/breathing interfaces that can alternately ingest/vent depending on local pressure (e.g., managing internal cavities or actuators) without triggering flux-direction scrutiny.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C3.16(h): \u201conly result in flux\u2026 in the stated direction\u2026 Furthermore, if no direction is stated, the flux direction will not be assessed.\u201d",
+        "C3.16.4 FW Adjuster: direction \u201cNone\u201d.",
+        "C3.16.11 EC Louvre Cooling: direction \u201cNone\u201d\u2026 plus visibility constraint via RS-BW-APERTURE."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: EC louvre \u2018exposed surfaces within 50mm of untrimmed surface\u2019 enables deep internal sculpting with a shallow \u2018mask\u2019",
+      "articles": [
+        "C3.16.11(ii)",
+        "C3.4.1 (post-assembly mods)",
+        "C3.16(c)"
+      ],
+      "observation": "EC louvre aperture allows any visible exposed surfaces (from angles perpendicular to X-axis) but requires they lie within 50mm of the untrimmed surface. That constrains where exposed surfaces can be, not what hidden internal geometry does beyond that visibility test. Combined with post-final-assembly allowance to modify ducts/non-aero surfaces, there is room for complex internal ducting and guide vanes behind the louvre while maintaining a compliant 50mm \u2018visible skin zone\u2019.",
+      "potential_direction": "Design a shallow \u2018visible compliance skin\u2019 around the louvre opening while placing aggressive internal turning vanes and multi-path ducting deeper than 50mm, ensuring those vanes are never \u2018visible\u2026 perpendicular to X-axis\u2019.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.16.11(ii): \u201cany visible exposed surfaces must lie\u2026 within 50mm of the untrimmed surface.\u201d",
+        "C3.4.1: \u201cAfter final assembly\u2026 modifications are allowed to\u2026 Ducts\u2026 Non-Aerodynamic Surfaces.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: PU intake inlets must be visible from front with halo removed\u2014permits \u2018front-visible, side-hidden\u2019 inlet shaping tied to bodywork removal condition",
+      "articles": [
+        "C5.6.1",
+        "C12.4.2",
+        "C3.13.4"
+      ],
+      "observation": "PU intake air must enter through max two inlets on one X-plane, and these inlets must be visible in entirety from the front with driver absent and secondary roll structure and attached parts removed. This is a very specific inspection condition; it does not require visibility with halo in place or from oblique directions. Also, ducts and primary heat exchangers must not be visible from outside at angles perpendicular to X-axis (C3.13.4). Together, you can design inlets that are \u2018front visible\u2019 in the halo-removed condition, but heavily screened/hidden in real running, and route intake ducting in a way that remains invisible from side views pre-apertures.",
+      "potential_direction": "Create high-efficiency \u2018front-visible\u2019 intake apertures that satisfy the halo-removed visibility test, but integrate halo/fairing geometry to condition/accelerate flow when installed (without changing inlet definition), while routing ducts that remain side-invisible per C3.13.4.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C5.6.1: inlets \u201cmust be visible in their entirety when viewed from the front\u2026 with the secondary roll structure\u2026 removed.\u201d",
+        "C3.13.4: ducts/heat exchangers \u201cmust not be visible\u2026 at any angle perpendicular to the X-axis\u2026 prior to\u2026 Apertures.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS \u2018non-ERS energy stores\u2019 allowed up to 300kJ and 20kJ/lap >2kW recovery\u2014potential for strategic ancillary energy buffering",
+      "articles": [
+        "C5.2.18",
+        "C5.11.2",
+        "C5.2.16"
+      ],
+      "observation": "Regulations explicitly allow non-ERS stored energy up to 300kJ and limited recovery per lap. This is a defined allowance (not an outright ban) and may be used for ancillaries. The boundary between \u2018ERS\u2019 and \u2018non-ERS\u2019 can be exploited if energy is stored and used outside HV bus constraints and not for propulsion/harvest beyond limits.",
+      "potential_direction": "Introduce a non-ERS energy buffer (e.g., mechanical spring, hydraulic accumulator, LV battery) dedicated to transient ancillary peaks (pumps/actuators), reducing HV bus draw transients and improving control margins, while respecting 300kJ and 20kJ/lap limits.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C5.2.18: \u201cWith the exception of the ERS\u2026 cumulative amount of energy stored\u2026 should not be higher than 300kJ.\u201d",
+        "C5.2.18: \u201cno more than 20kJ can be recovered per lap at a rate greater than 2kW.\u201d",
+        "C5.2.16: \u201ccumulative amount of stored energy on ERS electronic components\u2026 should not be higher than 1000J.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: fuel collector pressurisation via piston/air allowed \u2018sole purpose\u2019 cavitation\u2014scope for dynamic fuel head management after FFM",
+      "articles": [
+        "C6.6.6",
+        "C5.9.5",
+        "C5.9.6"
+      ],
+      "observation": "Collector pressure may be increased via air on free surface or via hydraulic oil/air on a piston, for sole purpose of avoiding cavitation. The regulations don\u2019t specify a pressure control bandwidth, only purpose. Separately, after the measurement point, storing/recycling fuel to increase flow is prohibited, but pressure stability is only mandated when flow >90% max. There is room to manage pressure dynamics (not average flow) to improve injector stability/atomization without changing measured flow.",
+      "potential_direction": "Use permitted collector pressurisation to actively stabilise LP supply pressure transients (without increasing mass flow), improving HP pump/injector stability; demonstrate \u2018sole purpose\u2019 as cavitation avoidance via test evidence.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C6.6.6: collector pressure may be increased by \u201cair\u2026 or\u2026 hydraulic oil or air pressure acting on a piston.\u201d",
+        "C6.6.6: \u201cincrease\u2026 must be for the sole purpose of maintaining the primer pump(s) inlet pressure above the cavitation point.\u201d",
+        "C5.9.5: \u201cpurpose and/or effect\u2026 to store and recycle fuel after the measurement point is prohibited.\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: exhaust tailpipe support must be a single support in RV-TAILPIPE-BRACKET with free orientation\u2014opportunity for aero-thermal \u2018strut shaping\u2019 within bracket RV",
+      "articles": [
+        "C3.9.2(g)(i-ii)",
+        "Appendix C2 (RV-TAILPIPE-BRACKET)",
+        "C3.2.2"
+      ],
+      "observation": "Over last 150mm, tailpipe must comprise a single tailpipe and a support. The support must lie in RV-TAILPIPE-BRACKET, which may have free orientation but must intersect tailpipe and tail. Since tailpipe itself is bodywork and internal must remain unobstructed, the support becomes an allowed bodywork element in a constrained zone that can be oriented strategically, potentially serving as a flow conditioner/thermal shield (subject to \u2018incidental aero\u2019 if argued as support).",
+      "potential_direction": "Orient the tailpipe bracket RV to create a support with favorable aero alignment (e.g., acting as a small strake/fence) while justifying primary function as structural/thermal support, not \u2018designed to achieve an aerodynamic effect\u2019.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Tailpipe: \u201cover its last 150mm\u2026 comprise of a single tailpipe and a support.\u201d",
+        "Support RV: \u201cmay have a free orientation in space but must intersect both Exhaust Tailpipe and Tail.\u201d",
+        "C3.2.2: \u201caerodynamic effect of any component not classified as Bodywork must be incidental to its primary function.\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: suspension \u2018uniquely defined by angular position/velocity of two rockers\u2019\u2014permits hidden internal compliance states as long as rocker kinematics remain defining variables",
+      "articles": [
+        "C10.2.6",
+        "C10.4.2(b)",
+        "C10.4.3(b)"
+      ],
+      "observation": "Rule states suspension state must be uniquely defined by angular position and angular velocity of its two rockers; inertial/hysteresis acceptable if incidental. This doesn\u2019t explicitly prohibit internal elasticities in elements (e.g., compliant mounts, non-linear bushings) provided the external state remains functionally representable by rocker angles. Also damper hysteresis allowed if incidental, but \u2018heavily asymmetric damping\u2019 prohibited only if purpose is to contravene C10.2.6.",
+      "potential_direction": "Exploit allowable incidental hysteresis/compliance in damper gas spring (\u226410N/mm) and structural elasticities to create frequency-dependent platform control without introducing additional measurable \u2018state variables\u2019 beyond rocker angle/velocity.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C10.2.6: \u201cstate\u2026 must be uniquely defined by the angular position, and angular velocity of its two rockers.\u201d",
+        "C10.4.3(b): \u201cgas spring\u2026 acceptable\u2026 as long as\u2026 spring rate\u2026 does not exceed 10N/mm.\u201d",
+        "C10.2.6: \u201cInertial and hysteresis effects are acceptable provided they are incidental.\u201d"
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: steering constraint allows only inboard points translate in Y; does not explicitly constrain compliance under load\u2014potential \u2018load-steer\u2019 exploitation",
+      "articles": [
+        "C10.5.2",
+        "C10.3.1",
+        "C10.3.6"
+      ],
+      "observation": "Steered wheel realignment must be a monotonic function of steering wheel rotation; inboard attachment points of suspension members connected to steering system must remain a fixed distance from each other and can only translate in Y. There is no explicit quantitative limit on elastic compliance under aerodynamic/brake loads (only \u2018reasonable compliance\u2019 elsewhere). This opens space for passive, load-dependent toe/camber changes via compliance (bush/flexure) without violating \u2018function of steering rotation\u2019 if the baseline kinematics remain monotonic.",
+      "potential_direction": "Design compliant elements in steering/suspension link pickups that generate controlled toe changes under braking/aero loads (passive compliance steer), while preserving monotonic steering relationship and fixed-distance constraint nominally.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "C10.5.2: \u201crealignment\u2026 uniquely defined by a monotonic function of the rotation of a single steering wheel\u2026\u201d",
+        "C10.5.2: inboard attachment points \u201cmust remain a fixed distance\u2026 and can only translate in Y.\u201d",
+        "C10.3.1: \u201c\u2026save only for the effects of reasonable compliance\u2026\u201d"
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: suspension members must not contact External Air Stream unless circular\u2014pushes aero into fairings; fairing rules allow flexible seals to adjacent bodywork",
+      "articles": [
+        "C10.3.6(b)",
+        "C3.17.1",
+        "C3.17.7"
+      ],
+      "observation": "Non-circular suspension members can\u2019t be in external airstream, forcing use of Suspension Fairings that must be internally sealed. Then C3.17.7 permits flexible seals between fairings and multiple bodywork groups. This makes the fairing+seal system effectively an allowed, semi-integrated aero element bridging multiple groups, with exceptions allowed inside fillet-radius volume at legality setup.",
+      "potential_direction": "Treat fairing+flex-seal network as a controlled leakage management system, shaping gaps and seal volumes to influence front wheel wake and sidepod/floor edge feed without adding prohibited bodywork elements.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "C10.3.6(b): member \u201cNot be in contact with the External Air Stream, unless\u2026 circular cross section.\u201d",
+        "C3.17.1: fairings \u201cmust be internally sealed to prevent any internal airflow.\u201d",
+        "C3.17.7: \u201cminimal flexible components may be fitted\u2026 maintaining an Aerodynamic Seal\u2026\u201d"
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: driveshaft fairing legality axis can deviate within 25mm of driveshaft\u2014lets you \u2018choose\u2019 axis to optimize cross-section constraints",
+      "articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "observation": "Driveshaft fairing assessed normal to a single nominated legality axis that over its length must lie within 25mm of the driveshaft. This allows selecting an axis (not necessarily the driveshaft\u2019s true axis) to gain compliance on symmetry/aspect ratio/incidence constraints, effectively granting a designer-controlled reference line within a tolerance tube.",
+      "potential_direction": "Select legality axis offset within \u00b125mm to enable a fairing cross-section orientation that improves aero/packaging while meeting the formal aspect ratio and incidence rules when assessed about the nominated axis.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "C3.17.5: \u201cnormal to a single nominated legality axis\u2026 must lie\u2026 within 25mm of the driveshaft.\u201d",
+        "C3.17.5: must \u201cnot vary the angle\u2026 by more than \u00b15deg\u2026 over the range of suspension movement.\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: cooling architecture and internal ducting (beyond aperture envelopes) is largely unconstrained by regulation shape rules",
+      "articles": [
+        "C3.1.1(a)(ii-iv)",
+        "C3.4.1",
+        "C3.16 (table)",
+        "C7.4"
+      ],
+      "observation": "Rules define which openings (apertures) may exist and bound external bodywork with RVs, but internal cooling duct geometry is mostly free (subject to \u2018not visible\u2019 clauses and not creating prohibited aerodynamic effects outside). Primary heat exchangers count as bodywork; secondary heat exchangers are regulated mainly by material. There is no prescriptive requirement for radiator orientation, duct cross-sections, internal turning vanes, or split cooling circuits beyond functional constraints.",
+      "potential_direction": "Radically repackage heat exchangers (inclined/stacked/segmented cores) and internal duct networks to shift mass, reduce inlet size, and tailor flow exits, using \u2018None\u2019 direction apertures where helpful for breathing/relief.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Bodywork includes \u201cinlet or outlet cooling ducts, up to the component they provide cooling for.\u201d",
+        "C3.4.1: \u201cmodifications are allowed to\u2026 Ducts\u2026 Non-Aerodynamic Surfaces.\u201d",
+        "C7.4: primary exchanger restrictions are material/process-based, not placement/orientation prescriptions."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: sidepod and engine cover shape philosophy within RVs\u2014no prescribed \u2018coke bottle\u2019, downwash, or inlet concept",
+      "articles": [
+        "C3.8.1",
+        "C3.8.2",
+        "Appendix C2 (RV-SIDEPOD, RV-EC)",
+        "C3.16.9",
+        "C3.16.13"
+      ],
+      "observation": "Sidepod and engine cover are volume-bounded and curvature-limited, but concept is open: inlet area up to 80,000mm\u00b2, wide rotation allowances for the inlet RV, and large rear \u2018rocket\u2019 outlet allowance. No rule mandates inlet location beyond Z>275, nor exit strategy beyond aperture constraints and some side-view normal constraints.",
+      "potential_direction": "Explore extreme sidepod inlet positioning (high/forward/under-cut) within RV-SIDEPOD and C3.16.9 rotation freedoms, combined with rear \u2018rocket\u2019 exhaust/cooling integration to manage rear-end flow structures.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Sidepod inlet aperture: area \u201c80,000\u201d\u2026 \u201cmust lie\u2026 above Z = 275.\u201d",
+        "Engine cover rocket: \u201carea 100,000\u2026 must lie\u2026 rearward of XR = \u221255.\u201d",
+        "Sidepod must: \u201clie\u2026 within RV-SIDEPOD\u2026 more than 50mm from Floor Board.\u201d"
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: brake and wheel cooling\u2014no prescribed duct routing, only wheel bodywork volumes + internal ducts rule",
+      "articles": [
+        "C3.14\u2013C3.15",
+        "C3.15.5",
+        "C11.5",
+        "C10.8.3(e)"
+      ],
+      "observation": "Liquid brake cooling is forbidden, but air cooling routing is largely a wheel-bodywork design problem inside specified RVs, with internal cooling ducts allowed within scooped drum and only a single plane-crossing constraint (YW=-50) plus a flux exclusion zone around YW axis. This leaves broad freedom in swirl generation, recirculation management, and exit conditioning via scoop outlet and debris guards.",
+      "potential_direction": "Aggressively sculpt internal wheel cooling ducting within \u2018Scooped Drum\u2019 to manage brake temps and wheel wake structure, using permitted scoop inlet/outlet aperture sizes and debris guard sectioning for flow conditioning.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "C11.5: \u201cLiquid cooling of the brakes is forbidden.\u201d",
+        "C3.15.5: Internal Cooling Ducts \u201cmust lie\u2026 within Scooped Drum.\u201d",
+        "C3.16.6/7: Scoop inlet/outlet apertures are large and directionally defined with limited geometric prescription."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Quasi-constant-rake platform via frequency-selective heave (legal hysteresis in dampers)",
+      "car_area": "suspension",
+      "concept_description": "Build front and rear heave elements as mechanically simple spring-damper units but with strongly frequency-selective damping using internal bleed geometry (still a conventional damper) and a very-low-rate gas spring section (\u226410 N/mm between nodes). Pair this with rocker ratios that make the heave elements dominate aero-load frequency content (high-speed heave/pitch from aero and kerb inputs) while the corner springs dominate low-frequency load transfer. The physical changes are in the heave damper internals (multi-stage shim/bleed), the gas volume sizing, and rocker leverage: the car \u201cfeels\u201d softer to kerbs/road inputs but resists fast aero-platform motion, reducing pitch/heave oscillation without any additional state variables or triggered modes.",
+      "performance_mechanism": "Aero load fluctuations and kerb strikes excite higher-frequency suspension motion than fuel-load changes or slow weight transfer. By increasing damping only in the relevant frequency band, the platform\u2019s peak-to-peak heave and pitch can be cut materially (targeting the ~30\u201340% heave and ~20\u201330% pitch reductions in WISH-001) while preserving slow compliance for traction and kerbs. The floor can then be designed closer to its best expansion/ride-height window with less stall risk and less load oscillation, improving mid/high-speed grip and tyre consistency (reduced micro-slip from aero \u2018bobbing\u2019).",
+      "lay_summary": "Use suspension hardware that is soft over kerbs but resists the quick vertical/pitch movements that upset the floor. The car stays in its best aerodynamic attitude more of the time, giving steadier grip and more consistent tyres.",
+      "enabling_articles": [
+        "C10.2.6",
+        "C10.4.2(b)",
+        "C10.4.3(b)"
+      ],
+      "regulatory_hook": "C10.2.6 allows incidental hysteresis/inertial effects provided suspension state is still uniquely defined by the two rockers\u2019 angular position/velocity, and C10.4.3(b) allows damper hysteresis plus a low-rate gas spring for anti-cavitation (\u226410 N/mm). This enables a frequency-shaped response without extra degrees of freedom, triggers, inerters, or multi-state switching.",
+      "feasibility_and_risk": "Feasible with current damper technology (internal bleeds, shim stacks, gas volumes) and rocker ratio tuning, but requires careful validation that the effect is \u201cincidental\u201d rather than a prohibited multi-state system. Risk: FIA interpretation could treat extreme frequency selectivity as an attempt to create non-permitted ride-height control; must document monotonic spring behavior and avoid any acceleration-sensitive valves (explicitly banned). Also limited by tyre compliance and structural modes\u2014requires full-vehicle dynamics + rig testing.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C10.2.6 and C10.4.3(b) substantially support the claimed allowances, but C10.4.2(b) is mischaracterized as an enabling basis for damper hysteresis/gas spring, so the overall citation set is only partially accurate.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C10.2.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text explicitly requires suspension state be uniquely defined by the angular position and angular velocity of the two rockers, and states inertial and hysteresis effects are acceptable provided they are incidental\u2014consistent with the claim (though it does not explicitly restate 'no extra degrees of freedom' in those words)."
+            },
+            {
+              "article": "C10.4.2(b)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.4.2(b) requires suspension elements be arranged to function only in parallel to any other; it does not address damper hysteresis or gas springs, and it is not part of the specific allowance the claim attributes to it."
+            },
+            {
+              "article": "C10.4.3(b)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly permits a gas spring as part of a damper for anti-cavitation provided spring rate between nodes \u226410 N/mm, and states hysteresis is acceptable if incidental and not used to alter response relative to the element\u2019s primary purpose\u2014supporting the claim\u2019s allowance (with the caveat that purposeful 'frequency-shaping' could be argued as 'utilising' hysteresis if that is the intent/effect)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C10.2.6 and C10.4.3(b) substantially support the claimed allowances, but C10.4.2(b) is mischaracterized as an enabling basis for damper hysteresis/gas spring, so the overall citation set is only partially accurate."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: passive multi-stage damping is broadly allowed, but the explicitly intended frequency-shaping and purposeful use of gas-spring compliance push against the 'incidental hysteresis/time-dependency' and 'anti-cavitation only' intent limits without a clear objective boundary in the text.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept relies on deliberately frequency-selective damping and a deliberately low-rate gas spring within the damper. While multi-stage shim/bleed damping is generally compatible with C10.4.3(b) (passive velocity-based damping) and the \u226410 N/mm gas spring can be compatible if genuinely for anti-cavitation, the regulations draw a subjective line: hysteresis must be only incidental and not utilised to alter response, and damping asymmetry must not be used to contravene C10.2.6. Whether the proposed 'frequency-shaped response' is achieved purely as an incidental consequence of passive force-vs-velocity characteristics (permitted) or is effectively an intentional time-dependent / non-incidental behaviour (potentially captured by C10.2.6 and C10.4.3(b) intent clauses) is not defined with an objective metric, making this interpretation-dependent.",
+          "strongest_objection": "C10.4.3(b) permits hysteresis only if incidental and forbids attempts to utilise inherent hysteresis to alter the response relative to the damper\u2019s primary purpose; designing 'strongly frequency-selective damping' explicitly to change the suspension response (soft to kerbs, stiff to aero-platform) is arguably a non-incidental, intentionally exploited dynamic effect that could be treated as contravening the 'incidental' limitation and/or as a time-dependent/asymmetric response prohibited by C10.2.6(e) (non-incidental asymmetry/time dependency) even though it is implemented passively within a damper.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger challenge than the cited C10.2.6 uniqueness argument is that the gas spring must be 'for the purposes of anti-cavitation' (C10.4.3(b)); if its volume/rate is selected primarily to function as an additional compliant element shaping the platform response (rather than merely maintaining positive pressure), it risks being deemed an illicit spring function embedded in the damper (and/or a non-incidental effect), even if the measured rate stays \u226410 N/mm.",
+          "summary": "GREY: passive multi-stage damping is broadly allowed, but the explicitly intended frequency-shaping and purposeful use of gas-spring compliance push against the 'incidental hysteresis/time-dependency' and 'anti-cavitation only' intent limits without a clear objective boundary in the text."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "As a passive spring-damper/heave-rocker concept using conventional hydraulic non-linearities and gas volumes, it is physically buildable and conceptually consistent, with the main risks being limited real-world selectivity, thermal/aeration management, and FIA interpretation rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "\u201cFrequency-selective damping\u201d via purely passive hydraulic geometry is plausible, but in practice the selectivity is limited and tends to correlate more with velocity/amplitude than clean frequency bands; the expected 30\u201340% heave reduction may be optimistic without side effects.",
+            "Very low-rate gas spring sections can introduce cavitation/foaming risks and temperature/pressure sensitivity that may cause damping drift over a stint unless carefully managed (reservoir sizing, gas separation, heat rejection).",
+            "Rocker ratio choices that make heave elements dominate high-speed events can drive very high damper shaft speeds/loads on kerbs, creating packaging/strength/overheating constraints and potentially worsening wheel control if corner elements become under-damped in those events.",
+            "Potential regulatory scrutiny: while passive, strongly non-linear bleed/shim behavior could be interpreted as de facto ride-height control if it creates a \u201cplatform\u201d effect; you\u2019d need clear monotonic force\u2013velocity behavior with no acceleration/inertial or externally-controlled features."
+          ],
+          "summary": "As a passive spring-damper/heave-rocker concept using conventional hydraulic non-linearities and gas volumes, it is physically buildable and conceptually consistent, with the main risks being limited real-world selectivity, thermal/aeration management, and FIA interpretation rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Passive load-toe \u2018brake stabiliser\u2019 compliance in steering pickups (no extra kinematic DOF)",
+      "car_area": "suspension",
+      "concept_description": "Introduce compliant elements (flexure bushings or laminated titanium/composite flex plates) at the inboard pickups of the steering-connected suspension members such that under braking and aero load the system generates a small, controlled toe-in change (e.g., +0.05 to +0.15\u00b0 per wheel) while remaining monotonic with steering wheel rotation. The hardpoint geometry remains conventional and CAD-compliant; the physical novelty is engineered directional stiffness: very stiff in steering actuation direction, but with a calibrated compliance under longitudinal/brake torque load paths to nudge toe for stability. The same approach can be mirrored rearward (non-steered members) to manage compliance steer for traction/tyre temperature (WISH-014).",
+      "performance_mechanism": "Braking instability and entry balance swings are often driven by rear axle yaw moment and front tyre saturation when aero load changes rapidly. A small passive toe-in under braking increases straight-line stability and reduces the driver\u2019s corrective inputs, allowing later braking and cleaner turn-in. If the compliance map is tuned to also reduce high-frequency toe variation over kerbs, it lowers micro-slip energy and tyre surface overheating (WISH-014), without resorting to prohibited active control.",
+      "lay_summary": "Engineer the suspension/steering mount stiffness so the wheels \u2018self-correct\u2019 slightly under heavy braking loads. This makes the car calmer into corners and kinder to the tyres without any active system.",
+      "enabling_articles": [
+        "C10.5.2",
+        "C10.3.1",
+        "C10.3.6"
+      ],
+      "regulatory_hook": "C10.5.2 constrains steering realignment to be a monotonic function of steering wheel rotation and restricts inboard point translations, but it does not set quantitative limits on elastic compliance under load; C10.3.1 explicitly allows \u201creasonable compliance\u201d so long as it does not intentionally add degrees of freedom. This creates space for carefully bounded, passive compliance-steer.",
+      "feasibility_and_risk": "Buildable (flexures/bushes are standard in other motorsports) but high risk on FIA interpretation: must demonstrate it\u2019s within \u2018reasonable compliance\u2019 and not an intentional extra DOF. Also must control variability with temperature and manufacturing tolerances. Excess compliance can hurt steering precision, tyre wear, and could interact badly with bump/kerb events\u2014requires durability testing and correlation.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core argument is largely supported by C10.5.2 and especially C10.3.1 (which explicitly permits reasonable compliance without intentional extra DoF), but citing C10.3.6 as an enabling provision for compliance-steer is not supported by its actual text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C10.5.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It does require steering re-alignment to be \"uniquely defined by a monotonic function\" of steering wheel rotation, and it limits the inboard attachment points of suspension members connected to the steering system to maintain fixed spacing and only translate in Y; it does not set explicit quantitative limits on elastic compliance under load."
+            },
+            {
+              "article": "C10.3.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly allows \"reasonable compliance\" as the only exception to the requirement that wheel centre position and rotation axis orientation are uniquely defined by vertical suspension travel (with steering fixed), provided such compliance does not intentionally provide further degrees of freedom; it also adds a quantitative 1\u00b0/10mm travel limit for a specified angle change."
+            },
+            {
+              "article": "C10.3.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "This article is about suspension member structural cross-section symmetry/constancy, centroid offset, external airstream contact, and limited cross-section rotation with suspension/steering movement; it does not materially support the claim about compliance-steer being enabled by \"reasonable compliance\" or the absence of quantitative compliance limits (those points are addressed mainly in C10.3.1 and C10.5.2)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core argument is largely supported by C10.5.2 and especially C10.3.1 (which explicitly permits reasonable compliance without intentional extra DoF), but citing C10.3.6 as an enabling provision for compliance-steer is not supported by its actual text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear textual violation is provable from the provided articles alone, but the deliberate, tuned load-dependent toe change is strongly vulnerable under C10.3.1 as an intentional extra degree of freedom disguised as 'compliance'.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept relies on deliberately engineered, directional elastic compliance at inboard pick-ups to induce load-dependent toe changes (braking/aero), while remaining monotonic with steering input. Article C10.3.1 allows only 'reasonable compliance' provided it 'does not intentionally provide further degrees of freedom', but does not define 'reasonable' nor provide an objective test to distinguish unavoidable bushing/flexure compliance from a purposely tuned compliance-steer mechanism. The proposal is therefore caught between an arguable allowance for real-world compliance and an arguable prohibition on intentionally creating an additional load-path-driven wheel re-alignment state. The cited articles also do not explicitly prohibit load-dependent toe variation per se (front or rear), beyond the functional/uniqueness constraints stated for steering input and suspension-travel definition.",
+          "strongest_objection": "C10.3.1: with steering wheel rotation fixed, wheel centre position and rotation-axis orientation must be completely and uniquely defined by suspension travel 'save only' for reasonable compliance that does not intentionally add degrees of freedom. A calibrated flexure/bushing system whose purpose is to create a predictable, load-dependent toe change is arguably an intentional additional degree of freedom (wheel alignment becoming a function of longitudinal load/brake torque/aero load, not just vertical travel), so it can be characterised as contravening the 'save only' and 'does not intentionally provide further degrees of freedom' limitation even if the hardpoint CAD is nominally conventional.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C10.5.2 monotonicity with steering rotation, but the more direct vulnerability is C10.3.1's requirement that, at fixed steering, wheel orientation be uniquely defined by (principally vertical) suspension travel except for non-intentional, reasonable compliance. The proposed mechanism is explicitly intentional and load-path-driven, making C10.3.1 the primary legality battleground rather than C10.5.2.",
+          "summary": "GREY: not a clear textual violation is provable from the provided articles alone, but the deliberate, tuned load-dependent toe change is strongly vulnerable under C10.3.1 as an intentional extra degree of freedom disguised as 'compliance'."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and packaging-wise the concept is plausible and buildable, but it carries significant legal-interpretation and durability/consistency risks rather than any fundamental engineering impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: FIA may view intentionally anisotropic compliance to induce toe change as a moveable aerodynamic/suspension device or an additional degree of freedom rather than \u2018incidental\u2019 compliance, so legality hinges on interpretation, test method, and demonstrability.",
+            "Load-path reality: inboard pickup flexures will see combined longitudinal, lateral, vertical, and steering rack-induced loads; achieving \u2018stiff in steering, compliant in brake\u2019 without cross-coupling into bump steer or steering feel is nontrivial and may be highly setup-sensitive.",
+            "Durability/fatigue: laminated Ti/composite flex plates and flexure bushings at suspension pickups would experience high-cycle fatigue plus impact/kerb events; crack initiation, delamination, and inspection regime are critical.",
+            "Thermal/creep/variability: compliance will drift with temperature (brake heat, wheel rim temps), material hysteresis, and manufacturing tolerances, risking inconsistent toe under braking across a stint.",
+            "Failure mode severity: loss of stiffness or progressive damage could cause sudden toe changes; requires robust fail-safe behavior and tight NDT/monitoring."
+          ],
+          "summary": "Physically and packaging-wise the concept is plausible and buildable, but it carries significant legal-interpretation and durability/consistency risks rather than any fundamental engineering impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Floor internal \u2018labyrinth\u2019 plenum for stall-resistant diffuser feed (visible-from-above/below edge case)",
+      "car_area": "aero_floor",
+      "concept_description": "Create a two-skin Main Floor architecture: an external lower surface shaped for legality, plus an internal upper \u2018ceiling\u2019 skin that forms a shallow internal plenum running longitudinally toward the diffuser throat. The internal ceiling is locally exposed/visible from above through discrete stepped windows/reliefs (so it satisfies \u201cvisible from above or below\u201d at every point), while the external underside remains visible from below. The plenum is not an aperture to the external airstream; it is an internal volume used to distribute pressure and manage local floor stiffness/pressure gradients feeding the rear tunnels/diffuser entry, with internal contouring unconstrained by aerodynamic-surface curvature limits if it is not in the External Air Stream.",
+      "performance_mechanism": "A major cause of peaky floors is local throat choking and abrupt diffuser inlet separation as ride height increases or yaw changes. The internal plenum acts as a pressure-buffer and flow conditioner: it reduces spanwise pressure non-uniformity, delays local choking, and makes the rear expansion less sensitive to small ride-height and yaw perturbations. Net effect targets WISH-002: reduced downforce loss for +3 mm ride height and at 3\u20135\u00b0 yaw, letting us run a more aggressive nominal expansion ratio without the \u2018knife-edge\u2019 stall penalty.",
+      "lay_summary": "Build the floor like a double-skin with a hidden internal chamber that smooths how pressure and flow feed the diffuser. The floor keeps working over bumps and in yaw instead of giving up downforce suddenly.",
+      "enabling_articles": [
+        "C3.5.4(e)",
+        "C3.2.5",
+        "C3.4.1",
+        "Appendix C1 (Aerodynamic Surfaces)"
+      ],
+      "regulatory_hook": "C3.5.4(e) requires the Main Floor to be fully visible from either above or below, which constrains occlusion but does not explicitly ban internal voids/cavities if each surface is visible from at least one direction. Combined with Trim-and-Combination into a single volume (C3.2.5) and the definition of Aerodynamic Surfaces as those in the External Air Stream (Appendix C1), complex internal shaping can be legal if it is not exposed externally.",
+      "feasibility_and_risk": "Challenging manufacturing and inspection risk: must guarantee visibility compliance in CAD and physically, and ensure the \u2018internal\u2019 surfaces truly are not in the external stream via any leakage paths. Adds mass and can complicate floor repairability. Also risks being considered an aerodynamic device if any internal-external communication is inferred\u2014requires airtight design intent and clear separation from apertures.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The argument relies on an Appendix C1 definition of Aerodynamic Surfaces that is not present in the provided text (and thus the enabling citation fails), even though C3.5.4(e) and C3.2.5 do align with parts of the visibility/single-volume discussion.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.5.4(e)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and does require Main Floor to be fully visible from either above or below, i.e., surfaces obscured from one direction must be visible from the other."
+            },
+            {
+              "article": "C3.2.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and supports that trim-and-combination must result in a single volume and limits trimming to regions internal to the trimming body; this is consistent with (but does not itself affirmatively legalise) internal shaping."
+            },
+            {
+              "article": "C3.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists but does not support the claim that internal shaping is legal if not externally exposed; instead it sets classification/assessment rules and explicitly prohibits using non-bodywork components to achieve compliance, with only limited post-assembly modifications allowed provided surfaces do not become Aerodynamic Surfaces."
+            },
+            {
+              "article": "Appendix C1 (Aerodynamic Surfaces)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text for C1 is championship/framework material and contains no definition of 'Aerodynamic Surfaces'; the claimed Appendix C1 definition ('those in the External Air Stream') is not present in the supplied regulation text, so the key definitional support is missing/incorrectly cited here."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The argument relies on an Appendix C1 definition of Aerodynamic Surfaces that is not present in the provided text (and thus the enabling citation fails), even though C3.5.4(e) and C3.2.5 do align with parts of the visibility/single-volume discussion."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: an internal plenum within the Main Floor creates an internal void, so the Main Floor is not a simply connected single volume as required by C3.5.4(d).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.5.4(d) (and, consequentially, C3.2.5(b) as applied to the Main Floor Trim and Combination result)",
+          "violation_explanation": "The proposed 'two-skin' Main Floor includes an internal plenum (a void) bounded by an outer lower skin and an inner upper ceiling skin. That construction makes the resultant Main Floor volume not simply connected because it contains an internal cavity/void. Article C3.5.4(d) explicitly requires the fully defined Main Floor to be a 'single, simply connected volume'. Visibility provisions in C3.5.4(e) do not override the topology requirement in C3.5.4(d).",
+          "ambiguity_explanation": null,
+          "strongest_objection": "C3.5.4(d) is a direct anti-cavity/anti-plenum topology rule for the Main Floor: any enclosed internal void (even if not an aperture to the external airstream and even if surfaces are made 'visible' through windows) breaks simple connectivity; therefore the concept is inherently non-compliant regardless of how it is presented or inspected.",
+          "missed_objection": true,
+          "missed_objection_detail": "A secondary but significant issue is that exposing the internal ceiling through 'windows/reliefs' would, in practice, tend to create openings connecting the plenum to the external flow or create occlusion/line-of-sight tricks. If any opening exists, aperture legality would be assessed under C3.16 (not provided) and could independently fail; but the concept already fails on C3.5.4(d) even if perfectly sealed.",
+          "summary": "FAIL: an internal plenum within the Main Floor creates an internal void, so the Main Floor is not a simply connected single volume as required by C3.5.4(d)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and not inherently impossible, but it carries significant legality and sealing/deflection robustness risk because any perceived or real communication with the external flow could reclassify it as an illegal internal duct/aero device.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: FIA may deem the upper \u2018ceiling\u2019 an aerodynamic surface if it is part of a duct/plenum intended to influence pressure distribution, even if nominally sealed from the External Air Stream; the burden of proof on \u201cnot in the external airstream\u201d and \u201cvisible\u201d compliance is high.",
+            "Sealing/robustness: any leakage paths, manufacturing tolerances, floor damage, or deflection could create unintended internal-external communication (effectively a hidden duct), turning the concept into a likely legality failure rather than a performance issue.",
+            "Structural practicality: two-skin floor adds thickness and local stiffness changes; maintaining controlled deflection, plank wear compliance, and impact/damage tolerance without creating delamination or buckling failure modes is non-trivial.",
+            "Mass/packaging: additional skin, ribs, and bonding flanges add mass low in the car (not automatically bad) but can complicate floor step heights, mandated volumes, and serviceability.",
+            "Inspection/verification: \u201cvisible from above or below at every point\u201d via stepped windows/reliefs is easy to get wrong in CAD-to-part correlation and may be hard to demonstrate during scrutineering."
+          ],
+          "summary": "Physically buildable and not inherently impossible, but it carries significant legality and sealing/deflection robustness risk because any perceived or real communication with the external flow could reclassify it as an illegal internal duct/aero device."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Curvature \u2018anchor\u2019 micro-features at RV-FLOOR-SPHERE to widen floor operating window",
+      "car_area": "aero_floor",
+      "concept_description": "Use the C3.5.4(g) exception regions as deliberate feature anchors: place sharp local convex/concave shaping (micro-ramps, throat \u2018kickers\u2019, and local expansion control ridges) within 45 mm of the allowed RV-FLOOR-SPHERE point and within 10 mm of the mandated load application points. These sharper gradients then blend into the rest of the floor with \u226525 mm curvature radii. The physical design change is the placement of high-gradient geometry exactly inside the exception bubbles, positioned to control how the underfloor transitions from throat to expansion under heave and yaw.",
+      "performance_mechanism": "A stall-resistant floor is fundamentally about managing where and how the pressure recovery happens. These micro-features let us concentrate pressure recovery control in regions that remain effective as the ride height changes: they can act as a \u2018failsafe\u2019 pressure recovery path, reducing abrupt separation when the car pitches/heaves or sees yaw. The result is a less peaky downforce curve and a calmer balance in traffic/crosswind\u2014directly aligned with WISH-002.",
+      "lay_summary": "Exploit small zones where sharper floor shaping is allowed to add carefully placed ridges/ramps that keep the diffuser fed properly. The floor becomes less sensitive to bumps, yaw and traffic.",
+      "enabling_articles": [
+        "C3.5.4(g)(i-iv)",
+        "Appendix C2 (RV-FLOOR-SPHERE)",
+        "C3.18.6"
+      ],
+      "regulatory_hook": "C3.5.4(g) sets a 25 mm minimum curvature radius for Main Floor aerodynamic surfaces but explicitly allows smaller radii in defined exception regions, including within 45 mm of a point in RV-FLOOR-SPHERE and within 10 mm of the C3.18.6 load points. Those carve-outs legally permit sharper, more controlling geometry where it matters most.",
+      "feasibility_and_risk": "High feasibility (pure geometry), but very sensitive to CAD legality and manufacturing tolerance. Must ensure features remain inside the exception neighborhoods at legality setup. Performance risk: such features can add drag or create unwanted balance shifts if mis-positioned; requires heavy CFD/wind-tunnel correlation and robust yaw/heave mapping.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The main enabling rule (C3.5.4(g)(i-iv)) does create a 25mm minimum curvature radius with explicit exception regions (including 45mm from RV-FLOOR-SPHERE and 10mm near the C3.18.6 load points), but the citation to Appendix C2 for RV-FLOOR-SPHERE cannot be verified from the provided text.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.5.4(g)(i-iv)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.5.4(g) sets a 25mm minimum radius of curvature for Main Floor Aerodynamic Surfaces and explicitly lists exceptions (i)-(iv), including within 45mm of a point in RV-FLOOR-SPHERE and within 10mm of the C3.18.6 load application points (for convex curvature, visible from above)."
+            },
+            {
+              "article": "Appendix C2 (RV-FLOOR-SPHERE)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text includes Article C2 and mentions that reference volumes are defined in Appendix C2, but Appendix C2 itself (and any definition of RV-FLOOR-SPHERE) is not included; therefore existence/support cannot be verified from the provided material."
+            },
+            {
+              "article": "C3.18.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines the outboard floor flexibility test and specifies the load application locations and adapters; this supports the claim that C3.5.4(g)(iii) can reference specific load application points defined in C3.18.6."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The main enabling rule (C3.5.4(g)(i-iv)) does create a 25mm minimum curvature radius with explicit exception regions (including 45mm from RV-FLOOR-SPHERE and 10mm near the C3.18.6 load points), but the citation to Appendix C2 for RV-FLOOR-SPHERE cannot be verified from the provided text."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "The concept is not a clear text violation if all sharp geometry is strictly contained within the C3.5.4(g) exception regions and all other Main Floor definitions are met, but it is GREY because the rules do not clarify whether these carve-outs may be exploited as deliberate aerodynamic feature anchors and because edge-like/occluding implementations could be rejected in scrutineering.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.5.4(g)(ii) and (iii) do create explicit carve-outs from the 25mm minimum radius rule, but the concept relies on using those carve-outs as intentional aerodynamic feature zones rather than for unavoidable local detailing. The text does not state a purpose limitation, maximum gradient, maximum extent/area, or a requirement that the curvature reduction be strictly necessary to satisfy other constraints; therefore it is arguable that any curvature (including very sharp \u2018kickers\u2019/ridges) is permitted provided it lies entirely within the stated distance bubbles and still meets all other definitions of Main Floor and \u2018Aerodynamic Surfaces\u2019. However, the regulation is silent on whether these regions are intended to allow arbitrary aerodynamic shaping or only practical transitions around mandated features (e.g., load points / RV control points), creating interpretive ambiguity under \u201cspirit of the rules\u201d.",
+          "strongest_objection": "Even if smaller radii are allowed locally, the proposed \u2018sharp local convex/concave shaping\u2019 risks creating geometric features that are not simply a curvature-radius issue but may create edges/creases or near-discontinuous curvature that, depending on how \u2018radius of curvature\u2019 is assessed on a triangulated/segmented surface, could be interpreted as having effectively zero radius over a line/edge; if the FIA deems such features not to be valid \u2018radii of curvature\u2019 on an aerodynamic surface (i.e., they constitute an edge rather than a smooth surface), then they could be judged non-compliant with C3.5.4(g) because the exception only relaxes the minimum radius requirement, not the requirement that the surface have a definable curvature radius everywhere.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses only on the radius-of-curvature carve-outs, but does not address the separate constraint in C3.5.4 that Main Floor must be fully visible from either above or below (C3.5.4(e)) and be a single simply connected volume (C3.5.4(d)). Aggressive local concave/convex \u2018kickers\u2019 or throat features placed near boundaries/load points could unintentionally create self-occluding geometry (hidden surfaces when viewed from above/below) or overlapping regions after Trim and Combination, which would be a clear failure if it occurs.",
+          "summary": "The concept is not a clear text violation if all sharp geometry is strictly contained within the C3.5.4(g) exception regions and all other Main Floor definitions are met, but it is GREY because the rules do not clarify whether these carve-outs may be exploited as deliberate aerodynamic feature anchors and because edge-like/occluding implementations could be rejected in scrutineering."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "As a geometry-only approach confined to permitted exception regions, this is physically buildable and conceptually plausible, with the main risks being legality tolerance/deflection and sensitivity/durability rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Legality sensitivity: the exception regions are defined relative to reference geometry/points and legality is checked at the scrutineering condition; small CAD/measurement mismatches, deflection under FIA load tests, or plank/floor wear could move sharp gradients effectively outside the allowed bubble.",
+            "Structural/manufacturing practicality: very tight local curvature and \u201ckickers\u201d close to mandated load application points may need local reinforcement, increasing thickness/mass and risking print-through or cracking in carbon laminates under repeated floor strikes.",
+            "Aero robustness risk (not a physics issue): sharp local features can trip separation or generate strong vortices that are highly ride-height/yaw sensitive; if the intent is stall resistance, it may backfire without careful mapping and interaction checks with edge wing, fences, and diffuser.",
+            "Damage tolerance: protruding/sharp local shaping near the floor surface is more vulnerable to kerb strikes and debris, potentially changing the aero map over a stint."
+          ],
+          "summary": "As a geometry-only approach confined to permitted exception regions, this is physically buildable and conceptually plausible, with the main risks being legality tolerance/deflection and sensitivity/durability rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Floor-body stay \u2018preload tuner\u2019 hidden under the floor (serviceable static platform control)",
+      "car_area": "suspension",
+      "concept_description": "Integrate a compact, serviceable adjustment mechanism at the outboard end of each Floor Body Stay (or inboard end depending on packaging) that sets a static preload/length and effective support stiffness of the floor relative to the sprung mass. Use a local floor shelf to fully obscure the mechanism from below, and exploit the 10 mm allowance around an adjustment mechanism to package a larger, more robust adjuster than a 5 mm stay alone would permit. The adjuster is purely mechanical (e.g., fine-thread jack, shim-stack, or eccentric) and only changed in the garage to tailor floor support vs track kerbs/aero load.",
+      "performance_mechanism": "WISH-001 wants ride-height control by design without prohibited active systems. Floor support stiffness and static preload are key contributors to aero-platform stability because they influence floor deflection under downforce and kerb strikes. A tunable stay system lets us run a more aggressive floor (lower nominal ride height / higher loading) on smooth tracks while adding support/robustness on bumpy tracks\u2014reducing the need to soften the main suspension and preserving aero attitude consistency.",
+      "lay_summary": "Give the floor stays a hidden mechanical adjuster so we can tune how strongly the chassis supports the floor. That keeps the floor from \u2018drooping\u2019 or bouncing out of its best window, especially on kerbs.",
+      "enabling_articles": [
+        "C3.5.13(a)(iv-v)",
+        "C3.3.1(c)",
+        "C3.2.2",
+        "C3.18.6"
+      ],
+      "regulatory_hook": "Floor Body Stays may be larger within 10 mm of an adjustment mechanism and must be fully obscured from below (C3.5.13). Digital visibility interpretation (C3.3.1(c)) allows careful \u2018shelf\u2019 geometry to satisfy obscuration, enabling a compact but meaningful static adjuster package without violating aerodynamic rigidity rules (C3.2.2).",
+      "feasibility_and_risk": "Mechanically straightforward, but packaging and maintainability are critical\u2014adjusters must be accessible and lockable, and survive vibration/thermal cycles. Legality risk: FIA could scrutinize whether the mechanism constitutes a movable aero device; must be demonstrably fixed on-track (no in-session adjustment) and purely structural.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The key enabling citation is C3.5.13(a)(iv-v), which does support increased stay diameter near an adjustment mechanism and the 'fully obscured from below' requirement, but the other cited articles do not directly support the claimed enabling logic (they are mainly constraints), so the overall citation support is only partial.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.5.13(a)(iv-v)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C3.5.13(a)(iv) explicitly allows a larger-than-5mm circular cross-section for Floor Body Stays within 10mm of any adjustment mechanism (and within 25mm of attachment points), and (v) requires the stay to be fully obscured when viewed from below."
+            },
+            {
+              "article": "C3.3.1(c)",
+              "exists": true,
+              "supports_claim": "true",
+              "note": "It addresses digital legality for 'bodywork required to be visible from a prescribed direction' and allows surfaces parallel to the prescribed direction under an infinitesimal-angle argument; this can be relevant to designing geometry to satisfy a visibility/obscuration criterion, though it does not specifically mention 'obscured from below' or 'shelf geometry' by name."
+            },
+            {
+              "article": "C3.2.2",
+              "exists": true,
+              "supports_claim": "false",
+              "note": "C3.2.2 sets rigidity/immobility requirements and limits aerodynamic influence (including a prohibition on bridging the sprung part to the ground and on intentional aero effects from non-bodywork components). It does not 'enable' an adjuster package; it is a constraint that could restrict such mechanisms if they introduce movement or non-incidental aero effects."
+            },
+            {
+              "article": "C3.18.6",
+              "exists": true,
+              "supports_claim": "false",
+              "note": "C3.18.6 is a floor flexibility/deflection test for the Floor Bodywork Group under specified loads. It does not provide an allowance for a static adjuster package; at most it constrains how the floor may deflect in a test."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling citation is C3.5.13(a)(iv-v), which does support increased stay diameter near an adjustment mechanism and the 'fully obscured from below' requirement, but the other cited articles do not directly support the claimed enabling logic (they are mainly constraints), so the overall citation support is only partial."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the text allows larger stay sections near an 'adjustment mechanism' and requires obscuration from below, but the lack of definition/limits for the adjustment mechanism and the permissibility of purpose-made obscuring floor geometry make legality arguable rather than clearly permitted or clearly prohibited.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.5.13(a)(iv) clearly permits a Floor Body Stay to exceed \u00d85mm within 10mm of an 'adjustment mechanism', but the regulations do not define what qualifies as an 'adjustment mechanism' nor constrain its size, mass, packaging, or functional purpose beyond being associated with the stay. Likewise, C3.5.13(a)(v) requires the stay be 'fully obscured' from below, but does not explicitly address whether an obscuring 'shelf' that is itself Floor Bodywork and shaped specifically to hide an adjuster is acceptable, nor how close to the line of sight it may be drawn beyond the general digital interpretation in C3.3.1(c). This leaves room for dispute about whether the concept is a legitimate service adjuster or an intentional loophole to introduce a non-bodywork structure and/or local stiffness feature with incidental aero effects.",
+          "strongest_objection": "The adjuster and its associated enlarged stay section can be argued to violate the 'spirit' of C3.5.13(a)(iv-v): the 10mm allowance is intended for a small local feature, not a meaningful packaged device hidden by purpose-made Floor Bodywork; if the mechanism\u2019s primary intent is to tune floor stiffness/deflection to manage aero platform rather than purely service/assembly, the FIA could also characterize it as a device intended to alter aerodynamic characteristics (C3.2.2, especially the prohibition on designs intended to enhance aerodynamic effects of non-bodywork components and the general immobility/rigidity expectation for aerodynamic components).",
+          "missed_objection": true,
+          "missed_objection_detail": "A potentially stronger challenge than 'obscuration' is whether the proposed 'shelf' is itself compliant Floor Bodywork: if it is added primarily to hide the stay/adjuster or to create local airflow management while leveraging the exemption in C3.5.13 (auxiliaries exempt from C3.2.4), the FIA may treat this as an attempt to introduce bodywork features whose purpose is aerodynamic rather than structural/packaging, triggering C3.2.2's 'aerodynamic effect must be incidental' principle; however, the provided excerpts do not include C3.2.4/C3.12 definitions needed to make this a clear FAIL.",
+          "summary": "GREY: the text allows larger stay sections near an 'adjustment mechanism' and requires obscuration from below, but the lack of definition/limits for the adjustment mechanism and the permissibility of purpose-made obscuring floor geometry make legality arguable rather than clearly permitted or clearly prohibited."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Mechanically plausible as a garage-only, positively locked length/preload adjustment for floor stays, with the main non-fatal risks being FIA interpretation/packaging legality and ensuring robust locking and fatigue resistance under aero and kerb loads.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: if the adjuster can be accessed without removing bodywork or appears intended for rapid change, FIA may view it as an adjustable device affecting aero platform; ensure it is clearly a setup-only adjustment (requires tools, positive locking, and not operable while the car is running).",
+            "Keep-out/packaging: the stated \u201c10 mm allowance around an adjustment mechanism\u201d is highly rule-context dependent; if the mechanism increases stay diameter/section beyond what\u2019s permitted locally or conflicts with floor edge geometry/volume restrictions, it could be illegal even if mechanically sound.",
+            "Structural loads/fatigue: floor stays can see very high cyclic loads (aero + kerb strikes); any threaded jack/eccentric must have robust anti-backdrive and locking features to prevent micro-movement and fretting, and the surrounding floor structure must be reinforced to avoid local crushing/delamination.",
+            "Thermal/vibration environment: outboard floor regions see heat from brakes/tyres and high vibration; lubricated fine threads/shims must be protected from contamination and designed for repeatable torque/preload control.",
+            "Inspection/sealing: if you intend to \u201cobscure from below,\u201d ensure the mechanism can still be inspected by FIA if requested and that the cover itself doesn\u2019t become a flexible aerodynamic device."
+          ],
+          "summary": "Mechanically plausible as a garage-only, positively locked length/preload adjustment for floor stays, with the main non-fatal risks being FIA interpretation/packaging legality and ensuring robust locking and fatigue resistance under aero and kerb loads."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Mandated floor-test rod-hole seals as dual-purpose pressure equaliser + compliant edge seal",
+      "car_area": "aero_floor",
+      "concept_description": "Design the required 2.3 mm rod-hole sealing (upper and lower surfaces) as a two-layer seal: an outer hard cap that ensures zero through-flow, and an inner compliant diaphragm that allows controlled local micro-volume breathing between the floor skins (if using multi-skin concepts) or between adjacent internal cavities, without any open aperture to the external stream. Use material and geometry permitted in the bib stay region for controlled compliance where needed, and integrate the seal as a replaceable cartridge so it can be tuned track-to-track for stiffness and damping of local floor motion near the test points.",
+      "performance_mechanism": "The outboard floor is highly sensitive to small pressure gradients and local deformation. A tuned sealing+compliance package at the mandated rod-hole locations can (i) reduce local stress concentrations and cracking, enabling thinner/lighter floor in critical regions, and (ii) provide local damping/compliance control to reduce abrupt floor response to kerb strikes\u2014supporting WISH-001 (platform stability) and indirectly WISH-002 (stall robustness by reducing sudden ride-height excursions at the floor edge).",
+      "lay_summary": "Turn the required floor test hole seals into a small engineered component that also helps manage floor movement and durability. The floor stays steadier over kerbs and keeps its aero working more consistently.",
+      "enabling_articles": [
+        "C3.18.6",
+        "C3.19.4",
+        "C3.3.2(d)",
+        "C3.5.11(n)"
+      ],
+      "regulatory_hook": "C3.18.6 mandates the rod holes and requires them to be sealed on both upper and lower surfaces on circuit, creating an explicit allowance for sealing elements in this sensitive region. C3.19.4 permits isolated compliant material/thin laminate in the bib stay area to accommodate floor motion, giving a regulatory basis for localized compliance engineering tied to floor deflection behavior.",
+      "feasibility_and_risk": "Feasible as a small hardware item, but must be extremely robust to debris, heat, and repeated floor contacts. Must ensure it cannot be construed as an \u2018aperture\u2019 or as allowing external flow. Performance gain likely incremental; biggest value may be allowing more aggressive floor structural design without failure.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The two core enabling citations (C3.18.6 sealing of required rod holes and C3.19.4 isolated compliant/thin laminate in RV-BIB-STAY) exist and support the claim, but the additional cited enabling sub-articles (C3.3.2(d), C3.5.11(n)) do not substantively support the stated compliance argument.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.18.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text explicitly requires holes for a 2.3mm rod and states: \"All holes required must be sealed on both upper and lower surfaces whenever the car is on the circuit,\" which supports the claim that sealing of these rod holes is mandated/explicitly allowed."
+            },
+            {
+              "article": "C3.19.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Text explicitly permits in RV-BIB-STAY (within the specified plan area/height) \"isolated sections of either compliant material or thin laminate\" to accommodate floor bodywork motion resulting from plank-ground contact, supporting the claim of a regulatory basis for localized compliance in the bib stay area."
+            },
+            {
+              "article": "C3.3.2(d)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Article concerns legality-checking tolerances (including a Z \u00b12mm tolerance in certain RVs, with an exception for holes defined in C3.6). It does not support the concept\u2019s stated enabling argument about sealing elements/compliance; also, it references C3.6 holes, not the C3.18.6 rod holes."
+            },
+            {
+              "article": "C3.5.11(n)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Article sets geometric/visibility coincidence requirements for the Floor Bodywork Assembly when viewed from below; it does not provide an explicit allowance for sealing elements or localized compliance in the rod-hole/bib-stay context."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The two core enabling citations (C3.18.6 sealing of required rod holes and C3.19.4 isolated compliant/thin laminate in RV-BIB-STAY) exist and support the claim, but the additional cited enabling sub-articles (C3.3.2(d), C3.5.11(n)) do not substantively support the stated compliance argument."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: sealing the C3.18.6 rod holes with a compliant, tunable cartridge is not explicitly prohibited, but it is vulnerable to challenge as an engineered compliance/aeroelastic device and may breach single-volume/overlap requirements depending on detailed integration.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.18.6 requires the 2.3mm rod holes to be present and sealed on both upper and lower surfaces on circuit, but it does not define what constitutes an acceptable seal (material, stiffness, permeability, or whether it may incorporate a compliant/membrane element). The concept\u2019s \u2018micro-volume breathing\u2019 is internal and claims no open connection to the external flow; the cited articles do not explicitly prohibit internal cavity communication via a sealing cartridge, nor do they explicitly permit using the sealing arrangement as a tuned compliance/damping device. C3.19.4 is limited to geometry within RV-BIB-STAY in the plan view of RV-FLOOR-BIB and below Z=150; whether the proposed cartridge/diaphragm sits entirely within that region (and whether its function is genuinely to accommodate motion from plank/ground contact versus broader aeroelastic tuning) is not defined here, making legality hinge on implementation details and intent.",
+          "strongest_objection": "Using the mandated rod-hole \u2018seal\u2019 as a replaceable, tunable cartridge with a compliant diaphragm is likely to be viewed as a contrived device to influence floor stiffness/damping and deflection behaviour at/near the C3.18.6 test points, rather than a simple closure; that can be challenged under C3.3.2(a) (discrepancies/solutions contrived to create a special aerodynamic effect not permitted) and by arguing the seal functionally introduces a designed compliance mechanism in a sensitive area that the rules only allow in a narrowly defined bib-stay context (C3.19.4) and for a specific cause (motion resulting from plank-ground contact).",
+          "missed_objection": true,
+          "missed_objection_detail": "A potentially stronger line is C3.5.11(l) \u2018single volume, with no overlapping regions\u2019: a two-layer cap + diaphragm implemented as separate skins/pieces within the Floor Bodywork Assembly could be argued to create overlapping regions or non-single-volume construction depending on how it is integrated and whether it forms enclosed inter-skin cavities; this could become a clear non-compliance if the cartridge constitutes overlapping bodywork volumes rather than a single continuous trimmed volume.",
+          "summary": "GREY: sealing the C3.18.6 rod holes with a compliant, tunable cartridge is not explicitly prohibited, but it is vulnerable to challenge as an engineered compliance/aeroelastic device and may breach single-volume/overlap requirements depending on detailed integration."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent, but the main risk is regulatory interpretation and the practical durability/retention of a compliant insert in a high-abrasion, high-load floor region.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: the FIA may scrutinize any \u2018breathing\u2019 or inter-cavity communication at the 2.3 mm rod-hole locations as an attempt to create a controlled pneumatic device or an effective venting path; you\u2019d need to demonstrate unequivocally zero mass flow to the external stream and that any internal compliance does not constitute a movable aerodynamic device.",
+            "Packaging/robustness: the available thickness/space in the bib stay region is limited, so a two-layer cartridge (hard cap + diaphragm) must survive abrasion, kerb strikes, and debris without delaminating, tearing, or extruding\u2014otherwise it becomes a reliability issue and could fail scrutineering if damaged.",
+            "Structural interaction: adding a local compliant element can change local stiffness/load paths and may create new stress concentrations at the cartridge boundary; careful edge support and retention is needed to avoid fretting/crack initiation around the insert.",
+            "Thermal/chemical durability: floor edge/bib area sees heat soak from track and exhaust/ancillaries plus oils/cleaners; elastomeric diaphragms must be chosen for high-temperature compression set and fatigue to avoid drift in stiffness/damping over a weekend.",
+            "Repeatability: \u201ctunable damping\u201d via a small diaphragm is likely to be highly sensitive to manufacturing tolerances, preload, and aging; you may get variability that complicates correlation rather than giving a clean control knob."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent, but the main risk is regulatory interpretation and the practical durability/retention of a compliant insert in a high-abrasion, high-load floor region."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Balance-neutral active-aero: front wing \u2018self-matching\u2019 CP migration using slot-gap valve shaping",
+      "car_area": "aero_front_wing",
+      "concept_description": "Design the front wing multi-element gaps to be deliberately non-uniform chordwise and spanwise (still passing spherical-gauge min/max spacing), such that small permitted deflections under load change the effective slot opening in a strongly non-linear way. Pair this with a rear wing flap map so that when the rear transitions Corner\u2194Straight-Line mode, the front wing\u2019s effective loading and center-of-pressure shift naturally follows (without any actuator at the front). Physical changes are in the front wing profile geometry and local thickness/distribution around the gaps that create a \u2018valving\u2019 effect within the allowed 5\u201315 mm gauge window.",
+      "performance_mechanism": "WISH-003 demands mode switching that does not shock balance. If rear wing incidence drops, rear load and CP move; the car can snap into understeer/oversteer transiently. A front wing that has an engineered, load-sensitive CP migration can counteract that shift: as speed/load changes during the transition, the front wing changes effective camber/slot behavior and maintains aero balance within ~0.5% target. This reduces high-speed entry nervousness and allows later braking/earlier commitment in qualifying and restarts.",
+      "lay_summary": "Shape the front wing\u2019s element gaps so its aerodynamic balance naturally shifts in step with the rear wing\u2019s active mode changes. The driver feels less \u2018balance shock\u2019 when the car switches between corner and straight-line configurations.",
+      "enabling_articles": [
+        "C3.10.1(l)",
+        "C3.3.1(a)"
+      ],
+      "regulatory_hook": "Front wing adjacent volume spacing is only constrained to 5\u201315 mm by spherical gauge (C3.10.1(l)), leaving freedom for complex non-uniform gap distributions that can be highly sensitive to small allowed elastic deflections. Digital legality constraints (C3.3.1(a)) require not relying on perfect edge conditions, but do not prohibit purposeful gap shaping within the gauge limits.",
+      "feasibility_and_risk": "High aero development effort and risk of FIA scrutiny if behavior appears like a de-facto movable aero device; must stay within all deflection tests (not provided here) and avoid designing specifically to exploit test points (test-gaming). Also risks wake sensitivity if over-tuned\u2014needs robust CFD in disturbed inflow.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The spacing constraint citation (C3.10.1(l)) is accurate and supports the 5\u201315mm spherical-gauge requirement, but the digital legality citation (C3.3.1(a)) is overstated as enabling purposeful gap shaping, as it mainly limits reliance on exact-edge/limit conditions.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.10.1(l)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Article C3.10.1(l) explicitly sets a spherical-gauge-measured minimum distance between adjacent Front Wing Profiles volumes to be between 5mm and 15mm along the span, which supports the claim that spacing is constrained to that range (though it does not itself discuss 'non-uniform gap distributions' or elastic-deflection sensitivity)."
+            },
+            {
+              "article": "C3.3.1(a)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.3.1(a) is a CAD/digital legality rule preventing designs that rely on lying exactly on regulatory limits unless specifically required or demonstrably not dependent on perfect edge conditions; it does not affirmatively permit 'purposeful gap shaping within the gauge limits' and could actually constrain such designs if they rely on being exactly at 5mm or 15mm to be legal."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The spacing constraint citation (C3.10.1(l)) is accurate and supports the 5\u201315mm spherical-gauge requirement, but the digital legality citation (C3.3.1(a)) is overstated as enabling purposeful gap shaping, as it mainly limits reliance on exact-edge/limit conditions."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the non-uniform 5\u201315mm spherical-gauge gaps appear geometrically permissible under C3.10.1(l), but the intended aeroelastic \u2018valving\u2019 behavior and mode-coupled aerodynamic response would likely be challenged under broader movable-aero/flexibility principles beyond the quoted text.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.10.1(l) only constrains the *geometric* minimum distance between adjacent Front Wing Profiles volumes using a spherical gauge (5\u201315mm), and does not state any requirement for that distance to be uniform or insensitive to load. However, the concept\u2019s intent is to exploit elastic deflection to produce a strongly non-linear change in effective slot opening (\u201cvalving\u201d), which drifts into aeroelastic/functional behavior not explicitly addressed in the provided excerpts. C3.3.1(a) addresses CAD edge/tolerance reliance, but is silent on deliberately designing high sensitivity to small deflections so long as the physical car still complies; whether this constitutes an impermissible \u2018device\u2019 or circumvention cannot be determined from these two articles alone.",
+          "strongest_objection": "Even if every static gap passes the 5\u201315mm spherical-gauge check, a deliberately \u2018valving\u2019 gap that changes meaningfully with load can be argued to be a de facto secondary aerodynamic control effect (front load/CoP shifting in response to rear mode change), i.e., functionality beyond mere incidental flexibility. The FIA could object that the design is intentionally using aeroelastic deformation to create a mode-coupled aerodynamic response, and therefore should be treated as a prohibited moveable/variable aerodynamic effect under the broader movable aero / flexibility framework (not included in the quoted articles) rather than as a simple geometric freedom under C3.10.1(l).",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on C3.10.1(l) and C3.3.1(a), but the stronger potential challenge is not digital geometry\u2014it is that the concept\u2019s purpose is to create a load-dependent aerodynamic \u2018mapping\u2019 linked to rear mode changes, which typically triggers scrutiny under general prohibitions on moveable aerodynamic devices and tests/limits on bodywork flexibility (articles not provided here). If those broader rules apply, the concept may fail even if it is geometrically legal.",
+          "summary": "GREY: the non-uniform 5\u201315mm spherical-gauge gaps appear geometrically permissible under C3.10.1(l), but the intended aeroelastic \u2018valving\u2019 behavior and mode-coupled aerodynamic response would likely be challenged under broader movable-aero/flexibility principles beyond the quoted text."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically buildable and consistent with aeroelastic principles, but it carries significant FIA compliance and robustness risks due to sensitivity to deflection behavior and potential interpretation as a de-facto movable aero device.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: if the front wing produces a clearly mode-correlated aero change (especially synchronized with rear mode switching) it may be interpreted as a movable aerodynamic device even if driven only by aeroelasticity; scrutiny will be high.",
+            "Deflection-test margin: relying on small permitted deflections to create a strongly non-linear change is sensitive to FIA test loads/points and manufacturing tolerances; small stiffness or laminate variations could flip the behavior or trigger failure.",
+            "Aero robustness: \u2018valving\u2019 via gap geometry can be highly sensitive to Reynolds number, ride height, yaw, steering angle and upstream wake; may be difficult to keep predictable in traffic and across corner phases.",
+            "Structural/aero coupling: local thickness/geometry changes near slots can create stress concentrations and buckling/creep risk in the flap elements, especially with cyclic loading and temperature effects on composites.",
+            "Control authority: the achievable CP migration from legal elastic deformation may be too small to reliably counter a large rear-mode change without pushing into instability (stall/hysteresis) regions."
+          ],
+          "summary": "Physically buildable and consistent with aeroelastic principles, but it carries significant FIA compliance and robustness risks due to sensitivity to deflection behavior and potential interpretation as a de-facto movable aero device."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Rear wing separator \u2018kinematic clutch\u2019 to reduce drag while preserving stability in SLM",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Engineer the mandatory Rear Wing Separators as precision bearing elements that manage the flap\u2019s effective gap/relationship under load, acting like a kinematic clutch: in Corner Mode they enforce a highly repeatable close relationship (stability and consistent rear load), while during Straight-Line Mode transition they allow ultra-low-friction motion and a controlled final stop position with minimized unintended twist. The physical design is separator internal structure (bearing pad geometry, material pairing, and compliance in non-aero directions) sized to the required \u226540 mm\u00b2 bearing area at closest distance, plus controlled clearances that only become \u2018active\u2019 under in-motion vibration/load.",
+      "performance_mechanism": "WISH-004 wants low drag without rear instability. Rear wing stability in SLM is often hurt by small unpredictable flap twist and gap changes under load, which can trigger early separation or yaw sensitivity. Using separators as true bearing/constraint elements makes the SLM position more geometrically repeatable and allows designing profiles closer to the stability limit (less margin), achieving meaningful drag reduction while keeping braking-onset rear load loss under control (<5% target).",
+      "lay_summary": "Turn the required rear wing separators into precision bearing parts that keep the wing\u2019s moving flap extremely well controlled. That helps cut drag in low-drag mode without making the rear end nervous.",
+      "enabling_articles": [
+        "C3.11.7(b)(iv-v)",
+        "C3.11.6(c-h)"
+      ],
+      "regulatory_hook": "C3.11.7 mandates separators and requires they be arranged so the relationship between rear wing volumes can only change while the car is in motion in accordance with the adjuster system (C3.11.6). This creates an explicit, permitted design space for functional bearing/constraint components that govern flap motion and relationship during the two fixed positions and the transition.",
+      "feasibility_and_risk": "Feasible mechanically but tight tolerance, wear, and contamination (rubber pickup, debris) risks. Must ensure it cannot be interpreted as adding additional \u2018states\u2019 beyond the two fixed positions of C3.11.6. Also requires excellent correlation so the aero benefit is not lost to manufacturing variation.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "The core enabling citations (C3.11.7(b)(iv-v) and C3.11.6(c,d,g,h)) exist and substantively support the claim that separators must constrain/act as bearings while permitting relationship change only during the regulated two-position adjuster transition.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.11.7(b)(iv)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly requires separators to be designed/arranged so the relationship between Rear Wing Profiles volumes can only change whilst the car is in motion and in accordance with C3.11.6."
+            },
+            {
+              "article": "C3.11.7(b)(v)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires separators to be aligned to provide a bearing area (>=40mm2) at closest position, supporting the idea of functional bearing/constraint components governing flap/profile relationship."
+            },
+            {
+              "article": "C3.11.6(c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines that the system switches to one of two fixed positions (Corner Mode and Straight-Line Mode), anchoring the 'two fixed positions' aspect of the claim."
+            },
+            {
+              "article": "C3.11.6(d)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Sets a maximum transition time (<=400ms), supporting the existence of a defined transition between the two fixed positions."
+            },
+            {
+              "article": "C3.11.6(e)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Specifies the flap is driven by a single actuator; does not directly support the claim about separators/bearing/constraint components governing the relationship between wing volumes."
+            },
+            {
+              "article": "C3.11.6(f)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Specifies position sensor requirements; not directly relevant to the claim about separator arrangement enabling bearing/constraint components."
+            },
+            {
+              "article": "C3.11.6(g)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Requires any adjustment to maintain geometric relationship between all parts of RW Flap and compliance with bodywork regs (with an exception), consistent with a controlled/defined motion relationship during actuation."
+            },
+            {
+              "article": "C3.11.6(h)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States that except for failure or during transition, RW Flap can only have the two positions in (c), supporting the 'only changes during transition' premise referenced by C3.11.7(b)(iv)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core enabling citations (C3.11.7(b)(iv-v) and C3.11.6(c,d,g,h)) exist and substantively support the claim that separators must constrain/act as bearings while permitting relationship change only during the regulated two-position adjuster transition."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: separators can be bearings, but any intentional load/vibration-activated behaviour that yields a load-dependent flap/profile relationship outside the commanded transition would likely be treated as an illegal additional adjustment under C3.11.6(h)/(g)(i).",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.11.7(b)(iv) requires separators be designed/arranged so the relationship between volumes can only change while the car is in motion in accordance with C3.11.6, but it does not explicitly define whether separators may be engineered as functional kinematic/bearing devices that intentionally modify effective stiffness/clearance/friction characteristics under load/vibration. If the separator behaviour causes any load-dependent micro-positioning or hysteresis that results in a different flap/profile relationship outside the ECU-commanded transition (i.e., not strictly one of the two fixed positions of C3.11.6(c,h)), it could be viewed as an additional adjustment mechanism; however the text is not explicit on whether such compliant/bearing design is prohibited provided the flap still only occupies two macroscopic positions and the geometric relationship within RW Flap is maintained.",
+          "strongest_objection": "The concept risks creating a third, load-dependent \u201ceffective position\u201d (or load-dependent twist/closure of the gap) by using separator compliance/clearance that becomes active under vibration/load, which can be characterised as altering the relationship between Rear Wing Profiles and RW Flap other than during the ECU-controlled transition, conflicting with C3.11.6(c) and especially C3.11.6(h) (only two positions except failure/transition) and C3.11.6(g)(i) (geometric relationship between all parts of RW Flap must be maintained).",
+          "missed_objection": true,
+          "missed_objection_detail": "The proposal frames compliance mainly through C3.11.7(b)(iv-v), but the more direct regulatory risk is C3.11.6(h) and C3.11.6(g)(i): any separator-induced kinematic/clutch behaviour that changes the flap\u2019s position/attitude as a function of aerodynamic load (even subtly) can be interpreted as violating the \u201ctwo fixed positions only\u201d requirement and/or changing the internal geometric relationship of RW Flap (e.g., unintended twist control), regardless of separator bearing-area compliance.",
+          "summary": "GREY: separators can be bearings, but any intentional load/vibration-activated behaviour that yields a load-dependent flap/profile relationship outside the commanded transition would likely be treated as an illegal additional adjustment under C3.11.6(h)/(g)(i)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent\u2014using the mandated separators as engineered low-friction kinematic bearing elements is feasible in principle, with the main risks being wear/contamination and regulatory interpretation if it behaves like an extra state.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Separator used as a precision bearing/constraint is mechanically plausible, but wear, fretting, and debris/rubber pickup could rapidly change friction and clearances, degrading repeatability over a race distance.",
+            "If any designed-in compliance/clearance produces a load- or vibration-dependent effective third position, hysteresis, or variable gap beyond the two mandated end-stops, it risks being interpreted as an extra aerodynamic state rather than purely a bearing.",
+            "Local contact pressures at the \u226540 mm\u00b2 pad can still be high; material pairing, surface finish, and lubrication strategy must avoid galling and stick-slip that could create unintended twist or slow DRS transitions.",
+            "Thermal/UV/environmental stability of any polymeric bearing material (if used) and its creep under sustained load could shift the effective kinematics over time.",
+            "Tolerance stack-up and aero-elastic coupling: small build variations could negate the intended repeatability benefit unless tightly controlled in manufacture and assembly."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent\u2014using the mandated separators as engineered low-friction kinematic bearing elements is feasible in principle, with the main risks being wear/contamination and regulatory interpretation if it behaves like an extra state."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Radical: split/stacked primary heat exchangers high-forward to unlock ultra-narrow sidepod waist",
+      "car_area": "cooling",
+      "concept_description": "Re-architect cooling by splitting the primary heat exchanger capacity into multiple smaller aluminium cores (still C7.4-compliant) arranged high and forward inside the sidepod/engine cover volume: e.g., a two-tier stack (upper core inclined, lower core near-horizontal) with a short, high-pressure inlet duct and a controlled low-pressure exit path via engine cover louvre/rocket apertures. This frees the lower sidepod volume and allows a much narrower \u2018waist\u2019 and deeper undercut above the floor edge, prioritizing floor inlet quality over conventional radiator packaging. Plumbing is redesigned with shorter runs and better thermal isolation, and internal duct turning vanes are used to keep pressure losses low.",
+      "performance_mechanism": "This directly targets WISH-006 and WISH-007: by moving bulk cooling hardware away from the lower sidepod, the external sidepod shape can be optimized to deliver cleaner, higher-energy flow to the floor edge and diffuser inlet, improving downforce without enlarging inlets. Shorter charge/coolant paths reduce heat soak and pressure drop, improving charge-air temperature at worst-case conditions (aiming toward the -15\u00b0C goal) with no extra cooling drag because extraction is improved rather than inlet area increased.",
+      "lay_summary": "Move and split the radiators into a higher, more forward stack so the sidepods can be shaped almost entirely for aerodynamics. You get a cleaner feed to the floor and strong cooling without opening big, draggy inlets.",
+      "enabling_articles": [
+        "C3.1.1(a)(ii-iv)",
+        "C3.4.1",
+        "C3.16 (table)",
+        "C7.4",
+        "C3.8.1",
+        "C3.8.2",
+        "Appendix C2 (RV-SIDEPOD, RV-EC)",
+        "C3.16.9",
+        "C3.16.13"
+      ],
+      "regulatory_hook": "The regulations constrain external bodywork via RVs and aperture definitions, and specify primary heat exchanger materials/technology (C7.4), but largely do not prescribe radiator orientation, segmentation, or internal duct routing (C3.1.1, C3.4.1). Sidepod and engine cover concepts are open within RV-SIDEPOD/RV-EC and allowed inlet/exit apertures (C3.16.9, C3.16.13).",
+      "feasibility_and_risk": "High feasibility but major integration effort: crash structure packaging, center of gravity (higher mass), serviceability, and airflow uniformity across stacked cores are key risks. Thermal risk in traffic/safety car must be validated. Also dependent on Sporting/Financial constraints: development cost and homologation/parts limits not covered here.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Most cited enabling articles exist in the provided text and support the general argument about RV/aperture-based external constraints and heat-exchanger material/technology limits, but the specific Appendix C2 references to RV-SIDEPOD/RV-EC cannot be verified from the supplied excerpt, so the overall citation set is only partially verifiable.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.1.1(a)(ii-iv)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines cooling ducts (to the component cooled), PU inlet ducts (airbox to air filter), and primary heat exchangers as 'Bodywork', which supports the argument that these items are regulated as bodywork but does not itself prescribe their orientation/routing."
+            },
+            {
+              "article": "C3.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "States the only permissible sprung-mass bodywork includes items in C3.1.1(a)(ii)-(iv), assesses components independently, and allows post-assembly modifications to ducts/non-aero surfaces provided they don\u2019t become aero surfaces\u2014consistent with the claim that internal ducting/routing has some freedom (within bodywork framework)."
+            },
+            {
+              "article": "C3.16 (table)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Establishes a controlled system of permitted apertures defined by Aperture RVs, area limits, visibility and flux-direction constraints; this supports the claim that regs constrain external openings via RVs and aperture definitions."
+            },
+            {
+              "article": "C7.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C7.4.1 restricts primary heat exchanger core/header tank material (aluminium alloy), prohibits additive manufacturing of the core, and sets minimum tube/fin thickness and tube area\u2014supports the claim that materials/technology are specified."
+            },
+            {
+              "article": "C3.8.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines sidepod bodywork must lie within RV-SIDEPOD and away from the floor board, plus curvature limits and local exemptions; supports the idea that sidepod external volume/geometry is constrained by RV and surface rules (not internal radiator orientation)."
+            },
+            {
+              "article": "C3.8.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Defines engine cover bodywork must lie within RV-EC plus sectioning, obscuring RS-EC, curvature limits and additional constraints; supports the claim that engine cover concept is constrained by RV-EC and surface rules."
+            },
+            {
+              "article": "Appendix C2 (RV-SIDEPOD, RV-EC)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "The provided text includes Article C2 describing that Reference Volumes are defined in Appendix C2, but Appendix C2 itself (with RV-SIDEPOD and RV-EC definitions) is not provided here; cannot verify existence/content of those specific RV definitions from the supplied excerpt."
+            },
+            {
+              "article": "C3.16.9",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Permits a Sidepod Inlet aperture within a defined Aperture RV with max area 80,000 per side and placement constraint (above Z=275), consistent with 'allowed inlet apertures' framing."
+            },
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Permits an Engine Cover 'Rocket' efflux aperture within a defined RV, max area 100,000 per side, rearward placement constraint (rearward of X=-55R), and allows up to two apertures per side subject to total area and being within a single RV instance\u2014supports 'allowed exit apertures' framing."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Most cited enabling articles exist in the provided text and support the general argument about RV/aperture-based external constraints and heat-exchanger material/technology limits, but the specific Appendix C2 references to RV-SIDEPOD/RV-EC cannot be verified from the supplied excerpt, so the overall citation set is only partially verifiable."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Radiator stacking high/forward is not explicitly prohibited, but legality is highly detail-dependent on whether the required sidepod inlet and engine-cover exit apertures can be executed to satisfy the strict C3.16 aperture visibility/non-overlap/flux-direction rules and on how the multiple exchanger cores are classified and assessed as Bodywork under C3.4.1.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept is broadly allowed (radiator segmentation/orientation and internal duct routing are not directly prescribed), but legality hinges on geometric details not specified: (1) whether the required sidepod inlet aperture(s) can still be realised as C3.16.9-compliant mathematical surfaces fully coincident with the sidepod surface, simply connected, within the translated/rotated Aperture RV, and fully visible from the front (C3.16 a\u2013f), given the proposal of a very short, high-pressure inlet and aggressive undercut; and (2) whether the intended engine-cover louvre/rocket exits can be formed using only the permitted engine cover apertures (e.g., C3.16.11/12/13) without overlap (C3.16(g)), while meeting the direction/flux constraints where specified (notably C3.16.13 requires Rear efflux) and while the engine cover still complies with RV-EC and curvature/visibility constraints (C3.8.2). Without the exact external aperture geometry and internal flow path, reasonable engineers could disagree on compliance with the aperture visibility/flux requirements and the bodywork group boundaries in C3.4.1/C3.1.1.",
+          "strongest_objection": "The strongest legality risk is that the desired exit strategy (engine cover louvre/rocket apertures) could fail the aperture rules: apertures must be simply connected, non-overlapping, fully coincident with the relevant bodywork surface, and (for C3.16.13) only result in flux through the aperture in the stated direction (Rear efflux) relative to the bodywork (C3.16(b)(c)(g)(h) and C3.16.13). A complex low-pressure exit path that relies on local suction, crossflow, or recirculation can be argued to create non-rearward (or bidirectional) flux through parts of the aperture, or to require multiple/overlapping apertures beyond what is permitted by the specific engine-cover aperture definitions.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on radiator material/technology (C7.4) and general freedom of internal layout (C3.1.1/C3.4.1) but underplays that primary heat exchangers are themselves Bodywork (C3.1.1(a)(iv)) and therefore each core must comply as an independent Bodywork component under C3.4.1, including being assessable pre-trim/fillet/apertures and fitting within an allowed bodywork group classification. If the cores (or their exposed faces) are in contact with the external airstream through inlets/exits, their geometry and placement must not be used to achieve compliance with, or circumvent, the bodywork regulations (C3.4.1 last paragraph). This can become contentious if the stacked cores are positioned to act as aerodynamic devices or to influence external flow beyond cooling intent.",
+          "summary": "Radiator stacking high/forward is not explicitly prohibited, but legality is highly detail-dependent on whether the required sidepod inlet and engine-cover exit apertures can be executed to satisfy the strict C3.16 aperture visibility/non-overlap/flux-direction rules and on how the multiple exchanger cores are classified and assessed as Bodywork under C3.4.1."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is evident\u2014stacked, high/forward multi-core cooling with controlled extraction is plausible, with the main risks being aero-thermal integration, compliance/packaging around crash structures, and cooling robustness in yaw/traffic.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Raised mass of coolant/cores increases CG and polar moment; may hurt transient performance and ride/roll sensitivity even if aero improves.",
+            "Packaging risk with side impact structures, cooling inlet duct volume, and maintaining compliant bodywork openings (C7.4) while achieving the intended extraction path.",
+            "Non-uniform face flow and upstream/downstream interference between stacked cores can reduce effective UA; needs careful ducting, sealing, and possibly flow-balancing to avoid one core starving the other.",
+            "Hot-air recirculation risk (especially with engine cover louvres/rocket exits) and sensitivity to yaw/traffic; could worsen cooling in low-speed or dirty-air conditions.",
+            "Thermal soak into engine cover/upper bodywork and nearby electronics/hydraulics; insulation and heat shielding become more critical.",
+            "Serviceability and bleed/fill complexity with multi-core high-mounted plumbing; trapped air and local boiling margin must be managed.",
+            "Shorter plumbing is plausible, but routing must still respect suspension/gearbox/ERS packaging; pressure drop gains may be modest versus core/duct losses."
+          ],
+          "summary": "No basic physics or packaging impossibility is evident\u2014stacked, high/forward multi-core cooling with controlled extraction is plausible, with the main risks being aero-thermal integration, compliance/packaging around crash structures, and cooling robustness in yaw/traffic."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Deep-sculpted louvre \u2018mask\u2019 with hidden internal multi-path extraction (direction=None breathing)",
+      "car_area": "cooling",
+      "concept_description": "Use the Engine Cover Louvre Cooling aperture as a shallow compliant-visible skin (\u2018mask\u2019) meeting the 50 mm visible-exposed-surface constraint, but place aggressive internal duct turning vanes and a split extraction network deeper inside the engine cover. One path pulls hot radiator air to a low-pressure zone for efficient extraction; a second path provides pressure relief/breathing for internal cavities and actuator bays, allowed to be bi-directional because direction is None. The physical change is a multi-path internal duct box behind the louvre with hidden guide vanes and a plenum that separates cooling extraction from cavity breathing, without making those internals visible from angles perpendicular to X.",
+      "performance_mechanism": "WISH-008 seeks cooling exits that act as aero devices with low drag and stability. Efficient extraction reduces required inlet area (drag reduction), and separating \u2018breathing\u2019 from core extraction stabilizes mass flow during yaw and active-aero mode changes (less coupling between external pressure changes and radiator performance). This yields more consistent cooling in traffic and lets us run tighter bodywork without thermal risk.",
+      "lay_summary": "Design the louvre outlet so the visible opening is simple, but the inside is a carefully shaped duct system that extracts cooling air efficiently and stabilizes it in yaw. That lets us run smaller inlets and keep the rear aero cleaner.",
+      "enabling_articles": [
+        "C3.16.11(ii)",
+        "C3.4.1",
+        "C3.16(c)",
+        "C3.16(h)"
+      ],
+      "regulatory_hook": "C3.16.11 constrains only what is visible (exposed surfaces within 50 mm when viewed perpendicular to X) and states the louvre aperture has direction \u201cNone,\u201d meaning flux direction is not assessed per C3.16(h). C3.4.1 allows post-assembly modifications to ducts and non-aerodynamic surfaces, enabling complex internal ducting behind a compliant visible skin.",
+      "feasibility_and_risk": "Feasible but packaging-intensive; must ensure hidden internals are not \u2018visible\u2019 under the prescribed viewing checks and do not create prohibited external aerodynamic surfaces. Risk: thermal management becomes more sensitive to manufacturing tolerances and sealing quality. Also depends on how FIA interprets \u2018incidental flows\u2019 and internal cavity breathing\u2014needs conservative design and pre-briefing.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited enabling articles exist and, taken together, they support the argument that C3.16.11(ii) constrains only visible exposed surfaces while C3.16(h) removes flux-direction assessment when no direction is stated, and C3.4.1 permits post-assembly modifications to ducts/non-aero surfaces subject to not creating aerodynamic surfaces.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.16.11(ii)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly limits the rule to 'any visible exposed surfaces' when viewed from outside at angles perpendicular to the X-axis, requiring those visible exposed surfaces to lie within 50mm of the untrimmed surface; it does not regulate non-visible internal geometry."
+            },
+            {
+              "article": "C3.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and states that after final assembly, modifications are allowed to ducts and non-aerodynamic surfaces provided the modifications do not result in the surfaces becoming Aerodynamic Surfaces; this supports the claim that post-assembly changes to internal ducting/non-aero surfaces are permitted (subject to that condition and FIA inspection of removed geometry)."
+            },
+            {
+              "article": "C3.16(c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and requires the aperture to be fully coincident with the surface of the stated bodywork component (and permitted fillets/edge radii), consistent with treating the aperture as defined on the bodywork surface rather than enabling arbitrary 'internal' apertures."
+            },
+            {
+              "article": "C3.16(h)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and states that apertures may only result in flux through the aperture in the stated direction, and 'if no direction is stated, the flux direction will not be assessed'; this supports the claim about 'None' meaning flux direction is not assessed for that aperture entry."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited enabling articles exist and, taken together, they support the argument that C3.16.11(ii) constrains only visible exposed surfaces while C3.16(h) removes flux-direction assessment when no direction is stated, and C3.4.1 permits post-assembly modifications to ducts/non-aero surfaces subject to not creating aerodynamic surfaces."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not an explicit per-se breach if nothing beyond 50mm is visible under the specified viewing condition, but likely challengeable under C3.16.11(ii) visibility/50mm interpretation and the permissibility of intentional multi-path internal flow usage.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.11(ii) regulates only 'visible exposed surfaces' when viewed from outside at any angle perpendicular to X and requires those visible exposed surfaces to be within 50mm of the untrimmed surface; it does not explicitly limit non-visible internal geometry. However, the concept relies on a very particular interpretation of what counts as an 'exposed surface' and what qualifies as 'visible' under the prescribed view condition. If the FIA deems internal duct vanes/plenums behind a louvre to be part of the aperture\u2019s relevant exposed surfaces (e.g., visible through the aperture from the relevant perpendicular-to-X external viewpoints), then the 50mm constraint could be breached. Additionally, C3.16(h) states flux direction is not assessed when no direction is stated, but this does not explicitly grant permission to create a deliberate second functional flowpath (pressure relief/breathing) through the same aperture; the rules are silent on multi-path usage for non-cooling cavity ventilation via the louvre aperture, creating an interpretation-dependent area.",
+          "strongest_objection": "C3.16.11(ii) can be read as an anti-'hidden aero/ducting' provision: if any of the internal turning vanes, splitters, or plenum walls are visible from any external view whose line-of-sight is perpendicular to X (looking at the car from any Y/Z angle), then those visible surfaces must all lie within 50mm of the untrimmed engine cover surface; a deep duct box with guide vanes and a split network is likely to create visible surfaces beyond 50mm through the louvre opening from at least some such perpendicular-to-X viewpoints, making it non-compliant on measurement.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument over-relies on C3.16(h) ('direction None') to justify bidirectional/secondary functional flows, but C3.16(h) only removes direction assessment; it does not override the broader principle in C3.4.1 prohibiting using non-bodywork components/hidden geometry to achieve compliance, and it does not confer an affirmative right to use an aperture for unrelated cavity breathing if that hidden ducting becomes (or is judged to function as) an aerodynamic device or creates additional effective apertures/flow exits elsewhere.",
+          "summary": "GREY: not an explicit per-se breach if nothing beyond 50mm is visible under the specified viewing condition, but likely challengeable under C3.16.11(ii) visibility/50mm interpretation and the permissibility of intentional multi-path internal flow usage."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and thermally plausible as an internal multi-path ducting/plenum approach behind a compliant louvre, with the main risks being sealing/pressure-loss/heat-soak and FIA interpretation rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "High sensitivity to sealing/leakage between the extraction path and the cavity-breathing path; unintended crossflow can reduce radiator \u2206p and make cooling inconsistent.",
+            "Added internal duct/vanes/plenum volume may be hard to package within the engine cover while maintaining required minimum clearances to hot hardware (exhaust/turbine, MGU-H area) and avoiding local heat soak of composites/actuators.",
+            "Internal turning vanes in a hot, dirty flow are prone to fouling/erosion and can create significant pressure loss if radii are tight\u2014risking worse extraction than a simpler exit.",
+            "Bi-directional \u201cbreathing\u201d paths can ingest hot wake air at low speed/high yaw if the external pressure field reverses; may cause unpredictable component temperatures unless carefully checked across the map.",
+            "Regulatory interpretation risk: even if not visible from prescribed views, the FIA may scrutinize whether internal geometry constitutes an aerodynamic device influencing external flow or violates bodywork/cooling outlet definitions\u2014would need early clarification."
+          ],
+          "summary": "Physically and thermally plausible as an internal multi-path ducting/plenum approach behind a compliant louvre, with the main risks being sealing/pressure-loss/heat-soak and FIA interpretation rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Charge-air thermal architecture: ultra-short, insulated intake ducting with halo-conditioned front visibility compliance",
+      "car_area": "powertrain",
+      "concept_description": "Re-route the engine intake system to minimize heat soak and volume by placing the plenum and charge-air cooling hardware as close as practical to the intake inlets while keeping ducts/heat exchangers side-invisible (perpendicular-to-X visibility rule). Shape the intake inlets so they are fully front-visible only in the halo-removed inspection condition, but when the halo and attached fairings are installed they act as a flow conditioner (turning/smoothing inflow before it reaches the inlet plane) without changing the inlet\u2019s defined geometry. Use high-performance thermal insulation on charge pipes and a compact intercooler placement that exploits a strong pressure differential to a controlled exit.",
+      "performance_mechanism": "WISH-007 targets -15\u00b0C intake temp at worst conditions without extra drag. Shorter duct length and reduced internal volume cut heat pickup and improve transient response; better inlet flow quality reduces compressor work and can reduce discharge temperature for the same boost. If cooling extraction is efficient, we avoid enlarging inlets, preserving aero. Net is improved knock margin and repeatable power delivery in hot/high-altitude races.",
+      "lay_summary": "Make the intake and charge-air path shorter and better insulated, and shape the intake so the flow arrives cleaner at the compressor. You get cooler, denser air and better throttle response without opening up the bodywork.",
+      "enabling_articles": [
+        "C5.6.1",
+        "C12.4.2",
+        "C3.13.4"
+      ],
+      "regulatory_hook": "C5.6.1 defines a specific visibility condition for intake inlets (front view with halo removed), which permits inlet concepts that are compliant in that configuration while allowing surrounding bodywork/halo fairings to condition the flow in normal running. C3.13.4 restricts ducts/heat exchangers from being visible from outside at angles perpendicular to X prior to apertures, guiding duct routing but not forbidding compact placement.",
+      "feasibility_and_risk": "Medium-high feasibility; must be very careful that halo-attached parts do not redefine the inlet or create a separate inlet path. Thermal insulation materials must withstand underbody/engine bay temperatures and be compliant with any fire/material rules not included here. Packaging near the roll structure and crash volumes is a major constraint.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "All cited articles exist and, as written, they support the concept\u2019s core compliance arguments about the intake visibility assessment condition (with halo removed) and the ducts/heat exchanger non-visibility requirement when viewed perpendicular to the X-axis.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly imposes a visibility test: the intake inlet(s) must be visible in their entirety from the front of the car with no driver seated and with the secondary roll structure (halo) and attached parts removed (via reference to C12.4.2). This supports the claim that compliance is assessed in that configuration."
+            },
+            {
+              "article": "C12.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It defines the Secondary Roll Structure (halo) and is correctly referenced by C5.6.1 for the 'halo removed' assessment condition; while it does not itself define visibility, it supports the cited compliance setup by identifying the component to be removed."
+            },
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It requires ducts and primary heat exchangers not be visible from outside at any angle perpendicular to the X-axis, assessed with specified bodywork present but before permitted apertures are applied. This supports the claim that it guides routing/packaging by a visibility criterion rather than an explicit placement ban."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist and, as written, they support the concept\u2019s core compliance arguments about the intake visibility assessment condition (with halo removed) and the ducts/heat exchanger non-visibility requirement when viewed perpendicular to the X-axis."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the halo-removed visibility test supports the concept\u2019s reading, but using halo-attached parts to materially condition/duct intake flow in the running configuration risks being deemed an impermissible hidden/ducted inlet and/or could trip C3.13.4 packaging visibility constraints.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C5.6.1 requires the engine intake inlets to be \u201cvisible in their entirety\u201d only in a specific inspection condition (front view, no driver, halo and attached parts removed). The concept relies on halo/halo-fairing geometry in the running configuration to condition/turn/smooth flow before the inlet plane while claiming not to change the inlet\u2019s defined geometry. The regulations provided do not explicitly state whether, in the normal assembled car, bodywork/halo-attached parts may partially occlude the inlet, form a pre-entry duct, or act as a flow-conditioning device, provided the inlets satisfy the visibility requirement in the halo-removed condition. Whether such halo-attached shaping is considered an impermissible part of the intake inlet/duct system (effectively relocating/adding inlet functionality) versus permissible surrounding bodywork is not resolved by the cited text.",
+          "strongest_objection": "\u201cVisible in their entirety\u201d in C5.6.1 is likely intended to prevent hidden/ducted intakes and pre-inlet aerodynamic devices; if the halo or parts attached to it, when installed, materially mask the inlets from a front view or functionally create a secondary inlet mouth / pre-duct (i.e., the airflow first \u2018enters\u2019 a bodywork-defined passage before reaching the C5.6.1 inlet plane), this can be argued to defeat the purpose/spirit of limiting the inlet geometry/location to a clearly defined, exposed opening on a single X plane.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept\u2019s own compliance argument focuses on inlet visibility and side-invisibility of ducts/heat exchangers, but it under-addresses that C3.13.4 forbids ducts/primary heat exchangers being visible from outside at any angle perpendicular to X (with bodywork present, before apertures). A compact intercooler/charge-cooler placed \u201cas close as practical to the intake inlets\u201d near the upper bodywork may be difficult to package without becoming side-visible in this assessment; if any part of the ducting/heat exchanger is visible in that perpendicular-to-X side view, it would be a clear breach of C3.13.4.",
+          "summary": "GREY: the halo-removed visibility test supports the concept\u2019s reading, but using halo-attached parts to materially condition/duct intake flow in the running configuration risks being deemed an impermissible hidden/ducted inlet and/or could trip C3.13.4 packaging visibility constraints."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "The concept is physically plausible and buildable in principle, with the main risks being regulatory interpretation of the halo/inlet interaction and real-world packaging/thermal performance trade-offs rather than any fundamental impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Any halo-attached fairing acting as a pre-inlet flow conditioner risks being judged as altering the effective inlet geometry/area or creating an auxiliary inlet path; legality hinges on very tight interpretation and measurement of the inlet definition with all parts fitted.",
+            "Plenum/intercooler proximity to the intake/roll structure is heavily constrained by survival cell, roll hoop structure, and side impact/crash volumes; the concept may simply not package within mandatory structures even if physically possible.",
+            "Achieving a sustained -15\u00b0C delta at worst-case (hot/altitude) without additional drag is not guaranteed; heat exchanger effectiveness typically requires either more frontal area/pressure loss or higher cooling-air mass flow, which usually carries aero or cooling-exit penalties.",
+            "Strong pressure-differential extraction via a controlled exit can interact with rear aero and cooling architecture; risk of upsetting local flow or requiring exits that become aerodynamically costly.",
+            "High-performance insulation is plausible but must meet flammability/temperature limits and survive oil/fuel exposure and vibration; durability and serviceability could be limiting."
+          ],
+          "summary": "The concept is physically plausible and buildable in principle, with the main risks being regulatory interpretation of the halo/inlet interaction and real-world packaging/thermal performance trade-offs rather than any fundamental impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "No-MGU-H turbo response: low-inertia turbo + tuned manifold volumes aided by non-ERS ancillary energy buffer",
+      "car_area": "powertrain",
+      "concept_description": "Pursue a low-inertia turbocharger architecture (smaller, lighter rotating group, optimized compressor/turbine trim) paired with deliberately minimized plenum and charge-pipe volumes to reduce filling time. To prevent transient electrical loads (pumps/actuators) from stealing HV power during corner exits, add a dedicated non-ERS energy buffer (e.g., LV battery or hydraulic accumulator) sized up to the allowed 300 kJ that supplies high transient ancillary power and recovers limited energy per lap within the stated caps. This keeps MGU-K torque-fill more consistent and available for anti-lag torque blending without adding software \u2018tricks\u2019\u2014it\u2019s a hardware power architecture change.",
+      "performance_mechanism": "WISH-009 wants 100\u2013200 ms better time-to-torque without thermal/efficiency penalty. Reduced air-path volume and rotor inertia directly shorten boost rise time; stabilizing ancillary electrical demand prevents momentary HV droop or power limitation that would otherwise reduce MGU-K torque fill during the same transient. The combined effect is earlier, smoother throttle application and lower rear slip energy on exit.",
+      "lay_summary": "Make the turbo and intake system respond faster by reducing inertia and air volume, and add a small separate energy buffer so pumps/actuators don\u2019t rob power during corner exits. The car picks up drive sooner and protects the rear tyres.",
+      "enabling_articles": [
+        "C5.2.18",
+        "C5.11.2",
+        "C5.2.16"
+      ],
+      "regulatory_hook": "C5.2.18 explicitly permits non-ERS stored energy up to 300 kJ with limits on high-rate recovery, enabling an ancillary-dedicated buffer. C5.11.2 constrains energy flow to the ERS HV bus, so the buffer must remain outside HV propulsion energy paths, but it is allowed for ancillaries if designed to be verifiable by inspection.",
+      "feasibility_and_risk": "Architecture-level but buildable; risk is mass/packaging and proving to FIA that the buffer cannot feed the HV bus under normal operation. Also depends on detailed PU/ERS energy flow definitions and wiring rules beyond excerpts here. Turbo inertia reduction must be balanced against peak power and compressor efficiency; too small hurts top-end and heat rejection.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the core enabling use of C5.2.18 is overstated/mischaracterized as an explicit permission for a non-ERS ancillary energy buffer, whereas the article is a limiting cap and the broader C5.2 framework restricts non-ERS harvesting/propulsion devices.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.2.18",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.2.18 sets a limit on non-ERS cumulative stored energy in the Power Unit (should not be higher than 300kJ) and limits high-rate recovery (>2kW) to 20kJ per lap; it does not \"explicitly permit\" adding an ancillary-dedicated buffer\u2014it's phrased as a cap, and other articles (notably C5.2.1) restrict non-ERS energy harvesting/propulsion devices."
+            },
+            {
+              "article": "C5.11.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C5.11.2 does constrain energy flow by prohibiting electrical energy flowing from any ancillary toward any DC pole of the ERS HV DC bus (with a narrow <100kJ battery exception for ERS start/stop that must not supply energy under normal operation) and requires it be verifiable by inspection."
+            },
+            {
+              "article": "C5.2.16",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.2.16 limits stored energy on ERS electronic components (other than the ES) to 1000J; it does not provide an enabling basis for a 300kJ non-ERS buffer for ancillaries."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the core enabling use of C5.2.18 is overstated/mischaracterized as an explicit permission for a non-ERS ancillary energy buffer, whereas the article is a limiting cap and the broader C5.2 framework restricts non-ERS harvesting/propulsion devices."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Turbo volume/inertia optimisation is OK, but the proposed non-ERS 300kJ transient buffer is legality-grey because it can easily become an unpermitted additional energy-harvesting/storage system depending on how it is charged, classified (PU vs ancillary), and isolated from propulsion/ERS paths.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The low-inertia turbo + minimized plenum/charge volumes is not restricted by the cited articles and appears permissible. The dedicated non-ERS energy buffer is the grey part: C5.2.18 allows up to 300kJ non-ERS stored energy in the Power Unit, but the regulations provided do not define (i) what devices qualify as being 'in the Power Unit' versus being an ancillary system, (ii) how/where such a buffer may be charged (e.g., from the ES/HV bus, from an alternator-like device, from kinetic/hydraulic recovery), and (iii) what measurement/architecture requirements apply to ensure it cannot indirectly support propulsion or ERS energy flow. Depending on implementation, it could be interpreted either as permitted non-ERS storage within the 300kJ cap, or as an unpermitted energy-harvesting/propulsion-adjacent system outside ERS policing.",
+          "strongest_objection": "C5.2.1 prohibits any device other than the ICE and ERS-K from harvesting energy; a 'hydraulic accumulator' (or any buffer) that is intentionally 'recovering energy per lap' risks being an additional energy-harvesting system unless the recovery is purely from sources already permitted and does not constitute separate harvesting (and is demonstrably not used, even indirectly, to influence propulsion). The moment the buffer is charged by recovering vehicle/PU energy (braking, exhaust, turbo shaft, drivetrain, etc.) it becomes very hard to argue it is not an additional harvester contrary to C5.2.1.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument leans on C5.11.2 (no energy flow from ancillaries to the ERS HV DC bus), but that does not address the bigger risk: if the buffer is charged from any recovery mechanism, it may breach C5.2.1 (non-ERS harvesting). Also, if the buffer is implemented as an 'ancillary battery' >100kJ and/or capable of supplying energy under normal ERS operation, it may be challenged under C5.11.2\u2019s allowance only for <100kJ batteries for ERS start-up/shut-down safety/control purposes.",
+          "summary": "Turbo volume/inertia optimisation is OK, but the proposed non-ERS 300kJ transient buffer is legality-grey because it can easily become an unpermitted additional energy-harvesting/storage system depending on how it is charged, classified (PU vs ancillary), and isolated from propulsion/ERS paths."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing here violates basic physics or is inherently unbuildable; it\u2019s a plausible transient-response architecture, with the main potential showstopper being regulatory compliance of an added non-ERS energy buffer rather than engineering feasibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "F1 PU regulations tightly define energy storage and electrical systems; adding a separate accumulator/battery may be prohibited or heavily constrained (even if it cannot feed the HV bus), so legality is the biggest risk rather than physics/buildability.",
+            "Very small plenum/charge volumes can create control/driveability issues (pressure pulsation, compressor surge margin during transients) and may force compromises in compressor map selection or wastegate strategy.",
+            "Lower turbo inertia via smaller rotating group is physically feasible but can trade peak airflow/efficiency and raise exhaust backpressure/thermal load at high power; could hurt top-end or cooling margins if pushed too far.",
+            "Packaging/mass/CG: an additional buffer plus power electronics/lines adds weight and integration complexity in already dense PU real estate; benefit must exceed the penalty."
+          ],
+          "summary": "Nothing here violates basic physics or is inherently unbuildable; it\u2019s a plausible transient-response architecture, with the main potential showstopper being regulatory compliance of an added non-ERS energy buffer rather than engineering feasibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Fuel collector active pressure stabilisation (cavitation-avoidance piston system) for torque repeatability",
+      "car_area": "powertrain",
+      "concept_description": "Implement the permitted collector pressurisation via a piston/air system with high bandwidth pressure regulation to suppress low-pressure fuel circuit transients during high lateral/longitudinal acceleration and during rapid throttle changes. The system is explicitly tuned and instrumented to keep primer pump inlet pressure above cavitation at all times, but the practical outcome is a much more stable feed pressure to the HP pump and injectors. Physical changes: collector piston design, pressure regulator, accumulative volume sizing, and damping orifices to prevent oscillation.",
+      "performance_mechanism": "Fuel pressure transients can cause rail pressure ripple, injector flow variability, and torque jitter\u2014especially in long corners and during aggressive transients, which harms traction and drivability. Stabilizing the low-pressure side reduces the probability of cavitation events and improves combustion stability, allowing more consistent torque delivery out of slow corners and during short lifts (supports WISH-009\u2019s transient response aim) without increasing measured fuel flow.",
+      "lay_summary": "Use an allowed fuel collector pressurisation system to keep fuel supply pressure stable through corners and throttle changes. The engine responds more consistently and the driver can apply throttle earlier with fewer traction disturbances.",
+      "enabling_articles": [
+        "C6.6.6",
+        "C5.9.5",
+        "C5.9.6"
+      ],
+      "regulatory_hook": "C6.6.6 permits increasing collector pressure using air on the free surface or a piston system for the sole purpose of avoiding cavitation. Since C5.9.5 prohibits storing/recycling fuel to increase flow after the measurement point, the design must focus strictly on pressure stability and cavitation avoidance, not flow enhancement.",
+      "feasibility_and_risk": "Feasible (motorsport fuel systems already use accumulators), but legality risk hinges on demonstrating \u2018sole purpose\u2019 is cavitation prevention. Requires strong test evidence and conservative pressure targets. Also adds complexity, potential failure modes, and must respect the 0.25 L fuel outside survival cell limit (C5.9.6) via careful volume accounting.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the key enabling premise attributed to C6.6.6 (permission to increase collector pressure via air/piston solely to avoid cavitation) is not present in the provided C6.6.6 text, even though C5.9.5 does support the anti-flow-increase/anti-recycle statement.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C6.6.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The provided C6.6.6 text is a table/schematic classification entry about fuel system hydraulic layout/components and FIA approval of additional parts; it does not state that collector pressure may be increased using air on the free surface or a piston system, nor does it mention cavitation."
+            },
+            {
+              "article": "C5.9.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "It explicitly prohibits any device/system/procedure whose purpose/effect is to increase fuel flow rate or to store and recycle fuel after the measurement point, aligning with the claim's statement about forbidding storage/recycling to increase flow after the measurement point."
+            },
+            {
+              "article": "C5.9.6",
+              "exists": true,
+              "supports_claim": false,
+              "note": "It limits the amount of fuel kept outside the Survival Cell to 0.25 litres (only what is necessary for normal running). It does not directly support the claim about focusing strictly on pressure stability/cavitation avoidance or prohibiting flow enhancement (that prohibition is in C5.9.5)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the key enabling premise attributed to C6.6.6 (permission to increase collector pressure via air/piston solely to avoid cavitation) is not present in the provided C6.6.6 text, even though C5.9.5 does support the anti-flow-increase/anti-recycle statement."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Collector pressurisation for cavitation avoidance is allowed in principle, but using high-bandwidth regulation and accumulator-like volume to materially alter pressure dynamics risks being classed as a C5.9.5-prohibited flow-increasing/accumulating device and is therefore a regulatory grey area.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C6.6.6 clearly allows collector pressurisation (air on free surface or piston) for the sole purpose of avoiding cavitation, but it does not define objective criteria for when a system\u2019s \"purpose\" or \"effect\" becomes fuel-flow enhancement rather than cavitation avoidance. C5.9.5 prohibits any device whose purpose and/or effect is to increase flow rate or to store and recycle fuel after the measurement point, yet a high-bandwidth pressurised collector with accumulative volume and damping could be argued to function as an accumulator that alters downstream pressure dynamics and thus the instantaneous flow capability of the LP circuit feeding the HP pump. Whether that constitutes an impermissible \"effect\" (even if calibrated to prevent cavitation) is not unambiguously resolved by the provided text, and would hinge on FIA interpretation and any additional schematic/approval constraints referenced in C6.6 (\"necessary for the proper behaviour... subject to approval\").",
+          "strongest_objection": "Even if framed as cavitation avoidance, the combination of added accumulative volume plus active, high-bandwidth pressure regulation can act as an energy/pressure accumulator in the low-pressure system, smoothing or boosting the inlet conditions of the HP pump during transients; that can materially change the instantaneous fuel delivery capability and/or allow operation closer to the fuel-flow limit without the pressure drops that would otherwise occur\u2014bringing it within C5.9.5 as a device with the effect of increasing fuel flow rate (or behaving like stored/recycled fuel/pressure) after the measurement point, and risking non-constant sub-circuit pressures when above 90% of max flow.",
+          "missed_objection": true,
+          "missed_objection_detail": "A stronger line of attack than the concept\u2019s own focus on C5.9.5 \"storage/recycling\" is the second sentence of C5.9.5: when fuel flow is above 90% of the maximum, \"fuel pressures must remain constant in each sub-circuit.\" A deliberately high-bandwidth controller implies pressure modulation; even if it reduces oscillations, any active regulation that causes measurable pressure variation in any defined sub-circuit (LP/collector/HP feed) at high flow could be deemed non-compliant unless it demonstrably holds pressures constant (not merely more stable) within FIA-defined tolerances.",
+          "summary": "Collector pressurisation for cavitation avoidance is allowed in principle, but using high-bandwidth regulation and accumulator-like volume to materially alter pressure dynamics risks being classed as a C5.9.5-prohibited flow-increasing/accumulating device and is therefore a regulatory grey area."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible or obviously unbuildable here\u2014it's a plausible accumulator/regulated-collector approach, with the main risks being legality interpretation, packaging/volume limits, and control/oscillation robustness.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory/legality risk: a deliberately high-bandwidth active pressure regulation system could be interpreted as a performance device rather than solely cavitation prevention; needs a clear compliance argument and evidence.",
+            "Packaging and volume accounting: any added accumulator/collector/piston volume must stay within the allowed fuel volume outside the survival cell and meet any homologation/installation constraints.",
+            "Dynamic stability: high-bandwidth regulation plus compliant volumes can create pressure oscillations/water-hammer; requires careful damping/orifice sizing and robust control to avoid introducing the very transients you\u2019re trying to suppress.",
+            "Reliability/failure modes: piston/regulator seizure, sensor drift, or control fault could starve the HP pump or over-pressurize the low-pressure circuit; needs fail-safe behavior and mechanical pressure relief."
+          ],
+          "summary": "Nothing is physically impossible or obviously unbuildable here\u2014it's a plausible accumulator/regulated-collector approach, with the main risks being legality interpretation, packaging/volume limits, and control/oscillation robustness."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-014",
+      "headline": "Wheel-wake sealing network: fairing-to-wheel-bodywork flexible seals as quasi-skirt for floor-edge protection",
+      "car_area": "aero_bodywork",
+      "concept_description": "Develop a multi-stage flexible seal system between suspension/driveshaft fairings and wheel bodywork (and adjacent front bodywork/engine cover where permitted), using overlapping \u2018brush\u2019 and lip seal geometries within allowed seal volumes and fillet regions. The seals are designed to maintain a tight aerodynamic seal through steering and suspension travel, minimizing crossflow from the wheel region into the floor edge and reducing the sensitivity of the underfloor to wheel-wake variations. Physical changes are the seal elements, their carriers integrated into fairings, and the mating features on wheel bodywork.",
+      "performance_mechanism": "This targets WISH-002 and WISH-006 indirectly: protecting the floor edge from wheel-wake ingestion reduces underfloor performance loss in yaw and in traffic, widening the operating window and making balance more stable. Additionally, better sealing can reduce cooling-air leakage paths that add drag. The mechanism is primarily leakage management and underfloor inflow quality, improving consistency rather than only peak downforce.",
+      "lay_summary": "Add carefully designed flexible seals around the suspension fairings and wheel bodywork to reduce unwanted air leakage into the floor edge. The underfloor becomes more consistent in yaw and when following other cars.",
+      "enabling_articles": [
+        "C3.2.2",
+        "C3.17.7",
+        "C3.14.2(b-c)",
+        "Appendix C1 (Aerodynamic Seal)",
+        "C10.3.6(b)",
+        "C3.17.1"
+      ],
+      "regulatory_hook": "While bridging sprung mass to ground is prohibited (C3.2.2), the rules explicitly allow minimal flexible components to maintain an Aerodynamic Seal between fairings and wheel/bodywork (C3.17.7), and require certain wheel seals (C3.14.2). Suspension members must be faired if non-circular and those fairings are sealed internally (C3.17.1, C10.3.6(b)), enabling an integrated seal network without ground contact.",
+      "feasibility_and_risk": "Feasible but requires robust materials for wear, heat, debris, and repeated motion; sealing performance can degrade quickly. FIA may scrutinize whether the seals are \u2018minimal\u2019 and whether they are effectively functioning as prohibited skirts\u2014must avoid any ground-proximity sealing intent. Performance sensitivity to damage is a risk in racing conditions.",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The core sealing permissions/requirements (C3.17.7, C3.14.2(b-c), C3.17.1) and the ground-bridging prohibition (C3.2.2) are supported, but the citation to 'Appendix C1 (Aerodynamic Seal)' is not substantiated by the provided text and C10.3.6(b) is misused for the internal-sealing point.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.2.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly states that any device/structure designed to bridge the gap between the sprung part of the car and the ground is strictly prohibited."
+            },
+            {
+              "article": "C3.17.7",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly permits minimal flexible components between suspension/driveshaft fairings and listed bodywork/structures to maintain an Aerodynamic Seal while allowing suspension travel; supports the 'minimal flexible components to maintain a seal' point (within the listed interfaces and shape limits)."
+            },
+            {
+              "article": "C3.14.2(b-c)",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists; (b) requires Drum Bodywork be fitted with an Aerodynamic Seal between the Drum and the axle (continuous 360\u00b0, etc.) and (c) allows flexible seals between the Drum and Wheel Rim inboard volume\u2014this supports the claim that certain wheel/drum seals are required/allowed."
+            },
+            {
+              "article": "Appendix C1 (Aerodynamic Seal)",
+              "exists": false,
+              "supports_claim": false,
+              "note": "Not supported by provided text: the excerpt labeled 'C1' is general regulatory framework and fuel/definition content, and within C3.17.7(e) Appendix C1 is referenced for 'Gearbox Case' definition, not an 'Aerodynamic Seal' definition/appendix."
+            },
+            {
+              "article": "C10.3.6(b)",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists, but says the structural part of each suspension member must not be in contact with the External Air Stream unless circular. It does not state that fairings are sealed internally; that requirement is in C3.17.1 (and C3.17.5 for driveshaft fairing)."
+            },
+            {
+              "article": "C3.17.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and directly supports the claim that suspension fairings must be fitted to non-circular suspension members and must be internally sealed to prevent any internal airflow."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The core sealing permissions/requirements (C3.17.7, C3.14.2(b-c), C3.17.1) and the ground-bridging prohibition (C3.2.2) are supported, but the citation to 'Appendix C1 (Aerodynamic Seal)' is not substantiated by the provided text and C10.3.6(b) is misused for the internal-sealing point."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: flexible seals are permitted in principle by C3.17.7, but a multi-stage, flow-conditioning seal network may be judged to exceed 'minimal' and/or constitute a non-incidental aerodynamic device under C3.2.2 depending on implementation details.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Article C3.17.7 permits \"minimal flexible components\" to maintain an Aerodynamic Seal between a Suspension/Driveshaft Fairing and listed bodywork, but the concept describes a deliberately multi-stage, overlapping brush/lip \"seal system\" intended to materially condition wheel-wake/crossflow interaction with the floor edge. The regulations do not define \"minimal\" (quantity, extent, stiffness, allowable leakage, allowable aerodynamic purpose), nor do they define the boundary between a permitted seal and an aerodynamic device whose primary purpose is flow control. Whether the proposed multi-stage network remains 'minimal' and purely sealing, or becomes a prohibited aerodynamic system, is therefore interpretation-dependent and would likely turn on design details (size, coverage, stiffness, how much of the gap is replaced, and performance intent/effect).",
+          "strongest_objection": "C3.2.2 last paragraph: the aerodynamic effect of any component not classified as Bodywork must be incidental to its primary function and designs intended to enhance such aerodynamic effects are prohibited; a multi-stage brush/lip seal network explicitly intended to reduce wheel-wake sensitivity/minimise crossflow is readily characterised as a non-bodywork aerodynamic device (or an aerodynamic system) whose purpose is performance, exceeding what C3.17.7 envisages as 'minimal flexible components' purely to permit travel while maintaining a seal.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on the sprung-to-ground bridge prohibition and the existence of seal allowances, but does not address the more direct risk that an extensive, multi-stage seal arrangement may fail the 'minimal' requirement in C3.17.7 and/or be deemed a non-incidental aerodynamic device under the final paragraph of C3.2.2 (purposeful flow-conditioning rather than mere sealing).",
+          "summary": "GREY: flexible seals are permitted in principle by C3.17.7, but a multi-stage, flow-conditioning seal network may be judged to exceed 'minimal' and/or constitute a non-incidental aerodynamic device under C3.2.2 depending on implementation details."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Aerodynamic sealing between fairings and wheel/bodywork using flexible brush/lip elements is physically plausible and buildable, with the main risks being legality interpretation and maintaining durability/clearances in the harsh wheel environment.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: if the sealing elements are construed as aerodynamic devices/skirts or as bridging/closing volumes the rules intend to remain open (e.g., around wheel bodywork interfaces), FIA may deem them illegal even if they do not seal to the ground.",
+            "Durability risk: brush/lip seals in an exposed wheel-wake environment will see debris, tire marbles, kerb strikes, and water/sand ingress; rapid wear or tearing could make performance inconsistent and create loose parts hazards.",
+            "Thermal/chemical compatibility: proximity to brakes/tyres means elevated temperatures and rubber/oil contamination; materials and adhesives must survive without glazing, hardening, or shedding fibers.",
+            "Kinematic/clearance control: steering and suspension travel plus wheel deflection require generous tolerances; aggressive sealing loads could add friction, bind, or intermittently contact rotating members.",
+            "Mass/complexity and serviceability: carriers, fasteners, and replaceable seal elements must be robust yet light and quick to inspect/replace between sessions."
+          ],
+          "summary": "Aerodynamic sealing between fairings and wheel/bodywork using flexible brush/lip elements is physically plausible and buildable, with the main risks being legality interpretation and maintaining durability/clearances in the harsh wheel environment."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-015",
+      "headline": "Driveshaft fairing legality-axis choice to improve packaging for tighter coke-bottle and cleaner cooling exits",
+      "car_area": "aero_bodywork",
+      "concept_description": "Exploit the ability to nominate a driveshaft fairing legality axis within \u00b125 mm of the actual driveshaft to re-orient the assessed cross-section. Use this to shape the fairing more favorably for either (a) reduced blockage to sidepod undercut flow or (b) creating a more compact package corridor for cooling duct exits and rear suspension fairings. Physical change: driveshaft fairing geometry and its mounting alignment relative to the actual shaft, plus rear-end packaging adjustments that take advantage of the changed fairing envelope.",
+      "performance_mechanism": "Small packaging changes at the rear can cascade into WISH-006 and WISH-008: if the driveshaft fairing can be shaped/assessed to permit a slimmer external envelope or a more favorable incidence, it can open space for tighter bodywork taper or cleaner cooling exit routing without increasing drag. It also reduces the risk of flow disturbance near the diffuser feed region, improving consistency in yaw and during active aero transitions.",
+      "lay_summary": "Choose the reference axis the rules use to assess the driveshaft fairing so the fairing can be shaped in a more helpful way. That can free space for tighter rear packaging and cleaner airflow to the back of the car.",
+      "enabling_articles": [
+        "C3.17.5",
+        "C3.17.6"
+      ],
+      "regulatory_hook": "C3.17.5 assesses driveshaft fairing cross-sections normal to a single nominated legality axis that only needs to lie within 25 mm of the driveshaft over its length. This provides designer control over the assessment reference, enabling different fairing orientations/shapes while staying within the formal aspect/incidence constraints.",
+      "feasibility_and_risk": "Feasible and low cost (geometry + mounting), but gains may be modest and require careful structural integration to avoid fairing-to-shaft clearance issues across suspension travel. Must ensure the nominated axis is defensible and consistent in CAD and physical build. Also must respect C3.17.6 local surface-normal angle limits\u2014can constrain aggressive shapes.",
+      "scores": {
+        "citation_accuracy": "PASS",
+        "citation_notes": "Both cited enabling articles exist and the text of C3.17.5 (supported by C3.17.6) matches the claim that compliance is assessed using cross-sections normal to a designer-nominated legality axis constrained to remain within 25mm of the driveshaft.",
+        "citation_detail": {
+          "verdict": "PASS",
+          "article_checks": [
+            {
+              "article": "C3.17.5",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Explicitly defines that driveshaft fairing cross-sections are assessed \"when taken normal to a single nominated legality axis\" and that this axis \"must lie in its entirety within 25mm of the driveshaft\" over its length, which does give designers discretion in choosing the reference axis (within that constraint) while still being bound by the incorporated C3.17.3 aspect/incidence limits (with stated exceptions)."
+            },
+            {
+              "article": "C3.17.6",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Reinforces that geometry is referenced to the driveshaft's \"legality axis\" by limiting surface angle relative to a plane normal to that axis (15 degrees max, with local exceptions), consistent with the claim's framing that assessment is tied to the nominated legality axis."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited enabling articles exist and the text of C3.17.5 (supported by C3.17.6) matches the claim that compliance is assessed using cross-sections normal to a designer-nominated legality axis constrained to remain within 25mm of the driveshaft."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the text of C3.17.5 permits a nominated axis within 25mm, but using it to deliberately re-frame cross-section legality away from the true driveshaft alignment is not clearly prohibited and not clearly intended, and may be challenged on purposive interpretation and/or C3.17.6 conformity when measured to the nominated axis.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.17.5 explicitly allows a single nominated driveshaft fairing legality axis that must remain within 25mm of the driveshaft over its length, and the cross-section checks are defined normal to that axis. The concept relies on using that nomination to rotate the reference plane used for the cross-section metrics (symmetry/major axis/aspect ratio/incidence) without necessarily rotating the physical fairing to the same degree. The text does not explicitly state that the nominated axis must be coincident with, parallel to, or representative of the true driveshaft axis/load line, only that it stays within a 25mm envelope\u2014so some designer control is literally permitted. However, it is ambiguous whether the intent of the 25mm allowance is merely to accommodate geometric/suspension kinematic deviations and measurement practicality, rather than to permit deliberate re-orientation of the assessed section to gain aerodynamic/packaging advantage. The regulation is silent on intent/criteria for choosing the axis (e.g., \u2018best fit\u2019, \u2018nominal shaft axis\u2019, \u2018must be parallel to shaft\u2019), creating a genuine interpretive grey area.",
+          "strongest_objection": "A purposive/\u2018spirit of the rule\u2019 reading: the legality axis is meant to represent the driveshaft direction so that the fairing behaves like a true driveshaft fairing, and the 25mm tolerance is a positional tolerance, not a license to select an axis with materially different direction/functional meaning. If the nominated axis is chosen to materially change the evaluated incidence/major-axis orientation relative to Z=0, it arguably defeats the intent of C3.17.5 and interacts with C3.17.6 (15\u00b0 surface-normal limit to planes normal to the legality axis) to allow bodywork that is not genuinely a fairing aligned to the driveshaft, i.e., de facto auxiliary aero bodywork masquerading as a driveshaft fairing.",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept focuses on rotating the assessed cross-section via axis nomination, but the more direct technical risk is that to gain meaningful \u2018re-orientation\u2019 you may need a legality axis whose direction differs from the actual driveshaft direction; C3.17.5 only constrains the axis to lie within 25mm of the driveshaft, not its angle, but C3.17.6 then constrains the local surface normals relative to planes normal to that axis. If the physical fairing is actually oriented to the driveshaft (for clearance/packaging), selecting a materially different legality axis could cause large areas to fail the C3.17.6 15\u00b0 limit when assessed to the nominated axis, forcing geometric compromises that may erase the claimed benefit or make compliance practically impossible. This is a stronger, testable scrutineering objection than \u2018blockage/packaging intent\u2019 alone.",
+          "summary": "GREY: the text of C3.17.5 permits a nominated axis within 25mm, but using it to deliberately re-frame cross-section legality away from the true driveshaft alignment is not clearly prohibited and not clearly intended, and may be challenged on purposive interpretation and/or C3.17.6 conformity when measured to the nominated axis."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No basic physics or packaging impossibility is apparent\u2014this is a plausible geometry/mounting tweak, with the main risks being legality defensibility, clearance through travel, and structural/thermal robustness.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Rule-risk more than engineering: the \u00b125 mm nominated legality axis must be demonstrably tied to the actual shaft location and consistent across CAD, drawings, and as-built inspection; if it appears chosen purely to game cross-section assessment it may be challenged.",
+            "Maintain robust minimum clearance to the rotating shaft and joints across full suspension travel, compliance, thermal growth, and bearing/shaft runout; any contact is catastrophic and will quickly destroy the fairing and potentially the shaft/CV.",
+            "Stiffness and mount design: the fairing must not vibrate, crack, or become a debris risk; mounts must survive aero loads, kerb strikes, and wheel-hop without interfering with suspension kinematics.",
+            "Thermal/contamination: proximity to brake and exhaust heat plus tyre marbles can degrade adhesives/composites; ensure heat shielding and access for inspection/servicing.",
+            "Aero side-effects: re-orienting the envelope may help local blockage but could create stronger vortices or separation that harms diffuser feed in yaw; needs CFD/track correlation."
+          ],
+          "summary": "No basic physics or packaging impossibility is apparent\u2014this is a plausible geometry/mounting tweak, with the main risks being legality defensibility, clearance through travel, and structural/thermal robustness."
+        }
+      }
+    }
+  ]
+}

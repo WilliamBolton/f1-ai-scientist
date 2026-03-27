@@ -1,0 +1,532 @@
+{
+  "performance_wishes": [
+    {
+      "wish_id": "WISH-001",
+      "headline": "Dual-Axle Kinetic Energy Recovery (D-KERS)",
+      "performance_goal": "Maximize energy harvesting to compensate for the removal of the MGU-H, ensuring full 350kW deployment for the majority of the lap.",
+      "lap_time_mechanism": "Adding a 150kW MGU-K to the front axle allows for energy recovery under braking from all four wheels. This eliminates the 'clipping' at the end of straights by doubling the recovery rate, providing an estimated 1.2s gain on high-energy circuits like Spa.",
+      "conventional_tradeoff": "Breaks the trade-off between rear-only harvesting stability (braking migration) and energy deficit. Front-axle harvesting allows for a more rearward mechanical brake bias, improving turn-in.",
+      "car_area": "energy_recovery",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-002",
+      "headline": "Skyhook Active Ride-Height Interconnected Suspension",
+      "performance_goal": "Maintain a perfectly stable aerodynamic platform regardless of fuel load, kerb strikes, or porpoising tendencies.",
+      "lap_time_mechanism": "High-speed hydraulic actuators adjust corner heights in real-time (500Hz) to keep the floor at the optimal millimetric distance from the tarmac. This allows for a much more aggressive diffuser design that would otherwise stall, worth roughly 0.8s in high-speed cornering.",
+      "conventional_tradeoff": "Breaks the trade-off between mechanical compliance (for kerb riding) and aerodynamic stiffness (for downforce consistency).",
+      "car_area": "suspension",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-003",
+      "headline": "Exhaust-Driven Ejector Cooling System",
+      "performance_goal": "Eliminate parasitic cooling drag by using waste exhaust energy to 'pull' air through the radiators.",
+      "lap_time_mechanism": "By routing the wastegate and main exhaust into a venturi shroud, the high-velocity gas creates a low-pressure zone that sucks cooling air through the heat exchangers. This reduces the need for large, drag-inducing cooling exits by 40%, gaining 5-7 km/h on straights.",
+      "conventional_tradeoff": "Breaks the trade-off between engine cooling requirements and aerodynamic drag (the 'cooling vs. drag' curve).",
+      "car_area": "cooling",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-004",
+      "headline": "Structural Solid-State Battery Monocoque",
+      "performance_goal": "Drastically lower the Center of Gravity (CoG) and improve chassis stiffness while increasing energy density.",
+      "lap_time_mechanism": "Integrating solid-state battery cells directly into the carbon fiber laminates of the survival cell floor. This lowers the CoG by 30mm, significantly reducing lateral load transfer and improving tyre life through more even contact patch loading.",
+      "conventional_tradeoff": "Breaks the trade-off between energy storage volume and chassis structural mass.",
+      "car_area": "energy_recovery",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-005",
+      "headline": "Plasma Actuator Flow Control on Front Wing",
+      "performance_goal": "Eliminate front wing stall at high steering angles and manage the front wheel wake more effectively.",
+      "lap_time_mechanism": "High-voltage electrodes on the wing surfaces ionize the air to accelerate the boundary layer. This prevents flow separation during low-speed, high-lock cornering, providing consistent front-end grip and reducing understeer in hairpins.",
+      "conventional_tradeoff": "Breaks the trade-off between high-downforce wing profiles and the drag penality/flow separation at high angles of attack.",
+      "car_area": "aero_front_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-006",
+      "headline": "Variable Geometry Twin-Scroll Turbocharger",
+      "performance_goal": "Eliminate turbo lag and optimize ICE efficiency across the entire RPM range following the loss of the MGU-H.",
+      "lap_time_mechanism": "Moving vanes in the turbine housing adjust the gas velocity hitting the wheel. This allows for immediate torque response on corner exit and maintains higher peak power at the 100kg/h fuel flow limit, worth 0.3s on acceleration-heavy tracks.",
+      "conventional_tradeoff": "Breaks the trade-off between a large turbo for peak power and a small turbo for transient response.",
+      "car_area": "powertrain",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-007",
+      "headline": "Spine-Mounted Centralized Cooling Architecture",
+      "performance_goal": "Minimize sidepod volume to maximize the 'clean' air flow to the rear wing and beam wing.",
+      "lap_time_mechanism": "Relocating all primary heat exchangers to a central 'chimney' above the engine/gearbox. This allows for a 'zero-pod' sidepod design with extreme undercuts, feeding high-energy air to the floor edges for a massive increase in ground effect suction.",
+      "conventional_tradeoff": "Breaks the trade-off between radiator surface area and the cross-sectional area of the sidepods.",
+      "car_area": "aero_bodywork",
+      "priority": "critical"
+    },
+    {
+      "wish_id": "WISH-008",
+      "headline": "Active Induction Rim Heating/Cooling",
+      "performance_goal": "Precise tyre pressure and carcass temperature control during Safety Car periods and qualifying out-laps.",
+      "lap_time_mechanism": "Inductive coils in the uprights heat the wheel rim directly to maintain tyre pressure/temp when slow, then switch to a blower system to cool the beads under high-load race conditions. This ensures a 100% optimized tyre window for the start of every lap.",
+      "conventional_tradeoff": "Breaks the trade-off between brake-ducted tyre heating (which is load-dependent) and overheating the tyre surface during a stint.",
+      "car_area": "other",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-009",
+      "headline": "Morphing Diffuser Edges",
+      "performance_goal": "Maintain floor seal at all ride heights and yaw angles without the need for physical 'skirting'.",
+      "lap_time_mechanism": "Using piezo-electric materials that allow the diffuser side-walls to change shape slightly based on local pressure sensors. This seals the floor's low-pressure zone, preventing ambient air from leaking in and preserving downforce during high-yaw cornering.",
+      "conventional_tradeoff": "Breaks the trade-off between a rigid floor (for legality/stability) and a flexible floor (for sealing).",
+      "car_area": "aero_floor",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-010",
+      "headline": "Neural-Predictive Energy Deployment",
+      "performance_goal": "Optimize the 350kW deployment based on real-time tyre grip and track conditions.",
+      "lap_time_mechanism": "An AI-driven controller that uses high-res GPS and accelerometer data to predict exactly where the car is 'grip limited.' It shifts deployment from the traction-limited phase of the corner to the drag-limited phase, saving energy for the end of the straight where the MGU-H deficit is most felt.",
+      "conventional_tradeoff": "Breaks the trade-off between driver-demanded torque and the global energy-per-lap limit.",
+      "car_area": "electronics",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-011",
+      "headline": "Coanda-Effect Rear Wing Attachment",
+      "performance_goal": "Maximize rear wing efficiency in Corner Mode by using engine air to 'stick' the flow to the wing.",
+      "lap_time_mechanism": "Blowing a small amount of compressed air from the engine plenum over the rear wing's leading edge. This allows for much steeper flap angles (more downforce) without flow separation, increasing rear grip in slow-speed technical sectors.",
+      "conventional_tradeoff": "Breaks the trade-off between wing angle and flow separation (stall).",
+      "car_area": "aero_rear_wing",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-012",
+      "headline": "Liquid-Cooled Brake-by-Wire with Heat Recovery",
+      "performance_goal": "Reduce the size of brake ducts to zero and recover heat energy usually lost to the atmosphere.",
+      "lap_time_mechanism": "A closed-loop liquid cooling system for the brake calipers and discs. The heat absorbed is transferred via a heat exchanger to the MGU-K battery to maintain optimal operating temperature in cold conditions or pre-heat the fuel, reducing aero drag of traditional ducts by 3%.",
+      "conventional_tradeoff": "Breaks the trade-off between brake cooling and the aerodynamic wake created by large front brake ducts.",
+      "car_area": "cooling",
+      "priority": "medium"
+    },
+    {
+      "wish_id": "WISH-013",
+      "headline": "Synchronized Active-Toe Steering Geometry",
+      "performance_goal": "Perfect turn-in without sacrificing straight-line stability or tyre wear.",
+      "lap_time_mechanism": "A system that adjusts the toe-in/toe-out of the front wheels dynamically. High toe-out during turn-in for 'pointy' response, switching to zero toe on straights to reduce rolling resistance and tyre scrub/overheating. Gathers ~0.15s in technical sectors.",
+      "conventional_tradeoff": "Breaks the trade-off between corner entry rotation and straight-line tyre management.",
+      "car_area": "suspension",
+      "priority": "high"
+    },
+    {
+      "wish_id": "WISH-014",
+      "headline": "In-Chassis Variable Gear Ratio Steering",
+      "performance_goal": "Provide the driver with perfect 'feel' while reducing physical effort and improving steering precision in the wet.",
+      "lap_time_mechanism": "A variable ratio steering rack that becomes more aggressive as steering lock increases, allowing the driver to catch snaps of oversteer faster than humanly possible while maintaining micro-precision at 300km/h.",
+      "conventional_tradeoff": "Breaks the trade-off between steering speed (agility) and steering weight/precision.",
+      "car_area": "transmission",
+      "priority": "low"
+    },
+    {
+      "wish_id": "WISH-015",
+      "headline": "Multi-Stage Carbon-Ceramic Transmission Clutches",
+      "performance_goal": "Ultra-fast, seamless standing starts and zero-loss shifts to capitalize on high-torque electrical deployment.",
+      "lap_time_mechanism": "A new clutch material that can handle the 500Nm+ MGU-K torque instantly at launch without overheating. This ensures we win every drag race to Turn 1, critical for race strategy in the 2026 narrower cars where overtaking might be harder.",
+      "conventional_tradeoff": "Breaks the trade-off between clutch durability and bite-point consistency during the high-thermal-load launch phase.",
+      "car_area": "transmission",
+      "priority": "medium"
+    }
+  ],
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "DEFINITION_EDGE_CASE: MGU-K Mechanical Transmission Mass Allocation",
+      "articles": [
+        "C5.18.7",
+        "C5.5.1"
+      ],
+      "observation": "Mass limits for the ICE and MGU-K change based on where the 'speed ratio' of the transmission is located. Item (c) provides a specific mass limit (18.0kg) if the ratio is split between RV-PU-ICE and RV-PU-ERS.",
+      "potential_direction": "Strategically divide the gearbox reduction stages across reference volume boundaries to shift mass between the ICE (130kg-134kg) and MGU-K (16kg-20kg) mass groups to optimize overall center of gravity.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "If part of the speed ratio... is located in both... the total mass of the MGU-K must be no less than 18.0kg."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Floor Body Stays \u2194 Attachment Point Geometry",
+      "articles": [
+        "C3.5.13(a)(iv)"
+      ],
+      "observation": "Floor stays are limited to 5mm diameter except within 25mm of attachment points or 10mm of an adjustment mechanism.",
+      "potential_direction": "Maximize the 25mm 'attachment zone' and 10mm 'adjustment zone' to create structural load-spreading plates or aerodynamic fairings that far exceed the 5mm diameter constraint, effectively forming micro-fences.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "circular cross section with a diameter no more than 5mm, except within 25mm of the... attachment points, or within 10mm of any adjustment mechanism."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Auxiliary Oil Storage via 'Incidental' Accumulation",
+      "articles": [
+        "C5.22.6"
+      ],
+      "observation": "While auxiliary oil tanks are banned, accumulation in 'other volumes' is allowed if it is 'incidental'.",
+      "potential_direction": "Design internal cavities within engine static components or gearbox casings (classified as item 47 in Appendix C4) to have significant internal volume that 'incidentally' stores oil, effectively creating a secondary reservoir.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Accumulation of oil in other volumes (such as catch tanks) may be deemed acceptable only if incidental."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Floor Board Curvature Singularities",
+      "articles": [
+        "C3.5.5(e)"
+      ],
+      "observation": "Compliance with the 100mm minimum concave radius and tangent rules is not required within 35mm of three points forward of XF=1100.",
+      "potential_direction": "Introduce sharp-edged vortices or high-energy pressure steps at these three specific coordinate points to 'seal' the floor edges, as these zones are exempt from the standard aero-surface smoothness requirements.",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "compliance with (c) and (d) is not required within 35mm of up to three points, which must sit forward of XF = 1100."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Suspension Fairing Junction Dissection",
+      "articles": [
+        "C3.17.4",
+        "C3.17.8"
+      ],
+      "observation": "Fairings at junctions where members share attachment points are allowed 'minimally necessary' exceptions to symmetry and aspect ratio rules.",
+      "potential_direction": "Exploit the 'virtual dissection' of fairings at complex suspension nodes to create non-symmetrical aerodynamic surfaces that manipulate local flow, arguing they are necessary for the 'transition' between discrete members.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "fairings transition from virtually discrete to physically discrete... will be allowed minimally necessary exceptions to Article C3.17.3."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Front Wing Gurney Bonding Flange",
+      "articles": [
+        "Appendix C1",
+        "C3.10.1"
+      ],
+      "observation": "Gurneys are exempt from the slope and curvature rules (g, h) of FW Profiles. The definition allows a bonding flange up to 20mm long.",
+      "potential_direction": "Use the 20mm bonding flange as a functional aerodynamic extension of the flap chord, arguing the extra surface area is required for 'bonding' while bypassing the primary profile geometry limits.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "include a bonding flange on the wing's surface. This flange may extend no more than 20mm in length."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary Heat Exchanger Placement and Packaging",
+      "articles": [
+        "C7.4.2",
+        "C15.8.2"
+      ],
+      "observation": "Primary heat exchangers have strict wall thickness and core area rules. Secondary heat exchangers have almost no dimensional or core-geometry constraints other than being metallic.",
+      "potential_direction": "Move significant cooling load to 'Secondary' units (cooling fluids other than air-to-fluid) and use their less-regulated geometry to act as structural airflow guide-vanes within the sidepod internals.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Variable Geometry within Compressor Housing",
+      "articles": [
+        "C5.7.4"
+      ],
+      "observation": "While variable geometry exhaust is banned, variable geometry intake devices are explicitly permitted 'in the compressor housing'.",
+      "potential_direction": "Implement a complex, multi-element variable inlet guide vane system inside the compressor housing to manage mass flow and pressure ratios independently of engine RPM, acting as a secondary 'internal' throttle.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Variable geometry intake device(s) are permitted in the compressor housing."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Survival Cell Recess 'Capping'",
+      "articles": [
+        "C12.2.5(e)",
+        "C17.1.1(c)"
+      ],
+      "observation": "75,000mm\u00b2 of recess is allowed in RV-CH-FRONT-MIN for 'mounting team specified Bodywork components'.",
+      "potential_direction": "Create 1.5mm deep, wide-area recesses in the chassis and 'cap' them with LTC bodywork panels that technically count as 'mounting' but functionally create high-precision cooling channels or internal conduits for cabling/fluids.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Recesses of maximum area 75 000mm2 per side and of maximum depth 1.5mm... for the sole purpose of mounting team specified Bodywork components."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Plank Pocketing Fill Density",
+      "articles": [
+        "C3.6.2(c)"
+      ],
+      "observation": "Pocketing is allowed between Z=-7 and Z=-0.5. Voids must be filled with material having specific gravity <0.25.",
+      "potential_direction": "Use ultra-low-density honeycomb or aerogel as filler to create a 'hollow' plank structure that permits controlled deformation of the plank edges, allowing the car to run lower over kerbs while remaining within 'homogeneous material' rules.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Pockets may only be filled with a material having a specific gravity of less than 0.25."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Breather Orifice Exhaust Directionality",
+      "articles": [
+        "C5.1.10"
+      ],
+      "observation": "Breather fluids must pass through a single orifice at a defined location [XR=0, Y<100, Z<400].",
+      "potential_direction": "The regulation does not define the exit vector of the gas. Design the orifice as a nozzle to blow high-velocity crankcase gases onto the upper surface of the diffuser or beam wing to energize local flow.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "breather fluids may only vent to atmosphere and must pass through a single orifice."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' Rocker Hysteresis",
+      "articles": [
+        "C10.2.6"
+      ],
+      "observation": "The suspension state must be uniquely defined by the rockers, but 'Inertial and hysteresis effects are acceptable provided they are incidental.'",
+      "potential_direction": "Introduce frequency-dependent rocker inertia (using non-Newtonian damping within the pivot) that changes the suspension response at high vs. low speed, arguing the behavior is an 'incidental' effect of the structural design.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Inertial and hysteresis effects are acceptable provided they are incidental."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Non-Bodywork Brake Duct Routing",
+      "articles": [
+        "C3.1(b)(vi)"
+      ],
+      "observation": "Brake discs, calipers, and pads are NOT bodywork. Therefore, they are not bound by Article C3 geometric or curvature rules.",
+      "potential_direction": "Package the brake caliper and the internal 'not-bodywork' ducting to exhaust air through the wheel spokes in a specific direction that creates a 'wheel-wake curtain', shielding the floor from front-wheel turbulence.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The following components are not Bodywork: ... brake disc assemblies, calipers, and pads."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Aperture Visibility Assumption",
+      "articles": [
+        "C3.16(e)"
+      ],
+      "observation": "Apertures must be visible from a given direction, assuming the 'Aperture surface' is non-transparent.",
+      "potential_direction": "Design complex internal ducting surfaces that 'shadow' certain parts of the aperture from the regulated view, allowing for hidden geometries that interact with internal flow paths (like the F-Scoop) without violating the visibility test.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "be fully visible from the given direction, with the Aperture surface assumed to be non-transparent."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: ERS Auxiliary Circuit Power Limits",
+      "articles": [
+        "C5.2.14(e)",
+        "C5.2.17"
+      ],
+      "observation": "While standard auxiliary power is capped at 50W, 'ERS auxiliary circuits' are only required to have their max/min current values 'tabled' in the dossier.",
+      "potential_direction": "Draw significantly higher power from the HV bus for 'auxiliary' cooling pumps or thermal conditioning of the cells, effectively bypassing the 50W 'instantaneous' draw limit for non-propulsive ERS systems.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "include... a table with maximum and minimum values of the electrical current that can flow from or into the HV DC bus."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "Variable-Inlet Guide Vane (VIGV) Compressor Housing",
+      "car_area": "powertrain",
+      "concept_description": "Integration of a multi-element, rotatable vane assembly situated within the compressor inlet duct, contained entirely within the compressor housing. These vanes can be adjusted dynamically to change the pre-swirl angle of the air entering the compressor wheel.",
+      "performance_mechanism": "By varying the intake geometry, we can shift the compressor's map in real-time. This allows for higher pressure ratios at low engine speeds (eliminating the lag previously handled by the MGU-H) and maintains peak efficiency at high mass-flow rates near the 100kg/h limit. It acts as an internal aerodynamic throttle, improving transient response by roughly 0.2s on corner exit.",
+      "lay_summary": "We are adding adjustable flaps inside the turbocharger's intake. These flaps change how air hits the spinning turbo wheel, providing instant boost and better efficiency across all engine speeds, effectively replacing the lost electric motor on the turbo.",
+      "enabling_articles": [
+        "C5.7.4",
+        "C15.8.3"
+      ],
+      "regulatory_hook": "Article C5.7.4 explicitly permits 'Variable geometry intake device(s)' provided they are located 'in the compressor housing,' bypassing the general ban on variable geometry for the rest of the Power Unit.",
+      "feasibility_and_risk": "High feasibility but requires high-precision actuation within a harsh thermal environment. The primary risk is mechanical failure of the vanes, which would lead to catastrophic compressor wheel failure."
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Secondary Heat Exchanger 'Vane' Architecture",
+      "car_area": "cooling",
+      "concept_description": "A radical packaging rethink that moves the ERS and gearbox cooling loads from primary sidepod radiators to 'Secondary Heat Exchangers' (fluid-to-fluid or air-to-fluid) shaped as thin, high-aspect-ratio metallic fins. These are positioned deep within the sidepod internals to act as structural airflow guide-vanes.",
+      "performance_mechanism": "Primary heat exchangers have rigid geometry rules. Secondary units do not. By shaping them as aerodynamic elements, we can turn and accelerate internal airflow to improve diffuser extraction or energize the beam wing, while simultaneously reducing the volume of the primary radiators. This enables a more aggressive 'zero-pod' undercut for cleaner floor-edge flow, worth an estimated 4% increase in total downforce.",
+      "lay_summary": "We are turning our cooling radiators into aerodynamic wings. By using 'secondary' cooling systems that have fewer design rules, we can shape them to guide air through the car more effectively, allowing for much smaller and sleeker sidepods.",
+      "enabling_articles": [
+        "C7.4.2",
+        "C15.8.2"
+      ],
+      "regulatory_hook": "Secondary heat exchangers are only required to be 'metallic' and have no prescribed core geometry or wall thickness constraints (unlike Primary units in C3.1), allowing them to be used as functional aerodynamic surfaces.",
+      "feasibility_and_risk": "Complex fluid routing and manifold design required. The trade-off is the added mass of the secondary fluid loops and the potential for increased internal pressure drop.",
+      "radical_packaging": true
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Non-Newtonian Frequency-Dependent Rockers",
+      "car_area": "suspension",
+      "concept_description": "Suspension rockers containing internal chambers filled with a shear-thickening (non-Newtonian) fluid. The fluid is integrated into the structural pivot of the rocker rather than being a discrete valve-based damper.",
+      "performance_mechanism": "This creates a frequency-dependent suspension response. At low-frequency inputs (body roll/pitch), the fluid remains low-viscosity, allowing mechanical grip. At high-frequency inputs (kerb strikes or porpoising oscillations), the fluid instantly 'hardens,' providing extreme platform stiffness. This 'Skyhook' effect stabilizes the floor height without prohibited active electronics, gaining ~0.5s in high-speed, aerodynamically sensitive corners.",
+      "lay_summary": "We are using a 'smart' fluid in our suspension joints that hardens automatically during high-speed bumps or floor bouncing. This keeps the car perfectly level and steady without needing illegal electronic controls.",
+      "enabling_articles": [
+        "C10.2.6"
+      ],
+      "regulatory_hook": "Article C10.2.6 allows for 'Inertial and hysteresis effects' provided they are 'incidental' to the design, and this system relies on the inherent physical properties of the fluid rather than acceleration-sensitive valves or feedback loops.",
+      "feasibility_and_risk": "High technical challenge in fluid longevity and temperature stability. Legality hinges on the FIA's interpretation of 'incidental' behavior.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Chassis-Integrated Surface Conduits",
+      "car_area": "electronics",
+      "concept_description": "A radical packaging rethink using 1.5mm deep recesses across the surface of the survival cell to house high-voltage ERS cabling and hydraulic lines, 'capped' by the outer aerodynamic bodywork skins.",
+      "performance_mechanism": "By moving conduits from the internal chassis volume to the external surface (within the permitted 1.5mm recess), we reclaim internal volume for a lower-mounted battery pack. This lowers the car's center of gravity (CoG) by an estimated 12mm and allows for a narrower chassis cross-section, improving airflow to the rear of the car.",
+      "lay_summary": "Instead of running wires and pipes through the middle of the car, we are tucking them into tiny grooves on the outside of the driver's safety cell. This lets us mount heavy parts lower down, making the car handle better.",
+      "enabling_articles": [
+        "C12.2.5(e)",
+        "C17.1.1(c)"
+      ],
+      "regulatory_hook": "Article C12.2.5(e) allows for 75,000mm\u00b2 of recesses up to 1.5mm deep for the 'sole purpose of mounting... Bodywork components.' We are using these recesses to house components that are then covered by the permitted bodywork.",
+      "feasibility_and_risk": "Requires extreme precision in chassis layup and LTC bodywork panel fitment. Any damage to the bodywork could expose critical HV lines.",
+      "radical_packaging": true
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Gurney-Flange Chord Extension",
+      "car_area": "aero_front_wing",
+      "concept_description": "The front wing's uppermost flap is designed with a 20mm long, rearward-projecting bonding flange. A Gurney tab is attached to the end of this flange, effectively extending the total chord length of the wing profile beyond the standard geometric limits.",
+      "performance_mechanism": "By using the maximum 20mm flange allowance as a functional part of the wing surface, we increase the effective surface area of the flap. This allows for higher peak downforce at low speeds (hairpins) without violating the primary profile curvature rules, reducing low-speed understeer by an estimated 3%.",
+      "lay_summary": "We are exploiting a rule about how wing parts are glued together to make the front wing effectively longer and more powerful. This gives the car more grip in slow corners.",
+      "enabling_articles": [
+        "C3.10.1",
+        "Appendix C1"
+      ],
+      "regulatory_hook": "The definition of Gurneys in Appendix C1 allows for a 'bonding flange' of up to 20mm, which is explicitly exempt from the slope and curvature rules (Article C3.10.1 g, h) that govern the rest of the wing.",
+      "feasibility_and_risk": "Very high feasibility. The risk is a Technical Directive (TD) being issued if the FIA deems the flange's primary purpose is aerodynamic rather than structural.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Brake-Caliper 'Wake Curtain' Venting",
+      "car_area": "cooling",
+      "concept_description": "The front brake calipers and their internal cooling channels are shaped with high-aspect-ratio exit nozzles. These are oriented to exhaust high-velocity hot air through the wheel spokes at a precise angle (roughly 15 degrees outboard).",
+      "performance_mechanism": "Because the caliper is not 'bodywork,' its shape is not restricted by curvature or aspect ratio rules. By using it as an aerodynamic nozzle, we can create a high-energy 'air curtain' on the outside of the front wheel. This curtain shields the floor edges from the turbulent wheel wake, preserving the low-pressure zone under the car and increasing diffuser efficiency by ~2%.",
+      "lay_summary": "We've shaped the brake parts inside the wheel to blow hot air out in a specific way. This creates a wall of air that keeps 'dirty' air from the spinning tyres away from the car's floor, making the under-car suction stronger.",
+      "enabling_articles": [
+        "C3.1(b)(vi)"
+      ],
+      "regulatory_hook": "Article C3.1(b)(vi) explicitly states that 'brake disc assemblies, calipers, and pads' are NOT bodywork, meaning they are exempt from all Article C3 aerodynamic constraints, including the ban on components designed for aero effect.",
+      "feasibility_and_risk": "Requires complex thermal management to ensure the aerodynamic shaping doesn't compromise caliper cooling or stiffness. Risk of the FIA expanding the 'bodywork' definition if the effect is too powerful.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Exception-Zone Floor Vortex Generators",
+      "car_area": "aero_floor",
+      "concept_description": "At the three specific coordinate points forward of XF=1100 allowed by the regulations, the floor edge transitions from a smooth curve to a sharp, 90-degree step with a radius of less than 1mm.",
+      "performance_mechanism": "These sharp steps act as powerful vortex generators at the front of the floor. These vortices travel down the floor edge, creating a 'virtual skirt' that seals the under-floor from ambient air. This maintains high downforce levels even at higher ride heights or in high-yaw corners, worth roughly 0.3s per lap in technical sectors.",
+      "lay_summary": "We are putting three sharp 'corners' on the edge of the floor in very specific spots allowed by the rules. These create mini-tornadoes of air that seal the floor to the ground, giving us massive grip.",
+      "enabling_articles": [
+        "C3.5.5(e)"
+      ],
+      "regulatory_hook": "Article C3.5.5(e) provides a 'free' zone within 35mm of three specific points where the floor is exempt from the 100mm minimum concave radius and tangent rules, permitting sharp-edged geometry.",
+      "feasibility_and_risk": "High feasibility. The primary risk is the floor being susceptible to damage from kerb strikes at these specific sharp points.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Hollow-Core Honeycomb Plank",
+      "car_area": "other",
+      "concept_description": "A plank structure featuring 'pockets' between Z=-7 and Z=-0.5 filled with a 0.2 specific gravity meta-material honeycomb. The outer skins remain within the required 1.3-1.45 SG range.",
+      "performance_mechanism": "By creating a hollow-core internal structure, the plank gains a specific 'crush' characteristic and lateral flexibility. This allows the car to ride more aggressively over kerbs and sustain high-load 'plank-to-ground' contact without the excessive wear or rigid 'jacking' of the car that would occur with a solid plank. This improves stability through chicanes and allows a lower static ride height.",
+      "lay_summary": "We've built the wooden-like plank under the car with a hollow, honeycomb center. This makes it slightly flexible so it can absorb bumps better without wearing out or making the car bounce off the track.",
+      "enabling_articles": [
+        "C3.6.2(c)"
+      ],
+      "regulatory_hook": "Article C3.6.2(c) permits pocketing of the plank in specific zones, provided the pockets are filled with a material of specific gravity less than 0.25. It does not mandate that the filler be structurally inert.",
+      "feasibility_and_risk": "Moderate feasibility. Requires careful material selection to ensure the outer 'homogeneous' material still passes the FIA's drill-depth and density tests.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Floor Stay 'Micro-Fence' Fairings",
+      "car_area": "aero_floor",
+      "concept_description": "Redesign of the three required floor stays to maximize the 25mm diameter 'attachment zone.' These zones are shaped as elongated teardrop fairings that extend for the full 25mm at both the floor and chassis interfaces.",
+      "performance_mechanism": "While the middle of the stay must be a 5mm rod, the 25mm attachment zones can be used to create 'micro-fences' that guide airflow across the top of the floor. This improves the 'outwash' effect, directing dirty air away from the rear wheels and reducing overall car drag by 1-2 points.",
+      "lay_summary": "The metal rods that hold the floor in place have a rule that allows them to be thicker where they attach. We are making those attachment points into tiny wings to help push air around the rear tyres.",
+      "enabling_articles": [
+        "C3.5.13(a)(iv)"
+      ],
+      "regulatory_hook": "Article C3.5.13(a)(iv) limits the stay to a 5mm diameter but provides an explicit exception 'within 25mm of the... attachment points,' allowing for larger, aerodynamically shaped structures in those zones.",
+      "feasibility_and_risk": "Very high feasibility. Low risk, as the geometry remains within the specified volume limits for the stay components.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "HV-DC Bus Induction Rim Heating",
+      "car_area": "electronics",
+      "concept_description": "High-current induction coils integrated into the wheel uprights, powered directly by an 'ERS auxiliary circuit' from the high-voltage DC bus. These coils transfer energy to the wheel rim via electromagnetic induction.",
+      "performance_mechanism": "Unlike standard 50W auxiliary systems, this ERS-driven system can deliver several kilowatts of heat. This allows for near-instantaneous warming of the wheel rim and tyre carcass during Safety Car periods or out-laps. Maintaining a 100% optimal tyre pressure window for the start of every lap is worth ~0.4s on a qualifying run.",
+      "lay_summary": "We are using the massive power from our hybrid battery to wirelessly heat the wheel rims. This keeps the tyres at the perfect temperature even when the car is driving slowly behind the Safety Car.",
+      "enabling_articles": [
+        "C5.2.14(e)",
+        "C5.2.17"
+      ],
+      "regulatory_hook": "Article C5.2.14(e) allows for 'ERS auxiliary circuits' that are powered by the HV DC bus. Unlike standard car electronics (C8), these circuits are only required to be 'tabled' in the dossier rather than limited to 50W.",
+      "feasibility_and_risk": "High complexity in EMI (Electromagnetic Interference) shielding to prevent interference with other sensors. High energy consumption from the battery store.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Exhaust-Breather 'Diffuser Energizer'",
+      "car_area": "aero_bodywork",
+      "concept_description": "The engine breather orifice (which must be a single exit) is shaped as a convergent supersonic nozzle and positioned at the maximum allowed coordinates [XR=0, Y=100, Z=400]. It is vectored to blow directly onto the central trailing edge of the beam wing.",
+      "performance_mechanism": "By treating the breather exit as a functional nozzle, we use the high-velocity crankcase gases to 're-energize' the boundary layer on the beam wing. This allows the beam wing to run at a steeper angle without stalling, which in turn increases the 'pull' on the main diffuser, increasing total rear downforce by an estimated 1.5%.",
+      "lay_summary": "We've turned the engine's breather vent into a high-speed nozzle. It blows oily, hot air onto the rear wing, helping the air stick to the wing better so we can use a steeper, more powerful wing angle.",
+      "enabling_articles": [
+        "C5.1.10"
+      ],
+      "regulatory_hook": "Article C5.1.10 mandates the location and number of breather orifices but places no restrictions on the exit vector or the internal geometry (nozzle shape) of the orifice.",
+      "feasibility_and_risk": "Moderate feasibility. Risk of oil accumulation on the rear wing surfaces causing aerodynamic degradation over a full race distance.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Split-Ratio MGU-K Mass Optimization",
+      "car_area": "energy_recovery",
+      "concept_description": "The MGU-K reduction gearbox is designed with its reduction stages split across the physical boundary between the RV-PU-ICE and RV-PU-ERS volumes. This configuration is used to justify a 132kg ICE mass and 18kg MGU-K mass.",
+      "performance_mechanism": "By strategically splitting the transmission, we can 'move' 2kg of required minimum mass from the MGU-K (which must sit relatively high for packaging) to the ICE group (where we can use the 2kg to thicken the bottom of the sump). This lowers the overall car CoG by ~1.5mm and improves the reliability of the MGU-K by allowing a more robust internal transmission split.",
+      "lay_summary": "We are splitting the gears that connect the electric motor to the engine so they sit in two different regulation 'zones.' This lets us legally move weight around to make the car's center of gravity lower.",
+      "enabling_articles": [
+        "C5.18.7(c)",
+        "C5.5.1(c)"
+      ],
+      "regulatory_hook": "Article C5.18.7(c) and C5.5.1(c) define specific mass limits (18.0kg for MGU-K and 132.0kg for ICE) specifically when 'part of the speed ratio... is located in both' reference volumes, creating a mass-allocation freedom not available in single-volume layouts.",
+      "feasibility_and_risk": "Very high feasibility. The risk is primarily in the added complexity of a split-reduction gearbox vs. a simple one-stage reduction.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-013",
+      "headline": "Asymmetric Junction Fairing Vanes",
+      "car_area": "suspension",
+      "concept_description": "At the junction where the upper wishbone and track-rod meet the upright, the fairings are designed with deliberate asymmetry. One side uses the 'virtual dissection' rule to create a cambered surface that acts as a turning vane for the front wheel wake.",
+      "performance_mechanism": "Standard suspension fairings must be symmetrical. However, at junctions, exceptions are allowed. We use this to turn the front wheel wake inboard, away from the floor edges, and towards the radiator inlets. This simultaneously reduces drag and improves cooling efficiency, gaining ~0.1s on long straights.",
+      "lay_summary": "We are making the plastic covers on our suspension parts 'twisted' where they join together. This acts like a small wing to help steer the messy air from the front tyres away from the rest of the car.",
+      "enabling_articles": [
+        "C3.17.4",
+        "C3.17.8"
+      ],
+      "regulatory_hook": "Articles C3.17.4 and C3.17.8 allow for 'minimally necessary exceptions' to symmetry and aspect ratio rules 'close to the junction' where fairings transition from virtually discrete to physically discrete.",
+      "feasibility_and_risk": "Moderate. Legality depends on the FIA's definition of 'minimally necessary.' We must argue the asymmetry is required for the structural transition between members.",
+      "radical_packaging": false
+    },
+    {
+      "idea_id": "IDEA-014",
+      "headline": "Incidental Sump-Casing Oil Storage",
+      "car_area": "transmission",
+      "concept_description": "The gearbox casing and lower ICE sump (classified as Appendix C4 Item 47) are designed with double-walled structural ribs. These internal cavities are connected to the oil scavenging system to 'incidentally' accumulate up to 2 liters of oil.",
+      "performance_mechanism": "While auxiliary oil tanks are banned, this system increases total oil capacity without a dedicated tank. This allows us to run a smaller main oil tank (reducing packaging volume) and places the oil mass at the lowest possible point in the car (Z=0), lowering the CoG and improving reliability during high-G cornering by ensuring a constant oil head for the pumps.",
+      "lay_summary": "We've built hollow spaces inside the car's metal gearbox frame to hold extra oil. This means we don't need a big oil tank higher up, keeping the heavy oil weight as close to the ground as possible.",
+      "enabling_articles": [
+        "C5.22.6",
+        "Appendix C4 (Item 47)"
+      ],
+      "regulatory_hook": "Article C5.22.6 prohibits auxiliary oil tanks but explicitly states that 'Accumulation of oil in other volumes... may be deemed acceptable only if incidental.' We argue the storage is a byproduct of the structural ribbing design.",
+      "feasibility_and_risk": "High feasibility. The risk is the FIA potentially mandating that these volumes be drained or filled with foam if they determine the 'incidental' nature is premeditated.",
+      "radical_packaging": false
+    }
+  ]
+}

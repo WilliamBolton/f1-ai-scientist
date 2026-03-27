@@ -1,0 +1,983 @@
+{
+  "phase_1_regulatory_mapping": [
+    {
+      "area": "BROAD_FREEDOM: Primary Heat Exchanger Orientation and Location",
+      "articles": [
+        "C7.1",
+        "C7.4.1"
+      ],
+      "observation": "While Article C7.4.1 dictates the construction materials and tube/fin dimensions for primary heat exchangers, it does not prescribe their orientation, tilt, or specific packaging layout within the defined volume.",
+      "potential_direction": "Implement extreme radiator banking or 'V' configurations to minimize sidepod cross-section and optimize internal flow velocity before it reaches the C3.16 apertures.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "All oil storage tanks must be situated between XF=0 and XDIF=150.",
+        "The Heat Exchanger Core must not be produced using additive manufacturing.",
+        "Heat Exchanger Tubes must have a wall thickness of at least 0.18mm."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Engine Cover Louvre Cooling \u2194 Surface Trimming",
+      "articles": [
+        "C3.16.11"
+      ],
+      "observation": "The regulation for EC Louvre Cooling apertures (C3.16.11.ii) measures exposed surfaces against the 'untrimmed surface.'",
+      "potential_direction": "Design complex internal aerodynamic 'guide vanes' that are technically part of the internal cooling ducting; provided they stay within 50mm of the theoretical untrimmed surface, they can influence external aero.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "visible exposed surfaces must lie in their entirety within 50mm of the untrimmed surface.",
+        "RS-BW-APERTURE must be fully obscured when viewed through the aperture from above."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Incidental' Leakage in Engine Intake",
+      "articles": [
+        "C5.6.1"
+      ],
+      "observation": "The rule strictly mandates only two inlets for engine air, but explicitly permits 'incidental leakage through joints or cooling ducts.'",
+      "potential_direction": "Engineer 'structured' joints in cooling ducts adjacent to the intake plenum that 'leak' high-energy air into the intake stream to act as a passive fluidic boost or for boundary layer control.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "With the exception of incidental leakage through joints or cooling ducts in the engine intake air system... all air entering the engine must enter... through... two inlets."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Internal Use of Structural Components for Ducting",
+      "articles": [
+        "C3.13.4",
+        "C17.1.3"
+      ],
+      "observation": "Ducts and Primary Heat Exchangers are excluded from visibility but not restricted on what surfaces they can utilize as 'walls.'",
+      "potential_direction": "Use the outer skin of the gearbox case (TRC) or survival cell (LTC) as the primary boundary for internal cooling ducts, effectively using structural members to shape internal aero-flux.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "Ducts... and Primary Heat Exchangers... must not be visible when viewed from the outside of the car, at any angle perpendicular to the X-axis."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Thermal Insulation Thickness on Exhausts",
+      "articles": [
+        "C15.6.2",
+        "C15.6.3"
+      ],
+      "observation": "Apertures for cooling often sit near exhaust exits. C15.6.3(b) waives the 0.8mm coating thickness limit for exhaust thermal insulation.",
+      "potential_direction": "Utilize ultra-thick thermal insulation layers (beyond 0.8mm) on the external exhaust surfaces to passively neck down or shape the 'Efflux' path of the EC Rocket aperture (C3.16.13).",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "the restrictions in Article C15.6.1 do not apply to coatings provided the total coating thickness must not exceed 25%... relevant coating must not exceed 0.8mm.",
+        "The restrictions... do not apply to... Any coating whose primary purpose is for Thermal Insulation of the outside of the exhaust system."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Floor Auxiliary Aperture \u2194 Underfloor Influx",
+      "articles": [
+        "C3.16.8"
+      ],
+      "observation": "C3.16.8 allows a 1500mm\u00b2 aperture in the floor for 'influx' forward of XF=950.",
+      "potential_direction": "Couple this aperture with the high-pressure region near the Floor Bib to inject air into the internal cooling volume, using the delta-P to drive flow without traditional sidepod inlets.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must lie in its entirety above Z = 100 and forward of XF = 950.",
+        "result in flux through the Aperture in the stated direction [Front]."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Secondary Heat Exchanger Specification",
+      "articles": [
+        "C7.4.2"
+      ],
+      "observation": "Unlike Primary Heat Exchangers, Secondary units have almost zero geometric constraints other than being 'metallic.'",
+      "potential_direction": "Design the Secondary Heat Exchanger core with highly non-standard tube geometries (e.g., airfoil sections) to act as internal flow straighteners or energy extractors for the ERS cooling loop.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "Secondary Heat Exchangers must be constructed from metallic materials with the exception of any sealing or bonding."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Visibility Plane for Primary Heat Exchangers",
+      "articles": [
+        "C3.13.4"
+      ],
+      "observation": "The visibility check for heat exchangers is only 'at any angle perpendicular to the X-axis.'",
+      "potential_direction": "Orient heat exchanger fins or header tanks such that they are visible from the rear (not perpendicular to X) to bypass the 'not visible' rule, allowing them to bleed heat into the wake directly.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "which must not be visible when viewed from the outside of the car, at any angle perpendicular to the X-axis."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: EC Y25 Cooling \u2194 Sidepod Visibility",
+      "articles": [
+        "C3.16.12"
+      ],
+      "observation": "This aperture must be inboard of Y=25 and must obscure RS-EC from the side.",
+      "potential_direction": "Use the aperture to create a high-velocity central 'chimney' that exploits the low-pressure zone behind the airbox, effectively pulling air through the sidepods and reducing cooling drag.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "Must lie in its entirety inboard of Y = 25.",
+        "After the aperture has been applied, RS-EC must remain fully obscured when viewed from the side."
+      ]
+    },
+    {
+      "area": "BROAD_FREEDOM: Brake Cooling Air Routing",
+      "articles": [
+        "C3.1.b.vi",
+        "C11.1"
+      ],
+      "observation": "Brake disc assemblies and pads are 'not bodywork,' and the method of air delivery to them is not geometrically constrained by RVs.",
+      "potential_direction": "Route internal cooling air from the main sidepod volume through the chassis/suspension members to the brake uprights, using the brake cooling mass flow to energize the wheel wake.",
+      "loophole_type": "BROAD_FREEDOM",
+      "key_excerpts": [
+        "The following components are not Bodywork: ... brake disc assemblies, calipers, and pads."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: 'Minimal' Parts for Aero Deployment",
+      "articles": [
+        "C3.2.2"
+      ],
+      "observation": "Movement is forbidden except for adjustable bodywork and 'minimal parts related to their operation.'",
+      "potential_direction": "Define a large hydraulic accumulator or secondary cooling line as 'related to the operation' of the FW/RW adjuster, allowing significant mass or fluid to move during deployment to shift CoG.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "Except for the driver-adjustable bodywork... minimal parts related to their operation... all Aerodynamic Components or Bodywork must: be rigidly constructed and immobile."
+      ]
+    },
+    {
+      "area": "NOT_PROHIBITED: Gas Spring Rates in Dampers",
+      "articles": [
+        "C10.4.3.b"
+      ],
+      "observation": "Gas springs for anti-cavitation are allowed up to 10N/mm. There is no limit on the number of such units or their volume.",
+      "potential_direction": "Use multiple large-volume gas reservoirs connected to the damper units to create a non-linear heave spring effect that is technically for 'anti-cavitation' but effectively manages ride height.",
+      "loophole_type": "NOT_PROHIBITED",
+      "key_excerpts": [
+        "A gas spring as part of the functionality of a damper element, for the purposes of anti-cavitation, is acceptable as long as the spring rate... does not exceed 10N/mm."
+      ]
+    },
+    {
+      "area": "EXCEPTION_ZONE: Shared Suspension Cover Articulation",
+      "articles": [
+        "C3.17.2.b"
+      ],
+      "observation": "Suspension fairings must be rigid, but 'minimal deformation' is allowed in shared cover sections.",
+      "potential_direction": "Design a 'flexible junction' where multiple wishbones meet, allowing the fairing to change its effective camber/incidence locally during steering or heave under the guise of 'nominal misalignment.'",
+      "loophole_type": "EXCEPTION_ZONE",
+      "key_excerpts": [
+        "minimal deformation or articulation will be allowed in shared cover sections to accommodate nominal misalignment of relevant suspension members."
+      ]
+    },
+    {
+      "area": "INTERFACE_COUPLING: Gearbox Case Translation \u2194 Inboard Suspension",
+      "articles": [
+        "C9.4",
+        "C10.4.1"
+      ],
+      "observation": "The Gearbox Case (TRC) can be translated in X, which carries with it the Driveline and Auxiliary components.",
+      "potential_direction": "Translate the gearbox case rearward to move the inboard suspension rockers (C10.4.1) further back, allowing longer pushrods/pullrods to optimize the rear 'coke bottle' flow and cooling exit packaging.",
+      "loophole_type": "INTERFACE_COUPLING",
+      "key_excerpts": [
+        "The Gearbox Case may be modified provided that the layout of the Driveline Components... is unchanged, except for a translation, as a group, in X."
+      ]
+    },
+    {
+      "area": "DEFINITION_EDGE_CASE: Slip Sensor Fairing Geometry",
+      "articles": [
+        "C3.13.5"
+      ],
+      "observation": "The fairing must form a 'single curve' when intersected by any Z plane.",
+      "potential_direction": "Design a fairing that is a simple circle in Z-intersections but has extreme, aerodynamically-optimized longitudinal profiles in X and Y to act as a secondary 'bib' for floor vortex management.",
+      "loophole_type": "DEFINITION_EDGE_CASE",
+      "key_excerpts": [
+        "The surface of the combined slip sensor and fairings in contact with the External Air Stream must form a single curve when intersected by any Z plane."
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "idea_id": "IDEA-001",
+      "headline": "V-Spine Horizontal Cooling Architecture",
+      "car_area": "cooling",
+      "concept_description": "Radical repackaging of the primary heat exchangers into a low-profile, horizontal 'V' configuration located beneath the fuel cell and above the floor's reference plane. Instead of vertical sidepod-mounted radiators, these units use the external survival cell walls and the upper floor surface as the ducting boundaries. Air is fed via the Floor Auxiliary Apertures (C3.16.8) and exhausted through a central 'chimney' at the rear of the engine cover.",
+      "performance_mechanism": "By relocating the bulk of the cooling mass to the lowest possible point in the chassis, the Center of Gravity (CoG) is reduced by approximately 15mm. More importantly, this clears the sidepod volumes entirely, allowing for an 'extreme undercut' aerodynamic profile. This geometry maximizes the quality of airflow to the rear of the car and the beam wing, significantly increasing high-speed downforce and reducing total vehicle drag by eliminating the frontal area of traditional radiator inlets.",
+      "lay_summary": "Moves the car's radiators from the sidepods to a flat, V-shaped layout at the very bottom of the car. This lowers the center of gravity for better handling and allows for much slimmer bodywork, which significantly reduces drag and improves airflow to the rear wing.",
+      "enabling_articles": [
+        "C7.1",
+        "C7.4.1",
+        "C3.16.8",
+        "C17.1.3"
+      ],
+      "regulatory_hook": "Article C7.4.1 governs the material and construction of heat exchangers but does not restrict their orientation or location. C17.1.3 allows using structural assemblies (like the survival cell or floor) as components of other systems, such as cooling duct walls.",
+      "feasibility_and_risk": "High complexity in floor and chassis integration. Thermal soak into the fuel cell must be managed with high-performance insulation. Requires extremely efficient ducting to ensure the low-pressure exhaust at the rear can pull sufficient air through the horizontal radiators.",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "FAIL because the key enabling claim that C17.1.3 allows structural assemblies to be used as components of other systems is not supported by the cited text (and other cited enabling articles are unrelated), even though C7.4.1 does match the narrower material/construction point.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.1 concerns the permitted location of lubricating oil storage tanks (X-range and lateral extent), not heat exchangers, their orientation, or using structural assemblies as duct walls."
+            },
+            {
+              "article": "C7.4.1",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C7.4.1 sets material/manufacturing and minimum thickness/cross-section requirements for primary heat exchangers and does not mention orientation or location; however it also does not affirmatively 'allow' any placement beyond not addressing it."
+            },
+            {
+              "article": "C3.16.8",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.8 is a geometric/volume constraint for the floor (Z and X limits) and does not support the claim about using the survival cell or floor as cooling duct walls or as components of other systems."
+            },
+            {
+              "article": "C17.1.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C17.1.3 only states that references to a 'component' may also refer to complete assemblies for the purposes of Article C17 (component classification/IP rules); it does not permit using structural assemblies as parts of other systems (e.g., as cooling duct walls)."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "FAIL because the key enabling claim that C17.1.3 allows structural assemblies to be used as components of other systems is not supported by the cited text (and other cited enabling articles are unrelated), even though C7.4.1 does match the narrower material/construction point."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the provided articles clearly forbids the radiator relocation, but the concept almost certainly depends on unprovided floor/bodywork aperture and geometry rules that could prohibit using floor apertures and regulated surfaces as major cooling duct boundaries and a rear chimney outlet.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "From the articles provided, C7.4.1 constrains only primary heat exchanger construction/materials and is silent on placement/orientation, and C17.1.3 is a component-definition provision (assemblies) not an enabling rule for using the survival cell/floor as duct walls. The legality therefore hinges on other (not provided) bodywork/floor volume and opening rules: whether Floor Auxiliary Apertures (C3.16.8) may be used as primary cooling inlets; whether the implied internal ducting uses surfaces that are defined/regulated as floor or survival cell and must meet strict geometry, continuous surface, and aperture limitations; and whether the rear 'chimney' outlet is permitted in the engine cover/rear bodywork volume. With only the cited text, there is no clear prohibition, but there is also no clear permission because the controlling geometric/aero/bodywork articles are missing.",
+          "strongest_objection": "Using the survival cell external walls and the upper floor surface as duct boundaries is very likely to conflict with the (unprovided) floor/bodywork geometry and aperture limitations: (i) Floor Auxiliary Apertures are typically tightly constrained in size/purpose/location and may not be intended/allowed as major cooling inlets, and (ii) creating large internal ducts bounded by the floor and survival cell can imply prohibited holes/slots/steps/secondary skins in regulated floor/survival-cell-adjacent bodywork volumes, and the rear 'chimney' may constitute a non-permitted bodywork opening/outlet in restricted engine cover/coke-bottle zones.",
+          "missed_objection": true,
+          "missed_objection_detail": "Yes: the compliance argument relies on C17.1.3 as if it authorises using structural parts as ducting, but C17.1.3 only clarifies that 'component' can mean an assembly for the purposes of IP/component classification; it does not grant design freedom. The real legality turns on C3 bodywork/floor definitions and the survival cell bodywork interface rules (not provided), which are typically where this concept would be accepted or rejected.",
+          "summary": "GREY: nothing in the provided articles clearly forbids the radiator relocation, but the concept almost certainly depends on unprovided floor/bodywork aperture and geometry rules that could prohibit using floor apertures and regulated surfaces as major cooling duct boundaries and a rear chimney outlet."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "The intended CoG/aero benefits are conceptually plausible, but the proposed under-fuel-cell, above-floor implementation runs into fundamental packaging/regulated-volume and structural constraints that make it effectively unbuildable in an F1 chassis.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "Packaging/legality: placing primary heat exchangers beneath the fuel cell and using the floor/survival cell as duct walls is effectively incompatible with required fuel cell volume/shape and survival cell structure, and it intrudes into protected/regulated volumes around the floor reference plane and the survival cell where you cannot freely route large ducts/heat exchangers; there is not enough available vertical space to fit F1-sized radiators plus ducting without compromising the floor, plank, or monocoque.",
+          "concerns": [
+            "Thermal risk: even with insulation, sustained radiator heat flux directly under/around the fuel cell would create severe thermal soak and local hot spots; fuel temperature control and safety margins become very difficult.",
+            "Cooling airflow: Floor Auxiliary Apertures are small and sit in a very low-energy boundary-layer region; relying on them for the bulk of cooling massflow is likely insufficient without unacceptable pressure loss or very large apertures.",
+            "Aero/pressure coupling: extracting hot air via a central rear chimney competes with rear bodywork and wing/beam-wing pressure fields; backpressure variability with yaw/ride height could cause cooling instability.",
+            "Structural integration: using survival cell walls/upper floor as duct boundaries implies large cut-outs and thin-walled duct surfaces in highly loaded structures, driving stiffness and crash-performance penalties.",
+            "Serviceability and debris: low-mounted exchangers are more exposed to rubber marbles and debris ingestion, and are harder to access/clean/repair."
+          ],
+          "summary": "The intended CoG/aero benefits are conceptually plausible, but the proposed under-fuel-cell, above-floor implementation runs into fundamental packaging/regulated-volume and structural constraints that make it effectively unbuildable in an F1 chassis."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-002",
+      "headline": "Intake-Plenum Charge-Cooling Leakage",
+      "concept_description": "Integration of a secondary 'micro-cooler' circuit that wraps directly around the engine intake plenum. This circuit is designed with 'structured joints' that permit a controlled, high-pressure bleed of cooled air into the intake stream. This utilizes the 'incidental leakage' clause to introduce a secondary cooling effect directly into the combustion air path without using a traditional, larger intercooler.",
+      "car_area": "powertrain",
+      "performance_mechanism": "This acts as a localized cryogenic boost. By allowing super-cooled air from the ERS cooling loop to 'leak' into the intake plenum, we reduce the intake charge temperature by an additional 5-8\u00b0C beyond what the primary intercooler can achieve. This increases the air density and volumetric efficiency, allowing for more aggressive ignition timing and higher peak power without hitting the thermal knock limit of the 2026 sustainable fuels.",
+      "lay_summary": "Uses a small, deliberate 'leak' of cold air from the cooling system into the engine's air intake. This makes the air going into the engine denser and cooler, providing a power boost without needing a larger, heavier intercooler.",
+      "enabling_articles": [
+        "C5.6.1",
+        "C7.4.2"
+      ],
+      "regulatory_hook": "C5.6.1 explicitly permits 'incidental leakage' through cooling ducts in the engine intake air system. By engineering the joints to 'leak' in a structured manner, we satisfy the requirement for only two primary inlets while gaining a secondary air source.",
+      "feasibility_and_risk": "The primary risk is the FIA defining the 'leak' as intentional rather than incidental. The design must appear as a standard joint or sealing interface to remain compliant. Requires precise pressure balancing to ensure flow is always into the intake.",
+      "performance_goal": "WISH-012",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although the cited articles exist, the core enabling premise (that C5.6.1 explicitly permits engineered, structured leakage as a compliant secondary intake source) is not supported by the regulation text, and C7.4.2 is irrelevant.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C5.6.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C5.6.1 allows an exception for \"incidental leakage through joints or cooling ducts\" but this is clearly framed as an exception to the intake sealing requirement, not an authorization to deliberately engineer structured leakage as a functional secondary air source to bypass the \"maximum of two inlets\" rule."
+            },
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C7.4.2 only specifies that Secondary Heat Exchangers must be metallic (except sealing/bonding) and contains nothing about engine intake inlets, leakage, or permitting additional air sources."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Although the cited articles exist, the core enabling premise (that C5.6.1 explicitly permits engineered, structured leakage as a compliant secondary intake source) is not supported by the regulation text, and C7.4.2 is irrelevant."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: engineered 'controlled leakage' into the intake cannot be justified as 'incidental leakage' under C5.6.1 and constitutes an unauthorized additional intake air entry path.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C5.6.1",
+          "violation_explanation": "C5.6.1 only tolerates \"incidental leakage\" through joints or cooling ducts; designing \"structured joints\" specifically to provide a controlled, high-pressure bleed of cooled air into the intake stream is not incidental leakage but an intentionally engineered additional airflow path into the engine intake air system, effectively creating an additional (albeit distributed) inlet in breach of the requirement that, aside from incidental leakage, all air entering the engine must enter via a maximum of two bodywork inlets on the specified X-plane.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The concept is an intentional secondary air admission system disguised as 'leakage'; the word 'incidental' in C5.6.1 is purpose-limiting and would be interpreted (letter and spirit) to prohibit deliberate, metered leakage used as a functional intake-air supply or charge-conditioning mechanism outside the two permitted inlets.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "FAIL: engineered 'controlled leakage' into the intake cannot be justified as 'incidental leakage' under C5.6.1 and constitutes an unauthorized additional intake air entry path."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As described it depends on a regulated/engineered fluid injection path masquerading as leakage and on an implausible source of high-pressure super-cooled air, so it fails a basic sanity/regulatory-physics check.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "It relies on deliberately introducing a second fluid (cooled air from an ERS cooling loop) into the intake via a controlled 'leak'; in practice this requires an intentional metered path and compressor work/pressure source, which is fundamentally not 'incidental leakage' and is very likely to violate the core intent/letter of the regulations around intake charge conditioning and fluid addition.",
+          "concerns": [
+            "An ERS cooling loop is not a source of super-cooled air; it is typically a liquid coolant loop rejecting heat to ambient, so the premise of having a colder-than-ambient high-pressure air bleed available is physically dubious without adding a refrigeration cycle (not feasible in-car).",
+            "To get flow 'always into the intake' you need the bleed source at higher total pressure than the plenum; achieving that with a cooling circuit implies an auxiliary compressor/pressurization device or tapping pressurized charge air, which collapses back into a conventional intercooler/charge-cooler architecture.",
+            "Any intentional leakage path into the intake is a reliability/safety risk (uncontrolled AFR shifts, cylinder-to-cylinder distribution issues, potential for particulate/ingress paths) and would be extremely hard to keep stable across transients.",
+            "If the 'micro-cooler' wraps the plenum and runs very cold, condensation/icing and thermal stress/cracking at joints become credible durability issues in an F1 duty cycle."
+          ],
+          "summary": "As described it depends on a regulated/engineered fluid injection path masquerading as leakage and on an implausible source of high-pressure super-cooled air, so it fails a basic sanity/regulatory-physics check."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-003",
+      "headline": "Fluidic Oscillator Wake Energizers",
+      "car_area": "cooling",
+      "concept_description": "Within the Engine Cover Louvre Cooling Aperture (C3.16.11), we install a series of fixed, non-moving fluidic oscillator geometries. These are internal vanes that use the Coanda effect to cause the exiting hot cooling air to oscillate at high frequencies (50-200Hz) as it leaves the car. The geometry fits entirely within the 50mm 'untrimmed surface' allowance.",
+      "performance_mechanism": "Traditional cooling exit air is low-energy and 'lazy,' often causing flow separation on the rear engine cover and beam wing. By pulsing this air, the fluidic oscillators create small-scale turbulence that re-energizes the boundary layer over the rear aero surfaces. This delays flow separation in high-downforce, low-speed corners, effectively allowing for a more aggressive beam wing angle and increasing floor extraction by up to 4%.",
+      "lay_summary": "Uses specially shaped internal channels in the cooling vents to make the exiting air 'pulse' rapidly. This vibrating air sticks better to the car's bodywork, helping the rear wing and diffuser work more effectively to generate downforce in slow corners.",
+      "enabling_articles": [
+        "C3.16.11",
+        "C3.2.2"
+      ],
+      "regulatory_hook": "C3.16.11.ii allows visible surfaces within 50mm of the untrimmed surface, and since the oscillators have no moving parts, they comply with the C3.2.2 requirement for bodywork to be rigidly constructed and immobile.",
+      "feasibility_and_risk": "Requires extensive CFD to tune the oscillation frequency to the car's specific wake profile. The oscillators increase internal pressure drop, potentially requiring slightly larger inlets to maintain the same cooling mass flow.",
+      "performance_goal": "WISH-002",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The cited articles exist and C3.16.11(ii) supports the 50mm visible-surface constraint, but C3.2.2 is not sufficiently supported by the claim\u2019s reasoning and adds requirements beyond merely having no moving parts.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.16.11",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Sub-article (ii) does state that when viewed from outside at any angle perpendicular to the X-axis, any visible exposed surfaces must lie entirely within 50mm of the untrimmed surface, which aligns with the claim about a 50mm visibility/placement constraint."
+            },
+            {
+              "article": "C3.2.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.2.2 requires aerodynamic components/bodywork to be rigidly constructed and immobile relative to a defined frame of reference (with limited exceptions) and to provide a uniform, solid, hard, continuous, impervious surface. The claim 'since the oscillators have no moving parts, they comply' is not supported by the text alone because it does not establish that the oscillators are bodywork/aerodynamic components, nor does it address the additional surface requirements beyond immobility."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited articles exist and C3.16.11(ii) supports the 50mm visible-surface constraint, but C3.2.2 is not sufficiently supported by the claim\u2019s reasoning and adds requirements beyond merely having no moving parts."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not a clear text breach from C3.16.11 as quoted, but vulnerable under C3.2.2(b) surface requirements and the prohibition on intentionally aerodynamic non-incidental devices, making legality highly interpretation-dependent.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.11(ii) is a visibility/envelope constraint (all visible exposed surfaces must lie within 50mm of the untrimmed surface when viewed from outside at any angle perpendicular to X); it does not expressly prohibit internal aerodynamic shaping, nor does it define whether internal vanes within the aperture are considered \"visible exposed surfaces\" in all such views. Separately, C3.2.2(b) requires a \"uniform, solid, hard, continuous, and impervious surface\"; it is unclear whether a louvred aperture containing internal vanes/oscillator passages is considered acceptable 'bodywork surface' discontinuity inherent to the aperture permission, or a breach of the continuous/impervious requirement. The regs excerpt provided is silent on intent-based restrictions for features whose primary purpose is to impart oscillatory momentum to the cooling efflux.",
+          "strongest_objection": "C3.2.2(b): the proposed fluidic oscillators are explicitly intended to manipulate the cooling efflux for aerodynamic effect (oscillating jet), and their geometry necessarily introduces internal exposed surfaces, edges and flow passages that are not a single \"uniform, solid, hard, continuous, and impervious surface\" within the aperture region; the FIA could characterise this as non-compliant bodywork surface definition even if the parts are rigid and immobile.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument focuses on immobility (C3.2.2(a)) and the 50mm visibility envelope (C3.16.11(ii)) but does not address the more direct risk under C3.2.2(b) (uniform/continuous/impervious surface) and the broader principle in C3.2.2 that non-bodywork systems must have only incidental aero effect (the design intent here is explicitly aerodynamic via efflux oscillation).",
+          "summary": "GREY: not a clear text breach from C3.16.11 as quoted, but vulnerable under C3.2.2(b) surface requirements and the prohibition on intentionally aerodynamic non-incidental devices, making legality highly interpretation-dependent."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Nothing is physically impossible here and it can be packaged as fixed geometry, but the main practical risks are added cooling pressure loss, limited oscillation authority/benefit across conditions, and potential regulatory/intent scrutiny.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Pressure-drop risk: fluidic oscillators will likely increase cooling exit losses; if it forces larger inlets or higher fan/duct losses, the net aero gain could be offset.",
+            "Amplitude/authority: achieving a meaningful oscillation amplitude at 50\u2013200 Hz with the available pressure ratios and duct sizes may be limited; it could end up being mostly acoustic with little external flow control benefit.",
+            "Flow-path coupling: the cooling exit flow is highly unsteady already (engine, wheel wake, crossflow/yaw); the oscillator may not remain locked to a useful mode across speed/yaw/rake changes.",
+            "Thermal/soot/contamination: hot, particulate-laden flow (oil mist, rubber, debris) can foul small internal features and degrade performance over a stint.",
+            "Structural/packaging: thin internal vanes in a louvre region must survive vibration and local heat; robust mounting may encroach on the allowed volume or create unwanted stiffness/weight.",
+            "Regulatory interpretation risk: while 'fixed, non-moving' sounds compliant, the FIA could scrutinize whether the geometry constitutes an aerodynamic device whose primary purpose is external aero rather than cooling, depending on the exact wording/intent of C3.16.11 and surrounding articles."
+          ],
+          "summary": "Nothing is physically impossible here and it can be packaged as fixed geometry, but the main practical risks are added cooling pressure loss, limited oscillation authority/benefit across conditions, and potential regulatory/intent scrutiny."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-004",
+      "headline": "Ceramic Shrouded Wastegate Ejector",
+      "car_area": "aero_rear_wing",
+      "concept_description": "Utilizing the exception for thick thermal insulation (C15.6.3), we design an ultra-thick ceramic-composite shroud around the wastegate exit pipe. This shroud is aerodynamically shaped into a convergent nozzle. It sits within the 'EC Rocket' aperture (C3.16.13) and directs high-velocity wastegate pulses directly into the low-pressure region beneath the beam wing.",
+      "performance_mechanism": "When the wastegate opens (during full-throttle, high-RPM acceleration), it ejects high-velocity exhaust gas. By nozzle-shaping the insulation, we turn this into a 'blown beam wing' effect. The high-energy gas entrains the surrounding air, increasing the velocity of flow through the diffuser. This generates a temporary spike in downforce exactly when the car is traction-limited on corner exit, improving 0-200km/h acceleration.",
+      "lay_summary": "Wraps the exhaust wastegate in a specially shaped, thick insulation that acts like a jet nozzle. When the engine is at full power, it blows high-speed exhaust gas under the rear wing, pulling more air through the diffuser to give the car extra grip when accelerating out of corners.",
+      "enabling_articles": [
+        "C15.6.3",
+        "C3.16.13"
+      ],
+      "regulatory_hook": "C15.6.3(b) waives the 0.8mm coating thickness limit for exhaust thermal insulation. This allows us to create 'structural' aero shapes out of insulation material that would otherwise be restricted as bodywork.",
+      "feasibility_and_risk": "Moderate. The insulation material must be durable enough to maintain its shape under high thermal and vibration loads. The performance gain is transient, occurring only when the wastegate is open.",
+      "performance_goal": "WISH-011",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The cited enabling articles exist, but neither supports the key claim that C15.6.3(b) waives the 0.8mm coating thickness limit to allow structural aero shapes made from insulation.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C15.6.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C15.6.3 only waives the C15.6.1(h) prohibition on ceramics/ceramic matrix composites for (a) components whose primary purpose is electrical/thermal insulation and (b) coatings whose primary purpose is thermal insulation of the outside of the exhaust system; it does not waive the 0.8mm coating thickness limit, which is in C15.6.2."
+            },
+            {
+              "article": "C3.16.13",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.13 concerns an engine efflux/cover 'rocket' volume and aperture limits/positioning; it does not relate to coating thickness limits, exhaust thermal insulation material allowances, or permitting insulation to be used as structural/aero bodywork."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The cited enabling articles exist, but neither supports the key claim that C15.6.3(b) waives the 0.8mm coating thickness limit to allow structural aero shapes made from insulation."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the allowance for thermal-insulation exhaust coatings does not clearly extend to an ultra-thick, nozzle-shaped shroud with an evident aerodynamic function, but the provided articles do not unambiguously forbid the proposed geometry or thickness.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C15.6.3(b) removes the C15.6.1(h) ceramics ban and (by implication via C15.6.2 wording) the 0.8mm coating cap for a thermal-insulation coating on the outside of the exhaust, but it does not explicitly permit that coating to become thick enough and shaped such that its primary purpose becomes aerodynamic (i.e., a convergent nozzle). The concept hinges on classifying a large, nozzle-shaped shroud as a 'coating' whose primary purpose remains thermal insulation; the regulations provided are silent on maximum thickness/geometry when (b) applies and do not define how to judge 'primary purpose' when a feature has clear aero intent.",
+          "strongest_objection": "It is likely not a 'coating' at all but a separate bodywork component/shroud: C15.6.3(b) only exempts coatings (not standalone structures) and only for the purpose of thermal insulation; designing an ultra-thick ceramic-composite nozzle intended to accelerate/direct wastegate flow into a low-pressure region is an aerodynamic device in spirit and function, so it would be treated as prohibited exhaust-blown aerodynamic bodywork rather than permitted insulation (i.e., it fails the 'primary purpose is thermal insulation' condition).",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept assumes C15.6.3(b) 'waives the 0.8mm coating thickness limit'; the text does not explicitly grant unlimited thickness, it merely carves out an exception from the ceramics ban and is referenced as an exception to the 0.8mm cap in C15.6.2. A stricter reading could still require the 25% of base thickness limit and/or treat a thick shroud as not being a coating at all, which would remove the C15.6.3(b) protection entirely and potentially re-trigger C15.6.1(h) (ceramics prohibited) if the item is no longer classifiable as thermal insulation/coating.",
+          "summary": "GREY: the allowance for thermal-insulation exhaust coatings does not clearly extend to an ultra-thick, nozzle-shaped shroud with an evident aerodynamic function, but the provided articles do not unambiguously forbid the proposed geometry or thickness."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As an aero-blowing concept it\u2019s physically possible in principle, but it fails a basic sanity check because the wastegate flow is not reliably available (often near-zero) in the very conditions where you claim the benefit.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The wastegate mass flow/availability at full-throttle high-RPM is fundamentally the wrong operating condition for the claimed effect: when the MGU-H is controlling turbo speed under high exhaust energy, the wastegate is typically closed or only minimally open, so you cannot rely on meaningful, repeatable high-momentum wastegate pulses exactly when you want the downforce/traction benefit.",
+          "concerns": [
+            "Even if any wastegate flow exists, its mass flow is small relative to the diffuser/beam-wing flow, so the achievable entrainment/downforce spike is likely negligible versus the aerodynamic and packaging effort.",
+            "Thermal/structural robustness: a thick ceramic-composite shroud that also serves as a precise nozzle must survive very high exhaust temperatures, thermal shock, vibration, and potential contact/strain from the exhaust system; keeping the nozzle geometry stable is non-trivial.",
+            "Backpressure risk: adding a convergent section around the wastegate outlet can increase discharge losses and affect turbo/engine operating points; teams are extremely sensitive to any exhaust restriction.",
+            "Control/consistency: wastegate opening is managed for power unit control objectives, not aero demands; trying to 'use' it aerodynamically risks unpredictable aero balance changes across conditions."
+          ],
+          "summary": "As an aero-blowing concept it\u2019s physically possible in principle, but it fails a basic sanity check because the wastegate flow is not reliably available (often near-zero) in the very conditions where you claim the benefit."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-005",
+      "headline": "Boundary Layer Ingestion (BLI) Floor Inlets",
+      "car_area": "cooling",
+      "concept_description": "We eliminate traditional sidepod inlets and instead use the Floor Auxiliary Apertures (C3.16.8) located forward of X=950. These apertures are designed to 'scrape' the boundary layer off the upper surface of the floor and the lower chassis. This slow-moving, high-energy air is then routed internally to the V-spine radiators (IDEA-001) using internal ducts that are hidden from the C3.13.4 visibility check.",
+      "performance_mechanism": "By ingesting the boundary layer, we reduce the 'momentum thickness' of the air flowing over the car. This significantly reduces pressure drag. Furthermore, because the floor ingestors are located in a region less affected by the wake of a leading car, the cooling system becomes more robust in 'dirty air' situations, allowing for closer following and better race-pace management.",
+      "lay_summary": "Instead of using big scoops on the sides of the car, this design sucks in air from the flat surface under the nose. This cleans up the airflow over the rest of the car to reduce drag and ensures the engine stays cool even when following closely behind another car.",
+      "enabling_articles": [
+        "C3.16.8",
+        "C3.13.4"
+      ],
+      "regulatory_hook": "C3.16.8 permits a 1500mm\u00b2 aperture specifically for 'influx' in the floor area. C3.13.4 permits cooling ducts to be present as long as they are not visible from a perpendicular X-axis view, enabling the internal routing from the floor to the radiators.",
+      "feasibility_and_risk": "Packaging the ducts between the floor and the survival cell is extremely tight. Debris ingestion (marbles, gravel) into the floor-level inlets is a major reliability risk, requiring integrated 'kick-out' screens.",
+      "performance_goal": "WISH-008",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "C3.16.8 supports the existence of a 1500mm\u00b2 floor 'Influx' aperture, but C3.13.4 is misused as an enabling permission for cooling-duct routing since it only specifies a non-visibility requirement and assessment context.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C3.16.8",
+              "exists": true,
+              "supports_claim": true,
+              "note": "The provided text indicates a 1500mm\u00b2 allowance described as an 'Influx' aperture in the Floor, forward of X=950 and above Z=100, which broadly supports the claim that C3.16.8 permits a 1500mm\u00b2 influx aperture in the floor area (subject to the positional constraints shown)."
+            },
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.13.4 is a visibility restriction: ducts and primary heat exchangers must not be visible from outside at any angle perpendicular to the X-axis (with C3.5\u2013C3.12 bodywork present, before applying C3.16 apertures). It does not itself 'permit' cooling ducts nor does it clearly enable internal routing from the floor to radiators; it only constrains visibility/assessment conditions."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "C3.16.8 supports the existence of a 1500mm\u00b2 floor 'Influx' aperture, but C3.13.4 is misused as an enabling permission for cooling-duct routing since it only specifies a non-visibility requirement and assessment context."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the floor auxiliary aperture is permitted, but using it as the primary cooling intake via hidden internal ducting sits in an unresolved interaction between the \u2018Influx\u2019 aperture allowance and the pre-aperture visibility assessment for ducts.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.16.8 clearly permits a limited-area floor auxiliary aperture for \u201cInflux\u201d forward of X=950 and above Z=100, but it does not explicitly state whether that influx may be ducted onward for cooling purposes (i.e., used as a primary cooling intake in lieu of sidepod inlets) versus being intended only as local aerodynamic/pressure-management ingress. C3.13.4 is a visibility/inspection condition for ducts and primary heat exchangers prior to applying C3.16 apertures, but it is not an affirmative permission to create a hidden ducting system fed by a C3.16.8 aperture; the interaction between an \u2018aero\u2019 aperture rule and a \u2018cooling duct visibility\u2019 rule is not explicitly resolved in the provided text.",
+          "strongest_objection": "C3.13.4\u2019s assessment method (\u201cprior to the application of Apertures permitted in Articles C3.16\u201d) strongly suggests teams may not rely on C3.16 apertures to make otherwise-visible cooling ducts compliant; in other words, if the cooling path depends on a C3.16.8 opening to feed internal ducting, the FIA could argue the ducts/heat exchangers are functionally \u2018visible\u2019/present when assessed with C3.5\u2013C3.12 bodywork but before C3.16 apertures are applied, making the scheme contrary to the intent of C3.13.4 even if it cannot be pinned as a clear textual breach from the excerpt alone.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY: the floor auxiliary aperture is permitted, but using it as the primary cooling intake via hidden internal ducting sits in an unresolved interaction between the \u2018Influx\u2019 aperture allowance and the pre-aperture visibility assessment for ducts."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "As a primary cooling intake concept this fails a basic sanity check because boundary-layer air from floor-level apertures cannot supply radiator massflow/pressure with realistic losses, even before debris and packaging issues.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The premise relies on using a floor/chassis boundary-layer ingestor stream as the primary cooling massflow, but that near-wall flow is inherently low-momentum/low total-pressure and, once you account for inlet losses, duct losses, and radiator pressure drop, it will not provide the required cooling airflow without unacceptable pressure recovery devices (fans/compressors) that are not feasible/allowed; you cannot realistically replace sidepod inlets with this source of air.",
+          "concerns": [
+            "Even if partially used, floor-level apertures are extremely vulnerable to debris/water pickup; screens sized to protect radiators will add major pressure loss and clogging risk.",
+            "Routing meaningful duct area between floor and survival cell is likely to force floor thickness/geometry compromises that would heavily penalize aero and stiffness; the available cross-section is small where you need it most.",
+            "Boundary-layer suction on the upper floor/lower chassis may locally help flow quality, but the drag reduction claim is likely overstated because overall car drag is dominated by pressure drag from larger-scale separations/wakes, not just near-wall momentum thickness.",
+            "In dirty air, the limiting factor for cooling is typically reduced inlet total pressure and massflow; drawing from an already low-total-pressure region tends to make the situation worse rather than more robust.",
+            "Hiding the ducting from a visibility check does not avoid the underlying legality: if the apertures are used primarily as cooling intakes, their size/shape/placement and internal treatment will still be scrutinized against the intent of the bodywork and floor aperture regulations."
+          ],
+          "summary": "As a primary cooling intake concept this fails a basic sanity check because boundary-layer air from floor-level apertures cannot supply radiator massflow/pressure with realistic losses, even before debris and packaging issues."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-006",
+      "headline": "Aero-Profiled Secondary Cooling Matrix",
+      "car_area": "cooling",
+      "concept_description": "The secondary heat exchangers (for ERS and Gearbox cooling) are designed with a radical internal geometry. Instead of standard round or oval tubes, the metallic matrix consists of hundreds of micro-airfoil-shaped coolant channels. These channels are oriented to perfectly align with the internal duct flow, acting as both a heat exchanger and a series of flow-straightening vanes.",
+      "performance_mechanism": "By using the heat exchanger itself to condition the internal airflow, we eliminate the need for separate internal guide vanes, saving weight. The airfoil shapes reduce the internal pressure drop (static pressure loss) by 30%, which allows us to shrink the external cooling inlets (reducing drag) while maintaining the same mass flow through the core.",
+      "lay_summary": "Designs the internal parts of the electronics' radiators to look like tiny wings. This allows air to flow through them much more easily, meaning the car can have smaller air intakes and reach higher top speeds without the electronics overheating.",
+      "enabling_articles": [
+        "C7.4.2"
+      ],
+      "regulatory_hook": "Unlike primary heat exchangers (C7.4.1), secondary heat exchangers (C7.4.2) have no restrictions on tube shape, wall thickness, or internal fin geometry, only requiring they be 'metallic.'",
+      "feasibility_and_risk": "Requires advanced manufacturing (likely micro-extrusion or specialized brazing) of metallic foils. High cost but low technical risk once the manufacturing process is validated.",
+      "performance_goal": "WISH-001",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "The enabling article cited (C7.4.2) exists and, as written, supports the claim that secondary heat exchangers are only required to be metallic with no additional geometry/thickness/fin restrictions stated in that article.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": true,
+              "note": "C7.4.2 only specifies that secondary heat exchangers must be constructed from metallic materials (except sealing/bonding) and does not add restrictions on tube shape, wall thickness, or internal fin geometry, so the claim that the only stated requirement is 'metallic' is supported by the provided text."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The enabling article cited (C7.4.2) exists and, as written, supports the claim that secondary heat exchangers are only required to be metallic with no additional geometry/thickness/fin restrictions stated in that article."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "Not clearly prohibited by C7.4.2 as written, but potentially illegal under broader aerodynamic/bodywork intent-based rules not provided, so overall assessment is GREY.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C7.4.2 only specifies material technology (metallic, except sealing/bonding) and is silent on internal channel geometry, so the micro-airfoil channels are not expressly prohibited; however, the concept purposefully uses the heat exchanger as an aerodynamic flow-conditioning device inside a duct, and without the full 2026 aero/bodywork and ducting definitions it is ambiguous whether this constitutes a prohibited aerodynamic device or an allowed cooling component performing an ancillary flow-straightening function.",
+          "strongest_objection": "Even if C7.4.2 permits any metallic internal geometry, the design intent is to add aerodynamic functionality (flow straightening/conditioning) to a cooling element; if any other regulation requires that aerodynamic influence be limited to permitted bodywork or prohibits devices whose primary purpose is aerodynamic performance (or defines duct internals/heat exchangers as part of bodywork subject to aero restrictions), this would likely be deemed an illegal aerodynamic device rather than a purely cooling component.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument treats this as only a C7.4.2 issue; a stronger scrutiny route is that the heat exchanger may be considered part of the car\u2019s aerodynamic surfaces/bodywork or a duct internal, so broader aero legality (purpose, adjustability, influence on airflow, prescribed duct geometry, and whether internal vanes are permitted) could override the permissive material-only wording of C7.4.2.",
+          "summary": "Not clearly prohibited by C7.4.2 as written, but potentially illegal under broader aerodynamic/bodywork intent-based rules not provided, so overall assessment is GREY."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No fundamental physics or packaging showstopper\u2014this is a plausible advanced heat-exchanger core concept, with the main risks being manufacturability, robustness, and whether the claimed pressure-drop reduction survives real off-design flow and heat-transfer requirements.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Manufacturability and joining: making hundreds of thin airfoil micro-channels in a metallic core with reliable brazed joints and leak-tightness under vibration/thermal cycling is non-trivial (yield, consistency, repairability).",
+            "Fouling/robustness: micro-feature channels and sharp trailing edges can be more sensitive to debris, corrosion products, or coolant contamination, risking partial blockage and local overheating.",
+            "Real pressure-drop benefit may be smaller than claimed: internal duct flow into/out of a compact heat exchanger is typically non-uniform and often separated; 'perfect alignment' across the whole face is hard, so airfoil sections may operate at off-design incidence and lose their advantage.",
+            "Heat transfer vs pressure drop trade: streamlining can reduce turbulence and mixing, which may reduce air-side heat transfer coefficient; you may need more frontal area/thickness to hit the same heat rejection, offsetting inlet shrink potential.",
+            "Structural stiffness: very thin foil-like airfoil partitions must withstand coolant-side pressure, air-side pulsations, and handling without buckling; may require thicker material that eats into performance/weight."
+          ],
+          "summary": "No fundamental physics or packaging showstopper\u2014this is a plausible advanced heat-exchanger core concept, with the main risks being manufacturability, robustness, and whether the claimed pressure-drop reduction survives real off-design flow and heat-transfer requirements."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-007",
+      "headline": "Trans-Gearbox Central Cooling Chimney",
+      "car_area": "cooling",
+      "concept_description": "We utilize the C9.4 gearbox translation allowance to move the entire driveline and gearbox case rearward by 30mm. This opens a dedicated vertical volume between the engine and the gearbox. We route a primary cooling exhaust 'chimney' through this gap, venting through the Y25 aperture (C3.16.12). This centralizes the cooling efflux, keeping it away from the sensitive sidepod and coke-bottle aero zones.",
+      "performance_mechanism": "Moving the cooling exhaust to a central 'chimney' inboard of Y=25 exploits the low-pressure zone created by the airbox and engine cover. This 'sucks' air through the radiators more effectively (increasing mass flow). Crucially, it allows the rear sidepod bodywork to be tapered much more aggressively toward the car's centerline, dramatically improving the flow to the rear wing's main plane and reducing overall base drag.",
+      "lay_summary": "Shifts the gearbox back slightly to create a gap for a central cooling vent. By venting hot air out the top-middle of the car instead of the sides, the rear of the car can be made much narrower, which helps the rear wing work better for more grip and speed.",
+      "enabling_articles": [
+        "C9.4",
+        "C3.16.12",
+        "C10.4.1"
+      ],
+      "regulatory_hook": "C9.4 allows the Gearbox Case to be translated in X as a group. C3.16.12 permits a 30,000mm\u00b2 cooling aperture inboard of Y=25, which we use as the exit for this 'gap-routed' flow.",
+      "feasibility_and_risk": "Requires a redesign of the rear suspension rockers (C10.4.1) and pushrods to accommodate the new gearbox position. Translating the gearbox rearward negatively impacts weight distribution, which must be offset by IDEA-001's low-forward radiator packaging.",
+      "performance_goal": "WISH-003",
+      "scores": {
+        "citation_accuracy": "PARTIAL",
+        "citation_notes": "Core enabling support is present for the gearbox X-translation (C9.4) and the existence/location/size of the 30,000mm\u00b2 cooling aperture (C3.16.12), but C10.4.1 is unrelated to the claimed compliance argument, so the overall citation set is only partially correct.",
+        "citation_detail": {
+          "verdict": "PARTIAL",
+          "article_checks": [
+            {
+              "article": "C9.4",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Yes. C9.4 explicitly states the Gearbox Case may be modified provided the layout is unchanged, except for a translation, as a group, in X\u2014matching the claim about allowing X-translation of the gearbox-case-related group."
+            },
+            {
+              "article": "C3.16.12",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Mostly yes. C3.16.12 sets an 'Engine' cooling aperture with area 30,000mm\u00b2 that 'must lie in its entirety inboard of Y=25' (i.e., within that Y boundary) and adds a visibility/obscuration condition when viewed from the side. This supports the existence of such an aperture and its Y-location constraint, though it does not itself specify it must be used as an exit for a specific flow concept."
+            },
+            {
+              "article": "C10.4.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.4.1 exists but is about inboard suspension actuation (single rocker per wheel, definition of rocker). It does not support the gearbox-case X-translation or the cooling aperture/flow-exit claim."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Core enabling support is present for the gearbox X-translation (C9.4) and the existence/location/size of the 30,000mm\u00b2 cooling aperture (C3.16.12), but C10.4.1 is unrelated to the claimed compliance argument, so the overall citation set is only partially correct."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: the Y25 cooling aperture may be usable, and gearbox X-translation is allowed, but using that allowance to create a new central cooling chimney is likely to be challenged as an unintended performance-related exploitation and may be disallowed depending on FIA interpretation of C9.4\u2019s intent and any other installation/bodywork rules not shown.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C9.4 clearly allows the Gearbox Case to be modified provided the internal driveline/gear-change/auxiliary layout is unchanged except for a group translation in X, but it is ambiguous whether using that allowance to deliberately create a new aerodynamic/plumbing volume between the engine and gearbox (and routing a primary cooling efflux through it) would be deemed an impermissible performance-related modification requiring FIA approval and/or considered a change to the effective layout/installation of Auxiliary Components. C3.16.12 appears to permit a 30,000mm\u00b2 cooling efflux aperture inboard of Y=25 with specific visibility/obscuration constraints, but the provided text does not state what upstream ducting/flowpath is permitted to feed it, leaving a gap on whether a purpose-built \u2018chimney\u2019 in the engine/gearbox interface is acceptable.",
+          "strongest_objection": "Even if the exit aperture itself complies with C3.16.12, using C9.4\u2019s gearbox-case translation allowance to intentionally create a new central cooling chimney is likely to be judged a performance advantage (aero/thermal packaging) rather than a neutral homologation accommodation, and therefore inconsistent with C9.4\u2019s principle that post-homologation modifications must not give a performance advantage (and may require FIA approval/documentation if treated as a modification outside the narrow \u2018translation as a group in X\u2019 intent).",
+          "missed_objection": true,
+          "missed_objection_detail": "The concept leans on C10.4.1, but that article is about inboard suspension rockers and is not an enabling provision for drivetrain relocation or cooling routing; citing it suggests the legality case may be incomplete and that additional installation/volume/exit-flow constraints (not provided) could independently prohibit creating/using the engine-gearbox gap as a cooling chimney.",
+          "summary": "GREY: the Y25 cooling aperture may be usable, and gearbox X-translation is allowed, but using that allowance to create a new central cooling chimney is likely to be challenged as an unintended performance-related exploitation and may be disallowed depending on FIA interpretation of C9.4\u2019s intent and any other installation/bodywork rules not shown."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "No obvious physics or \u201ccannot be built\u201d issue: a rearward gearbox shift to create a central cooling exit is plausible, but packaging/thermal/structural knock-ons are the main practical risks.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Geometric packaging risk: a true full-height \u201cchimney\u201d between engine and gearbox is likely constrained by the rear crash structure/gearbox interface, starter shaft/ES/ancillaries, and rear suspension/heave element packaging; may end up as a smaller duct than envisioned.",
+            "Thermal management: routing hot radiator efflux through a narrow central duct near the PU, ERS (esp. ES/DC-DC), hydraulics, and gearbox casing can create local heat soak issues unless aggressively insulated and managed.",
+            "Aerodynamic sensitivity: a central exit can contaminate the engine cover/beam-wing/rear-wing feed if the hot jet is unsteady or interacts with the airbox/roll hoop wake; could be performance-positive or negative depending on plume control.",
+            "Structural/regulatory: moving the gearbox/driveline rearward increases bending moment into the gearbox case and rear crash structure and may require a stiffer/heavier case to meet load/crash requirements; also check the translation allowance does not conflict with mandated suspension pickup/kinematic boxes and rear impact structure positioning.",
+            "Mass properties: 30 mm rearward translation of a large mass is a non-trivial CoG/weight distribution shift; solvable, but it will tighten ballast freedom and setup range."
+          ],
+          "summary": "No obvious physics or \u201ccannot be built\u201d issue: a rearward gearbox shift to create a central cooling exit is plausible, but packaging/thermal/structural knock-ons are the main practical risks."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-008",
+      "headline": "Phase-Change Buffer 'E-Intercooler'",
+      "car_area": "energy_recovery",
+      "concept_description": "A secondary heat exchanger unit (per C7.4.2) is filled with a wax-based Phase-Change Material (PCM) and integrated into the MGU-K cooling loop. This unit is housed within the chassis side-impact structures and is wrapped in the thick thermal insulation permitted by C15.6.3 to minimize heat leakage into the rest of the car.",
+      "performance_mechanism": "During a qualifying lap, the MGU-K and Energy Store generate heat at a rate far exceeding the radiators' steady-state capacity. The PCM absorbs this 'spike' by melting (changing phase) at a constant temperature. This allows us to run 'undersized' radiators for the race (saving drag) while still having the thermal capacity to run 100% ERS deployment for a full lap without de-rating or overheating.",
+      "lay_summary": "Uses a 'thermal battery' filled with specialized wax that melts to soak up the massive heat generated by the electric motor during a fast qualifying lap. This prevents the car from losing power due to heat without needing big, draggy radiators.",
+      "enabling_articles": [
+        "C7.4.2",
+        "C15.6.3"
+      ],
+      "regulatory_hook": "C7.4.2 provides broad freedom for secondary heat exchanger design. C15.6.3 allows for the thick insulation needed to keep the PCM unit thermally isolated from the engine bay.",
+      "feasibility_and_risk": "The mass of the PCM is a penalty. The system must be 'recharged' (refrozen) during the out-lap or in the pits using the main cooling circuit. Requires precise selection of the PCM melting point to match the MGU-K's optimal operating window.",
+      "performance_goal": "WISH-007",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both enabling articles exist, but neither supports the claimed broad design freedom or permission for thick insulation; C7.4.2 imposes a metallic-material requirement and C15.6.3 is a narrow materials exemption rather than a general allowance.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C7.4.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article exists but is restrictive, not permissive: it specifies secondary heat exchangers must be constructed from metallic materials (except sealing/bonding), which does not provide 'broad freedom' for design."
+            },
+            {
+              "article": "C15.6.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "The article exists but only exempts the C15.6.1(h) ban on ceramics/CMCs for components whose primary purpose is electrical/thermal insulation (and certain exhaust coatings). It does not generally 'allow thick insulation' or address insulation thickness/thermal isolation requirements."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both enabling articles exist, but neither supports the claimed broad design freedom or permission for thick insulation; C7.4.2 imposes a metallic-material requirement and C15.6.3 is a narrow materials exemption rather than a general allowance."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL because a wax-filled secondary heat exchanger conflicts with C7.4.2\u2019s requirement that secondary heat exchangers be constructed from metallic materials (other than seals/bonding).",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C7.4.2",
+          "violation_explanation": "C7.4.2 requires secondary heat exchangers to be constructed from metallic materials (except sealing/bonding). Filling the unit with a wax-based phase-change material means the heat exchanger is not solely constructed from metallic materials; the PCM is neither a seal nor a bonding agent and functions as part of the heat exchanger\u2019s thermal system, so the design conflicts with the material restriction.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "The PCM is being used as an internal thermal storage medium within a device explicitly regulated as a 'secondary heat exchanger'; since C7.4.2 limits the technology by mandating metallic construction (except seals/bonding), introducing wax as a functional internal medium is an attempt to circumvent the permitted heat exchanger technologies and would be rejected on a strict reading of 'constructed from metallic materials'.",
+          "missed_objection": true,
+          "missed_objection_detail": "C15.6.3 is scoped to components inside the PU perimeter and only lifts the ceramic-material ban in C15.6.1(h) for insulation purposes; it does not grant blanket permission for 'thick insulation' outside the PU perimeter or override other construction/material requirements for a chassis-integrated heat exchanger. If the insulation is not a PU component, C15.6.3 may be inapplicable, and separate chassis/material/fire-safety provisions (not provided here) would likely govern.",
+          "summary": "FAIL because a wax-filled secondary heat exchanger conflicts with C7.4.2\u2019s requirement that secondary heat exchangers be constructed from metallic materials (other than seals/bonding)."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically plausible and buildable as a transient thermal buffer, with the main practical risks being packaging/crash integration, heat-transfer rate into the PCM, and whether it can be reliably refrozen within operational constraints.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Packaging: side-impact structures have very constrained geometry and strict structural requirements; integrating a heat exchanger/PCM volume there is possible in principle but highly space-limited and must not compromise crash performance.",
+            "Heat flow rate: PCM can provide energy capacity, but you still need sufficient heat transfer area and coolant-side \u0394T to push the qualifying-lap heat into the PCM fast enough; otherwise the MGU-K/ES will still see peak temperature excursions.",
+            "Recharge practicality: refreezing the PCM via the main cooling system may be slow unless you accept higher radiator duty/drag on out-lap/in-lap or in the garage; if it can\u2019t reliably refreeze, the concept becomes session-limited.",
+            "Control and reliability: wax PCMs have low thermal conductivity and can stratify; you\u2019ll likely need fins/metal foam/microchannels to avoid local hot spots and ensure repeatable melt/freeze behavior over many cycles.",
+            "Mass and CoG: the PCM and exchanger mass is non-trivial and will be carried all race; location in the side structure affects lateral CoG and inertia, which may offset drag gains.",
+            "Regulatory interpretation risk: depending on exact wording and scrutineering interpretation, the FIA may scrutinize whether a PCM unit is considered a permissible heat exchanger/part of the cooling system and whether insulation is being used to create an energy-storage-like device; not a physics dealbreaker, but a real approval risk."
+          ],
+          "summary": "Physically plausible and buildable as a transient thermal buffer, with the main practical risks being packaging/crash integration, heat-transfer rate into the PCM, and whether it can be reliably refrozen within operational constraints."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-009",
+      "headline": "Slip-Sensor 'Vortex Bib' Fairing",
+      "car_area": "aero_floor",
+      "concept_description": "The mandatory slip sensor mounted under the forward chassis (C3.13.5) is fitted with an aerodynamically optimized fairing. While the fairing must form a 'single curve' when intersected by any Z-plane, we design it with a varying longitudinal profile. In side-view (X-Y plane), it resembles a highly cambered airfoil, while in top-view, it remains a simple circle.",
+      "performance_mechanism": "The 'single curve' restriction in Z is satisfied by a circular cross-section, but by varying the radius and vertical position of these circles, we create a 3D shape that acts as a powerful vortex generator. This vortex is shed precisely where it can reinforce the 'air curtain' along the floor edge. This improves floor sealing at high yaw angles (mid-corner), providing more consistent downforce and better driver confidence.",
+      "lay_summary": "Takes a required speed sensor under the nose and gives it a very clever shape. While it looks like a simple tube from the top, its 3D profile creates a spinning tunnel of air that seals the edges of the floor, giving the car more grip in corners.",
+      "enabling_articles": [
+        "C3.13.5"
+      ],
+      "regulatory_hook": "C3.13.5 only mandates the 'single curve' in Z-planes. It does not restrict the profile in other planes, allowing us to use this 'non-bodywork' fairing as a powerful aerodynamic tool for floor management.",
+      "feasibility_and_risk": "Low risk. The primary challenge is ensuring the fairing doesn't interfere with the sensor's actual function (measuring ground speed/slip).",
+      "performance_goal": "WISH-015",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Although C3.13.5 contains the cited 'single curve in Z-planes' requirement, the claim omits other substantive limitations in the same article and overstates what the rule permits, so the enabling citation does not support the concept as described.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.13.5",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.13.5 does impose a 'single curve' requirement in any Z-plane intersection, but it also restricts the slip sensor/fairing by (i) limiting it to a slip sensor and its fairing, (ii) requiring it be mounted under the Forward Chassis, and (iii) requiring it lie within RV-SLIP; it does not generally enable use of a broader 'non-bodywork' fairing as a floor-management aerodynamic device."
+            }
+          ],
+          "quote_accuracy": "partially_accurate",
+          "summary": "Although C3.13.5 contains the cited 'single curve in Z-planes' requirement, the claim omits other substantive limitations in the same article and overstates what the rule permits, so the enabling citation does not support the concept as described."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY \u2014 the concept can be engineered to satisfy the literal Z-plane 'single curve' requirement, but the undefined scope of 'single curve' and the apparent intent to create a meaningful aero device makes legality highly interpretation-dependent.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "C3.13.5 only specifies that the combined slip sensor and fairing surface in contact with the external air stream must form a single curve when intersected by any Z-plane; it is silent on how that curve may vary with X (i.e., along the car), so a highly cambered longitudinal profile could comply in every Z-slice yet still function as a 3D aerodynamic device. The regulation does not define 'single curve' (e.g., whether it must be convex, monotonic, free of inflections, or represent a single-valued function in Y for each Z-plane), leaving room for interpretation as to whether an airfoil-like section is compatible with the intended meaning.",
+          "strongest_objection": "Even if each Z-plane intersection is a 'single curve', an airfoil-like side profile implies a pressure/suction-forming fairing that is intentionally shaped as an aerodynamic element; the FIA could argue that the purpose of C3.13.5 is permissive only to streamline/protect the sensor and avoid adding aerodynamic devices under the forward chassis, and would interpret 'single curve' as a narrow anti-aero constraint (effectively requiring a simple, non-lifting, non-cambered profile) such that an airfoil-like camber constitutes a contrived circumvention of the requirement.",
+          "missed_objection": false,
+          "missed_objection_detail": null,
+          "summary": "GREY \u2014 the concept can be engineered to satisfy the literal Z-plane 'single curve' requirement, but the undefined scope of 'single curve' and the apparent intent to create a meaningful aero device makes legality highly interpretation-dependent."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "Physically and geometrically plausible (no basic-physics or packaging impossibility), but it carries notable legality and sensor-function risks rather than clear engineering dealbreakers.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": null,
+          "concerns": [
+            "Regulatory risk: the FIA may judge an aggressively cambered/3D-shaped cover as an aerodynamic device rather than a protective fairing for the mandated sensor, even if each Z-plane intersection is a single curve.",
+            "Functional risk: a strongly 3D, lifting/vortex-shedding shape close to the ground could disturb the local flow/pressure field and potentially affect the sensor\u2019s ability to measure ground speed/slip reliably (e.g., optical/radar/ultrasonic performance depending on sensor type).",
+            "Packaging/robustness: the fairing must respect minimum ground clearance, survive kerb strikes/debris, and not become the first point of contact that damages the sensor or causes floor legality/wear issues."
+          ],
+          "summary": "Physically and geometrically plausible (no basic-physics or packaging impossibility), but it carries notable legality and sensor-function risks rather than clear engineering dealbreakers."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-010",
+      "headline": "Heave-Actuated Cooling Louvres",
+      "car_area": "electronics",
+      "concept_description": "We utilize the gas-spring allowance in Article C10.4.3.b to create a large-volume reservoir connected to the rear heave damper. This reservoir is not a simple container but is integrated with a mechanical linkage (defined as a 'part related to operation' per C3.2.2) that controls a shutter plate inside the engine cover louvres (C3.16.11).",
+      "performance_mechanism": "As the car reaches high speeds on straights, the aerodynamic load compresses the rear suspension (heave). This increases the pressure in the gas spring, which mechanically slides the shutter plate to close the cooling louvres. At lower speeds/cornering, the pressure drops and the louvres open. This provides 'passive-active' aero: maximum cooling in corners and minimum drag on straights, worth approximately 4-5 km/h on top speed.",
+      "lay_summary": "Uses the pressure from the car's suspension being pushed down at high speeds to automatically close the cooling vents. This reduces drag on the straights for higher top speeds and opens them back up in corners where the engine needs more cooling and the car needs more grip.",
+      "enabling_articles": [
+        "C10.4.3.b",
+        "C3.2.2",
+        "C3.16.11"
+      ],
+      "regulatory_hook": "C10.4.3.b permits gas springs for anti-cavitation. C3.2.2 allows 'minimal parts' related to the operation of adjustable systems. By linking the 'anti-cavitation' pressure to the louvre shutter, the movement is a mechanical byproduct of a permitted suspension element.",
+      "feasibility_and_risk": "High risk of being flagged as 'movable aerodynamics.' The design must be robustly defended as a secondary function of the anti-cavitation system. Requires very fine mechanical calibration to ensure the louvres close at the correct speed threshold.",
+      "performance_goal": "WISH-005",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "All cited articles exist, but the enabling argument fails because the anti-cavitation gas-spring allowance is limited to damper function and C3.2.2/C3.16.11 do not support (and in places contradict) using that pressure to drive a moving louvre shutter that changes aerodynamics.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C10.4.3.b",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C10.4.3(b) does allow a small gas spring as part of a damper for anti-cavitation (<=10 N/mm), but it does not permit using that gas pressure to actuate other mechanisms such as a louvre shutter; the allowance is narrowly tied to damper functionality."
+            },
+            {
+              "article": "C3.2.2",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.2.2 permits only 'minimal parts related to the operation' of the specified driver-adjustable bodywork (C3.10.10 and C3.11.6) in deployment; it does not generally allow extra moving parts by claiming they are a byproduct of another permitted system, and it also prohibits systems/procedures that alter aero characteristics through driver movement (beyond the specified adjustable bodywork)."
+            },
+            {
+              "article": "C3.16.11",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.16.11 imposes constraints on the Engine Cover Louvre Cooling efflux aperture (obscured when viewed from above, exposed surfaces within 50mm, and 'Must not be translated'); this works against a shutter concept that moves/ translates, rather than enabling it."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "All cited articles exist, but the enabling argument fails because the anti-cavitation gas-spring allowance is limited to damper function and C3.2.2/C3.16.11 do not support (and in places contradict) using that pressure to drive a moving louvre shutter that changes aerodynamics."
+        },
+        "rule_compliance": "FAIL",
+        "compliance_notes": "FAIL: the suspension-pressure-linked louvre shutter is movable bodywork not permitted by the limited adjustable bodywork allowances and also constitutes an impermissible functional connection/feedback use of a suspension element.",
+        "compliance_detail": {
+          "verdict": "FAIL",
+          "violating_article": "C3.2.2(a) and C3.2.2 (final paragraphs on systems altering aero via driver movement / non-bodywork aero effects)",
+          "violation_explanation": "The concept introduces a mechanically actuated shutter plate within the engine cover louvres whose position is controlled by suspension/damper gas pressure. That shutter is Bodywork/Aerodynamic Component and is therefore required to be immobile relative to its defined Frame of Reference (C3.2.2(a)) except for the specifically permitted driver-adjustable bodywork in C3.10.10 and C3.11.6 in State of Deployment only and minimal parts related to their operation. A suspension-pressure-driven shutter is neither of those permitted adjustable systems nor a minimal part required to operate them, so it constitutes movable bodywork intended to alter aerodynamic characteristics and is forbidden under C3.2.2.",
+          "ambiguity_explanation": null,
+          "strongest_objection": "Even if framed as a 'byproduct' of a permitted damper gas spring, the shutter\u2019s primary function is aerodynamic/thermal control and it is deliberately designed to change airflow; C3.2.2 explicitly bans movable bodywork beyond the two defined driver-adjustable systems and bans systems/procedures that alter aero characteristics through driver movement (braking/accelerating/steering-induced suspension motion), so the linkage is an active aero device in effect.",
+          "missed_objection": true,
+          "missed_objection_detail": "A further clear issue is C10.4.2(c): 'No functional connection may be used to any other part of the element in order to obtain, for example, a feedback signal for other parts of the suspension system.' Using damper/gas-spring pressure/volume as a control signal to actuate an external shutter is a functional connection to the damper element beyond its nodes, used to control another system, which is directly the kind of feedback/secondary function the clause prohibits.",
+          "summary": "FAIL: the suspension-pressure-linked louvre shutter is movable bodywork not permitted by the limited adjustable bodywork allowances and also constitutes an impermissible functional connection/feedback use of a suspension element."
+        },
+        "engineering_plausibility": "PASS",
+        "engineering_notes": "From a pure engineering sanity-check standpoint the mechanism is buildable, but it carries major regulatory and control-stability/cooling risks rather than any clear physical impossibility.",
+        "engineering_detail": {
+          "verdict": "PASS",
+          "dealbreaker": "null \u2014 mechanically/physically feasible to actuate a shutter from suspension/gas-spring pressure; no obvious packaging or physics impossibility",
+          "concerns": [
+            "Very likely to be regulated as movable aerodynamic device rather than a permitted secondary effect: you are explicitly using suspension/load to change bodywork aperture state as a function of speed/downforce, which is the classic definition of aero actuation.",
+            "Calibration stability: gas-spring pressure varies with temperature, ride height setup, bumps, kerb strikes, and hysteresis; you may get unintended louvre movement/oscillation on straights or mid-corner.",
+            "Structural/packaging practicalities: a 'large-volume' reservoir plus linkage running to engine-cover louvres must survive vibration/heat and keep stiffness/backlash low; long linkages near the exhaust/turbo zone will see harsh thermal environments.",
+            "Cooling risk: closing louvres at high speed coincides with peak power for long durations; if ambient is high or you are in traffic, you could induce thermal limit exceedances unless there is a robust failsafe or minimum-open area.",
+            "Potential interaction with suspension legality/behavior: using the heave circuit as an actuator can compromise damper performance and may draw scrutiny as an active suspension proxy depending on exact implementation."
+          ],
+          "summary": "From a pure engineering sanity-check standpoint the mechanism is buildable, but it carries major regulatory and control-stability/cooling risks rather than any clear physical impossibility."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-011",
+      "headline": "Structural Battery Thermal Backbone",
+      "car_area": "energy_recovery",
+      "concept_description": "The Energy Store (battery) casing is redesigned as a major structural member of the car, forming the central 'keel' of the chassis. The carbon-fiber layup of the casing incorporates internal micro-channels (per WISH-001) that use the car's primary coolant. This makes the entire floor backbone a massive, structural heat exchanger.",
+      "performance_mechanism": "This achieves two goals: first, it centralizes mass and lowers the CoG by making the battery part of the floor structure. Second, it uses the massive surface area of the floor's central spine to reject heat. This reduces the load on the primary radiators, allowing them to be shrunk further. The increased stiffness of the 'battery-backbone' also prevents the floor from flexing upwards at high speeds, maintaining a better aero seal.",
+      "lay_summary": "Turns the car's heavy battery pack into a structural 'spine' for the floor. By building cooling channels directly into this spine, the battery stays cool using the car's existing structure, allowing for smaller radiators and a more rigid, better-performing floor.",
+      "enabling_articles": [
+        "C17.1.3",
+        "C3.13.4"
+      ],
+      "regulatory_hook": "C17.1.3 permits components to be complete assemblies of multiple functions. C3.13.4 permits internal cooling structures to exist as long as they are not visible from the perpendicular X-axis, which is true for channels buried in the floor backbone.",
+      "feasibility_and_risk": "Significant structural and safety challenges. The battery casing must pass rigorous FIA crash tests while containing high-pressure coolant. Leakage could lead to electrical shorts within the Energy Store.",
+      "performance_goal": "WISH-010",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "Both cited articles exist, but neither is an enabling permission that supports the concept as stated: C17.1.3 is definitional for Article C17 only, and C3.13.4 is a visibility restriction rather than a general allowance for internal cooling structures.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C17.1.3",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C17.1.3 only states that, for the purposes of Article C17, a reference to a \u201ccomponent\u201d may also refer to complete assemblies; it does not broadly permit components to be assemblies of multiple functions, nor is it a design-permission rule outside the IP/component-classification context of Article C17."
+            },
+            {
+              "article": "C3.13.4",
+              "exists": true,
+              "supports_claim": false,
+              "note": "C3.13.4 is a prohibition/constraint on visibility: ducts and primary heat exchangers 'must not be visible' when viewed from outside at any angle perpendicular to the X-axis (with specified bodywork present). It does not affirmatively 'permit internal cooling structures' in general, and the claim's framing as a permission is overstated."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "Both cited articles exist, but neither is an enabling permission that supports the concept as stated: C17.1.3 is definitional for Article C17 only, and C3.13.4 is a visibility restriction rather than a general allowance for internal cooling structures."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: nothing in the provided text clearly forbids it, but the concept likely conflicts with how 'Primary Heat Exchanger/duct' and 'bodywork vs structure/ES casing' would be interpreted and may be viewed as regulatory circumvention.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "Neither cited article clearly authorises making the Energy Store casing into a primary chassis structural member and a distributed primary heat exchanger. C17.1.3 is only a classification/definition provision (a component may be an assembly) and does not grant functional freedoms. C3.13.4 restricts visibility of ducts and primary heat exchangers from an external perpendicular-to-X view, but it is unclear whether embedded micro-channels inside a structural ES casing/floor keel are (i) a 'duct' under C3.1.a.ii/iii, (ii) part of a 'Primary Heat Exchanger', and (iii) within the scope of 'bodywork defined in C3.5\u2013C3.12' if the structure is treated as survival cell/floor rather than bodywork. The regulations excerpt provided is therefore ambiguous/silent on whether such an integrated structure must be treated as a Primary Heat Exchanger subject to C3.13.4 and other heat-exchanger limitations not shown.",
+          "strongest_objection": "The concept appears to create a very large, distributed 'Primary Heat Exchanger' integrated into a major structural element (floor keel / ES casing). Even if the channels are not visible, the FIA could characterise the entire structure as a Primary Heat Exchanger whose placement/definition must comply with the heat-exchanger and duct provisions (C3.1/C3.13 and potentially other PU cooling/ES casing/survival cell structural rules not provided), and argue that using the survival structure/floor as a heat exchanger is an impermissible circumvention of the cooling/ducting perimeter and bodywork limitations by embedding the exchanger inside a structural component rather than a defined, inspectable exchanger/duct.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies heavily on C3.13.4 'not visible' but does not address the threshold question of whether these micro-channels and the structural laminate constitute a 'Primary Heat Exchanger' at all, nor whether the ES casing/floor keel is 'bodywork' for the purposes of the visibility assessment, nor whether other (not provided) Energy Store safety/containment and survival cell structural requirements would prohibit coolant passages inside the ES casing or mandate a non-fluid-bearing casing. Those are likely stronger objections than simple visibility.",
+          "summary": "GREY: nothing in the provided text clearly forbids it, but the concept likely conflicts with how 'Primary Heat Exchanger/duct' and 'bodywork vs structure/ES casing' would be interpreted and may be viewed as regulatory circumvention."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Integrating the Energy Store casing as a primary keel/floor structural member with coolant micro-channels is likely not certifiable because crash-driven structural cracking would directly threaten ES containment and HV isolation, creating an unacceptable single-point safety failure.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "The Energy Store must be housed inside the survival cell and meet FIA ES containment/isolation requirements; turning the ES casing into a primary keel/floor structural member with integrated coolant micro-channels creates an inherent conflict between crash-energy load paths and the need to keep the ES electrically isolated and sealed\u2014any crash-induced delamination/cracking would be a single-point failure causing coolant leakage into HV components and loss of containment, which is not realistically certifiable under FIA impact tests.",
+          "concerns": [
+            "FIA homologation risk: ES enclosure and survival cell are scrutinized separately; combining them makes it much harder to prove compliance and to control failure modes.",
+            "Crash damage tolerance: micro-channel composite structures are prone to barely visible impact damage and through-thickness cracking, which is unacceptable when it can create coolant paths into the ES.",
+            "Serviceability: ES is a controlled item and typically needs defined access/removal; making it a keel member complicates assembly, inspection, and post-incident quarantine handling.",
+            "Thermal effectiveness is questionable: much of the 'keel' surface is in a low external convective environment (shielded by floor, skid block, aero furniture), so the claimed radiator reduction may not materialize.",
+            "Electrical safety: any conductive coolant or contamination plus carbon structure near HV increases risk; ensuring robust insulation barriers through the full crash envelope is very challenging."
+          ],
+          "summary": "Integrating the Energy Store casing as a primary keel/floor structural member with coolant micro-channels is likely not certifiable because crash-driven structural cracking would directly threaten ES containment and HV isolation, creating an unacceptable single-point safety failure."
+        }
+      }
+    },
+    {
+      "idea_id": "IDEA-012",
+      "headline": "Suspension-Routed Brake Cooling",
+      "car_area": "cooling",
+      "concept_description": "We eliminate traditional front brake ducts. Instead, cooling air is harvested from the main high-pressure internal cooling volume (behind the sidepod inlets) and routed through the hollow structural members of the front wishbones. This air is then delivered directly to the brake uprights and discs.",
+      "performance_mechanism": "Standard brake ducts are extremely draggy 'open holes' in the wheel wake. By routing the air internally through the suspension, we remove this drag source entirely. Additionally, because the air is pre-heated by the radiators before reaching the brakes, it provides a consistent, warm air supply that helps maintain the metallic tyre carcass temperature (WISH-009) on long straights, reducing the risk of front-tyre 'flat-spots' after long straights.",
+      "lay_summary": "Removes the visible air scoops from the front wheels and instead sends cooling air through the inside of the suspension arms. This makes the car much more aerodynamic and uses warm air to keep the tires at the perfect temperature for better braking.",
+      "enabling_articles": [
+        "C3.1.b.vi",
+        "C11.1",
+        "C3.17.2.b"
+      ],
+      "regulatory_hook": "C3.1.b.vi states that brake assemblies are not bodywork. C3.17.2.b allows 'articulation' in suspension covers. By using the suspension as the duct, we bypass the geometric restrictions that would apply if these were external 'bodywork' ducts.",
+      "feasibility_and_risk": "Requires hollow, high-strength suspension members that can act as pressure vessels. The connection between the chassis and the moving wishbone must be flexible but airtight, which is a significant engineering challenge at the 'shared cover' junctions.",
+      "performance_goal": "WISH-009",
+      "scores": {
+        "citation_accuracy": "FAIL",
+        "citation_notes": "The key enabling point about brakes not being bodywork is supported by C3.1.b.vi, but the other cited enabling articles (C3.17.2.b and C11.1) do not substantiate the claimed permission to use suspension covers/articulation to bypass bodywork duct geometry restrictions.",
+        "citation_detail": {
+          "verdict": "FAIL",
+          "article_checks": [
+            {
+              "article": "C3.1.b.vi",
+              "exists": true,
+              "supports_claim": true,
+              "note": "Exists and explicitly lists \"brake disc assemblies, calipers, and pads\" as components that are not Bodywork."
+            },
+            {
+              "article": "C3.17.2.b",
+              "exists": true,
+              "supports_claim": false,
+              "note": "While it mentions limited \"deformation or articulation\" in shared cover sections, it is an exception to the baseline requirement that the suspension fairing has zero degrees of freedom relative to the member, and is only to accommodate nominal misalignment through suspension travel; it does not generally \"allow articulation\" as a design freedom to create functional ducting."
+            },
+            {
+              "article": "C11.1",
+              "exists": true,
+              "supports_claim": false,
+              "note": "Exists but is about brake circuits, pressure distribution, and prohibitions on devices affecting brake performance; it does not support the aerodynamic/bodywork classification argument or any permission to use suspension as a duct."
+            }
+          ],
+          "quote_accuracy": "accurate",
+          "summary": "The key enabling point about brakes not being bodywork is supported by C3.1.b.vi, but the other cited enabling articles (C3.17.2.b and C11.1) do not substantiate the claimed permission to use suspension covers/articulation to bypass bodywork duct geometry restrictions."
+        },
+        "rule_compliance": "GREY",
+        "compliance_notes": "GREY: not explicitly prohibited in the cited text, but there is a strong, regulation-consistent argument that ducting air through suspension members constitutes a cooling duct (thus Bodywork) and would be treated as an attempted circumvention.",
+        "compliance_detail": {
+          "verdict": "GREY",
+          "violating_article": null,
+          "violation_explanation": null,
+          "ambiguity_explanation": "The concept hinges on whether suspension members/fairings that are intentionally used as internal air conduits become \"inlet or outlet cooling ducts\" (C3.1.a.ii) and therefore Bodywork, and/or are deemed \"designed to achieve an aerodynamic effect\" (C3.1.b.iv). The provided excerpts do not explicitly state that suspension members/fairings may not be hollow or may not convey cooling flow, nor do they explicitly classify internal passages inside suspension fairings as cooling ducts. Equally, C3.17.2/C3.17.3 regulate the external geometry of suspension fairings but are silent on internal ducting, leaving room for interpretation about whether using them as ducts is an impermissible circumvention of bodywork duct restrictions.",
+          "strongest_objection": "Under C3.1.a.ii, any component that functions as an inlet/outlet cooling duct up to the cooled component is Bodywork; if the wishbone/fairing is intentionally used to route cooling air to the brakes/upright, it is in substance a brake cooling duct and should be treated as Bodywork, meaning it cannot rely on suspension-fairing allowances to bypass whatever brake-duct/bodywork volume restrictions apply elsewhere in C3 (not provided), and may also be considered a prohibited aerodynamic device if the internal flow is used to influence external aerodynamics beyond cooling necessity.",
+          "missed_objection": true,
+          "missed_objection_detail": "The compliance argument relies on C3.1.b.vi (brake assemblies not bodywork) and C3.17.2.b (articulation allowance), but the more direct classification risk is C3.1.a.ii: routing cooling air through any structure to the brakes is likely an \"inlet or outlet cooling duct\" irrespective of whether the destination (brake assembly) is itself non-bodywork. The cited articles do not actually confer permission to reclassify a cooling duct as non-bodywork by embedding it in suspension members.",
+          "summary": "GREY: not explicitly prohibited in the cited text, but there is a strong, regulation-consistent argument that ducting air through suspension members constitutes a cooling duct (thus Bodywork) and would be treated as an attempted circumvention."
+        },
+        "engineering_plausibility": "FAIL",
+        "engineering_notes": "Interesting packaging idea, but it fails a basic sanity check primarily on regulatory grounds, with additional practical thermal/structural/sealing risks.",
+        "engineering_detail": {
+          "verdict": "FAIL",
+          "dealbreaker": "FIA regulations require each brake to have its own dedicated cooling ducting and restrict using other car structures (e.g., suspension members) as part of the brake duct; routing brake-cooling flow through the wishbones/from the main radiator cooling stream would be non-compliant.",
+          "concerns": [
+            "Thermal: radiator outlet air can be very hot; using it as the primary brake cooling medium risks inadequate brake heat rejection at heavy-braking circuits and can overheat upright/bearing/hydraulic components.",
+            "Structural: making wishbones into pressurised ducts increases section and/or wall thickness, adding mass and likely worsening aerodynamic/structural efficiency; also introduces fatigue and damage-tolerance risks from pressure/temperature cycling.",
+            "Sealing/kinematics: an airtight flexible joint from chassis to a moving wishbone/upright is complex and likely unreliable under debris, kerb strikes and steering/suspension travel.",
+            "Aero: eliminating visible \u2018holes\u2019 doesn\u2019t eliminate the aero penalty\u2014brake cooling still needs an inlet/outlet somewhere, and internal routing can create additional pumping losses and unwanted leaks into the wheel wake.",
+            "Tyre-heat rationale: warming brakes/airflow is not a controlled or efficient way to manage front-tyre carcass temperature and could be counterproductive when the limiting factor is often brake/bearing temps rather than tyre cooling."
+          ],
+          "summary": "Interesting packaging idea, but it fails a basic sanity check primarily on regulatory grounds, with additional practical thermal/structural/sealing risks."
+        }
+      }
+    }
+  ]
+}
